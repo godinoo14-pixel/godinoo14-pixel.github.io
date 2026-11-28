@@ -5,3 +5,21 @@
 
 ## Datos de rendimiento
 (Sin capturas todavía. Formato: fecha · web · consulta o página · clics · impresiones · CTR · posición)
+Formato: fecha · web · consulta o página · clics · impresiones · CTR · posición
+23–26/11/26 · gastoluz.es · gastoluz · 0 · 4 · 0 % · 5,2
+23–26/11/26 · gastoluz.es · calcular cuanta energia · 0 · 1 · 0 % · 26,0
+23–26/11/26 · gastoluz.es · calcular gasto luz · 0 · 1 · 0 % · 86,0
+23–26/11/26 · gastoluz.es · consumo electrico · 0 · 1 · 0 % · 86,0
+23–26/11/26 · gastoluz.es · calculadora de luz · 0 · 1 · 0 % · 97,0
+23–26/11/26 · cochecuentas.es · a cuánto se paga el kilometraje · 0 · 1 · 0 % · 77,0
+23–26/11/26 · calculadoradias.es · calculadoradias · 0 · 1 · 0 % · 7,0
+23–26/11/26 · calculadoradias.es · días calendario · 0 · 1 · 0 % · 63,0
+23–26/11/26 · gastoluz.es · https://gastoluz.es/ · 2 · 12 · 16,7 % · 27,0
+23–26/11/26 · cochecuentas.es · https://cochecuentas.es/ · 6 · 7 · 85,7 % · 12,3
+23–26/11/26 · calculadoradias.es · https://calculadoradias.es/ · 1 · 4 · 25 % · 21,5
+
+## Indexación
+- 2026-11-28: las tres webs con 0 páginas indexadas y 1 no indexada ("Rastreada: actualmente sin indexar"). Sitemaps correctos (26, 30 y 27 páginas descubiertas). Indexación de las portadas solicitada.
+
+## Cómo llegan los datos
+- 2026-11-29: Pedro da permiso para consultar su Search Console. La tarea "Revisar AdSense y Search Console de las 3 webs" lo lee con el navegador de su portátil (lunes y jueves, 19:47) y deja los datos en el prompt de la tarea de gestión; la gestión los pasa a este archivo.
