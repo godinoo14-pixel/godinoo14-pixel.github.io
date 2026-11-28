@@ -939,3 +939,76 @@ for _k, _t in enumerate(P):
         _l[4] = list(_l[4]) + [("¿Qué calefacción gasta menos luz?", "La bomba de calor (el aire acondicionado en modo calor): da de 3 a 4 kWh de calor por cada kWh de luz. Todos los radiadores, calefactores y emisores eléctricos gastan lo mismo para dar el mismo calor, 1 kWh de luz por cada kWh de calor; un radiador de bajo consumo no consume menos, solo reparte mejor el calor con su termostato.")]
         P[_k] = tuple(_l)
 S['home_intro'] = S['home_intro'].replace('<a href="consumo-horno-electrico.html">Horno en Navidad</a>', '<a href="consumo-estufa-pellets.html">Estufa de pellets</a>', 1)
+
+# --- Bono social eléctrico (28/11/2026, 21:23): descuento en la factura (42,5 % / 57,5 % hasta el 31/12/2026, RDL 7/2026), topes de kWh y umbrales de renta orientativos ---
+S['tools'].insert(3, ("bono-social-luz", "Calculadora del bono social de la luz", "Cuánto te descuentan en la factura y si podrías cumplir los requisitos de renta.", "Ahorro"))
+S['aff']["bono-social-luz"] = amz("enchufe medidor consumo", "Enchufes que miden el consumo") + amz("regleta con interruptor", "Regletas con interruptor para evitar el stand-by")
+P.append(("bono-social-luz", "Bono social de la luz 2026: calculadora del descuento y requisitos | GastoLuz",
+"Calcula cuánto te descuenta el bono social eléctrico en tu factura (42,5 % o 57,5 % hasta el 31 de diciembre de 2026), los kWh con descuento según tu hogar y si tu renta podría entrar en el límite.",
+"""<p class="lead">Pon los datos de una factura tuya y el tipo de hogar. Te decimos cuántos kWh tienen descuento en ese periodo, cuánto te rebaja el bono social con impuestos incluidos y cuánto ahorrarías en un año. Abajo puedes comprobar de forma orientativa si tu renta entra en el límite.</p>
+<div class="card"><div class="row"><div><label for="ho">Tu hogar</label><select id="ho"><option value="1587">1 o 2 personas</option><option value="2222">3 personas, 2 con un menor o pensionistas con pensión mínima</option><option value="2698">4 personas o 3 con dos menores</option><option value="4761">5 o más, 4 con tres menores o familia numerosa</option></select></div>
+<div><label for="ti">Tipo de consumidor</label><select id="ti"><option value="v">Vulnerable</option><option value="s">Vulnerable severo o en riesgo de exclusión</option></select></div>
+<div><label for="di">Días de la factura</label><input id="di" inputmode="numeric" value="30"></div>
+<div><label for="kw">kWh consumidos en esa factura</label><input id="kw" inputmode="decimal" value="250"></div>
+<div><label for="tp">Término de potencia de la factura (€)</label><input id="tp" inputmode="decimal" value="9,50"></div>
+<div><label for="te">Término de energía de la factura (€)</label><input id="te" inputmode="decimal" value="37,50"></div></div>
+<p class="note">Los importes de potencia y energía vienen en el detalle de tu factura, antes de impuestos. Si aún no tienes factura del PVPC, los del ejemplo corresponden a 3,45 kW y 250 kWh a 0,15 €/kWh.</p>
+<button onclick="calc()">Calcular el descuento</button><div class="res" id="r" aria-live="polite"></div></div>
+<div class="card"><b>¿Entraría mi renta en el límite? (orientativo)</b>
+<div class="row"><div><label for="ad">Adultos en el hogar</label><input id="ad" inputmode="numeric" value="2"></div>
+<div><label for="me">Menores de edad</label><input id="me" inputmode="numeric" value="1"></div>
+<div><label for="re">Renta anual de todo el hogar (€)</label><input id="re" inputmode="decimal" value="18000"></div>
+<div><label for="cs">Circunstancias especiales</label><select id="cs"><option value="0">Ninguna</option><option value="1">Discapacidad ≥ 33 %, dependencia II o III, violencia de género o terrorismo, o familia monoparental</option></select></div></div>
+<button onclick="ren()">Comprobar la renta</button><div class="res" id="r2" aria-live="polite"></div></div>
+<h2>Cuánto descuenta el bono social en 2026</h2><p>El bono social es un descuento en la factura de la luz para hogares vulnerables. Hasta el <b>31 de diciembre de 2026</b> es del <b>42,5 %</b> para los consumidores vulnerables y del <b>57,5 %</b> para los vulnerables severos (Real Decreto-ley 7/2026). La norma base (Real Decreto 897/2017) fija un 35 % y un 50 %, que son los porcentajes que volverían a aplicarse si el Gobierno no prorroga los actuales. Si tu hogar está en riesgo de exclusión social, los servicios sociales pagan al menos la mitad de la factura y no se te puede cortar la luz.</p>
+<p>El descuento se aplica al <b>término de potencia entero</b> y al <b>término de energía hasta un tope de kWh al año</b> que depende del hogar. El consumo que pase de ese tope se paga al precio normal. Solo se puede tener con la tarifa regulada (<a href="precio-luz-hoy.html">PVPC</a>), contratada con una comercializadora de referencia, en la vivienda habitual.</p>
+<table><tr><th>Tipo de hogar</th><th>kWh al año con descuento</th><th>Al mes, aprox.</th></tr>
+<tr><td>1 o 2 personas</td><td>1.587 kWh</td><td>130 kWh</td></tr>
+<tr><td>3 personas, 2 con un menor o pensionistas con pensión mínima</td><td>2.222 kWh</td><td>183 kWh</td></tr>
+<tr><td>4 personas o 3 con dos menores</td><td>2.698 kWh</td><td>222 kWh</td></tr>
+<tr><td>5 o más, 4 con tres menores o familia numerosa</td><td>4.761 kWh</td><td>391 kWh</td></tr></table>
+<h2>Cómo se calcula</h2><p>Primero se reparte el tope anual entre los días de la factura: <b>kWh con descuento = tope anual × días ÷ 365</b>. Después, <b>descuento = (término de potencia + término de energía × kWh con descuento ÷ kWh consumidos) × porcentaje</b>. Como el impuesto eléctrico (5,11 %) y el IVA (21 %) se calculan sobre la factura ya rebajada, el ahorro real es el descuento × 1,0511 × 1,21.</p>
+<p><b>Ejemplo:</b> pareja con 250 kWh en 30 días. Tienen descuento 1.587 × 30 ÷ 365 = 130,4 kWh, algo más de la mitad de lo consumido. Con 9,50 € de potencia y 37,50 € de energía, la base con descuento es 9,50 + 37,50 × 130,4 ÷ 250 = 29,07 €. Siendo vulnerables, el 42,5 % son 12,35 €, que con impuestos son <b>15,71 € menos en la factura</b>, unos 190 € al año. Si consumieran solo 130 kWh, todo el consumo tendría descuento.</p>
+<h2>Requisitos de renta</h2><p>Además de estar en el PVPC, hay que cumplir una de estas condiciones: tener una renta anual de todo el hogar por debajo del límite, tener el título de <b>familia numerosa</b>, que todos los que tienen ingresos sean <b>pensionistas</b> con la pensión mínima de jubilación o incapacidad permanente, o que alguien del hogar cobre el <b>Ingreso Mínimo Vital</b>. El límite de renta parte de <b>1,5 veces el IPREM de 14 pagas</b> (8.400 € en 2026, es decir 12.600 €) y sube 0,3 veces por cada adulto más y 0,5 por cada menor; con discapacidad de al menos el 33 % y otras circunstancias especiales sube un punto más. Para ser vulnerable severo la renta tiene que estar por debajo de la mitad de esos límites.</p>
+<p>El bono se pide a una comercializadora de referencia con el formulario oficial, el DNI o NIE de todos, el certificado de empadronamiento y, si procede, el libro de familia o el título de familia numerosa. Dura dos años y se puede renovar. Los requisitos completos y las comercializadoras de referencia están en la web oficial del <a href="https://www.bonosocial.gob.es/" rel="noopener" target="_blank">bono social</a> del Ministerio para la Transición Ecológica.</p>
+<p>Si tienes bono social, saca más partido a las horas baratas con el <a href="precio-luz-hoy.html">precio de la luz hoy por horas</a>, revisa si te sobra potencia con la <a href="potencia-contratada.html">calculadora de potencia</a> y comprueba tu recibo con la <a href="calcular-factura-luz.html">calculadora de la factura</a>.</p>""",
+[("¿Cuánto descuenta el bono social de la luz en 2026?", "Hasta el 31 de diciembre de 2026, un 42,5 % para los consumidores vulnerables y un 57,5 % para los vulnerables severos, sobre el término de potencia y sobre la energía hasta el tope de kWh de cada tipo de hogar. Si no se prorroga, volvería al 35 % y el 50 % de la norma base."),
+ ("¿Cuántos kWh entran en el bono social?", "Al año, 1.587 kWh para hogares de 1 o 2 personas, 2.222 kWh para 3 personas o pensionistas con pensión mínima, 2.698 kWh para 4 personas y 4.761 kWh para 5 o más o familias numerosas. Lo que consumas por encima se paga sin descuento."),
+ ("¿Qué renta hay que tener para el bono social?", "El límite parte de 1,5 veces el IPREM de 14 pagas (12.600 € al año en 2026 para una persona) y sube 0,3 veces por cada adulto más y 0,5 por cada menor. Las familias numerosas, los pensionistas con pensión mínima y los hogares con Ingreso Mínimo Vital también pueden pedirlo. La comercializadora de referencia comprueba los datos."),
+ ("¿Se puede tener el bono social con cualquier compañía?", "No. Solo con la tarifa regulada (PVPC) de una comercializadora de referencia. Si estás en el mercado libre, tendrías que cambiarte al PVPC al pedir el bono.")],
+"Calculadora del bono social de la luz",
+"""function pc(){const d=new Date(),f=d.getFullYear()>2026;return f?[35,50]:[42.5,57.5];}
+function calc(){const t=+document.getElementById('ho').value,sv=document.getElementById('ti').value=='s',P=pc(),pct=sv?P[1]:P[0],d=v('di'),k=v('kw'),tp=v('tp'),te=v('te');
+if(d<=0||tp<0||te<0){show('r','Escribe los días y los importes de tu factura.');return;}
+const kd=t*d/365,fr=k>0?Math.min(1,kd/k):1,base=tp+te*fr,ds=base*pct/100,ah=ds*1.0511*1.21;
+show('r','Te descuentan en esta factura:<b class="big">'+eur(ah)+'</b>Descuento del <b>'+nf(pct,1)+' %</b> sobre '+eur(base)+' (potencia '+eur(tp)+' + energía '+eur(te*fr)+'), es decir '+eur(ds)+' antes de impuestos.<br>kWh con descuento en estos '+nf(d,0)+' días: <b>'+nf(kd,0)+' kWh</b>'+(k>kd?' de los '+nf(k,0)+' que has gastado; los otros '+nf(k-kd,0)+' kWh se pagan sin descuento.':': todo tu consumo tiene descuento.')+'<br>En un año, con un consumo parecido: <b>unos '+eur(ah*365/d)+' de ahorro</b>.'+(P[0]==35?'':'<br><span class="note">Porcentajes vigentes hasta el 31/12/2026. Si no se prorrogan, desde 2027 serían el 35 % y el 50 %.</span>'));}
+function ren(){const a=Math.max(1,Math.round(v('ad'))),m=Math.max(0,Math.round(v('me'))),r=v('re'),c=+document.getElementById('cs').value,I=8400;
+const mul=1.5+0.3*(a-1)+0.5*m+c,lim=mul*I,ls=lim/2;
+let h='Límite de renta de tu hogar:<b class="big">'+eur(lim)+' al año</b>'+nf(mul,1)+' veces el IPREM de 14 pagas ('+eur(I)+') · Vulnerable severo: menos de '+eur(ls)+'.<br>';
+h+=r<=ls?'Con '+eur(r)+' de renta podrías ser <b>vulnerable severo</b> (descuento del '+nf(pc()[1],1)+' %).':r<=lim?'Con '+eur(r)+' de renta podrías ser <b>consumidor vulnerable</b> (descuento del '+nf(pc()[0],1)+' %).':'Con '+eur(r)+' de renta <b>superas el límite</b>. Aun así, podrías tenerlo si sois familia numerosa, pensionistas con pensión mínima o cobráis el Ingreso Mínimo Vital.';
+show('r2',h+'<br><span class="note">Orientativo: la comercializadora de referencia comprueba la renta con Hacienda y el resto de requisitos.</span>');}
+document.querySelectorAll('.card input,.card select').forEach(x=>x.addEventListener('input',()=>{calc();ren();}));
+calc();ren();"""))
+for _k, _t in enumerate(P):
+    if _t[0] in ("calcular-factura-luz", "pvpc-o-tarifa-fija", "potencia-contratada"):
+        _l = list(_t)
+        _l[3] = _l[3] + '<p>¿Tu hogar tiene pocos ingresos, es familia numerosa o sois pensionistas? Calcula cuánto te rebajaría la factura el <a href="bono-social-luz.html">bono social de la luz</a> y si podrías cumplir los requisitos.</p>'
+        P[_k] = tuple(_l)
+S['home_intro'] = S['home_intro'].replace('<a href="consumo-manta-electrica.html">Manta eléctrica</a>', '<a href="bono-social-luz.html">Bono social</a>', 1)
+
+# --- Mejora (28/11/2026, 21:23): luces de Navidad con la pregunta al principio del título, figuras hinchables y proyectores, y FAQ ---
+for _k, _t in enumerate(P):
+    if _t[0] == "consumo-luces-navidad":
+        _l = list(_t)
+        _l[1] = "¿Cuánto gastan las luces de Navidad? Consumo al día y al mes con el precio de hoy | GastoLuz"
+        _l[2] = "¿Cuánto gastan las luces de Navidad LED, el árbol, un proyector o un muñeco hinchable? Calcula el coste por día y en toda la temporada con el precio de la luz de las horas en que las enciendes."
+        _l[3] = _l[3] + """<h2>Figuras hinchables, proyectores y luces de exterior</h2><p>Lo que más gasta de la decoración navideña no son las guirnaldas LED sino lo que lleva <b>motor o mucha potencia</b>: las figuras hinchables tienen un ventilador funcionando todo el tiempo que están encendidas, y los proyectores y focos de exterior usan LED más potentes. Mira los vatios en la etiqueta o en la caja y súmalos en la calculadora como un adorno más.</p>
+<table><tr><th>Adorno (potencia orientativa)</th><th>6 h al día durante 40 días</th><th>Coste a 0,15 €/kWh</th></tr>
+<tr><td>Guirnalda LED de 100 luces (5 W)</td><td>1,2 kWh</td><td>0,18 €</td></tr>
+<tr><td>Proyector LED de exterior (10 W)</td><td>2,4 kWh</td><td>0,36 €</td></tr>
+<tr><td>Cortina LED de fachada (30 W)</td><td>7,2 kWh</td><td>1,08 €</td></tr>
+<tr><td>Figura hinchable con ventilador (60 W)</td><td>14,4 kWh</td><td>2,16 €</td></tr>
+<tr><td>Guirnalda de bombillas incandescentes antiguas (40 W)</td><td>9,6 kWh</td><td>1,44 €</td></tr></table>
+<p class="note">Potencias de ejemplo: la de tus adornos viene en su etiqueta. Si tienes figuras hinchables grandes o varias, ponles un enchufe con temporizador para que no se queden encendidas de madrugada.</p>"""
+        _l[4] = list(_l[4]) + [("¿Cuánto gasta un muñeco hinchable de Navidad?", "Lo que gasta su ventilador, que funciona mientras esté encendido: con 60 W, unos 0,36 kWh en 6 horas, algo más de 5 céntimos al día con la luz a 0,15 €/kWh y unos 2 € en toda la temporada. Mira la potencia en su etiqueta y calcúlalo arriba.")]
+        P[_k] = tuple(_l)

@@ -1255,3 +1255,63 @@ for _k, _t in enumerate(P):
         P[_k] = tuple(_l)
 S['home_intro'] = S['home_intro'].replace('<a href="etiqueta-dgt.html">Etiqueta DGT</a>', '<a href="recuperar-puntos-carnet.html">Puntos del carnet</a><a href="etiqueta-dgt.html">Etiqueta DGT</a>', 1)
 S['home_intro'] = S['home_intro'].replace('<a href="coste-viaje-coche.html">Gasolina del viaje</a>', '', 1)
+
+# --- Plazo para pagar una multa con el 50 % de descuento (28/11/2026, 21:23): 20 días naturales desde el día siguiente a la notificación (sede DGT), DEV con 10 días (Ley 39/2015, art. 43.2) ---
+S['tools'].insert(8, ("plazo-pronto-pago-multa", "Plazo para pagar una multa con descuento", "Hasta qué día puedes pagar la multa con el 50 % de descuento o presentar alegaciones.", "Multas"))
+S['aff']["plazo-pronto-pago-multa"] = amz("detector radar legal gps avisador", "Avisadores GPS de radares (legales)") + amz("baliza v16 conectada dgt", "Balizas V16 conectadas")
+P.append(("plazo-pronto-pago-multa", "Plazo para pagar una multa con descuento del 50 %: calculadora de fecha | CocheCuentas",
+"¿Hasta cuándo puedes pagar una multa de tráfico con el 50 % de descuento? Calcula la fecha límite de los 20 días naturales desde la notificación (en mano, por correo, en la DEV o en el BOE) y cuánto pagas.",
+"""<p class="lead">Elige cómo te llegó la multa, la fecha y el importe. Te decimos el último día para pagarla a mitad de precio (o para presentar alegaciones), cuántos días te quedan y cuánto pagas.</p>
+<div class="card"><div class="row"><div><label for="vi">Cómo te llegó la multa</label><select id="vi"><option value="m">En mano (te la entregó el agente)</option><option value="c">Por correo certificado en casa</option><option value="d">En la Dirección Electrónica Vial (DEV) o en tu buzón electrónico</option><option value="b">Publicada en el Tablón Edictal (BOE)</option></select></div>
+<div><label for="fe" id="fel">Fecha de la notificación</label><input id="fe" type="date"></div>
+<div id="dvb" style="display:none"><label for="ab">¿La abriste en la DEV?</label><select id="ab"><option value="s">Sí, la fecha de arriba es el día que la abrí</option><option value="n">No, la fecha de arriba es el día en que se puso a mi disposición</option></select></div>
+<div><label for="im">Importe de la multa (€)</label><input id="im" inputmode="decimal" value="200"></div></div>
+<button onclick="calc()">Calcular el plazo</button><div class="res" id="r" aria-live="polite"></div></div>
+<p class="note">Los 20 días son <b>naturales</b>: cuentan sábados, domingos y festivos. Se empiezan a contar el día siguiente a la notificación. Si vas justo de tiempo, paga cuanto antes en la sede electrónica de la DGT o en la web del ayuntamiento que te multó.</p>
+<h2>Cómo se cuenta el plazo del pronto pago</h2><p>Según la DGT, puedes pagar la multa con una <b>reducción del 50 %</b> en el plazo de <b>20 días naturales contados desde el día siguiente a la recepción de la notificación</b>. Si la notificación te llega el 2 de diciembre, el primer día del plazo es el 3 y el último, el <b>22 de diciembre</b>. La fecha de notificación es el día en que el agente te entrega la denuncia en mano o el día en que recibes la carta certificada en casa.</p>
+<p>Con la <b>Dirección Electrónica Vial (DEV)</b>, la multa se entiende notificada el día en que la abres. Si no la abres, a los <b>10 días naturales</b> de ponerla a tu disposición se considera rechazada y el procedimiento sigue igual (artículo 43.2 de la Ley 39/2015), así que el plazo empieza a correr desde entonces. Si no se ha podido notificar en tu domicilio, la multa se publica en el <b>Tablón Edictal Único del BOE</b> y el plazo se cuenta desde esa publicación.</p>
+<h2>Qué pasa si pagas con descuento</h2><ul><li>Pagas la <b>mitad</b>, pero <b>renuncias a presentar alegaciones</b>: si recurres después, no tendrá efecto.</li><li>Los <b>puntos</b> del carné se pierden igual: calcula cuándo los recuperas en <a href="recuperar-puntos-carnet.html">¿cuándo recupero los puntos del carnet?</a>.</li><li>No se puede aplazar ni fraccionar el pago con descuento.</li><li>Unas pocas infracciones muy graves no admiten el pago con descuento. Si es tu caso, la propia notificación no te ofrecerá el importe reducido: mira siempre lo que pone en ella.</li></ul>
+<p>Si crees que la multa está mal (matrícula, señalización, velocidad o un margen de error mal aplicado), presenta <b>alegaciones en el mismo plazo de 20 días</b> en vez de pagar, pero ten en cuenta que, si te las desestiman, pagarás el 100 %. Si no pagas ni alegas, después solo podrás pagar el importe completo, y si la sanción es firme y sigue sin pagarse, la cobra Hacienda con un <b>recargo del 20 %</b>.</p>
+<table><tr><th>Multa</th><th>Con pronto pago</th><th>Te ahorras</th></tr>
+<tr><td>100 € (leve o exceso de velocidad pequeño)</td><td>50 €</td><td>50 €</td></tr>
+<tr><td>200 € (grave: móvil, no respetar un stop o un semáforo)</td><td>100 €</td><td>100 €</td></tr>
+<tr><td>300 € (exceso de velocidad de 21 a 30 km/h en ciudad)</td><td>150 €</td><td>150 €</td></tr>
+<tr><td>500 € (muy grave sin exclusión del descuento)</td><td>250 €</td><td>250 €</td></tr></table>
+<p>¿Te ha multado un radar? Comprueba si el importe y los puntos son correctos con la calculadora de <a href="multa-exceso-velocidad.html">multas por exceso de velocidad</a> o la del <a href="radar-de-tramo.html">radar de tramo</a>. Los trámites y el pago se hacen en la <a href="https://sede.dgt.gob.es/es/multas/" rel="noopener" target="_blank">sede electrónica de la DGT</a> (o en la del ayuntamiento, si la multa es municipal).</p>""",
+[("¿Cuántos días tengo para pagar una multa con descuento?", "20 días naturales contados desde el día siguiente a la notificación, fines de semana y festivos incluidos. Si te notifican el 2 de diciembre, el último día es el 22 de diciembre."),
+ ("¿Desde cuándo cuentan los 20 días de una multa en la DEV?", "Desde el día siguiente a abrir la notificación en la Dirección Electrónica Vial. Si no la abres, a los 10 días naturales de estar disponible se entiende rechazada y el plazo empieza a contar igual."),
+ ("¿Si pago la multa con descuento pierdo los puntos?", "Sí. El pronto pago reduce el importe a la mitad, pero los puntos se descuentan igual y renuncias a presentar alegaciones."),
+ ("¿Qué pasa si pago la multa después de los 20 días?", "Que pagas el importe completo. Si dejas que la sanción sea firme sin pagarla, pasa a cobrarla la Agencia Tributaria con un recargo del 20 %.")],
+"Plazo para pagar una multa con descuento",
+"""const MS=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],DS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const fl=d=>DS[d.getDay()]+' '+d.getDate()+' de '+MS[d.getMonth()]+' de '+d.getFullYear();
+function ui(){const x=document.getElementById('vi').value;document.getElementById('dvb').style.display=x=='d'?'block':'none';document.getElementById('fel').textContent=x=='b'?'Fecha de publicación en el BOE':x=='d'?'Fecha en la DEV':'Fecha de la notificación';}
+function calc(){ui();const s=document.getElementById('fe').value,x=document.getElementById('vi').value,im=v('im');
+if(!s){show('r','Elige la fecha de la notificación.');return;}
+const p=s.split('-'),n=new Date(+p[0],+p[1]-1,+p[2]);let t='';
+if(x=='d'&&document.getElementById('ab').value=='n'){n.setDate(n.getDate()+10);t='Si no la abres, se entiende notificada el <b>'+fl(n)+'</b> (10 días naturales después de ponerla a tu disposición).<br>';}
+const f=new Date(n);f.setDate(f.getDate()+20);const h=new Date();h.setHours(0,0,0,0);const q=Math.round((f-h)/864e5);
+let r='Último día para pagar con descuento:<b class="big">'+fl(f)+'</b>'+t+(q>0?'Faltan <b>'+q+(q==1?' día':' días')+'</b> para esa fecha.':q==0?'<b>Es hoy</b>: paga antes de que acabe el día.':'<b>El plazo terminó hace '+(-q)+' días</b>: ya solo puedes pagar el importe completo.');
+if(im>0)r+='<br>Con descuento pagas <b>'+eur(im/2)+'</b> en vez de '+eur(im)+' (te ahorras '+eur(im/2)+'). Hasta ese mismo día puedes presentar alegaciones en lugar de pagar.';
+show('r',r);}
+(function(){const d=new Date(),z=x=>String(x).padStart(2,'0');document.getElementById('fe').value=d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());})();
+document.querySelectorAll('.card input,.card select').forEach(x=>x.addEventListener('change',()=>calc()));
+document.getElementById('im').addEventListener('input',()=>calc());
+calc();"""))
+for _k, _t in enumerate(P):
+    if _t[0] in ("multa-exceso-velocidad", "radar-de-tramo", "calculadora-alcoholemia", "recuperar-puntos-carnet"):
+        _l = list(_t)
+        _l[3] = _l[3] + '<p>¿Te ha llegado una multa? Calcula <a href="plazo-pronto-pago-multa.html">hasta qué día puedes pagarla con el 50 % de descuento</a> o presentar alegaciones.</p>'
+        P[_k] = tuple(_l)
+
+# --- Mejora (28/11/2026, 21:23): historial por matrícula (la página con más visitas) con la búsqueda principal al principio del título, qué datos son públicos y más FAQ ---
+for _k, _t in enumerate(P):
+    if _t[0] == "historial-coche-matricula":
+        _l = list(_t)
+        _l[1] = "Consultar matrícula de un coche gratis: año, etiqueta DGT e ITV | CocheCuentas"
+        _l[2] = "Consulta gratis una matrícula y mira de qué año es el coche o la moto, su antigüedad, la etiqueta medioambiental oficial de la DGT y cuándo le toca la próxima ITV. Al instante y sin registro."
+        _l[3] = _l[3] + """<h2>Qué datos de un coche son públicos y cuáles no</h2><p>Con la matrícula se pueden saber datos del <b>vehículo</b>: su fecha aproximada de matriculación, la etiqueta ambiental (que la DGT publica en abierto) y, a partir de ahí, su calendario de ITV. Los datos de las <b>personas</b>, como el nombre del propietario o su dirección, están protegidos y ninguna web puede enseñarlos legalmente. Lo que sí puedes pedir es el informe del vehículo, con el número de titulares, el kilometraje registrado en las ITV y si tiene cargas o embargos, sin datos personales de los dueños.</p>
+<h2>Si vas a comprar el coche</h2><p>Además del historial, calcula lo que te costará el cambio de nombre con la calculadora de <a href="transferencia-coche.html">transferencia de un coche</a>, haz el <a href="contrato-compraventa-coche.html">contrato de compraventa</a> gratis y mira si el precio es razonable para su edad con la <a href="depreciacion-coche.html">depreciación del coche</a>.</p>"""
+        _l[4] = list(_l[4]) + [("¿Qué etiqueta DGT tiene un coche por la matrícula?", "Escribe la matrícula arriba: la etiqueta sale del fichero oficial de distintivos ambientales de la DGT, que actualizamos cada día. También puedes consultarla en la página de la etiqueta DGT."),
+                               ("¿Cómo saber si un coche tiene la ITV en vigor?", "La fecha exacta de la próxima inspección está en la pegatina del parabrisas y en la tarjeta ITV. Con la matrícula te damos una estimación según su antigüedad; si la fecha estimada ya ha pasado, pide al vendedor la tarjeta ITV con la última inspección favorable.")]
+        P[_k] = tuple(_l)

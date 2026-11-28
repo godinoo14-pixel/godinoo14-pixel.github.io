@@ -961,3 +961,55 @@ for _k, _t in enumerate(P):
                                ("¿Qué festivos caen en sábado en 2027?", "El 1 de mayo (Fiesta del Trabajo) y el 25 de diciembre (Navidad). En Cataluña y la Comunitat Valenciana también cae en sábado algún festivo propio, por eso tienen un día laborable más.")]
         P[_k] = tuple(_l)
 S['home_intro'] = S['home_intro'].replace('<a href="hora-amanecer-anochecer.html">Hora de anochecer</a>', '<a href="horas-trabajo-2027.html">Horas de trabajo 2027</a>', 1)
+
+# --- Fecha de Semana Santa de cualquier año (28/11/2026, 21:23): cómputo gregoriano (algoritmo anónimo de Meeus/Butcher); festivos de 2027 por comunidad sacados de FEST27 (BOE) ---
+_cc = dict(CCAA)
+_js = next(x[2] for x in FEST27 if x[1] == "Jueves Santo").split()
+_lp = next(x[2] for x in FEST27 if x[1] == "Lunes de Pascua").split()
+_rows = "".join(f'<tr><td>{n}</td><td>{"Sí" if c in _js else "No"}</td><td>Sí</td><td>{"Sí" if c in _lp else "No"}</td></tr>' for c, n in CCAA)
+S['tools'].insert(9, ("semana-santa", "¿Cuándo es Semana Santa?", "Jueves y Viernes Santo, Pascua, Carnaval y Corpus de cualquier año.", ""))
+S['aff']["semana-santa"] = amz("guia viaje espana escapadas", "Guías de escapadas") + amz("agenda 2027", "Agendas 2027")
+P.append(("semana-santa", "¿Cuándo es Semana Santa 2027? Fechas de Semana Santa de cualquier año | CalculadoraDías",
+"Semana Santa 2027 es del 21 al 28 de marzo: Jueves Santo el 25 y Viernes Santo el 26. Calcula la Semana Santa, el Carnaval, la Pascua y el Corpus de cualquier año y qué días son festivos en tu comunidad.",
+"""<p class="lead">Escribe un año y te damos todas las fechas que dependen de la Pascua: Carnaval, Miércoles de Ceniza, Domingo de Ramos, Jueves y Viernes Santo, Lunes de Pascua, Pentecostés y Corpus Christi.</p>
+<div class="card"><label for="y">Año</label><input id="y" inputmode="numeric" value="2027">
+<button onclick="calc()">Ver fechas</button><div class="res" id="r" aria-live="polite"></div></div>
+<h2>Semana Santa 2027</h2><p>En 2027 la Semana Santa va del <b>Domingo de Ramos, 21 de marzo</b>, al <b>Domingo de Resurrección, 28 de marzo</b>. El <b>Jueves Santo (25 de marzo)</b> es festivo en casi todas las comunidades, el <b>Viernes Santo (26 de marzo)</b> es festivo nacional y el <b>Lunes de Pascua (29 de marzo)</b> lo es en seis comunidades. Es una Semana Santa temprana: la anterior tan pronto fue la de 2016.</p>
+<table><tr><th>Comunidad</th><th>Jueves Santo (25/3)</th><th>Viernes Santo (26/3)</th><th>Lunes de Pascua (29/3)</th></tr>""" + _rows + """</table>
+<p class="note">Fuente: calendario de fiestas laborales de 2027 publicado en el BOE (Resolución de 8 de octubre de 2026). Algunos municipios tienen además fiestas locales esos días. Organiza tus vacaciones con el <a href="calendario-laboral-2027.html">calendario laboral 2027</a> y los <a href="puentes-2027.html">puentes de 2027</a>.</p>
+<h2>Cómo se calcula la fecha de Semana Santa</h2><p>El <b>Domingo de Resurrección</b> es el primer domingo después de la primera luna llena que cae el 21 de marzo o después (la luna llena «eclesiástica», calculada con tablas fijas, no la astronómica). Por eso siempre cae entre el <b>22 de marzo y el 25 de abril</b>. El resto de fechas se cuentan desde ese domingo:</p>
+<ul><li><b>Martes de Carnaval:</b> 47 días antes. <b>Miércoles de Ceniza:</b> 46 días antes, empieza la Cuaresma.</li><li><b>Domingo de Ramos:</b> 7 días antes. <b>Jueves Santo:</b> 3 días antes. <b>Viernes Santo:</b> 2 días antes.</li><li><b>Lunes de Pascua:</b> el día siguiente. <b>Pentecostés:</b> 49 días después. <b>Corpus Christi:</b> el jueves 60 días después (en muchos sitios se celebra el domingo siguiente).</li></ul>
+<p>La calculadora usa el método de cálculo del calendario gregoriano (el algoritmo de Meeus, Jones y Butcher), válido para cualquier año desde 1583. Las fechas son las de la Iglesia católica; las iglesias ortodoxas usan el calendario juliano y su Pascua suele caer más tarde.</p>
+<h2>Semana Santa en los próximos años</h2><div id="tb"></div>
+<p>¿Cuánto falta? Míralo en la <a href="cuantos-dias-faltan.html">cuenta atrás para Semana Santa</a>, y si quieres saber cuántos días de vacaciones necesitas para enlazarla, usa la calculadora de <a href="dias-habiles.html">días hábiles</a>.</p>""",
+[("¿Cuándo es Semana Santa en 2027?", "Del 21 al 28 de marzo de 2027. El Jueves Santo es el 25 de marzo, el Viernes Santo el 26, el Domingo de Resurrección el 28 y el Lunes de Pascua el 29."),
+ ("¿Qué días son festivos en Semana Santa 2027?", "El Viernes Santo (26 de marzo) es festivo en toda España. El Jueves Santo (25 de marzo) lo es en todas las comunidades salvo Cataluña y la Comunitat Valenciana, y el Lunes de Pascua (29 de marzo) en Illes Balears, Cataluña, Navarra, País Vasco, La Rioja y la Comunitat Valenciana."),
+ ("¿Cuándo es Semana Santa en 2028?", "En 2028 el Domingo de Resurrección es el 16 de abril: el Jueves Santo cae el 13 de abril y el Viernes Santo el 14. Escribe cualquier año en la calculadora para ver el resto de fechas."),
+ ("¿Por qué Semana Santa cambia de fecha cada año?", "Porque depende de la luna: el Domingo de Resurrección es el primer domingo después de la primera luna llena a partir del 21 de marzo. Por eso cae siempre entre el 22 de marzo y el 25 de abril.")],
+"¿Cuándo es Semana Santa?",
+"""function pas(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1;return new Date(y,mo-1,da);}
+const MS=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],DS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const ad=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x;},fd=d=>DS[d.getDay()]+' '+d.getDate()+' de '+MS[d.getMonth()],fc=d=>d.getDate()+' '+MS[d.getMonth()].slice(0,3);
+const L=[['Martes de Carnaval',-47],['Miércoles de Ceniza',-46],['Domingo de Ramos',-7],['Jueves Santo',-3],['Viernes Santo',-2],['Domingo de Resurrección',0],['Lunes de Pascua',1],['Pentecostés',49],['Corpus Christi',60]];
+function calc(){const y=Math.round(v('y'));if(y<1583||y>4099){show('r','Escribe un año entre 1583 y 4099.');return;}
+const p=pas(y),h=new Date();h.setHours(0,0,0,0);const j=ad(p,-3),q=Math.round((j-h)/864e5);
+show('r','Semana Santa '+y+':<b class="big">del '+ad(p,-7).getDate()+' de '+MS[ad(p,-7).getMonth()]+' al '+p.getDate()+' de '+MS[p.getMonth()]+'</b>'+(q>0?'Faltan <b>'+q+' días</b> para el Jueves Santo.<br>':'')+'<table>'+L.map(x=>'<tr><td>'+x[0]+'</td><td><b>'+fd(ad(p,x[1]))+'</b></td></tr>').join('')+'</table>');}
+(function(){const y0=new Date().getFullYear();let t='<div style="overflow-x:auto"><table><tr><th>Año</th><th>Jueves Santo</th><th>Viernes Santo</th><th>Domingo de Resurrección</th></tr>';for(let y=y0;y<y0+10;y++){const p=pas(y);t+='<tr><td>'+y+'</td><td>'+fc(ad(p,-3))+'</td><td>'+fc(ad(p,-2))+'</td><td>'+fc(p)+'</td></tr>';}document.getElementById('tb').innerHTML=t+'</table></div>';})();
+document.getElementById('y').addEventListener('input',()=>calc());
+calc();"""))
+for _s in ("puentes-2027", "calendario-laboral-2027", "cuantos-dias-faltan"):
+    _set(_s, 3, lambda b: b + '<p>¿Qué días caen la Semana Santa, el Carnaval o el Corpus de 2027 o de cualquier otro año? Míralos en <a href="semana-santa.html">¿cuándo es Semana Santa?</a></p>')
+
+# --- Mejora (28/11/2026, 21:23): cuenta atrás con las fechas clave de estas fiestas y su día de la semana, y FAQ de temporada ---
+_set("cuantos-dias-faltan", 3, lambda b: b + """<h2>Fechas clave de diciembre de 2026 y enero de 2027</h2><table><tr><th>Fecha</th><th>Día</th><th>Qué se celebra</th></tr>
+<tr><td>6 de diciembre de 2026</td><td>Domingo</td><td>Día de la Constitución (festivo nacional)</td></tr>
+<tr><td>8 de diciembre de 2026</td><td>Martes</td><td>Inmaculada Concepción (festivo nacional)</td></tr>
+<tr><td>22 de diciembre de 2026</td><td>Martes</td><td>Sorteo de la Lotería de Navidad</td></tr>
+<tr><td>24 de diciembre de 2026</td><td>Jueves</td><td>Nochebuena</td></tr>
+<tr><td>25 de diciembre de 2026</td><td>Viernes</td><td>Navidad (festivo nacional)</td></tr>
+<tr><td>31 de diciembre de 2026</td><td>Jueves</td><td>Nochevieja</td></tr>
+<tr><td>1 de enero de 2027</td><td>Viernes</td><td>Año Nuevo (festivo nacional)</td></tr>
+<tr><td>6 de enero de 2027</td><td>Miércoles</td><td>Reyes y sorteo de la Lotería del Niño</td></tr></table>
+<p>Con Navidad y Año Nuevo en viernes, este año hay dos fines de semana largos seguidos. Si te toca algún premio en el sorteo del 22, calcula lo que te queda limpio en la <a href="premio-loteria-navidad.html">calculadora de la Lotería de Navidad y del Niño</a>, y si quieres saber cuánto cobrarás de paga extra, usa la de la <a href="paga-extra-navidad.html">paga de Navidad</a>.</p>""")
+_set("cuantos-dias-faltan", 4, lambda f: list(f) + [("¿Qué día de la semana cae Navidad en 2026?", "El 25 de diciembre de 2026 es viernes, y Nochebuena (24 de diciembre) jueves. Nochevieja también cae en jueves y Año Nuevo en viernes, así que hay dos fines de semana de tres días seguidos."),
+                                                    ("¿Cuántos días faltan para Reyes?", "Elige «Reyes (6 de enero)» en la calculadora y verás los días, horas y minutos que faltan. En 2027 el día de Reyes cae en miércoles y ese mismo día se celebra el sorteo de la Lotería del Niño.")])
