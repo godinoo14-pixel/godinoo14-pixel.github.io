@@ -1209,3 +1209,60 @@ const th=new Date(Date.UTC(y0,a.getMonth(),a.getDate()));th.setUTCDate(th.getUTC
 const is=y0+'-'+String(a.getMonth()+1).padStart(2,'0')+'-'+String(a.getDate()).padStart(2,'0');
 show('r','Es:<b class="big">'+a.toLocaleDateString('es-ES',{weekday:'long'})+'</b>'+fmt(a)+'<br>Día '+dy+' del año · semana '+wk+(NF.includes(is)?' · <b>festivo nacional</b>':'')+' · '+(dh==0?'es hoy':dh>0?'faltan '+nf(dh,0)+' días':'hace '+nf(-dh,0)+' días')+h+'</table>');}""", 1)
         P[_k] = tuple(_l)
+
+# --- Nueva (29/11/2026, 21:23): edad del perro y del gato en años humanos, por tamaño, con fecha de nacimiento y etapa de vida ---
+S['tools'].insert(6, ("edad-perro-gato", "Edad de tu perro o gato en años humanos", "Su edad equivalente según tamaño, con la fecha de nacimiento, su etapa de vida y su próximo cumpleaños.", ""))
+S['aff']["edad-perro-gato"] = amz("pienso perro senior", "Pienso para perros senior") + amz("rascador gato", "Rascadores para gatos") + amz("cama ortopedica perro", "Camas ortopédicas para perros")
+P.append(("edad-perro-gato", "Edad de mi perro en años humanos (y de mi gato): calculadora | CalculadoraDías",
+"Calcula la edad de tu perro o tu gato en años humanos según su tamaño, con su fecha de nacimiento: equivalencia por la tabla veterinaria y por la fórmula científica, etapa de vida y días hasta su cumpleaños.",
+"""<p class="lead">Elige si es perro o gato, su tamaño y su fecha de nacimiento (o los años que tiene): te decimos su edad equivalente en años humanos, en qué etapa de su vida está y cuánto falta para su cumpleaños.</p>
+<div class="card"><div class="row"><div><label for="an">Animal</label><select id="an"><option value="p">Perro</option><option value="g">Gato</option></select></div>
+<div><label for="tm">Tamaño adulto (perros)</label><select id="tm"><option value="4">Pequeño (menos de 10 kg)</option><option value="5" selected>Mediano (10-25 kg)</option><option value="6">Grande (25-45 kg)</option><option value="7">Gigante (más de 45 kg)</option></select></div>
+<div><label for="fn">Fecha de nacimiento</label><input id="fn" type="date"></div>
+<div><label for="ed">O bien, edad en años (si no sabes la fecha)</label><input id="ed" inputmode="decimal" placeholder="por ejemplo 7,5"></div></div>
+<p class="note">Si es adoptado y no sabes cuándo nació, pon la edad aproximada que te dijo el veterinario y deja la fecha vacía.</p>
+<button onclick="calc()">Calcular edad</button><div class="res" id="r" aria-live="polite"></div></div>
+<h2>¿Por qué no se multiplica por 7?</h2><p>La regla de «un año de perro son siete humanos» es un mito cómodo, pero falla en los dos extremos: un perro de un año ya puede tener crías y ha terminado de crecer, como un adolescente de 15 años, y un perro pequeño de 14 años sigue activo, mientras que un gran danés de esa edad sería muy anciano. Los perros y los gatos maduran muy deprisa los dos primeros años y después envejecen más despacio, y en los perros el ritmo depende del tamaño: <b>los grandes envejecen antes</b>.</p>
+<h2>Cómo se calcula</h2><p><b>Tabla veterinaria</b> (la más usada en clínicas): el primer año equivale a unos 15 años humanos y el segundo a 9 más (24 en total). A partir de ahí, cada año suma unos <b>4 años humanos en perros pequeños y en gatos</b>, 5 en medianos, 6 en grandes y 7 en gigantes. Los meses antes del año se reparten de forma proporcional.</p>
+<p><b>Fórmula logarítmica</b>: un estudio publicado en 2020 en la revista científica <i>Cell Systems</i> comparó los cambios en el ADN con la edad de perros labradores y personas, y propuso: edad humana = 16 × ln(edad del perro) + 31. Da edades más altas en perros jóvenes (un perro de 1 año equivaldría a 31) y más bajas en perros mayores. Se basó en una sola raza, así que la mostramos como referencia, no como cifra exacta.</p>
+<table><tr><th>Edad real</th><th>Gato y perro pequeño</th><th>Perro mediano</th><th>Perro grande</th><th>Perro gigante</th></tr>
+<tr><td>1 año</td><td>15</td><td>15</td><td>15</td><td>15</td></tr><tr><td>2 años</td><td>24</td><td>24</td><td>24</td><td>24</td></tr>
+<tr><td>5 años</td><td>36</td><td>39</td><td>42</td><td>45</td></tr><tr><td>8 años</td><td>48</td><td>54</td><td>60</td><td>66</td></tr>
+<tr><td>10 años</td><td>56</td><td>64</td><td>72</td><td>80</td></tr><tr><td>14 años</td><td>72</td><td>84</td><td>96</td><td>—</td></tr></table>
+<p><b>Ejemplo:</b> un perro mediano nacido hace 7 años y 6 meses tiene, según la tabla, 24 + 5 × 5,5 = <b>51,5 años humanos</b>; con la fórmula logarítmica, 16 × ln(7,5) + 31 ≈ 63. Está en la etapa adulta madura y, si es de una raza mediana, entrará en la etapa senior hacia los 9 años.</p>
+<h2>Etapas de la vida</h2><p>En perros, se considera <b>senior</b> el último cuarto de su esperanza de vida, que va de unos 14 años en razas pequeñas a 8-10 en gigantes. En gatos, las guías veterinarias hablan de cría hasta el año, adulto joven de 1 a 6, adulto maduro de 7 a 10 y senior a partir de 10. A partir de la etapa senior conviene hacer una revisión veterinaria al menos una vez al año. Para fechas concretas, calcula cuántos días faltan para su cumpleaños o para la próxima vacuna con <a href="sumar-dias.html">sumar días a una fecha</a>, o tu propia edad exacta con la <a href="calcular-edad.html">calculadora de edad</a>.</p>""",
+[("¿Cuántos años humanos tiene un perro de 1 año?", "Unos 15 según la tabla veterinaria: al año un perro ya es adulto sexualmente y ha terminado o casi terminado de crecer, como un adolescente. Con la fórmula logarítmica del estudio de 2020, unos 31."),
+ ("¿Cuántos años humanos tiene un gato de 10 años?", "Unos 56. Los gatos equivalen a 15 años humanos al año de vida, a 24 a los dos años, y después suman unos 4 años humanos por cada año."),
+ ("¿Es verdad que un año de perro son 7 años humanos?", "No. Es una simplificación: los perros maduran mucho más deprisa al principio (un año equivale a unos 15) y después envejecen más despacio, y el ritmo depende del tamaño: los perros grandes envejecen antes que los pequeños."),
+ ("¿A qué edad un perro es mayor?", "Depende del tamaño: un perro pequeño entra en la etapa senior hacia los 10-11 años, uno mediano hacia los 9, uno grande hacia los 8 y uno gigante hacia los 6-7. En gatos, a partir de los 10 años.")],
+"Edad de tu perro o gato en años humanos",
+"""const fn=document.getElementById('fn');(function(){const d=new Date();d.setFullYear(d.getFullYear()-7);d.setMonth(d.getMonth()-6);fn.value=d.toISOString().slice(0,10);})();
+document.getElementById('ed').addEventListener('input',()=>{if(document.getElementById('ed').value)fn.value='';calc();});
+fn.addEventListener('input',()=>{if(fn.value)document.getElementById('ed').value='';calc();});
+document.querySelectorAll('#an,#tm').forEach(x=>x.addEventListener('change',()=>calc()));
+function calc(){const g=document.getElementById('an').value=='g',k=g?4:+document.getElementById('tm').value,hoy=new Date();hoy.setHours(0,0,0,0);
+let a=0,nac=null;if(fn.value){nac=new Date(fn.value+'T00:00:00');a=(hoy-nac)/864e5/365.2425;}else a=v('ed');
+if(!(a>0)){show('r','Pon su fecha de nacimiento o su edad en años.');return;}
+const h=a<1?15*a:a<2?15+9*(a-1):24+k*(a-2),lg=16*Math.log(a)+31;
+const ve={4:14,5:12,6:11,7:9}[k],cr=(!g&&k==7)?1.5:1,sen=g?10:Math.round(ve*0.75);
+let et=a<cr?(g?'cría (gatito)':'cachorro'):g?(a<7?'adulto joven':a<10?'adulto maduro':'senior'):(a<3?'adulto joven':a<sen?'adulto maduro':'senior');
+const y=Math.floor(a),m=Math.floor((a-y)*12);
+let x='Equivale a unos:<b class="big">'+nf(h,0)+' años humanos</b>Edad real: '+y+(y==1?' año':' años')+(m?' y '+m+(m==1?' mes':' meses'):'')+' · Etapa: <b>'+et+'</b>';
+if(!g&&a>=1)x+='<br>Con la fórmula logarítmica (estudio de 2020 en labradores): unos '+nf(lg,0)+' años humanos.';
+if(!g&&et!='senior')x+='<br>Para su tamaño se considera senior hacia los '+sen+' años.';
+if(nac){const c=new Date(hoy.getFullYear(),nac.getMonth(),nac.getDate());if(c<hoy)c.setFullYear(c.getFullYear()+1);const dd=Math.round((c-hoy)/864e5);x+='<br>'+(dd==0?'<b>¡Hoy es su cumpleaños!</b>':'Faltan <b>'+dd+' días</b> para su cumpleaños ('+c.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})+'), cuando cumplirá '+(c.getFullYear()-nac.getFullYear())+' años.')+' Ha vivido '+Math.round((hoy-nac)/864e5).toLocaleString('es-ES')+' días.';}
+show('r',x);}
+calc();"""))
+for _k, _t in enumerate(P):
+    if _t[0] == "calcular-edad":
+        _l = list(_t)
+        _l[1] = "Calcular edad exacta: ¿cuántos años tengo? Años, meses y días vividos | CalculadoraDías"
+        _l[2] = "¿Cuántos años tengo? Calcula tu edad exacta en años, meses y días, los días, semanas y horas que has vivido, tu próximo cumpleaños y qué edad tienen en 2026 y 2027 los nacidos cada año."
+        _tb = "".join(f"<tr><td>{y}</td><td>{2026-y-1} o {2026-y}</td><td>{2027-y-1} o {2027-y}</td></tr>" for y in range(1950, 2026, 5))
+        _l[3] = _l[3] + """<h2>¿Cuántos años tengo si nací en…?</h2><p>Para saber tu edad solo con el año de nacimiento, resta ese año al actual: si ya has cumplido años este año, esa es tu edad; si tu cumpleaños aún no ha llegado, réstale uno. Por ejemplo, alguien nacido en 1990 tiene 36 años en 2026 si ya ha pasado su cumpleaños, y 35 si todavía no.</p>
+<table><tr><th>Año de nacimiento</th><th>Edad en 2026</th><th>Edad en 2027</th></tr>""" + _tb + """</table>
+<p class="note">El primer número es la edad antes del cumpleaños de ese año y el segundo, después. Para el día exacto, usa la calculadora de arriba.</p>
+<p>¿Y tu mascota? Calcula la <a href="edad-perro-gato.html">edad de tu perro o tu gato en años humanos</a> según su tamaño.</p>"""
+        _l[4] = list(_l[4]) + [("Si nací en 1990, ¿cuántos años tengo?", "En 2026, 36 años si ya ha pasado tu cumpleaños y 35 si aún no. En 2027 cumplirás 37. Pon tu fecha de nacimiento arriba para la edad exacta en años, meses y días."),
+                               ("¿Cómo se calcula la edad con el año de nacimiento?", "Resta el año de nacimiento al año actual y, si todavía no has celebrado el cumpleaños este año, quita uno más. La calculadora lo hace con la fecha exacta y te da también meses y días.")]
+        P[_k] = tuple(_l)

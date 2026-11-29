@@ -1434,3 +1434,75 @@ for _k, _t in enumerate(P):
 <p>Antes de poner precio, revisa qué datos ve el comprador en el <a href="historial-coche-matricula.html">historial del coche por matrícula</a> (etiqueta ambiental, año aproximado de matriculación y cómo pedir el informe completo de la DGT). Si eres autónomo y el coche es de la actividad, la amortización fiscal es otra cosa distinta: mira <a href="desgravar-coche-autonomo.html">cuánto desgrava un autónomo por el coche</a>.</p>"""
         _l[4] = list(_l[4]) + [("¿Cómo sé cuánto vale mi coche para venderlo?", "Combina tres referencias: la estimación por depreciación de esta calculadora, el valor fiscal de Hacienda (precio medio de venta del modelo por el porcentaje de su antigüedad) y los anuncios de coches iguales con año y kilómetros parecidos. El precio realista entre particulares suele estar cerca de la mediana de esos anuncios.")]
         P[_k] = tuple(_l)
+
+# --- Nueva (29/11/2026, 21:23): ¿coche, tren, autobús o avión? Coste total y por persona con el precio medio del combustible de hoy (carb/index.json, Ministerio) y los billetes que encuentres ---
+S['tools'].insert(5, ("coche-o-tren", "¿Coche, tren, autobús o avión?", "Qué sale más barato para tu viaje según cuántos vais, con el precio del combustible de hoy.", "Coche o tren"))
+S['aff']["coche-o-tren"] = amz("soporte movil coche", "Soportes de móvil para el coche") + amz("nevera portatil coche 12v", "Neveras de 12 V para viajes") + amz("organizador maletero coche", "Organizadores de maletero")
+P.append(("coche-o-tren", "¿Coche, tren, autobús o avión? Qué sale más barato para tu viaje | CocheCuentas",
+"Calcula si te sale más barato ir en coche, en tren, en autobús o en avión: coste total y por persona con el precio del combustible de hoy, peajes, parking y el precio de tus billetes. Ideal para los viajes de Navidad.",
+"""<p class="lead">Pon la distancia, cuántos vais y lo que cuestan los billetes que has encontrado: te decimos qué opción sale más barata en total y por persona, y a partir de cuántos viajeros compensa el coche.</p>
+<div class="card"><div class="row"><div><label for="km">Distancia por carretera, solo ida (km)</label><input id="km" inputmode="decimal" value="530"></div>
+<div><label for="iv">Trayecto</label><select id="iv"><option value="2">Ida y vuelta</option><option value="1">Solo ida</option></select></div>
+<div><label for="pe">Personas que viajan</label><input id="pe" inputmode="numeric" value="3"></div>
+<div><label for="c">Consumo del coche (L/100 km)</label><input id="c" inputmode="decimal" value="6"></div>
+<div><label for="cb">Combustible</label><select id="cb"><option value="g95">Gasolina 95</option><option value="gA">Diésel (gasóleo A)</option><option value="glp">GLP (autogás)</option></select></div>
+<div><label for="p">Precio del litro (€)</label><input id="p" inputmode="decimal" value="1,55"></div>
+<div><label for="pj">Peajes por trayecto (€)</label><input id="pj" inputmode="decimal" value="0"></div>
+<div><label for="pk">Parking en destino (€ en total)</label><input id="pk" inputmode="decimal" value="0"></div>
+<div><label for="dg">Desgaste del coche (€/km, opcional)</label><input id="dg" inputmode="decimal" value="0"></div>
+<div><label for="tr">Billete de tren por persona y trayecto (€)</label><input id="tr" inputmode="decimal" value="45"></div>
+<div><label for="bu">Billete de autobús por persona y trayecto (€)</label><input id="bu" inputmode="decimal" value="30"></div>
+<div><label for="av">Billete de avión por persona y trayecto (€)</label><input id="av" inputmode="decimal" value="60"></div>
+<div><label for="ax">Extras del avión por persona y trayecto (maleta, traslados) (€)</label><input id="ax" inputmode="decimal" value="25"></div>
+<div><label for="lt">Desplazamiento a la estación y en destino, por persona y trayecto (€)</label><input id="lt" inputmode="decimal" value="5"></div></div>
+<p class="note" id="pn">Precio del combustible orientativo: se actualiza con la media de hoy de las gasolineras de España.</p>
+<button onclick="calc()">Comparar</button><div class="res" id="r" aria-live="polite"></div></div>
+<h2>Cómo se compara</h2><p>El coste del <b>coche</b> no depende de cuántos vais: es el combustible (km × consumo ÷ 100 × precio del litro), más peajes, parking y, si quieres contarlo, el desgaste (neumáticos, aceite y mantenimiento, unos 0,03-0,06 € por km en un turismo). Ese total se divide entre los viajeros. En el <b>tren, el autobús y el avión</b> pagas por persona: billete más lo que cuesta llegar a la estación o al aeropuerto y moverte en destino, y en el avión la maleta facturada si la necesitas. Por eso el coche gana cuantos más vais, y el transporte público cuando viajas solo o en pareja.</p>
+<p><b>Ejemplo:</b> de Madrid a Sevilla son unos 530 km. Ida y vuelta con un coche que gasta 6 L/100 km y la gasolina a 1,55 € son 63,6 litros: unos 99 € para todo el coche, 33 € por persona si vais tres. En tren, a 45 € el trayecto más 5 € de desplazamientos, serían 100 € por persona ida y vuelta, 300 € entre los tres; en autobús, 210 €. Viajando solo, el coche (99 €) sale prácticamente igual que el tren (100 €) y bastante más caro que el autobús (70 €).</p>
+<h2>Lo que no sale en el precio</h2><ul><li><b>Tiempo</b>: el tren de alta velocidad suele ganar en trayectos de 300 a 600 km de centro a centro. El avión solo compensa en distancias largas, sumando la ida al aeropuerto y la espera. Calcula la hora de llegada en coche con la <a href="tiempo-viaje-coche.html">calculadora del tiempo de viaje con paradas</a>.</li>
+<li><b>Flexibilidad y equipaje</b>: con el coche llevas los regalos de Navidad y te mueves en destino, pero también conduces cansado: para cada 2 horas o 200 km.</li>
+<li><b>Precio dinámico</b>: los billetes de tren y avión suben mucho en los días de más demanda (antes de Nochebuena, Nochevieja y Reyes). Compara con los precios reales de tus fechas, no con los del folleto.</li></ul>
+<p>Si vais en coche, mira dónde repostar en las <a href="gasolineras-baratas.html">gasolineras más baratas de tu ruta</a> y reparte los gastos con el <a href="coste-viaje-coche.html">calculador del coste del viaje por persona</a>.</p>""",
+[("¿Qué es más barato, ir en coche o en tren?", "Depende sobre todo de cuántos vais. El coste del coche (combustible, peajes y parking) se reparte entre los viajeros, mientras que el tren se paga por persona. Para un trayecto de 500 km, el coche suele salir más barato desde 2 viajeros y casi siempre desde 3, salvo que encuentres billetes de tren muy baratos."),
+ ("¿Cuánto cuesta ir de Madrid a Barcelona en coche?", "Son unos 620 km por autovía. Con un consumo de 6 L/100 km y la gasolina a 1,55 € el litro, el combustible sale por unos 58 € por trayecto, más peajes si usas autopistas de pago y el parking en destino."),
+ ("¿Hay que contar el desgaste del coche?", "Para comparar de forma justa, sí: cada km gasta neumáticos, aceite, frenos y acelera la depreciación. En un turismo medio supone unos 3-6 céntimos por km sin contar el seguro ni el impuesto, que pagas igual aunque no viajes. En la calculadora es opcional."),
+ ("¿Cuándo compensa el avión?", "En trayectos largos (más de 700-800 km o islas) y viajando solo o en pareja. Suma siempre la maleta facturada si la necesitas y el transporte hasta el aeropuerto, que en muchas ciudades está lejos del centro.")],
+"¿Coche, tren, autobús o avión? Qué sale más barato",
+"""function calc(){const km=v('km')*(+document.getElementById('iv').value),n=Math.max(1,Math.round(v('pe'))),t=+document.getElementById('iv').value;
+if(km<=0){show('r','Escribe la distancia del viaje.');return;}
+const l=km*v('c')/100,co=l*v('p')+v('pj')*t+v('pk')+v('dg')*km,lt=v('lt')*t;
+const op=[['Coche',co,co/n]];if(v('tr')>0)op.push(['Tren',(v('tr')*t+lt)*n,v('tr')*t+lt]);if(v('bu')>0)op.push(['Autobús',(v('bu')*t+lt)*n,v('bu')*t+lt]);if(v('av')>0)op.push(['Avión',((v('av')+v('ax'))*t+lt)*n,(v('av')+v('ax'))*t+lt]);
+op.sort((a,b)=>a[1]-b[1]);const b=op[0],s=op[1];
+let h='Lo más barato para '+n+(n==1?' persona':' personas')+':<b class="big">'+b[0]+': '+eur(b[1])+'</b>'+eur(b[2])+' por persona'+(s?' · Ahorras '+eur(s[1]-b[1])+' frente a '+s[0].toLowerCase():'');
+h+='<table><tr><th>Opción</th><th>Total</th><th>Por persona</th></tr>'+op.map(o=>'<tr><td>'+o[0]+'</td><td><b>'+eur(o[1])+'</b></td><td>'+eur(o[2])+'</td></tr>').join('')+'</table>';
+h+='Coche: '+nf(km,0)+' km, '+nf(l,1)+' litros ('+eur(l*v('p'))+' de combustible). Tiempo al volante aproximado: '+nf(km/t/90,1)+' h por trayecto a 90 km/h de media con paradas.';
+const pub=op.filter(o=>o[0]!='Coche').sort((a,b)=>a[2]-b[2])[0];if(pub){const m=Math.ceil(co/pub[2]-1e-9);h+='<br>El coche sale más barato que el '+pub[0].toLowerCase()+' a partir de <b>'+m+(m==1?' viajero':' viajeros')+'</b>.';}
+show('r',h);}
+document.querySelectorAll('.card input,.card select').forEach(x=>x.addEventListener(x.tagName=='SELECT'?'change':'input',()=>calc()));
+let MED=null;function pz(){const k=document.getElementById('cb').value;if(MED&&MED[k]){document.getElementById('p').value=MED[k].toFixed(3).replace('.',',');}calc();}
+document.getElementById('cb').addEventListener('change',pz);
+fetch('carb/index.json').then(r=>r.json()).then(j=>{if(!j.medias)return;MED=j.medias;pz();document.getElementById('pn').innerHTML='Precio: media de las gasolineras de España según el Ministerio para la Transición Ecológica ('+(j.fecha||'').split(' ')[0]+'). Mira el de tu ruta en <a href="gasolineras-baratas.html">gasolineras más baratas</a>.';}).catch(()=>{});
+calc();"""))
+for _k, _t in enumerate(P):
+    if _t[0] in ("coste-viaje-coche", "tiempo-viaje-coche", "coste-por-km"):
+        _l = list(_t)
+        _l[3] = _l[3] + '<p>¿Dudas entre ir en coche o en transporte público? Compara <a href="coche-o-tren.html">coche, tren, autobús y avión</a>: coste total y por persona, y a partir de cuántos viajeros compensa el coche.</p>'
+        P[_k] = tuple(_l)
+S['home_intro'] = S['home_intro'].replace('<a href="calculadora-alcoholemia.html">Alcoholemia</a>', '<a href="coche-o-tren.html">Coche o tren en Navidad</a><a href="calculadora-alcoholemia.html">Alcoholemia</a>', 1)
+S['home_intro'] = S['home_intro'].replace('<a href="etiqueta-dgt.html">Etiqueta DGT</a><a href="#contratos">', '<a href="#contratos">', 1)
+
+# --- Mejora (29/11/2026, 21:23): gasolineras baratas (página clave y con poco texto): cuándo y dónde repostar más barato, por qué cambian los precios, cuánto se ahorra al año y más FAQ (sin tocar la carga de datos) ---
+for _k, _t in enumerate(P):
+    if _t[0] == "gasolineras-baratas":
+        _l = list(_t)
+        _l[2] = "Gasolineras más baratas cerca de mí hoy: precio de la gasolina y el diésel en las más de 11.000 estaciones de España, con datos oficiales del Ministerio. Por ubicación o provincia, y cuánto ahorras por depósito."
+        _l[3] = _l[3] + """<h2>Cómo pagar menos cada vez que repostas</h2><p>Entre la gasolinera más cara y la más barata de una misma ciudad suele haber <b>15-25 céntimos por litro</b>, y en las áreas de servicio de autopista la diferencia puede ser mayor. En un depósito de 50 litros son entre 7 y 12 € cada vez. Un conductor que reposta dos veces al mes se ahorra así entre 170 y 300 € al año solo eligiendo dónde llenar.</p>
+<ul><li><b>Gasolineras automáticas y de hipermercado</b>: suelen estar entre las más baratas porque tienen menos costes de personal. Comprueba el precio en la lista de arriba, porque no siempre es así.</li>
+<li><b>Antes de salir a la autopista</b>: reposta en tu ciudad o en un pueblo cercano a la salida. Las estaciones de servicio en ruta suelen ser de las más caras.</li>
+<li><b>Llena el depósito</b> cuando encuentres un buen precio, en vez de echar poco en cualquier sitio.</li>
+<li><b>Tarjetas y apps de descuento</b>: algunas marcas descuentan céntimos por litro; súmalo al precio de la lista para comparar.</li></ul>
+<h2>Por qué cambian los precios</h2><p>El precio de la gasolina y el diésel depende de la cotización internacional del petróleo y de los combustibles refinados, del cambio euro-dólar, de los impuestos (el impuesto especial de hidrocarburos y el 21 % de IVA son casi la mitad del precio) y del margen de cada gasolinera, que es lo que hace que estaciones a pocos kilómetros tengan precios distintos. Las gasolineras están obligadas a comunicar sus precios al Ministerio para la Transición Ecológica, que es de donde salen los datos de esta página.</p>
+<p>¿Vas a hacer un viaje? Calcula <a href="coste-viaje-coche.html">cuánto gastarás en combustible</a> o compara si te sale más barato ir en <a href="coche-o-tren.html">coche, tren o autobús</a>. Y para saber cuánto gasta de verdad tu coche, apunta tus repostajes en la <a href="consumo-real-coche.html">calculadora del consumo real</a>.</p>"""
+        _l[4] = list(_l[4]) + [("¿Cada cuánto se actualizan los precios?", "Cada día descargamos los precios que publica el Ministerio para la Transición Ecológica con lo que comunican las gasolineras. Si una estación cambia el precio a mitad del día, puede tardar unas horas en aparecer."),
+                               ("¿Cuánto me ahorro al año repostando en la gasolinera más barata?", "Con 15 céntimos menos por litro y dos depósitos de 50 litros al mes, unos 180 € al año. Con un coche que gasta poco o si haces pocos km, menos; si conduces mucho, bastante más.")]
+        P[_k] = tuple(_l)

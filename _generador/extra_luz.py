@@ -1163,3 +1163,66 @@ for _k, _t in enumerate(P):
         _l[4] = list(_l[4]) + [("¿Cómo calculo mi gasto de luz al mes?", "Suma el término de potencia (kW contratados × días × precio por kW y día), el de energía (kWh consumidos × precio del kWh) y la financiación del bono social; aplica el impuesto eléctrico (5,11 %), añade el alquiler del contador y súmale el 21 % de IVA. La calculadora lo hace por ti con los datos de tu factura."),
                                ("¿Cuánto se paga de luz al mes en un piso?", "Depende de la potencia y del consumo: un piso de dos personas con 4,6 kW y 200-250 kWh al mes con el kWh a 0,13-0,15 € paga entre 60 y 75 € al mes con impuestos. Con calefacción eléctrica en invierno, el doble o más.")]
         P[_k] = tuple(_l)
+
+# --- Nueva (29/11/2026, 21:23): ¿compensa una batería para las placas solares? Ahorro al año y amortización con tus excedentes, consumo nocturno y compensación ---
+S['tools'].insert(7, ("bateria-placas-solares", "¿Compensa una batería para placas solares?", "Ahorro al año y años de amortización con tus excedentes, tu consumo de noche y la compensación que te pagan.", ""))
+S['aff']["bateria-placas-solares"] = amz("bateria litio 48v 5kwh lifepo4", "Baterías LiFePO4 de 5 kWh") + amz("enchufe medidor consumo", "Enchufes medidores de consumo") + CNMC
+P.append(("bateria-placas-solares", "¿Compensa poner batería a las placas solares? Calculadora de ahorro y amortización | GastoLuz",
+"Calcula si te compensa una batería para tu instalación de placas solares: kWh que guardas cada día, ahorro real al año descontando la compensación de excedentes que pierdes, años de amortización y vida útil.",
+"""<p class="lead">Una batería guarda los excedentes del mediodía para usarlos por la noche. Pon cuánto te sobra, cuánto gastas sin sol y lo que cuesta la batería instalada: te decimos cuánto ahorrarías de verdad y en cuántos años se paga.</p>
+<div class="card"><div class="row"><div><label for="ex">Excedentes que viertes a la red (kWh al día)</label><input id="ex" inputmode="decimal" value="6"></div>
+<div><label for="cn">Consumo cuando no hay sol (kWh al día)</label><input id="cn" inputmode="decimal" value="5"></div>
+<div><label for="cap">Capacidad útil de la batería (kWh)</label><input id="cap" inputmode="decimal" value="5"></div>
+<div><label for="ef">Rendimiento de carga y descarga (%)</label><input id="ef" inputmode="decimal" value="90"></div>
+<div><label for="pl">Precio de la luz que dejas de comprar (€/kWh con impuestos)</label><input id="pl" inputmode="decimal" value="0,18"></div>
+<div><label for="pc">Compensación de excedentes (€/kWh)</label><input id="pc" inputmode="decimal" value="0,06"></div>
+<div><label for="dd">Días al año con excedentes suficientes (%)</label><input id="dd" inputmode="decimal" value="75"></div>
+<div><label for="pb">Precio de la batería instalada (€)</label><input id="pb" inputmode="decimal" value="4000"></div>
+<div><label for="vu">Vida útil (años)</label><input id="vu" inputmode="decimal" value="12"></div></div>
+<p class="note">Los excedentes y el consumo nocturno los ves en la app de tu inversor o en el área de clientes de tu distribuidora (energía vertida y consumida por horas). Usa una media anual, no un día de julio.</p>
+<button onclick="calc()">Calcular</button><div class="res" id="r" aria-live="polite"></div></div>
+<h2>Cómo se calcula el ahorro real</h2><p>Sin batería, cada kWh que te sobra se vierte a la red y tu comercializadora te lo descuenta a precio de <b>compensación</b>, que suele ser bastante más bajo que lo que pagas por la luz. Con batería, ese kWh se guarda y por la noche evitas comprar uno a precio completo. Por eso <b>lo que ahorras no es el precio de la luz</b>, sino la diferencia entre lo que te costaría comprarlo y lo que te habrían pagado por verterlo, menos lo que se pierde al cargar y descargar.</p>
+<p><b>Fórmula:</b> kWh guardados al día = el menor de excedentes, capacidad útil y consumo nocturno ÷ rendimiento. Ahorro diario = kWh guardados × rendimiento × precio de la luz − kWh guardados × compensación. Ahorro anual = ahorro diario × 365 × % de días con excedentes. Amortización = precio de la batería ÷ ahorro anual.</p>
+<p><b>Ejemplo:</b> con 6 kWh de excedentes, 5 kWh de consumo nocturno y una batería de 5 kWh útiles con un 90 % de rendimiento, cada día guardas 5 kWh y recuperas 4,5. A 0,18 €/kWh son 0,81 €, pero pierdes 0,30 € de compensación (5 × 0,06 €): ahorras 0,51 € al día. Con excedentes el 75 % de los días, unos <b>140 € al año</b>. Si la batería cuesta 4.000 € instalada, tardaría más de 28 años en pagarse, más de lo que dura. A 2.500 € serían unos 18 años.</p>
+<h2>Cuándo sí compensa</h2><ul><li>Si tu <b>compensación es muy baja</b> o ya compensas todo el término de energía y los excedentes se pierden: entonces cada kWh guardado vale el precio completo de la luz (pon 0 en compensación).</li>
+<li>Si consumes mucho por la noche: <a href="coste-cargar-coche-electrico.html">coche eléctrico</a>, <a href="consumo-aerotermia.html">aerotermia</a> o teletrabajo hasta tarde.</li>
+<li>Si la batería es barata por kWh y su garantía cubre al menos 6.000 ciclos o 10 años.</li>
+<li>En casas aisladas sin red, donde no hay alternativa.</li></ul>
+<p>Antes de comprar, compara con una <b>batería virtual</b>: algunas comercializadoras guardan en euros los excedentes que no puedes compensar en el mes, a cambio de una cuota. No da luz si hay un apagón, pero no cuesta miles de euros. Y si aún no tienes placas, empieza por la <a href="calculadora-placas-solares.html">calculadora de placas solares</a>; si tienes PVPC, mira el <a href="precio-luz-hoy.html">precio de la luz por horas de hoy</a> para saber cuánto cuesta la noche.</p>""",
+[("¿Merece la pena una batería para placas solares?", "Solo en algunos casos. Con precios de 600-900 € por kWh instalado y una compensación de excedentes de 5-8 céntimos, una batería doméstica suele tardar más de 15 años en amortizarse. Compensa más si tus excedentes no se compensan, si consumes mucho de noche o si la batería es barata."),
+ ("¿Qué capacidad de batería necesito?", "La que cubra tu consumo de noche sin pasarte de tus excedentes. Si por la noche gastas 4-5 kWh y te sobran 6, una batería de 5 kWh útiles es suficiente; una mayor se quedaría medio vacía muchos días, sobre todo en invierno."),
+ ("¿Cuánto dura una batería de placas solares?", "Las de litio ferrofosfato (LiFePO4) suelen garantizar entre 6.000 y 10.000 ciclos o 10 años, conservando alrededor del 70-80 % de la capacidad. Con un ciclo al día son entre 10 y 15 años de uso."),
+ ("¿Qué es mejor, batería física o batería virtual?", "La virtual no cuesta inversión y aprovecha los excedentes que no puedes compensar en el mes, pero no te da luz en un apagón y depende de la comercializadora. La física sí guarda energía real, pero cuesta miles de euros y rara vez se paga antes de 15 años si ya compensas los excedentes.")],
+"¿Compensa una batería para placas solares?",
+"""function calc(){const ex=v('ex'),cn=v('cn'),cap=v('cap'),ef=Math.min(100,Math.max(1,v('ef')))/100,pl=v('pl'),pc=v('pc'),dd=Math.min(100,v('dd'))/100,pb=v('pb'),vu=v('vu');
+const g=Math.max(0,Math.min(ex,cap,cn/ef)),ad=g*ef*pl-g*pc,an=ad*365*dd;
+if(g<=0){show('r','Escribe tus excedentes, tu consumo sin sol y la capacidad de la batería.');return;}
+let h='Ahorro al año con la batería:<b class="big">'+eur(an)+'</b>Cada día guardas '+nf(g,1)+' kWh y usas '+nf(g*ef,1)+' kWh por la noche: ahorras '+eur(g*ef*pl)+' en luz, pero dejas de cobrar '+eur(g*pc)+' de compensación ('+eur(ad)+' netos al día).';
+if(an<=0)h+='<br>Con estos precios <b>la batería no ahorra</b>: te pagan por los excedentes casi lo mismo que cuesta la luz que recuperas.';
+else{const am=pb/an;h+='<br>Se amortiza en <b>'+(am>99?'más de 99':nf(am,1))+' años</b>'+(am<=vu?', antes de los '+nf(vu,0)+' años de vida útil: en ese tiempo ganarías '+eur(an*vu-pb)+'.':', más de los '+nf(vu,0)+' años que dura: con estas cifras <b>no compensa</b> (en su vida útil ahorraría '+eur(an*vu)+' de los '+eur(pb)+' que cuesta).');
+const mx=an*vu;h+='<br>Para pagarse en su vida útil, la batería debería costar como mucho '+eur(mx)+' ('+eur(cap>0?mx/cap:0)+' por kWh útil).';}
+if(cap>g+0.05)h+='<br>Tu batería es más grande de lo que llenas: con '+nf(g,1)+' kWh útiles te bastaría.';
+show('r',h);}
+document.querySelectorAll('.card input').forEach(x=>x.addEventListener('input',()=>calc()));calc();"""))
+for _k, _t in enumerate(P):
+    if _t[0] in ("calculadora-placas-solares", "coste-cargar-coche-electrico", "pvpc-o-tarifa-fija"):
+        _l = list(_t)
+        _l[3] = _l[3] + '<p>¿Tienes placas o vas a ponerlas? Calcula si te <a href="bateria-placas-solares.html">compensa añadir una batería</a>: ahorro real al año descontando la compensación de excedentes y años de amortización.</p>'
+        P[_k] = tuple(_l)
+
+# --- Mejora (29/11/2026, 21:23): aire acondicionado (página con poco texto): resultado al cargar y al escribir, consumo por frigorías en frío y en calor, comparación con radiador y FAQ ---
+for _k, _t in enumerate(P):
+    if _t[0] == "coste-aire-acondicionado":
+        _l = list(_t)
+        _l[1] = "¿Cuánto gasta un aire acondicionado al mes? En frío y en calor (bomba de calor) | GastoLuz"
+        _l[2] = "¿Cuánto gasta un aire acondicionado? Calcula el coste por hora, al día y al mes en verano y para calentar en invierno según frigorías, eficiencia (SEER/SCOP) y precio de la luz, y compáralo con un radiador."
+        _l[3] = _l[3] + """<h2>Consumo según las frigorías del equipo</h2><p>Las frigorías indican la potencia de frío (1.000 frigorías = 1,163 kW). Para saber lo que <b>consume</b> hay que dividirla entre la eficiencia: un equipo de 3.000 frigorías (3,5 kW de frío) con un EER de 3,5 consume 1 kW eléctrico a plena potencia.</p>
+<table><tr><th>Equipo</th><th>Para unos</th><th>Consumo a plena potencia*</th><th>Coste por hora real**</th></tr>
+<tr><td>2.250 frigorías</td><td>15-20 m²</td><td>0,75 kW</td><td>0,07 €</td></tr><tr><td>3.000 frigorías</td><td>20-30 m²</td><td>1 kW</td><td>0,09 €</td></tr>
+<tr><td>4.500 frigorías</td><td>30-45 m²</td><td>1,5 kW</td><td>0,14 €</td></tr><tr><td>6.000 frigorías</td><td>45-60 m²</td><td>2 kW</td><td>0,18 €</td></tr></table>
+<p class="note">* Con eficiencia 3,5. ** Con una carga media del 60 % y el kWh a 0,15 €. En invierno, en modo calor, los valores son parecidos con un SCOP de 3,5.</p>
+<p><b>Ejemplo en invierno:</b> calentar el salón con un split de 3.000 frigorías 5 horas al día cuesta unos 0,45 € diarios, unos 14 € al mes. Un radiador eléctrico dando el mismo calor gastaría unos 48 € al mes: compáralo con la <a href="coste-calefaccion-electrica.html">calculadora de calefacción eléctrica</a> o, si tienes la casa entera con bomba de calor por agua, con la de <a href="consumo-aerotermia.html">aerotermia</a>.</p>"""
+        _l[4] = list(_l[4]) + [("¿Cuánto gasta un aire acondicionado al mes en invierno?", "Un split de 3.000 frigorías con SCOP de 3,5 encendido 5 horas al día gasta unos 3 kWh diarios con el termostato a 20-21 °C: alrededor de 14 € al mes con el kWh a 0,15 €. Mucho menos que un radiador eléctrico que dé el mismo calor."),
+                               ("¿Gasta más el aire en frío o en calor?", "En calor suele gastar algo más, porque la diferencia entre la temperatura de la calle y la de casa es mayor en invierno y el rendimiento baja con el frío intenso. Aun así, sigue siendo la forma eléctrica más barata de calentar.")]
+        _l[6] = _l[6] + "\ndocument.querySelectorAll('.card input').forEach(x=>x.addEventListener('input',()=>calc()));calc();"
+        P[_k] = tuple(_l)
