@@ -137,7 +137,7 @@
    },
    "gastoluz.es": {
     "vistas": 0,
-    "unicos": null
+    "unicos": 0
    }
   },
   "2026-11-24": {
@@ -175,6 +175,10 @@
    },
    "gastoluz.es": {
     "vistas": 2,
+    "unicos": null
+   },
+   "calculadoradias.es": {
+    "vistas": 3,
     "unicos": 0
    }
   },
@@ -191,34 +195,54 @@
     "vistas": 1,
     "unicos": 0
    }
+  },
+  "2026-11-28": {
+   "cochecuentas.es": {
+    "vistas": 11,
+    "unicos": 0
+   },
+   "gastoluz.es": {
+    "vistas": 5,
+    "unicos": 0
+   }
   }
  },
  "total": {
-  "cochecuentas.es": 49,
-  "calculadoradias.es": 21,
-  "gastoluz.es": 19
+  "cochecuentas.es": 56,
+  "calculadoradias.es": 29,
+  "gastoluz.es": 29
  },
  "paginas_desde_siempre": {
   "cochecuentas.es": {
-   "index": 33,
-   "historial-coche-matricula": 7,
+   "index": 35,
+   "historial-coche-matricula": 8,
+   "depreciacion-coche": 2,
    "ultima-matricula": 2,
-   "depreciacion-coche": 1,
+   "electrico-vs-gasolina": 1,
+   "coste-viaje-coche": 1,
+   "cuota-financiacion-coche": 1,
    "calculadora-alcoholemia": 1,
    "contrato-compraventa-coche": 1
   },
   "calculadoradias.es": {
-   "index": 15,
+   "index": 18,
    "semana-del-ano": 1,
+   "calculadora-vacaciones": 1,
+   "calculadora-horas": 1,
    "que-dia-de-la-semana": 1,
    "calendario-laboral-2027": 1,
-   "calculadora-jubilacion": 1
+   "calculadora-jubilacion": 1,
+   "premio-loteria-navidad": 1,
+   "indemnizacion-despido": 1
   },
   "gastoluz.es": {
-   "index": 17,
+   "index": 24,
    "precio-luz-hoy": 2,
-   "ahorro-led": 1
+   "coste-aire-acondicionado": 1,
+   "ahorro-led": 1,
+   "coste-ducha-termo": 1,
+   "estufa-butano-vs-electrica": 1
   }
  },
- "actualizado": "2026-11-28 11:30"
+ "actualizado": "2026-11-29 06:13"
 }
