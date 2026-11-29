@@ -1093,3 +1093,73 @@ show('r2','Tu casa gasta en energía:<b class="big">'+eur(t*p)+' al mes</b>'+nf(
 document.querySelectorAll('.cw,.ch,#pc').forEach(x=>x.addEventListener('input',()=>casa()));casa();"""
         P[_k] = tuple(_l)
 S['home_intro'] = S['home_intro'].replace('<a href="estufa-butano-vs-electrica.html">Butano o eléctrica</a>', '<a href="calcular-factura-gas.html">Factura del gas</a>', 1)
+
+# --- Nueva (29/11/2026, 13:23): consumo del lavavajillas por programa (eco, auto, intensivo, rápido), agua, comparación con fregar a mano y el PVPC por horas de pvpc.json ---
+S['tools'].insert(6, ("consumo-lavavajillas", "¿Cuánto gasta un lavavajillas?", "Coste de cada lavado en luz y agua según el programa y la hora, y si sale más barato que fregar a mano.", "Lavavajillas"))
+S['aff']["consumo-lavavajillas"] = amz("lavavajillas 60 cm clase B", "Lavavajillas eficientes") + amz("pastillas lavavajillas todo en 1", "Pastillas para lavavajillas") + amz("enchufe inteligente programable", "Enchufes programables")
+P.append(("consumo-lavavajillas", "¿Cuánto gasta un lavavajillas? Coste por lavado, programa eco y fregar a mano | GastoLuz",
+"Calcula cuánto cuesta poner el lavavajillas en luz y agua según el programa (eco, auto, intensivo o rápido) y la hora, al mes y al año, y si sale más barato que fregar a mano.",
+"""<p class="lead">Elige el programa, cuántas veces lo pones a la semana y a qué hora. Te decimos lo que cuesta cada lavado en luz y agua, a qué hora sale más barato hoy con la tarifa regulada y cuánto te costaría fregar lo mismo a mano.</p>
+<div class="card"><div class="row"><div><label for="pg">Programa (lavavajillas de 12-14 servicios)</label><select id="pg"><option value="0.75|9.5|3.5" selected>Eco 45-50 °C</option><option value="1.0|11|2.5">Automático 45-65 °C</option><option value="1.5|14|2.5">Intensivo 65-70 °C</option><option value="0.9|10|1">Rápido 1 hora a 45 °C</option><option value="0.7|9|0.5">Express 30 minutos</option><option value="0.65|8|1.5">Media carga</option></select></div>
+<div><label for="kw">Consumo por lavado (kWh)</label><input id="kw" inputmode="decimal" value="0,75"></div>
+<div><label for="ag">Agua por lavado (litros)</label><input id="ag" inputmode="decimal" value="9,5"></div>
+<div><label for="du">Duración (horas)</label><input id="du" inputmode="decimal" value="3,5"></div>
+<div><label for="ls">Lavados por semana</label><input id="ls" inputmode="decimal" value="5"></div>
+<div><label for="ho">Hora a la que lo pones</label><select id="ho"></select></div>
+<div><label for="pa">Precio del agua (€/m³)</label><input id="pa" inputmode="decimal" value="2"></div>
+<div><label for="am">Litros si friegas lo mismo a mano</label><input id="am" inputmode="decimal" value="40"></div>
+<div><label for="p">Precio de la luz (€/kWh con impuestos, si no usas el PVPC de hoy)</label><input id="p" inputmode="decimal" value="0,18"></div></div>
+<p class="note" id="pn">Cargando el precio de la luz por horas de hoy…</p>
+<button onclick="calc()">Calcular coste</button><div class="res" id="r" aria-live="polite"></div></div>
+<h2>Cuánto gasta el lavavajillas en cada programa</h2><p>El lavavajillas gasta casi toda la electricidad en <b>calentar el agua</b>, y lo hace dos veces: en el lavado principal y en el último aclarado, que es el que deja la vajilla caliente para que se seque. Por eso lo que más cambia la factura es la temperatura del programa, no su duración.</p>
+<table><tr><th>Programa (13 servicios)</th><th>kWh por lavado</th><th>Agua</th><th>€ por lavado*</th><th>Al año (5 por semana)*</th></tr>
+<tr><td>Eco 45-50 °C</td><td>0,75</td><td>9,5 l</td><td>0,15 €</td><td>40 €</td></tr><tr><td>Automático</td><td>1,0</td><td>11 l</td><td>0,20 €</td><td>53 €</td></tr>
+<tr><td>Intensivo 70 °C</td><td>1,5</td><td>14 l</td><td>0,30 €</td><td>78 €</td></tr><tr><td>Rápido 1 hora</td><td>0,9</td><td>10 l</td><td>0,18 €</td><td>47 €</td></tr></table>
+<p class="note">* Luz a 0,18 €/kWh con impuestos y agua a 2 €/m³. Son valores típicos de un aparato moderno: el de tu modelo viene en la etiqueta energética, que indica el consumo del programa <b>Eco</b> en kWh por cada 100 ciclos (divide entre 100) y los litros por ciclo. Un lavavajillas de hace 15 años puede gastar 1,3-1,5 kWh y 15-20 litros incluso en su programa económico.</p>
+<h2>¿Lavavajillas o fregar a mano?</h2><p>Fregar a mano la vajilla de una comida familiar con el grifo abierto gasta fácilmente <b>40-100 litros</b> de agua, y buena parte caliente. Calentar 20 litros de agua de 15 a 40 °C con un termo eléctrico cuesta unos 0,58 kWh, casi lo mismo que un programa eco entero, que además solo usa unos 10 litros. Por eso, con el lavavajillas lleno, lo normal es que la máquina salga más barata y gaste mucha menos agua. A mano solo compensa con pocas piezas y fregando con la pila llena, no con el grifo corriendo.</p>
+<p><b>Fórmula:</b> coste del lavado = kWh del programa × precio de la luz en las horas en que calienta + litros ÷ 1.000 × precio del m³. Con PVPC contamos la mitad del consumo en la primera media hora (lavado principal), el 40 % en la última (aclarado caliente) y el resto repartido. A mano: litros × precio del agua + la mitad de los litros calentados 25 °C (0,029 kWh por litro) con termo eléctrico.</p>
+<p><b>Ejemplo:</b> 5 lavados a la semana en programa eco (0,75 kWh y 9,5 litros) puestos a las 21:00 con el kWh a 0,26 € cuestan 0,20 € de luz y 0,02 € de agua: 0,21 € por lavado y unos 56 € al año. Programándolo para que funcione de madrugada a 0,13 €/kWh, baja a unos 0,12 € por lavado y 30 € al año.</p>
+<h2>Trucos para gastar menos</h2><ul><li>Usa el programa <b>Eco</b>: tarda más, pero gasta un 30-50 % menos que el intensivo.</li><li>Ponlo <b>lleno</b>: media carga gasta casi lo mismo que una completa.</li><li>No aclares los platos bajo el grifo antes de meterlos: basta con quitar los restos con una servilleta.</li><li>Si tienes PVPC, usa el inicio diferido para que funcione en las <a href="precio-luz-hoy.html">horas más baratas</a>.</li><li>Abre la puerta al terminar en vez de usar el secado extra.</li></ul>
+<p>Compara con la <a href="consumo-lavadora.html">lavadora</a>, la <a href="consumo-secadora.html">secadora</a> y el resto de la casa en el <a href="consumo-electrodomesticos.html">consumo eléctrico de electrodomésticos</a>.</p>""",
+[("¿Cuánto gasta un lavavajillas por lavado?", "Un lavavajillas moderno de 12-14 servicios gasta entre 0,7 y 1 kWh en los programas eco y automático: entre 13 y 18 céntimos de luz a 0,18 €/kWh, más unos 2 céntimos de agua. El programa intensivo puede llegar a 1,5 kWh."),
+ ("¿Gasta más luz el lavavajillas o fregar a mano?", "Con el lavavajillas lleno y en programa eco, normalmente gasta menos: usa unos 10 litros de agua frente a 40 o más a mano, y calentar el agua para fregar a mano con termo eléctrico ya consume más de medio kWh."),
+ ("¿Por qué el programa eco tarda tanto?", "Porque lava a menos temperatura (unos 45-50 °C) y lo compensa con más tiempo de remojo y acción del detergente. Al calentar menos el agua gasta bastante menos electricidad, aunque dure tres horas o más."),
+ ("¿A qué hora es más barato poner el lavavajillas?", "Con la tarifa regulada (PVPC), de madrugada, los fines de semana y muchos días a mediodía. Programa el inicio diferido para la noche y evita de 19 a 22 h. Con tarifa de precio fijo da igual la hora.")],
+"¿Cuánto gasta un lavavajillas?",
+"""let HP=null;const hs=document.getElementById('ho');for(let i=0;i<24;i++)hs.add(new Option(String(i).padStart(2,'0')+':00',i));hs.value=21;
+function prog(){const t=document.getElementById('pg').value.split('|');document.getElementById('kw').value=t[0].replace('.',',');document.getElementById('ag').value=t[1].replace('.',',');document.getElementById('du').value=t[2].replace('.',',');calc();}
+document.getElementById('pg').addEventListener('change',prog);
+function pm(h0,du){const ph=t=>HP[Math.floor(h0+t)%24];const a=ph(0),b=ph(Math.max(0,du-0.5));let s=0,w=0;for(let t=0;t<du;t+=0.25){s+=ph(t);w++;}const m=w?s/w:a;return (0.5*a+0.4*b+0.1*m)*1.0511269632*1.21;}
+function calc(){const e=v('kw'),du=Math.max(0.25,v('du')),ls=v('ls'),h0=+hs.value,pa=v('pa'),ca=v('ag')/1000*pa;
+if(e<=0){show('r','Escribe el consumo por lavado.');return;}
+let pr=v('p'),txt='';if(HP){pr=pm(h0,du);let bh=0,bp=1e9,wh=0,wp=0;for(let h=0;h<24;h++){const x=pm(h,du);if(x<bp){bp=x;bh=h;}if(x>wp){wp=x;wh=h;}}
+txt='<br>Hoy, la hora más barata para ponerlo es a las <b>'+String(bh).padStart(2,'0')+':00</b> ('+eur(e*bp)+' de luz) y la más cara a las '+String(wh).padStart(2,'0')+':00 ('+eur(e*wp)+').';}
+const cl=e*pr,c=cl+ca,pf=HP?(pr):v('p'),am=v('am'),cm=am/1000*pa+am/2*0.029*pf;
+show('r','Coste por lavado:<b class="big">'+eur(c)+'</b>Luz: '+eur(cl)+' ('+nf(e,2)+' kWh a '+nf(pr,3)+' €/kWh'+(HP?', PVPC de hoy desde las '+String(h0).padStart(2,'0')+':00 con impuestos':'')+') · Agua: '+eur(ca)+'<br>Al mes: <b>'+eur(c*ls*52/12)+'</b> · Al año: <b>'+eur(c*ls*52)+'</b> ('+nf(e*ls*52,0)+' kWh y '+nf(v('ag')*ls*52/1000,1)+' m³ de agua)<br>Fregando lo mismo a mano ('+nf(am,0)+' litros, la mitad calientes con termo eléctrico): '+eur(cm)+' por vez, '+eur(cm*ls*52)+' al año · '+(cm>c?'el lavavajillas te ahorra <b>'+eur((cm-c)*ls*52)+'</b> al año':'a mano te sale <b>'+eur((c-cm)*ls*52)+'</b> más barato al año')+txt);}
+document.querySelectorAll('.card input,#ho').forEach(x=>x.addEventListener(x.tagName=='SELECT'?'change':'input',()=>calc()));
+fetch('pvpc.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{const k=Object.keys(j.dias).sort(),d=new Date(),t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),H=j.dias[t]||j.dias[k[k.length-1]];if(!H||H.length<24)throw 0;HP=[];H.forEach(x=>{HP[x[0]]=x[1];});
+document.getElementById('pn').innerHTML='Precio: tarifa regulada (PVPC) de Red Eléctrica hora a hora'+(j.dias[t]?' de hoy':' del último día disponible')+', con impuesto eléctrico e IVA. Si tienes una tarifa de precio fijo, escribe tu precio arriba y pulsa <a href="#" onclick="HP=null;calc();return false">usar mi precio fijo</a>.';calc();}).catch(()=>{document.getElementById('pn').textContent='Usamos el precio que escribas: pon el de tu factura (término de energía con impuestos).';calc();});
+calc();"""))
+for _k, _t in enumerate(P):
+    if _t[0] in ("consumo-lavadora", "consumo-electrodomesticos", "consumo-secadora"):
+        _l = list(_t)
+        _l[3] = _l[3] + '<p>¿Y el lavavajillas? Calcula <a href="consumo-lavavajillas.html">cuánto gasta cada lavado</a> según el programa y la hora, y si te sale más barato que fregar a mano.</p>'
+        P[_k] = tuple(_l)
+
+# --- Mejora (29/11/2026, 13:23), por Search Console («calcular gasto luz», posición 86): calcular la factura con «gasto de luz al mes» en título, H1 y entradilla, sección para estimar los kWh si no los sabes y FAQ ---
+for _k, _t in enumerate(P):
+    if _t[0] == "calcular-factura-luz":
+        _l = list(_t)
+        _l[1] = "Calcular factura de la luz y gasto de luz al mes: simulador 2026 | GastoLuz"
+        _l[2] = "Calcula tu gasto de luz al mes y la factura de la luz paso a paso: potencia, energía, bono social, impuesto eléctrico, contador e IVA. Si no sabes tus kWh, te ayudamos a estimarlos."
+        _l[3] = _l[3].replace('<p class="lead">Copia los datos de tu contrato o de tu última factura y verás el recibo desglosado línea a línea, como lo calcula tu compañía.',
+            '<p class="lead">Calcula tu <b>gasto de luz al mes</b> y comprueba tu recibo: copia los datos de tu contrato o de tu última factura y verás la factura desglosada línea a línea, como la calcula tu compañía. Si no sabes cuántos kWh gastas, más abajo te explicamos cómo estimarlos.', 1)
+        _l[3] = _l[3] + """<h2>¿No sabes cuántos kWh gastas al mes?</h2><p>El consumo viene en la factura («Consumo del periodo» o «Energía consumida») y en el área de clientes de tu distribuidora, que guarda las lecturas del contador digital hora a hora. Si aún no tienes factura (piso nuevo, alquiler), puedes estimarlo sumando lo que gastan tus aparatos en la <a href="consumo-electrodomesticos.html">calculadora del consumo eléctrico de toda la casa</a> y poner ese total aquí.</p>
+<table><tr><th>Tipo de vivienda (sin calefacción eléctrica)</th><th>Consumo orientativo al mes</th></tr>
+<tr><td>Una persona, cocina eléctrica, sin termo eléctrico</td><td>100-150 kWh</td></tr><tr><td>Dos personas, cocina eléctrica</td><td>150-250 kWh</td></tr>
+<tr><td>Familia de 3-4 personas con termo eléctrico</td><td>300-450 kWh</td></tr><tr><td>Con radiadores eléctricos en invierno</td><td>se puede duplicar</td></tr></table>
+<p class="note">Valores orientativos: dependen mucho de los aparatos, del termo y de cuántas horas estáis en casa. Lo más fiable es tu propia lectura o la suma de tus aparatos.</p>
+<p><b>Ejemplo del gasto de luz al mes:</b> con 4,6 kW de potencia, 250 kWh al mes y el kWh a 0,13 €, la energía son 32,50 €, la potencia unos 19 €, y con el bono social, el impuesto eléctrico, el contador y el IVA el recibo queda en unos 68 € al mes. Pon tus datos arriba para el cálculo exacto. Si tienes tarifa regulada, consulta el <a href="precio-luz-hoy.html">precio de la luz de hoy por horas</a> para saber cuándo gastar.</p>"""
+        _l[4] = list(_l[4]) + [("¿Cómo calculo mi gasto de luz al mes?", "Suma el término de potencia (kW contratados × días × precio por kW y día), el de energía (kWh consumidos × precio del kWh) y la financiación del bono social; aplica el impuesto eléctrico (5,11 %), añade el alquiler del contador y súmale el 21 % de IVA. La calculadora lo hace por ti con los datos de tu factura."),
+                               ("¿Cuánto se paga de luz al mes en un piso?", "Depende de la potencia y del consumo: un piso de dos personas con 4,6 kW y 200-250 kWh al mes con el kWh a 0,13-0,15 € paga entre 60 y 75 € al mes con impuestos. Con calefacción eléctrica en invierno, el doble o más.")]
+        P[_k] = tuple(_l)

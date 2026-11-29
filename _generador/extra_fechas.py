@@ -1110,3 +1110,102 @@ for _k, _t in enumerate(P):
 show('r','Entre las dos fechas hay:<b class="big">'+nf(n,0)+' días calendario</b>'""", 1)
         _l[6] = _l[6].replace("nf(n*24,0)+' horas');}", "nf(n*24,0)+' horas'+(fy?'<br>Días hábiles (de lunes a viernes sin festivos nacionales): <b>'+hb+'</b>. Para quitar también los de tu comunidad, usa la <a href=\"dias-habiles.html\">calculadora de días hábiles</a>.':''));}", 1)
         P[_k] = tuple(_l)
+
+# --- Nueva (29/11/2026, 13:23): calendario de turnos 2027 (4x4, 5x2, 6x3, 2x2, 24x48, rotativos de mañana, tarde y noche o personalizado), con los festivos de FEST27 (BOE-A-2026-21254) y nacionales de 2026 ---
+S['tools'].insert(3, ("calendario-turnos", "Calendario de turnos 2027", "Tu cuadrante de 4x4, 5x2, 6x3 o mañana, tarde y noche para todo el año, con festivos y horas.", "Turnos"))
+S['aff']["calendario-turnos"] = amz("calendario pared 2027", "Calendarios 2027") + amz("agenda 2027 semana vista", "Agendas 2027 semana vista") + amz("pastillero semanal", "Organizadores semanales")
+_opts_t = "".join(f'<option value="{c}"{" selected" if c=="MD" else ""}>{n}</option>' for c, n in CCAA)
+_PAT = [("D D D D L L L L", "4x4: 4 días de trabajo y 4 libres", 12), ("D D D D D L L", "5x2: 5 días de trabajo y 2 libres", 8),
+        ("D D D D D D L L L", "6x3: 6 días de trabajo y 3 libres", 8), ("D D D D L L", "4x2: 4 días de trabajo y 2 libres", 8),
+        ("D D L L", "2x2: 2 días de trabajo y 2 libres", 12), ("D D D L L L", "3x3: 3 días de trabajo y 3 libres", 12),
+        ("M M T T N N L L L L", "Rotativo 2-2-2: 2 mañanas, 2 tardes, 2 noches y 4 libres", 8),
+        ("M M M M M L L T T T T T L L N N N N N L L", "Rotativo semanal: mañana, tarde y noche de lunes a viernes", 8),
+        ("M M T T N N L L", "Rotativo corto: 2 mañanas, 2 tardes, 2 noches y 2 libres", 8),
+        ("D L L", "24x48: 24 horas de trabajo y 48 de descanso", 24),
+        ("N N N N N N N L L L L L L L", "Noches: 7 noches y 7 libres", 10), ("", "Personalizado (escribe tu secuencia)", 8)]
+_po = "".join(f'<option value="{s}|{h}"{" selected" if i==0 else ""}>{n}</option>' for i, (s, n, h) in enumerate(_PAT))
+P.append(("calendario-turnos", "Calendario de turnos 2027: cuadrante 4x4, 5x2, 6x3 o rotativo | CalculadoraDías",
+"Crea gratis tu calendario de turnos de 2027: 4x4, 5x2, 6x3, 2x2, 24x48 o rotativo de mañana, tarde y noche. Ve qué días trabajas, festivos y fines de semana que te tocan y las horas del año.",
+"""<p class="lead">Elige tu turno y el primer día del ciclo (un día en el que empiezas a trabajar después de librar). Te hacemos el cuadrante de todo el año, te decimos qué días trabajas en Navidad, Nochevieja y Reyes, cuántos festivos y fines de semana te tocan y cuántas horas haces.</p>
+<div class="card"><label for="pt">Tipo de turno</label><select id="pt">""" + _po + """</select>
+<label for="sq">Secuencia del ciclo (M = mañana, T = tarde, N = noche, D = día de trabajo, L = libre)</label><input id="sq" value="D D D D L L L L" autocomplete="off">
+<div class="row"><div><label for="fi">Primer día del ciclo</label><input id="fi" type="date" value="2026-12-01"></div>
+<div><label for="an">Año del calendario</label><select id="an"><option value="2027" selected>2027</option><option value="2026">2026</option></select></div>
+<div><label for="hh">Horas por turno</label><input id="hh" inputmode="decimal" value="12"></div>
+<div><label for="cc">Comunidad (festivos de 2027)</label><select id="cc">""" + _opts_t + """</select></div></div>
+<div class="row"><div><label for="dq">¿Trabajo este día?</label><input id="dq" type="date" value="2026-12-25"></div></div>
+<button onclick="calc()">Hacer mi calendario</button> <button type="button" onclick="window.print()" style="background:#4a5165">Imprimir</button>
+<div class="res" id="r" aria-live="polite"></div></div>
+<div id="cal" class="tg"></div>
+<p class="note">Leyenda: <span class="tq tM">M</span> mañana · <span class="tq tT">T</span> tarde · <span class="tq tN">N</span> noche · <span class="tq tD">D</span> trabajo · <span class="tq">L</span> libre · <span class="tq tF">25</span> festivo (borde rojo). Los festivos de 2027 son los de tu comunidad según el <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254" rel="noopener" target="_blank">BOE</a>; en 2026 solo marcamos los nacionales. Añade los dos locales de tu municipio en el <a href="calendario-laboral-2027.html">calendario laboral 2027</a>.</p>
+<h2>Cómo se calcula un cuadrante de turnos</h2><p>Un turno rotativo es una secuencia que se repite sin fin: en un <b>4x4</b>, 4 días de trabajo y 4 de descanso (ciclo de 8 días); en un <b>6x3</b>, 6 y 3 (ciclo de 9). Para saber qué toca un día cualquiera basta con contar los días que han pasado desde el inicio del ciclo y quedarse con el resto de dividir entre la longitud del ciclo: <b>posición = (días desde el inicio) mod (días del ciclo)</b>. Por eso el ciclo no tiene en cuenta semanas, meses ni festivos: los días libres «van rodando» y cada año caen en fechas distintas.</p>
+<p><b>Ejemplo:</b> en un 4x4 que empieza a trabajar el 1 de diciembre de 2026, el 25 de diciembre está 24 días después; 24 mod 8 = 0, el primer día del ciclo, así que se trabaja en Navidad. El 1 de enero de 2027 (31 días después, 31 mod 8 = 7) es el cuarto día libre.</p>
+<table><tr><th>Turno</th><th>Ciclo</th><th>Días de trabajo al año</th><th>Horas al año*</th></tr>
+<tr><td>4x4 de 12 horas</td><td>8 días</td><td>181-184</td><td>unas 2.190 h</td></tr>
+<tr><td>5x2 de 8 horas</td><td>7 días</td><td>260-261</td><td>unas 2.086 h</td></tr>
+<tr><td>6x3 de 8 horas</td><td>9 días</td><td>242-245</td><td>unas 1.945 h</td></tr>
+<tr><td>2x2 de 12 horas</td><td>4 días</td><td>182-183</td><td>unas 2.190 h</td></tr>
+<tr><td>24x48 (bomberos)</td><td>3 días</td><td>121-122</td><td>unas 2.920 h</td></tr></table>
+<p class="note">*Antes de descontar vacaciones y compensaciones. El convenio fija la jornada anual máxima (con la jornada de 40 horas semanales, unas 1.760-1.800 horas de trabajo efectivo): si el cuadrante da más, la diferencia se compensa con días libres o se paga como horas extra.</p>
+<h2>Descansos que marca la ley</h2><p>El Estatuto de los Trabajadores exige <b>12 horas</b> entre el final de un turno y el comienzo del siguiente y un descanso semanal de <b>día y medio</b> ininterrumpido, que se puede acumular en periodos de hasta 14 días. En el trabajo a turnos nadie puede estar en el turno de noche más de dos semanas seguidas salvo que lo elija. Las jornadas de 12 o 24 horas y los cambios de noche a mañana dependen de lo que permita el convenio de cada sector (sanidad, seguridad, industria, bomberos).</p>
+<p>Si quieres saber cuántos días laborables tiene 2027 con jornada normal, mira las <a href="horas-trabajo-2027.html">horas de trabajo en 2027</a>; para organizar tus días libres, los <a href="puentes-2027.html">puentes de 2027</a>.</p>""",
+[("¿Cómo funciona el turno 4x4?", "Trabajas 4 días seguidos (normalmente de 12 horas) y descansas los 4 siguientes. El ciclo dura 8 días, así que los días de trabajo se desplazan cada semana. Al año salen unos 182 días de trabajo y 183 libres, unas 2.190 horas antes de vacaciones."),
+ ("¿Cuántas horas al año se trabajan en un 6x3?", "Con turnos de 8 horas, entre 242 y 245 días y unas 1.945 horas al año antes de vacaciones. Según el convenio, el exceso sobre la jornada anual se compensa con días libres."),
+ ("¿Me toca trabajar en Navidad con mi turno?", "Pon el primer día de tu ciclo y la fecha en «¿Trabajo este día?»: la calculadora te dice el turno de ese día y, en el resumen, qué te toca el 24, 25 y 31 de diciembre y el 1 y 6 de enero."),
+ ("¿Qué es un turno 24x48?", "Una guardia de 24 horas seguidas seguida de 48 horas de descanso. Es habitual en bomberos y algunos servicios de emergencia: el ciclo dura 3 días y se trabaja un día de cada tres.")],
+"Calendario de turnos 2027",
+"""const F=""" + _fj + """,N26=['2026-01-01','2026-01-06','2026-04-03','2026-05-01','2026-08-15','2026-10-12','2026-12-08','2026-12-25'];
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],TN={M:'mañana',T:'tarde',N:'noche',D:'trabajo',L:'libre'};
+const g=id=>document.getElementById(id),pd=s=>{const m=String(s).match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);return m?new Date(+m[1],m[2]-1,+m[3]):null;},iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dd=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/864e5);
+function seq(){return String(g('sq').value).toUpperCase().split(/[^MTNDL]+|(?=[MTNDL])/).filter(x=>/^[MTNDL]$/.test(x));}
+function tur(S,i0,d){const k=((dd(i0,d)%S.length)+S.length)%S.length;return S[k];}
+function fes(y){const m={};if(y==2027){const c=g('cc').value;F.forEach(x=>{if(x[2].includes(c))m[x[0]]=x[1];});}else N26.forEach(x=>m[x]='Festivo nacional');return m;}
+g('pt').addEventListener('change',()=>{const t=g('pt').value.split('|');if(t[0])g('sq').value=t[0];g('hh').value=t[1];calc();});
+function calc(){const S=seq(),i0=pd(g('fi').value),y=+g('an').value,hh=v('hh');
+if(!S.length||!i0){show('r','Escribe la secuencia del ciclo (por ejemplo «D D D D L L L L») y el primer día.');g('cal').innerHTML='';return;}
+if(!S.some(x=>x!='L')){show('r','La secuencia necesita al menos un día de trabajo.');return;}
+const FE=fes(y);let w=0,n=0,fs=0,fw=[],h='';const c={M:0,T:0,N:0,D:0};
+for(let m=0;m<12;m++){let t='<div class="tm"><b>'+MES[m]+' '+y+'</b><div class="tw"><i>L</i><i>M</i><i>X</i><i>J</i><i>V</i><i>S</i><i>D</i>';const p=new Date(y,m,1),off=(p.getDay()+6)%7;for(let k=0;k<off;k++)t+='<span></span>';
+for(let d=1;d<=new Date(y,m+1,0).getDate();d++){const x=new Date(y,m,d),s=tur(S,i0,x),f=FE[iso(x)];if(s!='L'){w++;c[s]++;if(x.getDay()==0||x.getDay()==6)fs++;if(f)fw.push(d+' '+MES[m].slice(0,3)+' ('+f+')');}
+t+='<span class="tq t'+s+(f?' tF':'')+'" title="'+d+' de '+MES[m]+': '+TN[s]+(f?' · '+f:'')+'">'+d+'</span>';}
+h+=t+'</div></div>';}
+g('cal').innerHTML=h;
+const yb=Math.max(y,2027),kd=[[yb-1,11,24,'Nochebuena'],[yb-1,11,25,'Navidad'],[yb-1,11,31,'Nochevieja'],[yb,0,1,'Año Nuevo'],[yb,0,6,'Reyes']].map(z=>{const x=new Date(z[0],z[1],z[2]);return z[3]+' '+z[2]+'/'+(z[1]+1)+': <b>'+TN[tur(S,i0,x)]+'</b>';}).join(' · ');
+const q=pd(g('dq').value);const qt=q?'<br>El '+q.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' te toca: <b>'+TN[tur(S,i0,q)]+'</b>':'';
+const tot=w,lib=(y%4==0?366:365)-w,det=['M','T','N'].filter(k=>c[k]).map(k=>c[k]+' de '+TN[k]).join(', ');
+show('r','En '+y+' trabajas:<b class="big">'+tot+' días · '+nf(tot*hh,0)+' horas</b>'+lib+' días libres · ciclo de '+S.length+' días'+(det?' ('+det+')':'')+'<br>Fines de semana trabajados: '+fs+' días · Festivos trabajados: <b>'+fw.length+'</b>'+(fw.length?' ('+fw.join(', ')+')':'')+'<br>Fiestas de Navidad: '+kd+qt);}
+document.querySelectorAll('.card input,.card select').forEach(x=>{if(x.id!='pt')x.addEventListener(x.tagName=='SELECT'||x.type=='date'?'change':'input',()=>calc());});
+calc();"""))
+for _k, _t in enumerate(P):
+    if _t[0] in ("calendario-laboral-2027", "horas-trabajo-2027", "puentes-2027"):
+        _l = list(_t)
+        _l[3] = _l[3] + '<p>¿Trabajas a turnos? Haz tu <a href="calendario-turnos.html">calendario de turnos 2027</a> (4x4, 5x2, 6x3 o mañana, tarde y noche) y mira qué festivos y fines de semana te tocan.</p>'
+        P[_k] = tuple(_l)
+S['home_intro'] = S['home_intro'].replace('<a href="permiso-nacimiento.html">Permiso por nacimiento</a>', '<a href="calendario-turnos.html">Turnos 2027</a>', 1)
+
+# --- Mejora (29/11/2026, 13:23): qué día de la semana (página más corta de la web y con visitas): resultado con día del año, semana, festivo nacional y días desde hoy; método para calcularlo de cabeza; tabla de festivos nacionales de 2027 con su día (FEST27, BOE) y más FAQ ---
+_DS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+_MS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+_nat27 = [(d, n) for d, n, c in FEST27 if c == _ALL]
+_tn27 = "".join(f"<tr><td>{n}</td><td>{int(d[8:])} de {_MS[int(d[5:7])-1]}</td><td>{_DS[datetime.date.fromisoformat(d).weekday()]}</td></tr>" for d, n in _nat27)
+_QD = """<h2>Cómo saber de cabeza qué día de la semana cae una fecha</h2><p>Hay un método sencillo que funciona para cualquier fecha del calendario gregoriano. Si el mes es enero o febrero, resta 1 al año. Después suma: <b>año + año÷4 − año÷100 + año÷400</b> (quedándote solo con la parte entera de cada división) + el <b>código del mes</b> + el <b>día</b>. Divide el total entre 7: el resto te da el día, donde 0 es domingo, 1 lunes, 2 martes… y 6 sábado.</p>
+<table><tr><th>Mes</th><th>Código</th><th>Mes</th><th>Código</th></tr><tr><td>Enero</td><td>0</td><td>Julio</td><td>5</td></tr><tr><td>Febrero</td><td>3</td><td>Agosto</td><td>1</td></tr><tr><td>Marzo</td><td>2</td><td>Septiembre</td><td>4</td></tr><tr><td>Abril</td><td>5</td><td>Octubre</td><td>6</td></tr><tr><td>Mayo</td><td>0</td><td>Noviembre</td><td>2</td></tr><tr><td>Junio</td><td>3</td><td>Diciembre</td><td>4</td></tr></table>
+<p><b>Ejemplo:</b> 25 de diciembre de 2027. 2027 + 506 − 20 + 5 = 2.518; más el código de diciembre (4) y el día (25) da 2.547. 2.547 ÷ 7 = 363 y sobran 6: <b>sábado</b>. Otro: 6 de enero de 2027. Como es enero, usamos 2026: 2026 + 506 − 20 + 5 = 2.517; + 0 + 6 = 2.523; 2.523 ÷ 7 = 360 y sobran 3: <b>miércoles</b>.</p>
+<h2>Festivos nacionales de 2027 y su día de la semana</h2><table><tr><th>Festivo</th><th>Fecha</th><th>Día</th></tr>""" + _tn27 + """</table>
+<p class="note">Festivos comunes a todo el país según la resolución publicada en el <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254" rel="noopener" target="_blank">BOE</a>. Los de tu comunidad y los locales están en el <a href="calendario-laboral-2027.html">calendario laboral 2027</a>; si trabajas a turnos, haz tu <a href="calendario-turnos.html">calendario de turnos</a> y mira qué festivos te tocan.</p>"""
+for _k, _t in enumerate(P):
+    if _t[0] == "que-dia-de-la-semana":
+        _l = list(_t)
+        _l[1] = "¿Qué día de la semana cae? Calculadora para cualquier fecha, Navidad y 2027 | CalculadoraDías"
+        _l[2] = "Calcula qué día de la semana cae o cayó cualquier fecha: Nochebuena 2026 es jueves y Reyes 2027 miércoles. Con día del año, semana, festivos de 2027 y el truco para saberlo de cabeza."
+        _l[3] = _l[3].replace('<h2>Qué día cae cada fiesta', _QD + '<h2>Qué día cae cada fiesta', 1)
+        _l[4] = list(_l[4]) + [("¿Qué día de la semana empieza 2027?", "El 1 de enero de 2027 es viernes. Como 2027 no es bisiesto, también termina en viernes: el 31 de diciembre de 2027."),
+                               ("¿Cómo se calcula qué día de la semana es una fecha?", "Suma el año, la parte entera de año÷4, resta año÷100, suma año÷400, el código del mes y el día (en enero y febrero, usa el año anterior). El resto de dividir entre 7 da el día: 0 domingo, 1 lunes… 6 sábado.")]
+        _l[6] = _l[6].replace("""show('r','Es:<b class="big">'+a.toLocaleDateString('es-ES',{weekday:'long'})+'</b>'+fmt(a)+h+'</table>');}""",
+            """const NF=['2026-01-01','2026-01-06','2026-04-03','2026-05-01','2026-08-15','2026-10-12','2026-12-08','2026-12-25','2027-01-01','2027-01-06','2027-03-26','2027-05-01','2027-10-12','2027-11-01','2027-12-06','2027-12-08','2027-12-25'];
+const y0=a.getFullYear(),dy=Math.round((Date.UTC(y0,a.getMonth(),a.getDate())-Date.UTC(y0,0,1))/864e5)+1,t=new Date(),dh=Math.round((Date.UTC(y0,a.getMonth(),a.getDate())-Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);
+const th=new Date(Date.UTC(y0,a.getMonth(),a.getDate()));th.setUTCDate(th.getUTCDate()+4-(th.getUTCDay()||7));const wk=Math.ceil(((th-Date.UTC(th.getUTCFullYear(),0,1))/864e5+1)/7);
+const is=y0+'-'+String(a.getMonth()+1).padStart(2,'0')+'-'+String(a.getDate()).padStart(2,'0');
+show('r','Es:<b class="big">'+a.toLocaleDateString('es-ES',{weekday:'long'})+'</b>'+fmt(a)+'<br>Día '+dy+' del año · semana '+wk+(NF.includes(is)?' · <b>festivo nacional</b>':'')+' · '+(dh==0?'es hoy':dh>0?'faltan '+nf(dh,0)+' días':'hace '+nf(-dh,0)+' días')+h+'</table>');}""", 1)
+        P[_k] = tuple(_l)
