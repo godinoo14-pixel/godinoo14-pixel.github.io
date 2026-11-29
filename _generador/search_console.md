@@ -23,3 +23,6 @@ Formato: fecha · web · consulta o página · clics · impresiones · CTR · po
 
 ## Cómo llegan los datos
 - 2026-11-29: Pedro da permiso para consultar su Search Console. La tarea "Revisar AdSense y Search Console de las 3 webs" lo lee con el navegador de su portátil (lunes y jueves, 19:47) y deja los datos en el prompt de la tarea de gestión; la gestión los pasa a este archivo.
+
+## Acciones hechas con estos datos
+- 2026-11-29 (6:23): gastoluz.es portada con «Calculadora de luz» y «calcular el gasto de luz / consumo eléctrico» en title, H1 y primer párrafo, y FAQ en portada; consumo-electrodomesticos.html con título «Consumo eléctrico de electrodomésticos…» y calculadora del gasto de toda la casa. cochecuentas.es: nueva kilometraje-dietas.html («¿A cuánto se paga el kilometraje en 2026?», 0,26 €/km según AEAT y Orden HFP/792/2023, y dietas exentas) enlazada desde coste-por-km, coste-viaje-coche, tiempo-viaje-coche y coste-anual-coche. calculadoradias.es: dias-entre-fechas.html con «días calendario (naturales) y hábiles» en el título, el resultado y una sección nueva. Revisar en los próximos datos si suben de posición.

@@ -1315,3 +1315,61 @@ for _k, _t in enumerate(P):
         _l[4] = list(_l[4]) + [("¿Qué etiqueta DGT tiene un coche por la matrícula?", "Escribe la matrícula arriba: la etiqueta sale del fichero oficial de distintivos ambientales de la DGT, que actualizamos cada día. También puedes consultarla en la página de la etiqueta DGT."),
                                ("¿Cómo saber si un coche tiene la ITV en vigor?", "La fecha exacta de la próxima inspección está en la pegatina del parabrisas y en la tarjeta ITV. Con la matrícula te damos una estimación según su antigüedad; si la fecha estimada ya ha pasado, pide al vendedor la tarjeta ITV con la última inspección favorable.")]
         P[_k] = tuple(_l)
+
+# --- Kilometraje y dietas (29/11/2026, 6:23): a cuánto se paga el km en 2026 (0,26 €/km exento, Orden HFP/792/2023), dietas exentas (art. 9 RIRPF) y qué parte tributa ---
+S['tools'].insert(5, ("kilometraje-dietas", "¿A cuánto se paga el kilometraje?", "Lo que te debe pagar la empresa por usar tu coche, las dietas exentas y qué parte tributa en el IRPF.", "Kilometraje"))
+S['aff']["kilometraje-dietas"] = amz("organizador documentos coche", "Organizadores para tiques y papeles del coche") + amz("soporte movil coche", "Soportes de móvil para el coche")
+P.append(("kilometraje-dietas", "¿A cuánto se paga el kilometraje en 2026? Calculadora de km y dietas exentas | CocheCuentas",
+"A cuánto se paga el kilometraje en 2026: hasta 0,26 €/km exentos de IRPF más peajes y aparcamiento. Calcula lo que te debe pagar la empresa por usar tu coche, las dietas exentas y qué parte tributa.",
+"""<p class="lead">Si usas tu coche para un desplazamiento de trabajo, la empresa puede pagarte <b>hasta 0,26 € por kilómetro</b> sin que tribute en el IRPF, más los peajes y el aparcamiento que justifiques. Pon los kilómetros, lo que te paga tu empresa y, si hay, las dietas: te decimos cuánto cobras, qué parte está exenta, qué parte tributa y si te cubre lo que te cuesta el coche.</p>
+<div class="card"><div class="row"><div><label for="km">Kilómetros del desplazamiento (ida y vuelta)</label><input id="km" inputmode="decimal" value="180"></div>
+<div><label for="pk">Lo que te paga la empresa por km (€)</label><input id="pk" inputmode="decimal" value="0,26"></div>
+<div><label for="pe">Peajes justificados (€)</label><input id="pe" inputmode="decimal" value="0"></div>
+<div><label for="ap">Aparcamiento justificado (€)</label><input id="ap" inputmode="decimal" value="6"></div>
+<div><label for="dz">Dónde son las dietas</label><select id="dz"><option value="es">En España</option><option value="ex">En el extranjero</option></select></div>
+<div><label for="ds">Días con comida fuera, sin dormir fuera</label><input id="ds" inputmode="numeric" value="1"></div>
+<div><label for="dc">Días durmiendo fuera (con pernocta)</label><input id="dc" inputmode="numeric" value="0"></div>
+<div><label for="pd">Lo que te paga la empresa de dieta por día (€)</label><input id="pd" inputmode="decimal" value="30"></div>
+<div><label for="co">Consumo de tu coche (L/100 km)</label><input id="co" inputmode="decimal" value="6,5"></div>
+<div><label for="pl">Precio del litro (€)</label><input id="pl" inputmode="decimal" value="1,55"></div></div>
+<p class="note" id="pn">Precio del litro: escribe el de tu gasolinera.</p>
+<button onclick="calc()">Calcular</button><div class="res" id="r" aria-live="polite"></div></div>
+<h2>A cuánto se paga el kilometraje en 2026</h2><p>La cifra de referencia es <b>0,26 € por kilómetro</b>. No es lo que la empresa está obligada a pagarte, sino lo máximo que puede pagarte <b>sin que tributes en el IRPF</b> cuando usas tu propio vehículo en un desplazamiento por trabajo. La fijó la <a href="https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/hacienda/Paginas/2023/170723-hacienda-actualiza-compensacion-kilometraje.aspx" rel="noopener" target="_blank">Orden HFP/792/2023</a>, en vigor desde el 17 de julio de 2023 (antes eran 0,19 €), y la <a href="https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c03-rendimientos-trabajo/consideracion-fiscal-dietas-asignaciones-gastos-viaje/gastos-locomocion.html" rel="noopener" target="_blank">Agencia Tributaria</a> la sigue aplicando en 2026. A los 0,26 € se suman los <b>peajes y el aparcamiento</b> que justifiques con el tique. Lo que la empresa pague por encima de 0,26 € por km es salario a efectos fiscales: lleva retención y lo declaras en la renta.</p>
+<p>El importe concreto lo decide tu empresa o tu <b>convenio colectivo</b>: algunos pagan más de 0,26 € y otros menos. Si te pagan menos, la diferencia no la puedes deducir en tu declaración como asalariado. Y el trayecto de casa a tu centro de trabajo habitual no cuenta como desplazamiento: los 0,26 € exentos son para ir a ver clientes, a otra oficina, a una obra o a una reunión fuera de tu lugar de trabajo.</p>
+<h2>Dietas exentas de IRPF</h2><p>Si además comes o duermes fuera por trabajo, en otro municipio distinto del de tu trabajo y del de tu casa, la empresa puede pagarte dietas sin que tributen hasta estos límites diarios (artículo 9 del Reglamento del IRPF):</p>
+<table><tr><th>Dieta de manutención</th><th>En España</th><th>En el extranjero</th></tr>
+<tr><td>Sin dormir fuera</td><td>26,67 € al día</td><td>48,08 € al día</td></tr>
+<tr><td>Durmiendo fuera (pernocta)</td><td>53,34 € al día</td><td>91,35 € al día</td></tr>
+<tr><td>Hotel (estancia)</td><td colspan="2">Lo que se justifique con la factura</td></tr></table>
+<p class="note">Solo están exentas si el desplazamiento a un mismo municipio no pasa de nueve meses seguidos y la empresa puede justificar el día y el motivo del viaje. Si se pasa del límite, solo tributa la parte que excede.</p>
+<h2>Ejemplo</h2><p>Vas a ver a un cliente a 90 km y vuelves en el día: 180 km. A 0,26 € son <b>46,80 €</b>, más 6 € de aparcamiento: 52,80 € exentos. Comes fuera y la empresa te paga 30 € de dieta: 26,67 € están exentos y <b>3,33 € tributan</b> como sueldo. Con un coche que gasta 6,5 litros a los 100 km y el litro a 1,55 €, la gasolina del viaje te ha costado unos 18 €, así que los 0,26 € cubren el combustible y dejan unos 28,67 € para el desgaste, el seguro y el mantenimiento del coche.</p>
+<h2>¿Cubren los 0,26 € lo que cuesta tu coche?</h2><p>En combustible, casi siempre: un coche de gasolina normal gasta entre 0,07 y 0,12 € por km. Pero si sumas el seguro, los impuestos, el taller, los neumáticos y lo que pierde de valor, el coste total de un coche suele estar <b>entre 0,25 y 0,45 € por km</b>, sobre todo si haces pocos kilómetros al año. Calcula el tuyo con la <a href="coste-por-km.html">calculadora de coste por kilómetro</a> o con <a href="coste-anual-coche.html">cuánto cuesta mantener un coche</a>. Para un viaje concreto con peajes y ocupantes, usa el <a href="coste-viaje-coche.html">coste de un viaje en coche</a>.</p>""",
+[("¿A cuánto se paga el kilometraje en 2026?", "Hasta 0,26 € por kilómetro están exentos de IRPF si usas tu coche en un desplazamiento por trabajo, más los peajes y el aparcamiento justificados (Orden HFP/792/2023). La empresa o el convenio pueden pagar más o menos; lo que pase de 0,26 € tributa como salario."),
+ ("¿La empresa está obligada a pagar 0,26 € por km?", "No. Los 0,26 € son el límite exento de impuestos, no un mínimo obligatorio. Lo que te paguen depende de tu contrato o tu convenio colectivo. Si te pagan menos, la diferencia no se puede deducir en la renta como trabajador por cuenta ajena."),
+ ("¿Se paga el kilometraje de casa al trabajo?", "El trayecto habitual de casa a tu centro de trabajo no es un desplazamiento exento: si la empresa te lo paga, tributa como salario. Los 0,26 € exentos son para ir a un lugar distinto de tu centro de trabajo, como un cliente, otra sede o una obra."),
+ ("¿Cuánto es la dieta exenta en 2026?", "En España, 26,67 € al día si no duermes fuera y 53,34 € si pernoctas; en el extranjero, 48,08 € y 91,35 €. El hotel está exento por lo que se justifique con la factura. Lo que la empresa pague por encima de esos límites tributa.")],
+"¿A cuánto se paga el kilometraje?",
+"""let MED=null;
+function calc(){const km=v('km'),pk=v('pk'),pe=v('pe'),ap=v('ap'),ex=document.getElementById('dz').value=='ex',ds=Math.max(0,Math.round(v('ds'))),dc=Math.max(0,Math.round(v('dc'))),pd=v('pd'),co=v('co'),pl=v('pl');
+if(km<0||pk<0){show('r','Escribe los kilómetros y lo que te paga la empresa por km.');return;}
+const LK=0.26,L1=ex?48.08:26.67,L2=ex?91.35:53.34;
+const kmP=km*pk,kmE=Math.min(pk,LK)*km,kmT=kmP-kmE,gas=km*co/100*pl;
+const dP=(ds+dc)*pd,dE=ds*Math.min(pd,L1)+dc*Math.min(pd,L2),dT=dP-dE;
+const tot=kmP+pe+ap+dP,exe=kmE+pe+ap+dE,tri=kmT+dT;
+let h='Te deben pagar:<b class="big">'+eur(tot)+'</b>Exento de IRPF: <b>'+eur(exe)+'</b> · Tributa como sueldo: <b>'+eur(tri)+'</b>';
+h+='<br>Kilometraje: '+nf(km,0)+' km × '+nf(pk,3)+' € = <b>'+eur(kmP)+'</b>'+(pk>LK?' (tributan '+eur(kmT)+': lo que pasa de 0,26 €/km)':pk<LK?' · A 0,26 €/km serían '+eur(km*LK)+' exentos: te pagan '+eur(km*LK-kmP)+' menos del máximo':' · justo el máximo exento')+(pe+ap>0?' · Peajes y aparcamiento: '+eur(pe+ap)+' (exentos)':'');
+if(ds+dc>0)h+='<br>Dietas: '+(ds+dc)+' día'+(ds+dc==1?'':'s')+' × '+eur(pd)+' = '+eur(dP)+' · Límite exento '+(ex?'en el extranjero':'en España')+': '+eur(L1)+' sin pernocta y '+eur(L2)+' con pernocta'+(dT>0?' · <b>tributan '+eur(dT)+'</b>':' · todo exento');
+if(co>0&&pl>0&&km>0)h+='<br>Gasolina del desplazamiento: <b>'+eur(gas)+'</b> ('+nf(co/100*pl,3)+' €/km). '+(kmP>=gas?'Lo que te pagan por km cubre el combustible y te deja '+eur(kmP-gas)+' para el desgaste y el resto de gastos del coche.':'Lo que te pagan por km <b>no cubre ni el combustible</b>: te faltan '+eur(gas-kmP)+'.');
+show('r',h);}
+document.querySelectorAll('.card input,.card select').forEach(x=>x.addEventListener(x.tagName=='SELECT'?'change':'input',()=>calc()));
+fetch('carb/index.json').then(r=>r.json()).then(j=>{if(!j.medias||!j.medias.g95)return;document.getElementById('pl').value=j.medias.g95.toFixed(3).replace('.',',');document.getElementById('pn').innerHTML='Precio: media de la gasolina 95 en España según el Ministerio para la Transición Ecológica ('+(j.fecha||'').split(' ')[0]+'). Si tu coche es diésel o repostas en otra gasolinera, escribe tu precio.';calc();}).catch(()=>{});
+calc();"""))
+for _k, _t in enumerate(P):
+    if _t[0] == "coste-por-km":
+        _l = list(_t)
+        _l[3] = _l[3].replace("Compara esa cifra con tu coste por km total:", 'Calcula lo que te corresponde cobrar por un desplazamiento, con dietas y lo que tributa, en <a href="kilometraje-dietas.html">¿a cuánto se paga el kilometraje?</a> Compara esa cifra con tu coste por km total:', 1)
+        P[_k] = tuple(_l)
+    if _t[0] in ("coste-viaje-coche", "tiempo-viaje-coche", "coste-anual-coche"):
+        _l = list(_t)
+        _l[3] = _l[3] + '<p>¿Es un viaje de trabajo con tu coche? La empresa puede pagarte hasta 0,26 € por km sin que tribute, más peajes y aparcamiento: calcula cuánto te corresponde y las dietas en <a href="kilometraje-dietas.html">¿a cuánto se paga el kilometraje en 2026?</a></p>'
+        P[_k] = tuple(_l)

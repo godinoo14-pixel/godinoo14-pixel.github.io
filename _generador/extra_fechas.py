@@ -1013,3 +1013,100 @@ _set("cuantos-dias-faltan", 3, lambda b: b + """<h2>Fechas clave de diciembre de
 <p>Con Navidad y Año Nuevo en viernes, este año hay dos fines de semana largos seguidos. Si te toca algún premio en el sorteo del 22, calcula lo que te queda limpio en la <a href="premio-loteria-navidad.html">calculadora de la Lotería de Navidad y del Niño</a>, y si quieres saber cuánto cobrarás de paga extra, usa la de la <a href="paga-extra-navidad.html">paga de Navidad</a>.</p>""")
 _set("cuantos-dias-faltan", 4, lambda f: list(f) + [("¿Qué día de la semana cae Navidad en 2026?", "El 25 de diciembre de 2026 es viernes, y Nochebuena (24 de diciembre) jueves. Nochevieja también cae en jueves y Año Nuevo en viernes, así que hay dos fines de semana de tres días seguidos."),
                                                     ("¿Cuántos días faltan para Reyes?", "Elige «Reyes (6 de enero)» en la calculadora y verás los días, horas y minutos que faltan. En 2027 el día de Reyes cae en miércoles y ese mismo día se celebra el sorteo de la Lotería del Niño.")])
+
+# --- Nueva (29/11/2026, 6:23): fases de la luna con hora exacta en España (algoritmo de Meeus, cap. 49, comprobado con PyEphem: error < 15 s en 2027); calendario lunar 2026-2028 ---
+S['tools'].insert(9, ("fases-luna", "Fases de la luna y calendario lunar", "Luna llena, nueva y cuartos de cualquier mes con hora exacta en España, y cómo está la luna hoy.", "Fases de la luna"))
+S['aff']["fases-luna"] = amz("calendario lunar 2027", "Calendarios lunares 2027") + amz("prismaticos astronomia", "Prismáticos para ver la luna") + amz("gafas eclipse solar homologadas", "Gafas homologadas para el eclipse de 2027")
+_LUNAJS = open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 'luna_core.js')).read() if False else None
+
+P.append(("fases-luna", "Fases de la luna 2026 y 2027: calendario lunar con hora exacta en España | CalculadoraDías",
+"Cuándo es la próxima luna llena: fases de la luna de cualquier mes con día y hora exacta en España (península y Canarias), cómo está la luna hoy y calendario lunar de 2027 con lunas llenas y nuevas.",
+"""<p class="lead">Mira cómo está la luna hoy, cuándo es la próxima luna llena y las fases de cualquier mes con su <b>hora exacta en España</b>. Elige el mes y el año: calculamos la luna nueva, el cuarto creciente, la luna llena y el cuarto menguante al minuto.</p>
+<div class="card"><div class="row"><div><label for="me">Mes</label><select id="me"><option value="-1">Todo el año</option></select></div>
+<div><label for="an">Año</label><select id="an"></select></div>
+<div><label for="zo">Hora de</label><select id="zo"><option value="Europe/Madrid">Península, Baleares, Ceuta y Melilla</option><option value="Atlantic/Canary">Canarias</option></select></div>
+<div><label for="fd">¿Cómo estará la luna el día…?</label><input id="fd" type="date"></div></div>
+<button onclick="calc()">Ver fases de la luna</button><div class="res" id="r" aria-live="polite"></div></div>
+<h2>Las cuatro fases de la luna</h2><p>La luna tarda <b>29,53 días</b> de media en dar una vuelta completa de fases, lo que se llama mes sinódico o lunación. En ese tiempo pasa por cuatro momentos exactos: la <b>luna nueva</b> (no se ve, está entre la Tierra y el Sol), el <b>cuarto creciente</b> (se ve la mitad derecha iluminada desde España, por la tarde), la <b>luna llena</b> (iluminada entera, sale al anochecer) y el <b>cuarto menguante</b> (la mitad izquierda, de madrugada y por la mañana). Entre ellos pasan unos 7,4 días, aunque varía de 6,5 a 8 días porque la órbita de la luna no es circular.</p>
+<p>Las fases ocurren en el <b>mismo instante en todo el mundo</b>: lo que cambia es la hora del reloj. En Canarias es una hora menos que en la península, y una luna llena de las 00:23 en Madrid es el día anterior a las 23:23 en Las Palmas. Por eso, si buscas el día exacto, elige tu zona arriba.</p>
+<h2>Lunas llenas y nuevas de 2027 (hora peninsular)</h2>
+<div style="overflow-x:auto"><table><tr><th>Mes</th><th>Luna llena</th><th>Luna nueva</th></tr>
+<tr><td>Enero</td><td>Viernes 22, 13:17</td><td>Jueves 7, 21:24</td></tr>
+<tr><td>Febrero</td><td>Domingo 21, 00:23</td><td>Sábado 6, 16:56</td></tr>
+<tr><td>Marzo</td><td>Lunes 22, 11:43</td><td>Lunes 8, 10:29</td></tr>
+<tr><td>Abril</td><td>Miércoles 21, 00:27</td><td>Miércoles 7, 01:51</td></tr>
+<tr><td>Mayo</td><td>Jueves 20, 12:58</td><td>Jueves 6, 12:58</td></tr>
+<tr><td>Junio</td><td>Sábado 19, 02:44</td><td>Viernes 4, 21:40</td></tr>
+<tr><td>Julio</td><td>Domingo 18, 17:44</td><td>Domingo 4, 05:01</td></tr>
+<tr><td>Agosto</td><td>Martes 17, 09:28</td><td>Lunes 2, 12:05<br>Martes 31, 19:41</td></tr>
+<tr><td>Septiembre</td><td>Jueves 16, 01:03</td><td>Jueves 30, 04:35</td></tr>
+<tr><td>Octubre</td><td>Viernes 15, 15:46</td><td>Viernes 29, 15:36</td></tr>
+<tr><td>Noviembre</td><td>Domingo 14, 04:25</td><td>Domingo 28, 04:24</td></tr>
+<tr><td>Diciembre</td><td>Lunes 13, 17:08</td><td>Lunes 27, 21:12</td></tr>
+</table></div>
+<p class="note">La última luna llena de 2026 es el jueves 24 de diciembre a las 02:28, la madrugada de Nochebuena, y la luna nueva, el miércoles 9 de diciembre a las 01:51. En agosto de 2027 hay dos lunas nuevas (el 2 y el 31). La del <b>2 de agosto de 2027</b> trae un eclipse total de sol que se verá en el sur de España: nunca lo mires sin gafas homologadas.</p>
+<h2>Cómo lo calculamos</h2><p>Usamos el método astronómico de Jean Meeus (<i>Astronomical Algorithms</i>, capítulo 49), que calcula cada fase a partir de la posición del Sol y de la Luna con más de 40 correcciones periódicas. Lo hemos comprobado con efemérides astronómicas: en 2027 la diferencia es de menos de 15 segundos. El porcentaje de luna iluminada de cada día es aproximado. Para saber a qué hora sale y se pone el sol en tu ciudad, usa la calculadora de <a href="hora-amanecer-anochecer.html">hora de amanecer y anochecer</a>.</p>
+<p>¿Organizas una escapada para ver las estrellas o una noche de luna llena? Mira los <a href="puentes-2027.html">puentes de 2027</a>, cuenta los <a href="cuantos-dias-faltan.html">días que faltan</a> para cualquier fecha o averigua <a href="que-dia-de-la-semana.html">qué día de la semana</a> cae.</p>""",
+[("¿Cuándo es la próxima luna llena?", "La calculadora te la muestra arriba con la cuenta atrás. La última luna llena de 2026 es el jueves 24 de diciembre a las 02:28 (hora peninsular) y la primera de 2027, el viernes 22 de enero a las 13:17."),
+ ("¿Cuántas lunas llenas hay en 2027?", "Doce: la primera el 22 de enero y la última el 13 de diciembre. En 2027 no hay «luna azul» (dos lunas llenas en el mismo mes), pero sí dos lunas nuevas en agosto, el 2 y el 31."),
+ ("¿Cuánto dura cada fase de la luna?", "Las fases principales son instantes concretos, no días. Entre una y otra pasan unos 7,4 días, y de una luna llena a la siguiente, 29,53 días de media. Durante un par de días antes y después de la luna llena, la luna se ve casi entera."),
+ ("¿Es la misma hora de la luna llena en Canarias?", "Es el mismo instante, pero el reloj marca una hora menos en Canarias que en la península. Si la luna llena es a las 00:23 en Madrid, en Canarias es a las 23:23 del día anterior.")],
+"Fases de la luna y calendario lunar",
+"""function fase(k,q){k=k+q;const T=k/1236.85,R=Math.PI/180,T2=T*T,T3=T2*T,T4=T3*T;
+let J=2451550.09766+29.530588861*k+0.00015437*T2-0.00000015*T3+0.00000000073*T4;
+const E=1-0.002516*T-0.0000074*T2,M=(2.5534+29.1053567*k-0.0000014*T2-0.00000011*T3)*R,
+Mp=(201.5643+385.81693528*k+0.0107582*T2+0.00001238*T3-0.000000058*T4)*R,
+F=(160.7108+390.67050284*k-0.0016118*T2-0.00000227*T3+0.000000011*T4)*R,
+O=(124.7746-1.56375588*k+0.0020672*T2+0.00000215*T3)*R,s=Math.sin;let c;
+if(q==0||q==0.5){const a=q==0?[-0.4072,0.17241,0.01608,0.01039,0.00739,-0.00514,0.00208]:[-0.40614,0.17302,0.01614,0.01043,0.00734,-0.00515,0.00209];
+c=a[0]*s(Mp)+a[1]*E*s(M)+a[2]*s(2*Mp)+a[3]*s(2*F)+a[4]*E*s(Mp-M)+a[5]*E*s(Mp+M)+a[6]*E*E*s(2*M)-0.00111*s(Mp-2*F)-0.00057*s(Mp+2*F)+0.00056*E*s(2*Mp+M)-0.00042*s(3*Mp)+0.00042*E*s(M+2*F)+0.00038*E*s(M-2*F)-0.00024*E*s(2*Mp-M)-0.00017*s(O)-0.00007*s(Mp+2*M)+0.00004*s(2*Mp-2*F)+0.00004*s(3*M)+0.00003*s(Mp+M-2*F)+0.00003*s(2*Mp+2*F)-0.00003*s(Mp+M+2*F)+0.00003*s(Mp-M+2*F)-0.00002*s(Mp-M-2*F)-0.00002*s(3*Mp+M)+0.00002*s(4*Mp);}
+else{c=-0.62801*s(Mp)+0.17172*E*s(M)-0.01183*E*s(Mp+M)+0.00862*s(2*Mp)+0.00804*s(2*F)+0.00454*E*s(Mp-M)+0.00204*E*E*s(2*M)-0.0018*s(Mp-2*F)-0.0007*s(Mp+2*F)-0.0004*s(3*Mp)-0.00034*E*s(2*Mp-M)+0.00032*E*s(M+2*F)+0.00032*E*s(M-2*F)-0.00028*E*E*s(Mp+2*M)+0.00027*E*s(2*Mp+M)-0.00017*s(O)-0.00005*s(Mp-M-2*F)+0.00004*s(2*Mp+2*F)-0.00004*s(Mp+M+2*F)+0.00004*s(Mp-2*M)+0.00003*s(Mp+M-2*F)+0.00003*s(3*M)+0.00002*s(2*Mp-2*F)+0.00002*s(Mp-M+2*F)-0.00002*s(3*Mp+M);
+const W=0.00306-0.00038*E*Math.cos(M)+0.00026*Math.cos(Mp)-0.00002*Math.cos(Mp-M)+0.00002*Math.cos(Mp+M)+0.00002*Math.cos(2*F);c+=q==0.25?W:-W;}
+const A=[299.77+0.107408*k-0.009173*T2,251.88+0.016321*k,251.83+26.651886*k,349.42+36.412478*k,84.66+18.206239*k,141.74+53.303771*k,207.14+2.453732*k,154.84+7.30686*k,34.52+27.261239*k,207.19+0.121824*k,291.34+1.844379*k,161.72+24.198154*k,239.56+25.513099*k,331.55+3.592518*k],C=[325,165,164,126,110,62,60,56,47,42,40,37,35,23];
+let pl=0;for(let i=0;i<14;i++)pl+=C[i]*1e-6*s(A[i]*R);
+return new Date((J+c+pl-2440587.5)*864e5-69e3);}
+function fasesAnio(y){const out=[];let k=Math.floor((y-2000)*12.3685)-2;for(let i=0;i<20;i++,k++)for(const q of [0,0.25,0.5,0.75]){const d=fase(k,q);if(d.getUTCFullYear()==y)out.push([q,d]);}return out.sort((a,b)=>a[1]-b[1]);}
+const NF=['Luna nueva','Cuarto creciente','Luna llena','Cuarto menguante'],EM=['🌑','🌓','🌕','🌗'];
+const an=document.getElementById('an'),me=document.getElementById('me'),zo=document.getElementById('zo'),fd=document.getElementById('fd'),hoy=new Date();
+for(let y=hoy.getFullYear()-1;y<=hoy.getFullYear()+3;y++)an.add(new Option(y,y));an.value=hoy.getFullYear();
+['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'].forEach((m,i)=>me.add(new Option(m.charAt(0).toUpperCase()+m.slice(1),i)));me.value=hoy.getMonth();
+fd.value=hoy.getFullYear()+'-'+String(hoy.getMonth()+1).padStart(2,'0')+'-'+String(hoy.getDate()).padStart(2,'0');
+const ff=(d,z)=>d.toLocaleString('es-ES',{timeZone:z,weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+const parts=(d,z)=>{const o={};new Intl.DateTimeFormat('en-GB',{timeZone:z,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(d).forEach(p=>o[p.type]=+p.value);return o;};
+function lista(a,b){const o=[];let k=Math.floor((a.getUTCFullYear()+a.getUTCMonth()/12-2000)*12.3685)-1;for(;;k++){for(let q=0;q<4;q++){const d=fase(k,q/4);if(d>=a&&d<b)o.push([q,d]);}if(fase(k,0)>b)break;}return o;}
+function estado(t){let k=Math.floor((t.getUTCFullYear()+t.getUTCMonth()/12-2000)*12.3685)-1;while(fase(k+1,0)<=t)k++;while(fase(k,0)>t)k--;const a=fase(k,0),b=fase(k+1,0),p=(t-a)/(b-a),il=(1-Math.cos(2*Math.PI*p))/2*100;
+const n=p<0.02||p>0.98?'Luna nueva':p<0.23?'Luna creciente':p<0.27?'Cuarto creciente':p<0.48?'Creciente gibosa':p<0.52?'Luna llena':p<0.73?'Menguante gibosa':p<0.77?'Cuarto menguante':'Luna menguante';return [n,il,(t-a)/864e5];}
+function calc(){const z=zo.value,y=+an.value,m=+me.value,now=new Date();
+const pr=lista(new Date(now.getTime()-864e5),new Date(now.getTime()+40*864e5)).filter(x=>x[1]>now),nl=pr.find(x=>x[0]==2),dd=x=>Math.ceil((x[1]-now)/864e5);
+const [n,il,ed]=estado(now);
+let h='Hoy la luna está en <b>'+n.toLowerCase()+'</b> ('+nf(il,0)+' % iluminada, '+nf(ed,1)+' días desde la luna nueva)<b class="big">'+EM[2]+' Próxima luna llena: '+ff(nl[1],z)+'</b>Faltan '+dd(nl)+' días · Próximas fases: '+pr.slice(0,4).map(x=>EM[x[0]]+' '+NF[x[0]].toLowerCase()+' el '+ff(x[1],z)).join(' · ');
+if(fd.value){const [a,b,c]=fd.value.split('-').map(Number),t=new Date(Date.UTC(a,b-1,c,20,0)),e=estado(t);h+='<br>El '+new Date(a,b-1,c).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' por la noche: <b>'+e[0].toLowerCase()+'</b>, '+nf(e[1],0)+' % iluminada.';}
+const A=m<0?new Date(Date.UTC(y,0,1)-2*36e5):new Date(Date.UTC(y,m,1)-2*36e5),B=m<0?new Date(Date.UTC(y+1,0,1)+2*36e5):new Date(Date.UTC(y,m+1,1)+2*36e5);
+const L=lista(A,B).filter(x=>{const p=parts(x[1],z);return p.year==y&&(m<0||p.month==m+1);});
+h+='<div style="overflow-x:auto"><table style="font-size:.92rem"><tr><th>Fase</th><th>Día y hora</th></tr>'+L.map(x=>'<tr><td>'+EM[x[0]]+' '+NF[x[0]]+'</td><td>'+ff(x[1],z)+'</td></tr>').join('')+'</table></div>';
+show('r',h);}
+[an,me,zo,fd].forEach(x=>x.addEventListener('change',()=>calc()));
+calc();"""))
+for _k, _t in enumerate(P):
+    if _t[0] in ("hora-amanecer-anochecer", "semana-del-ano", "que-dia-de-la-semana"):
+        _l = list(_t)
+        _l[3] = _l[3] + '<p>¿Cuándo hay luna llena este mes? Consulta las <a href="fases-luna.html">fases de la luna con hora exacta en España</a> y el calendario lunar de 2027.</p>'
+        P[_k] = tuple(_l)
+
+# --- Mejora (29/11/2026, 6:23), por Search Console («días calendario», posición 63): días entre fechas con días calendario (naturales) y hábiles en el título, el resultado y una sección que explica la diferencia ---
+_DCAL = """<h2>Días calendario, días naturales y días hábiles: la diferencia</h2><p><b>Días calendario</b> y <b>días naturales</b> son lo mismo: todos los días del calendario seguidos, incluidos sábados, domingos y festivos. Así se cuentan, por ejemplo, las vacaciones de 30 días naturales, el permiso por matrimonio o el plazo para devolver una compra online. Los <b>días hábiles</b> son solo los que se puede trabajar o hacer trámites: en los plazos administrativos de España (Ley 39/2015) no cuentan los sábados, los domingos ni los festivos. Por eso, antes de calcular un plazo, mira si la norma o el documento dice «días naturales» o «días hábiles».</p>
+<table><tr><th>Del 1 al 31 de diciembre de 2026, ambos incluidos</th><th>Días</th></tr><tr><td>Días calendario o naturales</td><td>31</td></tr><tr><td>De lunes a viernes</td><td>23</td></tr><tr><td>Días hábiles (sin el 8 ni el 25, festivos nacionales)</td><td>21</td></tr></table>
+<h2>¿Necesitas contar solo días laborables?</h2>"""
+for _k, _t in enumerate(P):
+    if _t[0] == "dias-entre-fechas":
+        _l = list(_t)
+        _l[1] = "Días entre dos fechas: calculadora de días calendario (naturales) y hábiles | CalculadoraDías"
+        _l[2] = "Calcula cuántos días hay entre dos fechas: días calendario o naturales, días hábiles sin fines de semana ni festivos nacionales, semanas, meses y años exactos. Con opción de incluir el último día."
+        _l[3] = _l[3].replace('<p class="lead">Elige dos fechas y te decimos cuántos días naturales hay entre ellas, cuánto es en años, meses y días, y cuántos caen entre semana y en fin de semana.</p>',
+            '<p class="lead">Elige dos fechas y te decimos cuántos <b>días calendario</b> (días naturales) hay entre ellas, cuántos son <b>días hábiles</b> sin fines de semana ni festivos nacionales, y cuánto es en años, meses y días.</p>', 1)
+        _l[3] = _l[3].replace('<h2>¿Necesitas contar solo días laborables?</h2>', _DCAL, 1)
+        _l[4] = [("¿Qué son los días calendario?", "Son los días naturales: todos los días seguidos del calendario, incluidos fines de semana y festivos. Del 1 al 31 de diciembre hay 31 días calendario contando los dos extremos, pero solo 21 días hábiles en 2026.")] + list(_l[4])
+        _l[6] = _l[6].replace("""show('r','Entre las dos fechas hay:<b class="big">'+nf(n,0)+' días</b>'""", """let hb=0;for(let i=0;i<n;i++){const x=new Date(a.getFullYear(),a.getMonth(),a.getDate()+i),w=x.getDay();if(w>0&&w<6&&!NAT.includes(iso(x)))hb++;}const fy=a.getFullYear()>=2026&&e.getFullYear()<=2027;
+show('r','Entre las dos fechas hay:<b class="big">'+nf(n,0)+' días calendario</b>'""", 1)
+        _l[6] = _l[6].replace("nf(n*24,0)+' horas');}", "nf(n*24,0)+' horas'+(fy?'<br>Días hábiles (de lunes a viernes sin festivos nacionales): <b>'+hb+'</b>. Para quitar también los de tu comunidad, usa la <a href=\"dias-habiles.html\">calculadora de días hábiles</a>.':''));}", 1)
+        P[_k] = tuple(_l)

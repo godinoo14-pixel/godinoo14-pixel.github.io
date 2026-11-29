@@ -1012,3 +1012,84 @@ for _k, _t in enumerate(P):
 <p class="note">Potencias de ejemplo: la de tus adornos viene en su etiqueta. Si tienes figuras hinchables grandes o varias, ponles un enchufe con temporizador para que no se queden encendidas de madrugada.</p>"""
         _l[4] = list(_l[4]) + [("¿Cuánto gasta un muñeco hinchable de Navidad?", "Lo que gasta su ventilador, que funciona mientras esté encendido: con 60 W, unos 0,36 kWh en 6 horas, algo más de 5 céntimos al día con la luz a 0,15 €/kWh y unos 2 € en toda la temporada. Mira la potencia en su etiqueta y calcúlalo arriba.")]
         P[_k] = tuple(_l)
+
+# --- Nueva (29/11/2026, 6:23): calcular la factura del gas con la TUR vigente del 1/10 al 31/12/2026 (BOE-A-2026-20389), impuesto de hidrocarburos (0,00234 €/kWh) e IVA; m³ a kWh ---
+# OJO: la TUR se revisa cada trimestre. Desde el 1/1/2027 hay que poner los precios de la nueva resolución en TURG (y en consumo-aerotermia) en cuanto la publique el BOE.
+S['tools'].insert(2, ("calcular-factura-gas", "Calcula tu factura del gas", "Simulador con la tarifa regulada TUR o el precio de tu compañía: término fijo, consumo, impuesto e IVA.", ""))
+S['aff']["calcular-factura-gas"] = ext("https://comparador.cnmc.gob.es/", "Comparador oficial de tarifas de gas y luz (CNMC)") + amz("termostato inteligente caldera", "Termostatos programables para la caldera") + amz("valvula termostatica radiador", "Válvulas termostáticas para radiadores")
+P.append(("calcular-factura-gas", "Calcular factura del gas: simulador con la tarifa TUR de 2026 | GastoLuz",
+"Calcula tu factura del gas natural con la tarifa regulada TUR vigente (oct.-dic. 2026) o el precio de tu compañía: término fijo, consumo en kWh o m³, impuesto de hidrocarburos, alquiler del contador e IVA.",
+"""<p class="lead">Pon los kWh (o los m³) de tu factura y los días que abarca. Calculamos lo que pagas con la <b>tarifa regulada de gas (TUR)</b> vigente y, si pones el precio de tu compañía, cuánto te ahorrarías o pagarías de más con cada una.</p>
+<div class="card"><div class="row"><div><label for="kw">Consumo de la factura (kWh)</label><input id="kw" inputmode="decimal" value="900"></div>
+<div><label for="di">Días de la factura</label><input id="di" inputmode="numeric" value="60"></div>
+<div><label for="m3">O consumo en m³ (opcional)</label><input id="m3" inputmode="decimal" placeholder="p. ej. 80"></div>
+<div><label for="fc">Factor de conversión (kWh/m³, viene en la factura)</label><input id="fc" inputmode="decimal" value="11,5"></div>
+<div><label for="tu">Tarifa TUR</label><select id="tu"><option value="0">TUR 1: hasta 5.000 kWh al año (agua caliente y cocina)</option><option value="1" selected>TUR 2: de 5.000 a 15.000 kWh (calefacción de piso)</option><option value="2">TUR 3: de 15.000 a 50.000 kWh (casa grande)</option></select></div>
+<div><label for="al">Alquiler del contador (€/mes, en tu factura)</label><input id="al" inputmode="decimal" value="0"></div>
+<div><label for="pf">Tu compañía: término fijo (€/mes, opcional)</label><input id="pf" inputmode="decimal" placeholder="p. ej. 9,50"></div>
+<div><label for="pv">Tu compañía: precio del kWh (€, opcional)</label><input id="pv" inputmode="decimal" placeholder="p. ej. 0,075"></div></div>
+<p class="note">Si escribes los m³, los pasamos a kWh con el factor de conversión de tu factura (suele estar entre 10,5 y 12 kWh/m³). Los precios de la TUR ya están puestos: son los del BOE para el 1 de octubre al 31 de diciembre de 2026.</p>
+<button onclick="calc()">Calcular factura</button><div class="res" id="r" aria-live="polite"></div></div>
+<h2>Precio del gas con la tarifa regulada (TUR)</h2><p>La TUR es el precio del gas que fija el Gobierno cada tres meses y que solo ofrecen las comercializadoras de último recurso. Del <b>1 de octubre al 31 de diciembre de 2026</b> estos son sus precios sin impuestos, según la <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20389" rel="noopener" target="_blank">Resolución de 30 de septiembre de 2026 (BOE-A-2026-20389)</a>:</p>
+<table><tr><th>Tarifa</th><th>Consumo al año</th><th>Término fijo</th><th>Término variable</th></tr>
+<tr><td>TUR 1</td><td>Hasta 5.000 kWh</td><td>3,83 € al mes</td><td>0,0525259 €/kWh</td></tr>
+<tr><td>TUR 2</td><td>5.000 a 15.000 kWh</td><td>8,17 € al mes</td><td>0,0504276 €/kWh</td></tr>
+<tr><td>TUR 3</td><td>15.000 a 50.000 kWh</td><td>19,32 € al mes</td><td>0,0469880 €/kWh</td></tr></table>
+<p>Sobre esos importes se suman el <b>impuesto especial sobre hidrocarburos</b> (0,00234 € por kWh), el <b>alquiler del contador</b> si es de la distribuidora y el <b>IVA del 21 %</b>, que se aplica a todo lo anterior.</p>
+<h2>Cómo se calcula la factura del gas</h2><p><b>Factura = (término fijo × meses + kWh × (precio del kWh + 0,00234) + alquiler del contador) × 1,21.</b> Los meses son los días de la factura ÷ 365 × 12. Si tu factura viene en m³, multiplícalos por el factor de conversión que aparece en ella para tener los kWh.</p>
+<p><b>Ejemplo:</b> una factura de 60 días de invierno con 900 kWh en la TUR 2. Término fijo: 8,17 € × 1,97 meses = 16,12 €. Consumo: 900 × 0,0504276 = 45,38 €. Impuesto de hidrocarburos: 2,11 €. Con el IVA, la factura sale por unos <b>76,96 €</b>, sin contar el alquiler del contador. Esos 900 kWh equivalen a unos 78 m³ con un factor de 11,5.</p>
+<h2>¿Me conviene la TUR o el mercado libre?</h2><p>Para comparar, mira en tu factura el término fijo al mes y el precio del kWh de tu compañía y escríbelos arriba: la calculadora te da las dos facturas con los mismos impuestos. Muchas ofertas del mercado libre tienen el kWh más caro o añaden servicios de mantenimiento que suben el recibo. Para pasarte a la TUR tienes que contratarla con una comercializadora de último recurso; puedes ver todas las ofertas en el <a href="https://comparador.cnmc.gob.es/" rel="noopener" target="_blank">comparador oficial de la CNMC</a>.</p>
+<p>¿Dudas entre calentar con gas o con electricidad? Compara la caldera con la <a href="consumo-aerotermia.html">aerotermia</a>, la <a href="estufa-butano-vs-electrica.html">estufa de butano, el radiador y la bomba de calor</a> o la <a href="consumo-estufa-pellets.html">estufa de pellets</a>. Y para tu recibo de la luz, usa la <a href="calcular-factura-luz.html">calculadora de la factura de la luz</a>.</p>""",
+[("¿Cuánto cuesta el kWh de gas en la tarifa TUR?", "Del 1 de octubre al 31 de diciembre de 2026, 0,0525 €/kWh en la TUR 1, 0,0504 €/kWh en la TUR 2 y 0,0470 €/kWh en la TUR 3, sin impuestos. Hay que sumar el término fijo (3,83, 8,17 o 19,32 € al mes), el impuesto de hidrocarburos (0,00234 €/kWh) y el 21 % de IVA."),
+ ("¿Cómo paso los m³ de gas a kWh?", "Multiplica los m³ por el factor de conversión que viene en tu factura, que depende del poder calorífico del gas y de la altitud de tu zona. Suele estar entre 10,5 y 12 kWh por m³: 80 m³ con un factor de 11,5 son 920 kWh."),
+ ("¿Qué tarifa TUR me corresponde?", "Depende de lo que gastas en un año: hasta 5.000 kWh, la TUR 1 (agua caliente y cocina); de 5.000 a 15.000 kWh, la TUR 2 (un piso con calefacción de gas); de 15.000 a 50.000 kWh, la TUR 3. Suma los kWh de tus facturas de los últimos 12 meses."),
+ ("¿Cuánto paga de gas al mes un piso con calefacción?", "Un piso de 80-90 m² con calefacción y agua caliente de gas puede gastar de 400 a 700 kWh al mes en invierno: con la TUR 2, entre unos 35 y 55 € al mes con impuestos. En verano, solo con agua caliente, suele quedar por debajo de 20 €.")],
+"Calcula tu factura del gas",
+"""const TURG=[[3.83,0.0525259],[8.17,0.0504276],[19.32,0.0469880]],IEH=0.00234;
+document.getElementById('m3').addEventListener('input',()=>{const m=v('m3'),f=v('fc');if(m>0&&f>0)document.getElementById('kw').value=String(Math.round(m*f)).replace('.',',');});
+document.getElementById('fc').addEventListener('input',()=>{const m=v('m3'),f=v('fc');if(m>0&&f>0)document.getElementById('kw').value=String(Math.round(m*f)).replace('.',',');});
+function fac(tf,pk,k,me,al){const fi=tf*me,co=k*pk,ie=k*IEH,a=al*me,b=fi+co+ie+a;return {fi,co,ie,a,b,iva:b*0.21,t:b*1.21};}
+function calc(){const k=v('kw'),d=v('di'),al=v('al'),T=TURG[+document.getElementById('tu').value],pf=v('pf'),pv=v('pv');
+if(k<0||d<=0){show('r','Escribe el consumo en kWh y los días de la factura.');return;}
+const me=d/365*12,a=fac(T[0],T[1],k,me,al),an=k/d*365;
+let h='Con la tarifa regulada (TUR) pagarías:<b class="big">'+eur(a.t)+'</b>Término fijo: '+eur(a.fi)+' · Consumo: '+eur(a.co)+' · Impuesto de hidrocarburos: '+eur(a.ie)+(a.a>0?' · Contador: '+eur(a.a):'')+' · IVA: '+eur(a.iva)+'<br>Precio final del kWh con todo: <b>'+(k>0?nf(a.t/k,4)+' €':'—')+'</b> · Al día: '+eur(a.t/d);
+const ti=an<=5000?0:an<=15000?1:2;if(ti!=+document.getElementById('tu').value)h+='<br><span class="note">Si gastaras así todo el año ('+nf(an,0)+' kWh) te correspondería la TUR '+(ti+1)+'. Comprueba tu consumo anual en la factura: en invierno se gasta mucho más que en verano.</span>';
+if(pv>0){const b=fac(pf,pv,k,me,al),df=b.t-a.t;h+='<br>Con el precio de tu compañía: <b>'+eur(b.t)+'</b> · '+(df>0?'la TUR te saldría <b>'+eur(df)+' más barata</b> en esta factura (unos '+eur(df/d*365)+' al año si gastaras igual).':df<0?'tu compañía te sale <b>'+eur(-df)+' más barata</b> que la TUR en esta factura.':'cuesta lo mismo que la TUR.');}
+show('r',h);}
+document.querySelectorAll('.card input,.card select').forEach(x=>x.addEventListener(x.tagName=='SELECT'?'change':'input',()=>calc()));
+calc();"""))
+for _k, _t in enumerate(P):
+    if _t[0] in ("consumo-aerotermia", "estufa-butano-vs-electrica", "calcular-factura-luz"):
+        _l = list(_t)
+        _l[3] = _l[3] + '<p>¿Tienes caldera o cocina de gas natural? Calcula tu recibo con la tarifa regulada TUR vigente o con el precio de tu compañía en la <a href="calcular-factura-gas.html">calculadora de la factura del gas</a>.</p>'
+        P[_k] = tuple(_l)
+
+# --- Mejora (29/11/2026, 6:23), por Search Console («calculadora de luz», «calcular gasto luz», «consumo electrico»): portada con esas búsquedas en título, H1 y primer párrafo; consumo de electrodomésticos con calculadora del gasto de toda la casa ---
+S['home_title'] = "Calculadora de luz: calcula tu gasto de luz y el precio de hoy | GastoLuz"
+S['home_desc'] = "Calculadora de luz gratis: calcula el gasto de luz de tu casa y el consumo eléctrico de cada aparato, simula tu factura con el precio de la luz de hoy por horas (PVPC) y descubre cómo pagar menos."
+S['home_h1'] = "Calculadora de luz: calcula tu gasto y tu consumo eléctrico"
+S['home_intro'] = S['home_intro'].replace('<p class="lead">Descubre qué aparatos disparan tu factura, qué potencia necesitas contratar y cuánto puedes ahorrar. Cambia el precio del kWh por el de tu factura para un resultado exacto.</p>',
+    '<p class="lead">Con estas calculadoras de luz puedes <b>calcular el gasto de luz</b> de tu casa y el <b>consumo eléctrico</b> de cada aparato, simular tu factura y saber a qué hora está más barata la luz hoy. Empieza por la que necesites: <a href="calcular-factura-luz.html">calcular la factura de la luz</a>, <a href="consumo-electrodomesticos.html">calcular el consumo de tus electrodomésticos y de toda la casa</a> o ver el <a href="precio-luz-hoy.html">precio de la luz hoy por horas</a>. Cambia el precio del kWh por el de tu factura para un resultado exacto.</p>', 1)
+S['home_faq'] = [("¿Cómo calculo el gasto de luz de un aparato?", "Multiplica su potencia en vatios por las horas que lo usas y divide entre 1.000: son los kWh. Multiplica los kWh por el precio del kWh de tu factura. Un radiador de 1.500 W durante 4 horas gasta 6 kWh, unos 0,90 € a 0,15 €/kWh."),
+                 ("¿Cuánto consumo eléctrico es normal en una casa?", "Un hogar medio en España gasta entre 250 y 300 kWh al mes, algo más en invierno si se calienta con electricidad. Con la calculadora de consumo de toda la casa puedes ver qué aparatos se llevan la mayor parte."),
+                 ("¿Cómo sé cuánto voy a pagar de luz este mes?", "Usa la calculadora de la factura: pon tu potencia contratada, los kWh del mes y el precio del kWh, y te da el total con el impuesto eléctrico, el alquiler del contador y el IVA.")]
+S['tools'] = [(t[0], "Consumo eléctrico de electrodomésticos", "Cuánto gasta al mes cada aparato y toda tu casa.", t[3]) if t[0] == "consumo-electrodomesticos" else t for t in S['tools']]
+_CASA = [("Frigorífico (consumo real)", 50, 24), ("Iluminación LED de la casa", 80, 5), ("Televisor", 100, 4), ("Router wifi", 10, 24), ("Ordenador o portátil", 60, 4),
+         ("Lavadora (1 lavado al día de media)", 900, 0.6), ("Lavavajillas", 1500, 0.7), ("Horno", 2000, 0.3), ("Vitrocerámica o inducción", 1500, 1), ("Microondas", 1000, 0.2),
+         ("Termo eléctrico", 1500, 2.5), ("Secadora", 2500, 0), ("Radiador o calefactor", 1500, 0), ("Aire acondicionado", 1000, 0)]
+_casa = "".join(f'<label class="chk"><span>{n}</span><input type="number" class="cw" style="width:74px" value="{w}" aria-label="Vatios de {n}"> W <input type="number" class="ch" style="width:62px" value="{h}" step="0.1" aria-label="Horas al día de {n}"> h</label>' for n, w, h in _CASA)
+for _k, _t in enumerate(P):
+    if _t[0] == "consumo-electrodomesticos":
+        _l = list(_t)
+        _l[1] = "Consumo eléctrico de electrodomésticos: calcular el gasto de luz de cada aparato y de tu casa | GastoLuz"
+        _l[2] = "Calcula el consumo eléctrico y el gasto de luz de cada electrodoméstico y de toda tu casa: kWh y euros al día, al mes y al año del frigorífico, horno, lavadora, termo, secadora o radiador."
+        _l[3] = _l[3].replace('<p>Para los que más gastan tenemos', '<h2>Calcula el gasto de luz de toda tu casa</h2><p>Escribe la potencia y las horas al día de cada aparato (pon 0 horas en los que no tengas). Sumamos el consumo eléctrico de todos y te decimos cuánto pagas al mes en energía y qué aparatos se llevan la mayor parte.</p><div class="card">' + _casa + '<div class="row"><div><label for="pc">Precio kWh (€)</label><input id="pc" inputmode="decimal" value="0,15"></div></div><button onclick="casa()">Calcular el gasto de la casa</button><div class="res" id="r2" aria-live="polite"></div></div><p class="note">El frigorífico ya va con su consumo real (unos 50 W de media encendido todo el día). Para comparar con tu factura, suma también el término de potencia y los impuestos en la <a href="calcular-factura-luz.html">calculadora de la factura de la luz</a>.</p><p>Para los que más gastan tenemos', 1)
+        _l[4] = list(_l[4]) + [("¿Cuánto consumo eléctrico tiene una casa al mes?", "Un piso con frigorífico, luces, televisor, lavadora, lavavajillas, cocina eléctrica y termo gasta unos 250-350 kWh al mes, de 40 a 55 € solo en energía con el kWh a 0,15 €. Si se calienta con radiadores eléctricos, en invierno puede duplicarse.")]
+        _l[6] = _l[6] + """
+function casa(){const W=[...document.querySelectorAll('.cw')],Hh=[...document.querySelectorAll('.ch')],p=v('pc');const it=[];let t=0;
+W.forEach((w,i)=>{const k=(parseFloat(String(w.value).replace(',','.'))||0)*(parseFloat(String(Hh[i].value).replace(',','.'))||0)/1000*30.4;if(k>0){it.push([w.closest('label').querySelector('span').textContent,k]);t+=k;}});
+if(t<=0){show('r2','Escribe la potencia y las horas de al menos un aparato.');return;}it.sort((a,b)=>b[1]-a[1]);
+show('r2','Tu casa gasta en energía:<b class="big">'+eur(t*p)+' al mes</b>'+nf(t,0)+' kWh al mes · '+nf(t*12,0)+' kWh y <b>'+eur(t*p*12)+'</b> al año<br>Los que más gastan: '+it.slice(0,3).map(x=>x[0]+' ('+nf(x[1],0)+' kWh, '+nf(x[1]/t*100,0)+' %)').join(' · '));}
+document.querySelectorAll('.cw,.ch,#pc').forEach(x=>x.addEventListener('input',()=>casa()));casa();"""
+        P[_k] = tuple(_l)
+S['home_intro'] = S['home_intro'].replace('<a href="estufa-butano-vs-electrica.html">Butano o eléctrica</a>', '<a href="calcular-factura-gas.html">Factura del gas</a>', 1)
