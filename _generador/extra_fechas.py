@@ -1266,3 +1266,61 @@ for _k, _t in enumerate(P):
         _l[4] = list(_l[4]) + [("Si nací en 1990, ¿cuántos años tengo?", "En 2026, 36 años si ya ha pasado tu cumpleaños y 35 si aún no. En 2027 cumplirás 37. Pon tu fecha de nacimiento arriba para la edad exacta en años, meses y días."),
                                ("¿Cómo se calcula la edad con el año de nacimiento?", "Resta el año de nacimiento al año actual y, si todavía no has celebrado el cumpleaños este año, quita uno más. La calculadora lo hace con la fecha exacta y te da también meses y días.")]
         P[_k] = tuple(_l)
+
+# --- Nueva (30/11/2026, 6:23): calcular días cotizados con varios contratos: total sin contar dos veces el pluriempleo, años-meses-días como la vida laboral, días en los últimos 6 años (paro) y en los últimos 15 (jubilación). Tiempo parcial = días completos desde el 1/10/2023 (RDL 2/2023) ---
+S['tools'].insert(4, ("calcular-dias-cotizados", "Calcular días cotizados", "Suma tus contratos y te decimos los días, años y meses cotizados, sin contar dos veces el pluriempleo, y lo que te da para el paro y la jubilación.", "Días cotizados"))
+S['aff']["calcular-dias-cotizados"] = amz("libro jubilacion pension", "Libros sobre jubilación y pensiones") + amz("archivador documentos A4", "Archivadores para nóminas y contratos")
+P.append(("calcular-dias-cotizados", "Calcular días cotizados: años, meses y días de tus contratos | CalculadoraDías",
+"Calcula cuántos días has cotizado sumando tus contratos (sin contar dos veces los que se solapan), en años, meses y días como la vida laboral, y cuántos tienes en los últimos 6 años para el paro y para jubilarte.",
+"""<p class="lead">Escribe la fecha de alta y de baja de cada trabajo. Te decimos cuántos días has cotizado en total, en años, meses y días, cuántos llevas en los últimos 6 años (lo que cuenta para el paro) y cuánto te falta para los mínimos de la jubilación.</p>
+<div class="card"><div id="pers"></div>
+<button type="button" id="add" style="background:#fff;color:inherit;border:1px solid #cfd3df;margin-top:10px">+ Añadir otro periodo</button>
+<label for="fr">Fecha de referencia (hoy o el día en que te quedas en paro)</label><input id="fr" type="date" data-today>
+<button onclick="calc()">Calcular días cotizados</button><div class="res" id="r" aria-live="polite"></div></div>
+<p class="note">Las fechas de cada alta y baja vienen en tu <a href="https://portal.seg-social.gob.es/wps/portal/importass/importass/tramites/informeVidaLaboral" rel="noopener" target="_blank">informe de vida laboral</a> de la Seguridad Social. Cálculo orientativo: no incluye días añadidos por otras vías (como los beneficios por cuidado de hijos) ni periodos en otros países.</p>
+<h2>Cómo se cuentan los días cotizados</h2><p>Cada periodo de alta cuenta todos sus días naturales, del día de alta al de baja, ambos incluidos, también los fines de semana y los festivos. Si trabajas en dos empresas a la vez (pluriempleo) o tienes un contrato y una alta como autónomo al mismo tiempo, <b>los días que coinciden se cuentan una sola vez</b> para alcanzar los periodos mínimos: la calculadora junta los periodos que se solapan para no sumarlos dos veces. Las vacaciones que te pagan en el finiquito sin disfrutarlas también cotizan, y aparecen en la vida laboral como unos días de alta más después de la baja.</p>
+<p><b>Fórmula:</b> días cotizados = suma de (fecha de baja − fecha de alta + 1) de cada periodo, sin repetir los días comunes. Para pasarlo a años, meses y días se usan años de 365 días y meses de 30, como en el informe de vida laboral.</p>
+<p><b>Ejemplo:</b> del 1 de septiembre de 2015 al 30 de junio de 2019 son 1.399 días; del 16 de septiembre de 2019 al 31 de marzo de 2023, 1.293 días; y del 2 de mayo de 2023 al 30 de noviembre de 2026, 1.309 días. En total, <b>4.001 días</b>: 10 años, 11 meses y 21 días cotizados.</p>
+<h2>¿Cuentan igual los contratos a tiempo parcial?</h2><p>Para la jubilación y las demás pensiones, en las pensiones que se reconocen <b>desde el 1 de octubre de 2023 cada día en alta a tiempo parcial cuenta como un día completo</b>, incluidos los trabajados antes de esa fecha (Real Decreto-ley 2/2023). Lo que sí baja con la media jornada es la base de cotización y, por tanto, la cuantía de la pensión, no el tiempo cotizado. Para el paro, cada día trabajado cuenta como un día cotizado, sea cual sea la jornada.</p>
+<h2>Cuántos días necesitas</h2><table><tr><th>Para</th><th>Días cotizados que se piden</th></tr>
+<tr><td>Cobrar el paro (prestación contributiva)</td><td>360 días en los 6 años anteriores a quedarte en paro: 120 días de prestación, y 60 más por cada 180 días cotizados de más, hasta 720</td></tr>
+<tr><td>Pensión de jubilación</td><td>15 años (5.475 días), 2 de ellos dentro de los últimos 15</td></tr>
+<tr><td>Jubilarte a los 65 en 2027</td><td>38 años y 6 meses; si no, la edad ordinaria es 67</td></tr>
+<tr><td>Jubilación anticipada voluntaria</td><td>35 años, hasta 2 años antes de tu edad ordinaria</td></tr></table>
+<p>Con el resultado, calcula <a href="calcular-paro.html">cuánto paro te corresponde</a> y hasta qué fecha, o <a href="calculadora-jubilacion.html">cuándo te puedes jubilar</a>. Si te vas de la empresa, mira también el <a href="calcular-finiquito.html">finiquito</a> y la <a href="calcular-antiguedad-laboral.html">antigüedad</a> que llevas.</p>""",
+[("¿Cómo sé cuántos días he cotizado?", "En el informe de vida laboral de la Seguridad Social, que se descarga gratis en su web o en la app con certificado digital, Cl@ve o un código por SMS. Al final aparece el total de días cotizados y, debajo, cada alta y baja; con esas fechas puedes comprobarlo aquí."),
+ ("¿Cuántos días cotizados son un año?", "365. La Seguridad Social pasa los días a años con años de 365 días y meses de 30: 5.475 días son 15 años, y 14.050 días son 38 años y 6 meses."),
+ ("¿Se suman los días si trabajo en dos empresas a la vez?", "Para el paro y para llegar a los años mínimos de jubilación, los días que coinciden cuentan una sola vez. Lo que sí se suma es lo cotizado en cada empleo, que mejora la base de cotización y la cuantía de la prestación."),
+ ("¿Cuántos días cotizados necesito para cobrar el paro?", "Al menos 360 días en los últimos 6 años, que dan derecho a 120 días de prestación. Con 2.160 días o más en esos 6 años se llega al máximo de 720 días (dos años).")],
+"Calcular días cotizados",
+DATEJS + """let N=0;const PS=[['2015-09-01','2019-06-30'],['2019-09-16','2023-03-31'],['2023-05-02','']];
+function fila(a,b){N++;const d=document.createElement('div');d.className='row';d.innerHTML='<div><label for="a'+N+'">Alta del periodo '+N+'</label><input type="date" id="a'+N+'" class="pa" value="'+(a||'')+'"></div><div><label for="b'+N+'">Baja del periodo '+N+' (vacío si sigues de alta)</label><input type="date" id="b'+N+'" class="pb" value="'+(b||'')+'"></div>';document.getElementById('pers').appendChild(d);}
+PS.forEach(x=>fila(x[0],x[1]));document.getElementById('add').onclick=()=>{fila('','');document.getElementById('a'+N).focus();};
+document.getElementById('pers').addEventListener('input',()=>calc());document.getElementById('pers').addEventListener('change',()=>calc());
+const dn=s=>{if(!s)return null;const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5;};
+const amd=d=>{const y=Math.floor(d/365),m=Math.floor(d%365/30),r=d%365%30;return y+(y==1?' año, ':' años, ')+m+(m==1?' mes y ':' meses y ')+r+(r==1?' día':' días');};
+function cuenta(I,a,b){let s=0;I.forEach(x=>{const i=Math.max(x[0],a),f=Math.min(x[1],b);if(f>=i)s+=f-i+1;});return s;}
+function calc(){const fr=document.getElementById('fr').value,R=dn(fr)||Math.floor(Date.now()/864e5);let I=[],bad=0,tot=0;
+document.querySelectorAll('#pers .row').forEach(r=>{const a=dn(r.querySelector('.pa').value);let b=dn(r.querySelector('.pb').value);if(a===null)return;if(b===null)b=R;b=Math.min(b,R);if(b<a){bad++;return;}I.push([a,b]);tot+=b-a+1;});
+if(!I.length){show('r','Escribe al menos una fecha de alta'+(bad?' (revisa que la baja no sea anterior al alta o a la fecha de referencia)':'')+'.');return;}
+I.sort((x,y)=>x[0]-y[0]);const M=[];I.forEach(x=>{const l=M[M.length-1];if(l&&x[0]<=l[1]+1)l[1]=Math.max(l[1],x[1]);else M.push([x[0],x[1]]);});
+const d=cuenta(M,-1e9,R),rd=new Date(R*864e5),y6=Date.UTC(rd.getUTCFullYear()-6,rd.getUTCMonth(),rd.getUTCDate())/864e5+1,y15=Date.UTC(rd.getUTCFullYear()-15,rd.getUTCMonth(),rd.getUTCDate())/864e5+1,d6=cuenta(M,y6,R),d15=cuenta(M,y15,R);
+let h='Días cotizados:<b class="big">'+d.toLocaleString('es-ES')+' días</b>'+amd(d)+(tot>d?' · Hay '+(tot-d).toLocaleString('es-ES')+' días en los que coinciden dos periodos: se cuentan una sola vez.':'')+(bad?'<br><b>Ojo:</b> hemos dejado fuera '+bad+' periodo(s) con la baja antes del alta.':'');
+const pr=d6<360?0:Math.min(720,120+Math.floor((d6-360)/180)*60);
+h+='<br><br><b>Paro:</b> en los últimos 6 años tienes <b>'+d6.toLocaleString('es-ES')+' días</b>. '+(pr?'Te corresponderían <b>'+pr+' días de prestación</b>'+(pr<720?'; con '+(360+(pr/60-1)*180-d6)+' días más cotizados pasarías a '+(pr+60)+'.':' (el máximo).'):'Necesitas 360 para cobrar la prestación contributiva: te faltan '+(360-d6)+'.')+' <a href="calcular-paro.html">Calcula hasta cuándo lo cobras</a>.';
+h+='<br><b>Jubilación:</b> '+(d>=5475?'ya tienes los 15 años mínimos para la pensión'+(d15>=730?' y al menos 2 años dentro de los últimos 15.':', pero necesitas 2 años cotizados dentro de los últimos 15 (tienes '+d15+' días).'):'para la pensión mínima de 15 años (5.475 días) te faltan <b>'+(5475-d).toLocaleString('es-ES')+' días</b>.')+(d<14050?' Para jubilarte a los 65 en 2027 hacen falta 38 años y 6 meses: llevas un '+nf(d/14050*100,0)+' %.':' Ya tienes los 38 años y 6 meses para jubilarte a los 65.')+' <a href="calculadora-jubilacion.html">Calcula tu fecha de jubilación</a>.';
+if(M.length>1){h+='<table><tr><th>Periodo (sin solapes)</th><th>Días</th></tr>'+M.map(x=>{const f=t=>new Date(t*864e5).toLocaleDateString('es-ES',{timeZone:'UTC'});return '<tr><td>'+f(x[0])+' – '+f(x[1])+'</td><td>'+(x[1]-x[0]+1).toLocaleString('es-ES')+'</td></tr>';}).join('')+'</table>';}
+show('r',h);}
+calc();"""))
+for _k, _t in enumerate(P):
+    if _t[0] in ("calcular-paro", "calculadora-jubilacion", "calcular-antiguedad-laboral"):
+        _l = list(_t)
+        _l[3] = _l[3] + '<p>¿No sabes cuántos días llevas cotizados? <a href="calcular-dias-cotizados.html">Calcula tus días cotizados</a> sumando tus contratos con las fechas de la vida laboral, sin contar dos veces los que se solapan.</p>'
+        P[_k] = tuple(_l)
+
+# --- Mejora (30/11/2026, 6:23), por Search Console (portada en posición 21 y la marca «calculadoradias» en la 7): título, H1 y entradilla con «calculadora de días», la búsqueda principal del nicho ---
+S['home_title'] = "Calculadora de días: hábiles, naturales, entre fechas y plazos | CalculadoraDías"
+S['home_desc'] = "Calculadora de días gratis: cuenta los días entre dos fechas (naturales o hábiles), suma días a una fecha, calcula plazos, días cotizados y cuántos días faltan. Con el calendario laboral 2027 del BOE."
+S['home_h1'] = "Calculadora de días: hábiles, naturales y entre fechas"
+S['home_intro'] = S['home_intro'].replace('<p class="lead">Cuenta días naturales y hábiles, calcula plazos, tu edad exacta o cuántos días faltan para cualquier fecha. Todo funciona en tu navegador, sin registros.</p>',
+    '<p class="lead">Calculadora de días gratis: cuenta los <a href="dias-entre-fechas.html">días entre dos fechas</a>, los <a href="dias-habiles.html">días hábiles</a> sin fines de semana ni festivos, <a href="sumar-dias.html">suma días a una fecha</a> para un plazo o mira <a href="cuantos-dias-faltan.html">cuántos días faltan</a> para cualquier fecha. Todo funciona en tu navegador, sin registros.</p>', 1)

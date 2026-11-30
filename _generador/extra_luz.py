@@ -1226,3 +1226,88 @@ for _k, _t in enumerate(P):
                                ("¿Gasta más el aire en frío o en calor?", "En calor suele gastar algo más, porque la diferencia entre la temperatura de la calle y la de casa es mayor en invierno y el rendimiento baja con el frío intenso. Aun así, sigue siendo la forma eléctrica más barata de calentar.")]
         _l[6] = _l[6] + "\ndocument.querySelectorAll('.card input').forEach(x=>x.addEventListener('input',()=>calc()));calc();"
         P[_k] = tuple(_l)
+
+# --- Nueva (30/11/2026, 6:23): ¿cuánto gasta la calefacción de gas al mes? Mismo modelo de demanda que aerotermia (m² × zona × aislamiento), termostato (+7 % por grado, IDAE), uso diario, caldera; TUR del BOE-A-2026-20389 (revisar el 1/1/2027 junto con TURG y consumo-aerotermia) ---
+S['tools'].insert(3, ("consumo-calefaccion-gas", "¿Cuánto gasta la calefacción de gas?", "Coste al mes y al año de la caldera de gas según tu casa, tu zona y el termostato, con la tarifa regulada TUR.", "Calefacción de gas"))
+S['aff']["consumo-calefaccion-gas"] = amz("termostato inteligente wifi calefaccion", "Termostatos programables") + amz("valvula termostatica radiador", "Válvulas termostáticas") + amz("burlete puerta", "Burletes para puertas y ventanas") + CNMC
+P.append(("consumo-calefaccion-gas", "¿Cuánto gasta la calefacción de gas al mes? Calculadora con la tarifa TUR | GastoLuz",
+"Calcula cuánto gasta la calefacción de gas natural al mes y al año en tu casa según los metros, la zona, el aislamiento, el termostato y tu caldera, con la tarifa regulada TUR vigente, y cuánto ahorras bajando un grado.",
+"""<p class="lead">Pon los metros de tu casa, la zona, el aislamiento y a qué temperatura tienes el termostato. Te decimos cuántos kWh de gas gasta tu calefacción, cuánto pagas cada mes del invierno y al año con la tarifa regulada de gas (TUR) y cuánto te ahorras bajando un grado.</p>
+<div class="card"><div class="row"><div><label for="m2">Superficie calefactada (m²)</label><input id="m2" inputmode="numeric" value="90"></div>
+<div><label for="zo">Zona climática</label><select id="zo"><option value="0.6">Cálida: Málaga, Cádiz, Sevilla, Valencia, Alicante, Murcia</option><option value="1" selected>Media: Barcelona, Bilbao, A Coruña, Granada, Badajoz</option><option value="1.4">Fría: Madrid, Zaragoza, Valladolid, Pamplona</option><option value="1.8">Muy fría: Burgos, León, Soria, Ávila</option></select></div>
+<div><label for="ai">Aislamiento de la vivienda</label><select id="ai"><option value="40">Bueno (construida desde 2007 o reformada)</option><option value="80" selected>Medio (años 80 a 2006)</option><option value="120">Malo (anterior a 1980, sin reformar)</option></select></div>
+<div><label for="us">Horas de calefacción</label><select id="us"><option value="0.75">Solo por la tarde y la noche</option><option value="1" selected>Mañana y tarde-noche (lo habitual)</option><option value="1.2">Casi todo el día (teletrabajo, jubilados)</option></select></div>
+<div><label for="tt">Temperatura del termostato (°C)</label><input id="tt" inputmode="decimal" value="20"></div>
+<div><label for="ca">Tu caldera</label><select id="ca"><option value="0.95">De condensación</option><option value="0.88" selected>Estándar moderna</option><option value="0.8">Antigua (más de 15 años)</option></select></div>
+<div><label for="ac">¿La caldera también calienta el agua?</label><select id="ac"><option value="1" selected>Sí, agua caliente y calefacción</option><option value="0">No, solo calefacción</option></select></div>
+<div><label for="pe">Personas en casa</label><input id="pe" inputmode="numeric" value="3"></div>
+<div><label for="ta">Tarifa de gas</label><select id="ta"><option value="t" selected>Tarifa regulada TUR (la elegimos por tu consumo)</option><option value="p">Mi tarifa del mercado libre</option></select></div>
+<div><label for="pk">Tu precio del kWh de gas sin impuestos (€)</label><input id="pk" inputmode="decimal" value="0,065"></div>
+<div><label for="pf">Tu término fijo (€ al mes sin impuestos)</label><input id="pf" inputmode="decimal" value="6"></div></div>
+<p class="note">Los dos últimos campos solo se usan si eliges «mi tarifa». Precios de la TUR: los del BOE para el 1 de octubre al 31 de diciembre de 2026 (Resolución de 30 de septiembre de 2026, BOE-A-2026-20389), con el impuesto de hidrocarburos (0,00234 €/kWh) y el 21 % de IVA. No incluye el alquiler del contador (en torno a 1 € al mes en un piso).</p>
+<button onclick="calc()">Calcular gasto de calefacción</button><div class="res" id="r" aria-live="polite"></div></div>
+<h2>Cómo calculamos el gasto de la calefacción de gas</h2><p>Primero estimamos el <b>calor que necesita tu casa</b> en todo el invierno: unos 80 kWh por m² y año en una vivienda media de clima templado, la mitad si está bien aislada y bastante más si es antigua, multiplicado por un factor según el frío de tu zona y las horas que la tienes encendida. Cada grado de más en el termostato sube el consumo en torno a un <b>7 %</b>, la cifra que usa el IDAE. Después lo dividimos entre el <b>rendimiento de la caldera</b> (de un 80 % en una antigua a un 95 % en una de condensación) para saber los kWh de gas, y le sumamos el agua caliente: unos 570 kWh de calor por persona y año (28 litros diarios a 60 °C, como en el Código Técnico de la Edificación).</p>
+<p><b>Fórmula:</b> kWh de gas = (m² × kWh por m² de tu zona y aislamiento × horas × (1 + 0,07 × (termostato − 20)) + personas × 570) ÷ rendimiento. Coste = (término fijo × 12 + kWh × (precio del kWh + 0,00234 € de impuesto)) × 1,21 de IVA. El gasto de cada mes se reparte según el frío habitual: casi la cuarta parte de la calefacción del año se va en enero.</p>
+<p><b>Ejemplo:</b> un piso de 90 m² en zona media, con aislamiento medio, el termostato a 20 °C, caldera estándar y agua caliente para 3 personas gasta unos <b>10.130 kWh de gas al año</b> (unos 880 m³). Con la TUR 2 son unos <b>765 € al año</b>: unos 146 € en enero, 125 € en diciembre y unos 20 € en un mes de verano, solo con el agua caliente. Con el termostato a 21 °C pagaría unos 37 € más al año.</p>
+<table><tr><th>Vivienda (zona media, caldera estándar, 3 personas)</th><th>Gas al año</th><th>Coste al año con TUR</th><th>Enero</th></tr>
+<tr><td>60 m², bien aislada</td><td>4.670 kWh</td><td>366 €</td><td>59 €</td></tr>
+<tr><td>90 m², aislamiento medio</td><td>10.130 kWh</td><td>765 €</td><td>146 €</td></tr>
+<tr><td>120 m², aislamiento medio</td><td>12.850 kWh</td><td>939 €</td><td>187 €</td></tr>
+<tr><td>90 m², zona fría (Madrid)</td><td>13.400 kWh</td><td>974 €</td><td>196 €</td></tr></table>
+<p class="note">Estimaciones con el uso habitual de mañana y tarde-noche a 20 °C. Si tienes tus facturas, el dato real son los kWh que pone en ellas: compruébalas con la <a href="calcular-factura-gas.html">calculadora de la factura del gas</a>.</p>
+<h2>Cómo gastar menos en calefacción de gas</h2><ul><li><b>Baja un grado:</b> de 21 a 20 °C ahorras en torno a un 7 % de la calefacción. El IDAE recomienda 19-21 °C de día y 15-17 °C por la noche.</li>
+<li>Pon <b>válvulas termostáticas</b> en los radiadores para no calentar habitaciones vacías y purga los radiadores al empezar el invierno.</li>
+<li>Si tu caldera tiene más de 15 años, una de condensación gasta en torno a un 15 % menos: con el resultado verás cuánto supone en tu caso.</li>
+<li>Revisa la tarifa: con menos de 5.000 kWh al año encaja la TUR 1 y, hasta 15.000, la TUR 2. Si estás en el mercado libre, compara tu precio con la TUR en la <a href="calcular-factura-gas.html">factura del gas</a>.</li></ul>
+<p>¿Dudas entre seguir con gas o cambiar? Compara con la <a href="consumo-aerotermia.html">aerotermia</a>, con el <a href="coste-calefaccion-electrica.html">radiador eléctrico</a> o con la <a href="estufa-butano-vs-electrica.html">estufa de butano</a> para calentar una sola habitación.</p>""",
+[("¿Cuánto gasta la calefacción de gas al mes?", "En un piso de 90 m² con aislamiento medio en clima templado, unos 120-150 € en diciembre y enero con la tarifa regulada TUR, contando también el agua caliente. En una zona fría como Madrid o en una casa mal aislada puede pasar de 190 € en enero; en una casa bien aislada, la mitad."),
+ ("¿Cuántos kWh de gas gasta una casa al año?", "Un piso medio con calefacción y agua caliente de gas gasta entre 7.000 y 13.000 kWh al año según el clima y el aislamiento; si solo usa gas para el agua caliente y la cocina, entre 2.000 y 4.000 kWh. Un m³ de gas natural son unos 11,5 kWh."),
+ ("¿Cuánto se ahorra bajando un grado la calefacción?", "En torno a un 7 % del consumo de calefacción por cada grado. En una casa que gasta 700 € al año en calefacción de gas son unos 50 € al año solo por pasar de 21 a 20 °C."),
+ ("¿Es mejor dejar la calefacción de gas encendida todo el día?", "No suele compensar en casas con radiadores: es más barato programarla para las horas en que estás en casa y bajarla a 15-17 °C por la noche o cuando sales. Con suelo radiante, que tarda mucho en calentar, conviene mantener una temperatura más constante.")],
+"¿Cuánto gasta la calefacción de gas?",
+"""const TUR=[[5000,3.83,0.05252590,'TUR 1'],[15000,8.17,0.05042762,'TUR 2'],[50000,19.32,0.04698799,'TUR 3']],IEH=0.00234,MS=[['Octubre',4],['Noviembre',13],['Diciembre',20],['Enero',24],['Febrero',19],['Marzo',14],['Abril',6]];
+const sv=id=>document.getElementById(id).value;
+function tarifa(g){if(sv('ta')=='p')return [v('pf'),v('pk'),'tu tarifa'];const t=TUR.find(x=>g<=x[0])||TUR[2];return [t[1],t[2],t[3]];}
+function anual(gc,ga){const g=gc+ga,t=tarifa(g);return (t[0]*12+g*(t[1]+IEH))*1.21;}
+function calc(){const m2=v('m2'),tt=v('tt')||20,f=Math.max(0.3,1+0.07*(tt-20)),rd=+sv('ca'),acs=sv('ac')=='1'?Math.max(0,v('pe'))*570:0;
+const cal=m2*(+sv('zo'))*(+sv('ai'))*(+sv('us'))*f,gc=cal/rd,ga=acs/rd,g=gc+ga;
+if(g<=0){show('r','Escribe la superficie de la casa.');return;}
+const t=tarifa(g),cy=anual(gc,ga),mes=k=>(t[0]+k*(t[1]+IEH))*1.21,ver=mes(ga/12);
+let h='Tu calefacción de gas cuesta al año:<b class="big">'+eur(cy)+'</b>'+nf(Math.round(g/10)*10,0)+' kWh de gas (unos '+nf(Math.round(g/11.5/10)*10,0)+' m³): '+nf(Math.round(gc/10)*10,0)+' kWh de calefacción'+(ga>0?' y '+nf(Math.round(ga/10)*10,0)+' kWh de agua caliente':'')+', con '+t[2]+' ('+nf(t[1]*100,2)+' céntimos/kWh y '+nf(t[0],2)+' € al mes de término fijo, sin impuestos).';
+h+='<table><tr><th>Mes</th><th>kWh de gas</th><th>Factura del mes</th></tr>'+MS.map(x=>{const k=gc*x[1]/100+ga/12;return '<tr><td>'+x[0]+'</td><td>'+nf(Math.round(k),0)+'</td><td>'+(x[0]=='Enero'?'<b>'+eur(mes(k))+'</b>':eur(mes(k)))+'</td></tr>';}).join('')+'<tr><td>Cada mes de mayo a septiembre</td><td>'+nf(Math.round(ga/12),0)+'</td><td>'+eur(ver)+'</td></tr></table>';
+const kE=gc*0.24+ga/12;h+='En enero, la calefacción te cuesta unos <b>'+eur((kE*(t[1]+IEH))*1.21/31)+' al día</b> en gas.';
+if(tt>15){const f1=Math.max(0.3,1+0.07*(tt-21)),a1=anual(cal/f*f1/rd,ga);h+='<br>Bajando el termostato a '+nf(tt-1,1)+' °C ahorrarías unos <b>'+eur(cy-a1)+' al año</b>.';}
+if(rd<0.95){const ac=anual(cal/0.95,acs/0.95);h+=' Con una caldera de condensación pagarías '+eur(cy-ac)+' menos al año.';}
+show('r',h);}
+document.querySelectorAll('.card input,.card select').forEach(x=>x.addEventListener(x.tagName=='SELECT'?'change':'input',()=>calc()));
+calc();"""))
+for _k, _t in enumerate(P):
+    if _t[0] in ("calcular-factura-gas", "consumo-aerotermia", "coste-calefaccion-electrica", "estufa-butano-vs-electrica"):
+        _l = list(_t)
+        _l[3] = _l[3] + '<p>¿Tienes caldera de gas? Calcula <a href="consumo-calefaccion-gas.html">cuánto gasta la calefacción de gas al mes</a> en tu casa con la tarifa regulada TUR y cuánto ahorras bajando un grado.</p>'
+        P[_k] = tuple(_l)
+S['home_intro'] = S['home_intro'].replace('<a href="consumo-estufa-pellets.html">Estufa de pellets</a>', '<a href="consumo-calefaccion-gas.html">Calefacción de gas</a>', 1)
+
+# --- Mejora (30/11/2026, 6:23): coste-ducha-termo (página con visitas; búsqueda «cuánto gasta un termo eléctrico al mes»): título, H1 y entradilla con esa consulta, pérdidas del termo en reposo en la calculadora y tabla del gasto al mes según las personas ---
+for _k, _t in enumerate(P):
+    if _t[0] == "coste-ducha-termo":
+        _l = list(_t)
+        _l[1] = "¿Cuánto gasta un termo eléctrico al mes? Coste de cada ducha en luz y agua | GastoLuz"
+        _l[2] = "Calcula cuánto gasta tu termo eléctrico al mes y cuánto cuesta cada ducha en luz y agua según los minutos, el caudal, la época del año y el precio de la luz de hoy, con las pérdidas del termo incluidas."
+        _l[5] = "¿Cuánto gasta un termo eléctrico al mes?"
+        _l[3] = _l[3].replace('<p class="lead">Calcula lo que pagas en luz y agua por cada ducha y al mes.',
+            '<p class="lead">Calcula cuánto gasta tu <b>termo eléctrico al mes</b> y lo que pagas en luz y agua por cada ducha, con las pérdidas del termo incluidas.', 1)
+        _l[3] = _l[3].replace('<div><label for="n">Duchas al mes (toda la casa)</label><input id="n" inputmode="numeric" value="90"></div></div>',
+            '<div><label for="n">Duchas al mes (toda la casa)</label><input id="n" inputmode="numeric" value="90"></div>\n<div><label for="pt">Pérdidas del termo en reposo (kWh al día)</label><select id="pt"><option value="0.7">Termo de 50 litros (unos 0,7 kWh)</option><option value="1" selected>Termo de 80 litros (unos 1 kWh)</option><option value="1.2">Termo de 100 litros (unos 1,2 kWh)</option><option value="1.6">Termo antiguo o mal aislado (1,6 kWh)</option><option value="0">No contar las pérdidas</option></select></div></div>', 1)
+        _l[3] = _l[3] + """<h2>Cuánto gasta un termo eléctrico al mes según las personas</h2><p>El termo gasta en dos cosas: en <b>calentar el agua que usas</b>, sobre todo en la ducha, y en <b>mantenerla caliente</b> todo el día aunque no la uses (las pérdidas en reposo, que vienen en la etiqueta energética del aparato). Con duchas diarias de 8 minutos a 38 °C y una alcachofa de 9 litros por minuto:</p>
+<table><tr><th>Casa</th><th>kWh al mes en invierno</th><th>€ al mes en invierno*</th><th>€ al mes en verano*</th></tr>
+<tr><td>1 persona, termo de 50 l</td><td>104</td><td>19 €</td><td>13 €</td></tr><tr><td>2 personas, termo de 80 l</td><td>196</td><td>35 €</td><td>25 €</td></tr>
+<tr><td>3 personas, termo de 80 l</td><td>278</td><td>50 €</td><td>34 €</td></tr><tr><td>4 personas, termo de 100 l</td><td>367</td><td>66 €</td><td>45 €</td></tr></table>
+<p class="note">* Solo luz, a 0,18 €/kWh con impuestos, con el agua de la red a 10 °C en invierno y 20 °C en verano, un rendimiento del 85 % y las pérdidas en reposo del termo. Fregar a mano o lavar con agua caliente lo sube algo más.</p>
+<p>Si tienes tarifa regulada, programar el termo para que caliente de madrugada puede bajar la factura del agua caliente casi a la mitad: la calculadora te lo enseña con el PVPC de hoy. Y si tienes caldera de gas en vez de termo, mira <a href="consumo-calefaccion-gas.html">cuánto gasta la calefacción de gas</a> con el agua caliente incluida.</p>"""
+        _l[4] = [x if x[0] != "¿Cuánto gasta un termo eléctrico al mes?" else ("¿Cuánto gasta un termo eléctrico al mes?", "Para una casa de 3 personas que se duchan a diario, unos 280 kWh al mes en invierno contando las pérdidas del termo: alrededor de 50 € de luz a 0,18 €/kWh, y unos 34 € en verano, cuando el agua entra menos fría. Una persona sola con un termo de 50 litros paga unos 13-19 € al mes.") for x in _l[4]]
+        _l[6] = _l[6].replace("let h='Coste por ducha:<b class=\"big\">'+eur(t)+'</b>Luz: '+eur(cl)+' ('+nf(kwh,2)+' kWh a '+nf(pr,3)+' €/kWh'+(HM?', PVPC de hoy':'')+') · Agua: '+eur(ca)+' ('+nf(l,0)+' L)<br>Al mes: <b>'+eur(t*n)+'</b> ('+eur(cl*n)+' de luz) · Al año: '+eur(t*n*12);",
+            "const pt=parseFloat(document.getElementById('pt').value)||0,tm=(kwh*n+pt*30)*pr;let h='Coste por ducha:<b class=\"big\">'+eur(t)+'</b>Luz: '+eur(cl)+' ('+nf(kwh,2)+' kWh a '+nf(pr,3)+' €/kWh'+(HM?', PVPC de hoy':'')+') · Agua: '+eur(ca)+' ('+nf(l,0)+' L)<br>Duchas al mes: <b>'+eur(t*n)+'</b> ('+eur(cl*n)+' de luz) · Al año: '+eur(t*n*12)+'<br>Tu termo eléctrico gasta al mes: <b>'+eur(tm)+' de luz</b> ('+nf(kwh*n+pt*30,0)+' kWh: '+nf(kwh*n,0)+' en duchas'+(pt?' y '+nf(pt*30,0)+' en mantener el agua caliente':'')+').';", 1)
+        assert "Tu termo eléctrico gasta al mes" in _l[6]
+        _l[6] = _l[6] + "\ndocument.getElementById('pt').addEventListener('change',()=>calc());"
+        P[_k] = tuple(_l)

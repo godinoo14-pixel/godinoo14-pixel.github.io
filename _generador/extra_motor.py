@@ -1506,3 +1506,67 @@ for _k, _t in enumerate(P):
         _l[4] = list(_l[4]) + [("¿Cada cuánto se actualizan los precios?", "Cada día descargamos los precios que publica el Ministerio para la Transición Ecológica con lo que comunican las gasolineras. Si una estación cambia el precio a mitad del día, puede tardar unas horas en aparecer."),
                                ("¿Cuánto me ahorro al año repostando en la gasolinera más barata?", "Con 15 céntimos menos por litro y dos depósitos de 50 litros al mes, unos 180 € al año. Con un coche que gasta poco o si haces pocos km, menos; si conduces mucho, bastante más.")]
         P[_k] = tuple(_l)
+
+# --- Nueva (30/11/2026, 6:23): ¿cuánto cuesta llenar el depósito hoy? Con los precios del Ministerio (carb/index.json y carb/pXX.json): media de España, de tu provincia, la más barata y la más cara; km de autonomía ---
+S['tools'].insert(3, ("llenar-deposito", "¿Cuánto cuesta llenar el depósito hoy?", "Lo que pagas por llenar el depósito de gasolina o diésel en tu provincia, en la gasolinera más barata y en la más cara.", "Llenar depósito"))
+S['aff']["llenar-deposito"] = amz("bidon gasolina homologado 10 litros", "Bidones homologados") + amz("soporte movil coche", "Soportes de móvil para el coche") + amz("compresor aire coche portatil", "Compresores para neumáticos")
+P.append(("llenar-deposito", "¿Cuánto cuesta llenar el depósito hoy? Gasolina y diésel por provincia | CocheCuentas",
+"Calcula cuánto cuesta llenar el depósito de gasolina o diésel hoy con los precios oficiales del Ministerio: media de España, de tu provincia y en la gasolinera más barata y más cara, y cuántos km haces con él.",
+"""<p class="lead">Elige el combustible, el tamaño del depósito y tu provincia. Con los precios oficiales de hoy de todas las gasolineras te decimos cuánto cuesta llenarlo, cuánto te ahorras en la más barata de tu provincia y cuántos kilómetros vas a hacer con él.</p>
+<div class="card"><div class="row"><div><label for="cb">Combustible</label><select id="cb"><option value="g95" selected>Gasolina 95</option><option value="gA">Diésel (gasóleo A)</option><option value="g98">Gasolina 98</option><option value="glp">GLP (autogás)</option></select></div>
+<div><label for="tp">Tipo de coche</label><select id="tp"><option value="40">Urbano pequeño (unos 40 l)</option><option value="50" selected>Compacto (unos 50 l)</option><option value="55">Berlina o SUV compacto (unos 55 l)</option><option value="65">SUV grande o monovolumen (unos 65 l)</option><option value="80">Todoterreno o furgoneta (unos 80 l)</option></select></div>
+<div><label for="li">Capacidad del depósito (litros)</label><input id="li" inputmode="decimal" value="50"></div>
+<div><label for="ni">¿Cuánto le queda?</label><select id="ni"><option value="0">Nada (depósito vacío)</option><option value="0.1" selected>En reserva (una décima parte)</option><option value="0.25">Un cuarto</option><option value="0.5">La mitad</option><option value="0.75">Tres cuartos</option></select></div>
+<div><label for="co">Consumo de tu coche (l/100 km)</label><input id="co" inputmode="decimal" value="6,5"></div>
+<div><label for="pv">Provincia</label><select id="pv"><option value="">Cargando provincias…</option></select></div>
+<div><label for="p">Precio por litro (€)</label><input id="p" inputmode="decimal" value="1,55"></div></div>
+<p class="note" id="pn">Cargando los precios de hoy del Ministerio para la Transición Ecológica…</p>
+<button onclick="calc()">Calcular</button><div class="res" id="r" aria-live="polite"></div></div>
+<h2>Cómo se calcula lo que cuesta llenar el depósito</h2><p>Es una multiplicación, pero con dos matices que casi nadie tiene en cuenta: casi nunca llenas el depósito desde cero (lo normal es repostar cuando entra en reserva, con 5-8 litros dentro) y el precio cambia mucho de una gasolinera a otra de la misma provincia, a menudo más de 20 céntimos por litro.</p>
+<p><b>Fórmula:</b> coste = litros que caben × precio por litro, donde los litros que caben = capacidad del depósito × (1 − lo que le queda). Los kilómetros que haces con ese repostaje = litros ÷ consumo × 100.</p>
+<p><b>Ejemplo:</b> un compacto con un depósito de 50 litros que entra en reserva con 5 litros admite 45 litros. A 1,55 €/l son <b>69,75 €</b>; si en tu provincia la más barata está a 1,42 €/l y la más cara a 1,72 €/l, llenar en una u otra va de 63,90 € a 77,40 €: 13,50 € de diferencia en un solo repostaje, más de 300 € al año si repostas cada dos semanas. Con un consumo de 6,5 l/100 km, esos 45 litros dan para unos 690 km.</p>
+<table><tr><th>Depósito</th><th>A 1,45 €/l</th><th>A 1,55 €/l</th><th>A 1,65 €/l</th></tr>
+<tr><td>40 litros</td><td>58,00 €</td><td>62,00 €</td><td>66,00 €</td></tr><tr><td>50 litros</td><td>72,50 €</td><td>77,50 €</td><td>82,50 €</td></tr>
+<tr><td>60 litros</td><td>87,00 €</td><td>93,00 €</td><td>99,00 €</td></tr><tr><td>70 litros</td><td>101,50 €</td><td>108,50 €</td><td>115,50 €</td></tr></table>
+<p class="note">Depósito lleno desde vacío. La calculadora usa el precio real de hoy: la media de todas las gasolineras de España y de tu provincia según el geoportal del <a href="https://geoportalgasolineras.es/" rel="noopener" target="_blank">Ministerio para la Transición Ecológica</a>, que las gasolineras están obligadas a mantener al día.</p>
+<h2>Cómo pagar menos cada vez que llenas</h2><ul><li>Busca la más barata cerca de ti en el mapa de <a href="gasolineras-baratas.html">gasolineras baratas</a>: las de supermercados y las automáticas (low cost) suelen estar 10-20 céntimos por debajo de las de autopista.</li>
+<li>Evita repostar en la autopista en los viajes de Navidad: llena antes de salir y calcula el combustible del trayecto con el <a href="coste-viaje-coche.html">coste del viaje en coche</a>.</li>
+<li>No esperes a ir en la reserva hasta el último litro: no ahorras nada y puedes dañar la bomba de combustible.</li>
+<li>Conduce suave y lleva las ruedas bien infladas: tu <a href="consumo-real-coche.html">consumo real</a> puede bajar un 10-15 %.</li></ul>
+<p>¿Quieres saber cuánto te cuesta cada kilómetro, con seguro y mantenimiento? Mira el <a href="coste-por-km.html">coste por km</a> o el <a href="coste-anual-coche.html">coste anual de tu coche</a>.</p>""",
+[("¿Cuánto cuesta llenar el depósito de gasolina?", "Depende del tamaño y del precio del día: un depósito de 50 litros a 1,55 €/l cuesta 77,50 € lleno desde vacío y unos 70 € si repostas en reserva. La calculadora usa el precio medio de hoy en España y en tu provincia según el Ministerio."),
+ ("¿Cuántos litros tiene el depósito de un coche?", "Un urbano pequeño suele tener entre 35 y 45 litros, un compacto unos 50, una berlina o un SUV mediano entre 55 y 65 y un todoterreno o una furgoneta 70-80 litros. El dato exacto viene en el manual y en la ficha técnica de tu modelo."),
+ ("¿Cuántos litros quedan cuando se enciende la reserva?", "En la mayoría de los coches, entre 5 y 8 litros, lo que da para unos 50-100 km. Cambia según el modelo: el manual lo indica. No conviene apurarla de forma habitual."),
+ ("¿Es más barato llenar el depósito de diésel o de gasolina?", "Depende del día: la calculadora te enseña el precio de hoy de cada uno. Aunque el litro cueste parecido, un diésel suele consumir menos, así que con el mismo depósito hace más kilómetros.")],
+"¿Cuánto cuesta llenar el depósito hoy?",
+"""const FI={g95:5,gA:6,g98:7,glp:8},FN={g95:'gasolina 95',gA:'diésel',g98:'gasolina 98',glp:'GLP'};let MED=null,IDX=null,PL=null,FECHA='';
+const sel=id=>document.getElementById(id).value;
+function calc(){const li=v('li'),ni=+sel('ni'),co=v('co'),p=v('p'),f=sel('cb'),l=li*(1-ni);
+if(li<=0||p<=0){show('r','Escribe la capacidad del depósito y el precio por litro.');return;}
+let h='Llenar tu depósito te cuesta:<b class="big">'+eur(l*p)+'</b>'+nf(l,1)+' litros de '+FN[f]+' a '+nf(p,3)+' €/l'+(ni>0?' (le quedaban unos '+nf(li*ni,1)+' l)':'')+'. Lleno desde vacío: '+eur(li*p)+'.';
+if(co>0)h+='<br>Con un consumo de '+nf(co,1)+' l/100 km, este repostaje da para unos <b>'+nf(l/co*100,0)+' km</b> ('+nf(co*p,2)+' € cada 100 km).';
+if(PL){const k=FI[f],a=PL.filter(x=>x[k]>0).sort((x,y)=>x[k]-y[k]);if(a.length){const mn=a[0],mx=a[a.length-1],md=a[Math.floor(a.length/2)][k],pr=sel('pv'),pn=(IDX.provincias.find(x=>x[0]==pr)||[0,''])[1];
+h+='<table><tr><th>Dónde llenas ('+nf(l,1)+' l)</th><th>€/l</th><th>Total</th></tr><tr><td>Más barata de '+pn+': '+mn[0]+' ('+mn[2]+')</td><td>'+nf(mn[k],3)+'</td><td><b>'+eur(l*mn[k])+'</b></td></tr><tr><td>Precio típico en '+pn+' (mediana de '+a.length+' gasolineras)</td><td>'+nf(md,3)+'</td><td>'+eur(l*md)+'</td></tr>'+(MED&&MED[f]?'<tr><td>Media de España</td><td>'+nf(MED[f],3)+'</td><td>'+eur(l*MED[f])+'</td></tr>':'')+'<tr><td>Más cara de '+pn+': '+mx[0]+' ('+mx[2]+')</td><td>'+nf(mx[k],3)+'</td><td>'+eur(l*mx[k])+'</td></tr></table>';
+h+='Llenando en la más barata en vez de en la típica te ahorras <b>'+eur(l*(md-mn[k]))+'</b> cada vez; si repostas cada dos semanas, unos '+eur(l*(md-mn[k])*26)+' al año. Encuéntrala en el mapa de <a href="gasolineras-baratas.html">gasolineras baratas</a>.';}
+else h+='<br>En esta provincia no hay precios de '+FN[f]+' hoy.';}
+show('r',h);}
+function pz(){const f=sel('cb');if(MED&&MED[f])document.getElementById('p').value=MED[f].toFixed(3).replace('.',',');calc();}
+function prov(){const c=sel('pv');if(!c)return;fetch('carb/p'+c+'.json').then(r=>r.json()).then(j=>{PL=j;calc();}).catch(()=>{PL=null;calc();});}
+document.getElementById('tp').addEventListener('change',()=>{document.getElementById('li').value=sel('tp');calc();});
+document.getElementById('cb').addEventListener('change',pz);document.getElementById('pv').addEventListener('change',prov);
+['li','co','p'].forEach(id=>document.getElementById(id).addEventListener('input',()=>calc()));document.getElementById('ni').addEventListener('change',()=>calc());
+fetch('carb/index.json').then(r=>r.json()).then(j=>{IDX=j;MED=j.medias||null;FECHA=(j.fecha||'').split(' ')[0];const s=document.getElementById('pv');s.innerHTML=j.provincias.map(x=>'<option value="'+x[0]+'"'+(x[0]=='28'?' selected':'')+'>'+x[1]+'</option>').join('');
+document.getElementById('pn').innerHTML='Precio por litro: media de hoy en España según el Ministerio para la Transición Ecológica ('+FECHA+'). La tabla del resultado usa los precios de cada gasolinera de tu provincia. Si repostas siempre en la misma, escribe su precio.';pz();prov();}).catch(()=>{document.getElementById('pn').textContent='No hemos podido cargar los precios de hoy: escribe el precio por litro de tu gasolinera.';document.getElementById('pv').innerHTML='<option value="">No disponible</option>';calc();});
+calc();"""))
+for _k, _t in enumerate(P):
+    if _t[0] in ("gasolineras-baratas", "coste-viaje-coche", "consumo-real-coche"):
+        _l = list(_t)
+        _l[3] = _l[3] + '<p>¿Cuánto te va a costar el próximo repostaje? Calcula <a href="llenar-deposito.html">cuánto cuesta llenar el depósito hoy</a> en tu provincia, en la gasolinera más barata y en la más cara.</p>'
+        P[_k] = tuple(_l)
+S['home_intro'] = S['home_intro'].replace('<a href="gasolineras-baratas.html">Gasolineras baratas</a>', '<a href="gasolineras-baratas.html">Gasolineras baratas</a><a href="llenar-deposito.html">Llenar el depósito</a>', 1)
+S['home_intro'] = S['home_intro'].replace('<a href="tiempo-viaje-coche.html">Tiempo de viaje</a>', '', 1)
+
+# --- Mejora (30/11/2026, 6:23), por Search Console (portada en posición 12 con casi todos los clics): H1 y entradilla de la portada con «calculadoras de coche» y lo que más se usa (matrícula, gasolina, gastos) ---
+S['home_intro'] = S['home_intro'].replace('Herramientas gratuitas y rápidas para saber cuánto te cuesta de verdad tu coche, qué etiqueta medioambiental le corresponde y si te compensa cambiarte al eléctrico.',
+    'Calculadoras de coche gratis y al momento: consulta una matrícula, mira el precio de la gasolina de hoy y lo que cuesta llenar el depósito, calcula la gasolina de un viaje, la cuota de la financiación, los impuestos y cuánto te cuesta de verdad tu coche cada mes.', 1)
+S["home_h1"] = "Calculadoras de coche: matrícula, gasolina y gastos"
