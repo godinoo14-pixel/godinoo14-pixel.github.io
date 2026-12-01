@@ -1367,3 +1367,47 @@ _CMB = '<p>¿Dudas entre varios sistemas? Compáralos todos de una vez en <a hre
 for _k, _t in enumerate(P):
     if _t[0] in ("estufa-butano-vs-electrica", "coste-calefaccion-electrica", "consumo-calefaccion-gas", "consumo-estufa-pellets", "consumo-aerotermia"):
         _l = list(_t); _l[3] = _l[3] + _CMB; P[_k] = tuple(_l)
+
+# --- Mejoras (01/12/2026, segunda pasada por visitas): precio-luz-hoy (3 vistas) y ahorro-led (2 vistas). En precio-luz-hoy solo textos y enlaces; la carga de pvpc.json no se toca ---
+for _k, _t in enumerate(P):
+    if _t[0] == "precio-luz-hoy":
+        _l = list(_t)
+        _l[1] = "Precio de la luz hoy por horas y mañana (PVPC): hora más barata | GastoLuz"
+        _old = '<p class="note">Fuente: Red Eléctrica de España (REE), precios del mercado eléctrico, PVPC.'
+        assert _old in _l[3]
+        _l[3] = _l[3].replace(_old, """<h2>Qué poner en las horas más baratas de hoy</h2><p>Con la tabla de arriba ya sabes cuáles son las horas baratas. Para saber cuánto ahorras en cada aparato si lo cambias de hora, usa su calculadora, que toma el precio de hoy:</p>
+<ul><li><a href="consumo-lavadora.html">Lavadora</a>, <a href="consumo-lavavajillas.html">lavavajillas</a> y <a href="consumo-secadora.html">secadora</a>: son los más fáciles de programar y los que más ahorran al moverlos de hora.</li>
+<li><a href="coste-ducha-termo.html">Termo eléctrico</a>: si lo dejas calentar solo de madrugada, el agua caliente sale más barata todo el día.</li>
+<li><a href="coste-cargar-coche-electrico.html">Cargar el coche eléctrico</a>: la carga nocturna puede costar la mitad que la de la tarde.</li>
+<li><a href="consumo-horno-electrico.html">Horno</a> y <a href="consumo-freidora-aire.html">freidora de aire</a>: para los asados largos de estas fechas, evita las horas más caras.</li>
+<li>Calefacción: compara todos los sistemas con la luz de hoy en <a href="calefaccion-mas-barata.html">¿cuál es la calefacción más barata?</a></li></ul>
+<p>Si en las horas caras saltan los plomos al juntar horno, radiador y secadora, revisa la <a href="potencia-contratada.html">potencia que tienes contratada</a>.</p>
+""" + _old)
+        _l[4] = list(_l[4]) + [("¿A qué hora es más barato poner la lavadora hoy?", "En las horas que la tabla marca en verde: casi siempre de madrugada (de 0:00 a 8:00) y, los días de sol, a mediodía. Los fines de semana y festivos todo el día es periodo valle. Un lavado a 40 °C gasta en torno a 1 kWh, así que hacerlo en una hora barata en lugar de una cara ahorra unos céntimos por lavado y varios euros al mes.")]
+        P[_k] = tuple(_l)
+    if _t[0] == "ahorro-led":
+        _l = list(_t)
+        _l[1] = "¿Cuánto gasta una bombilla LED? Ahorro frente a halógenas e incandescentes | GastoLuz"
+        _l[2] = "Cuánto gasta una bombilla LED al mes y al año, cuánto ahorras cambiando bombillas incandescentes o halógenas (también focos GU10) con el precio de la luz de hoy y en cuántos meses se amortizan."
+        _l[5] = "¿Cuánto ahorro con bombillas LED? Lo que gasta cada bombilla"
+        _old = "<h2>Cómo se calcula el ahorro</h2>"
+        assert _old in _l[3]
+        _l[3] = _l[3].replace(_old, """<h2>Cuánto gasta una bombilla al mes</h2><p>Con la bombilla encendida 4 horas al día y la luz a 0,15 €/kWh con impuestos:</p>
+<table><tr><th>Bombilla</th><th>kWh al mes</th><th>Al mes</th><th>Al año</th></tr>
+<tr><td>LED de 9 W (equivale a 60 W)</td><td>1,08</td><td>0,16 €</td><td>1,97 €</td></tr>
+<tr><td>Halógena de 42 W</td><td>5,04</td><td>0,76 €</td><td>9,20 €</td></tr>
+<tr><td>Incandescente de 60 W</td><td>7,20</td><td>1,08 €</td><td>13,14 €</td></tr>
+<tr><td>Foco LED GU10 de 5 W</td><td>0,60</td><td>0,09 €</td><td>1,10 €</td></tr>
+<tr><td>Foco halógeno GU10 de 50 W</td><td>6,00</td><td>0,90 €</td><td>10,95 €</td></tr></table>
+<p>Una bombilla LED de 9 W encendida <b>toda la noche</b> (8 horas) gasta 0,072 kWh: poco más de <b>1 céntimo</b>. Una luz quitamiedos LED de 0,5 W, menos de 2 céntimos al mes. Para cualquier otra potencia, pásala a euros con la calculadora de <a href="calculadora-kwh.html">vatios a kWh</a>.</p>
+""" + _old)
+        _l[4] = list(_l[4]) + [("¿Cuánto gasta una bombilla LED al mes?", "Una LED de 9 W, que ilumina como una incandescente de 60 W, encendida 4 horas al día gasta 1,08 kWh al mes: unos 16 céntimos con la luz a 0,15 €/kWh. Menos de 2 € al año."),
+                               ("¿Cuánto gasta una bombilla LED encendida toda la noche?", "Una LED de 9 W encendida 8 horas gasta 0,072 kWh, poco más de 1 céntimo por noche con la luz a 0,15 €/kWh. Una luz quitamiedos LED de menos de 1 W gasta casi nada.")]
+        _js = "show('r','Ahorro al año:<b class=\"big\">'+eur(a)+'</b>'+nf(kwh,0)+' kWh menos · Inversión: '+eur(inv)+' · Se amortiza en <b>'+(a>0?nf(inv/a*12,1)+' meses':'—')+'</b>');}"
+        assert _js in _l[6], "ahorro-led js"
+        _l[6] = _l[6].replace(_js, "const ml=v('l')*v('h')*30/1000*v('p'),mo=v('o')*v('h')*30/1000*v('p');show('r','Ahorro al año:<b class=\"big\">'+eur(a)+'</b>'+nf(kwh,0)+' kWh menos · Inversión: '+eur(inv)+' · Se amortiza en <b>'+(a>0?nf(inv/a*12,1)+' meses':'—')+'</b><br>Cada bombilla actual te cuesta '+eur(mo)+' al mes; cada LED, <b>'+eur(ml)+' al mes</b> ('+eur(ml*12)+' al año).');}\n"
+            "fetch('pvpc.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{const k=Object.keys(j.dias).sort(),d=new Date(),t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),H=j.dias[t]||j.dias[k[k.length-1]];if(!H||H.length<20)return;"
+            "const m=H.reduce((a,x)=>a+x[1],0)/H.length*1.0511*1.21;document.getElementById('p').value=m.toFixed(3).replace('.',',');calc();}).catch(()=>{});\n"
+            "document.querySelectorAll('.card input').forEach(x=>x.addEventListener('input',()=>calc()));")
+        _l[3] = _l[3].replace('<label for="p">Precio kWh (€)</label>', '<label for="p">Precio kWh (€, con impuestos; ponemos la media de hoy del PVPC)</label>')
+        P[_k] = tuple(_l)

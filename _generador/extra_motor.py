@@ -1589,3 +1589,24 @@ for _k, _t in enumerate(P):
             ("¿Es obligatorio llevar la etiqueta de la DGT?", "Para la DGT es voluntario, pero muchas ordenanzas municipales de zonas de bajas emisiones exigen llevarla visible para entrar, aparcar en zona regulada o no ser multado. Si no la llevas pegada, los agentes no pueden comprobarla."),
             ("¿Dónde se pone la pegatina de la DGT?", "En los turismos, en el ángulo inferior derecho del parabrisas delantero. En las motos, en cualquier lugar visible.")]
         P[_k] = tuple(_l)
+
+# --- Mejora (01/12/2026, segunda pasada por visitas): historial por matrícula (12 vistas, la página con más visitas tras la portada). Solo textos y FAQ; la consulta de dgt/ no se toca ---
+for _k, _t in enumerate(P):
+    if _t[0] == "historial-coche-matricula":
+        _l = list(_t)
+        _old = "<h2>Si vas a comprar el coche</h2>"
+        assert _old in _l[3]
+        _l[3] = _l[3].replace(_old, """<h2>¿Son normales los kilómetros para su edad?</h2><p>Un turismo en España recorre de media unos <b>15.000 km al año</b>. Con el año que te damos arriba puedes ver si el cuentakilómetros del anuncio cuadra: muchos menos kilómetros de los esperados no son malos por sí mismos (un coche de ciudad o de una persona mayor), pero piden una explicación y comprobar los kilómetros anotados en cada ITV.</p>
+<table><tr><th>Antigüedad</th><th>Kilómetros habituales</th><th>Revisa con más cuidado si tiene menos de</th></tr>
+<tr><td>3 años</td><td>35.000 - 55.000 km</td><td>20.000 km</td></tr>
+<tr><td>5 años</td><td>60.000 - 90.000 km</td><td>35.000 km</td></tr>
+<tr><td>8 años</td><td>100.000 - 140.000 km</td><td>60.000 km</td></tr>
+<tr><td>10 años</td><td>120.000 - 180.000 km</td><td>75.000 km</td></tr>
+<tr><td>15 años</td><td>180.000 - 250.000 km</td><td>110.000 km</td></tr></table>
+<p class="note">Orientativo: un coche de empresa o de taxi puede hacer 40.000 km al año o más, y uno de garaje, muy pocos.</p>
+<h2>Señales de alerta en un coche usado</h2><ul><li>El año del anuncio no coincide con el que sale por la matrícula (o con la fecha de primera matriculación del permiso de circulación).</li><li>El vendedor no es el titular que figura en el permiso de circulación, o no quiere enseñarlo.</li><li>Prisa por cerrar, precio muy por debajo del mercado o pago por adelantado antes de ver el coche.</li><li>ITV caducada o a punto de caducar, o una ITV desfavorable reciente.</li><li>Desgaste del volante, los pedales o el asiento del conductor que no cuadra con pocos kilómetros.</li></ul>
+<p>Para saber cuánto debería valer según su edad, usa la <a href="depreciacion-coche.html">calculadora de depreciación</a>; para su distintivo exacto, la de la <a href="etiqueta-dgt.html">etiqueta DGT por matrícula</a>.</p>
+""" + _old)
+        _l[4] = list(_l[4]) + [("¿Cuántos kilómetros es normal que tenga un coche de segunda mano?", "Unos 15.000 km por año de antigüedad: un coche de 5 años suele tener entre 60.000 y 90.000 km y uno de 10 años, entre 120.000 y 180.000 km. Si tiene muchos menos, pide las facturas del taller y comprueba los kilómetros anotados en las ITV."),
+                               ("¿Cómo saber cuántos dueños ha tenido un coche o si tiene cargas?", "Esos datos no salen solo con la matrícula: vienen en el informe del vehículo, que puedes pedir a la DGT o a servicios de informes. Incluye el número de titulares, las cargas o embargos y los kilómetros de las ITV, sin datos personales de los dueños.")]
+        P[_k] = tuple(_l)
