@@ -422,8 +422,24 @@ const rows=[];for(const [s,n] of P){{rows.push([n,s,(await g('p-'+s,150))||0]);r
         "<h2>¿Has visto un error?</h2><p>Si algún resultado no te cuadra o echas en falta una calculadora, cuéntanoslo: mejoramos las webs cada semana.</p>"
     open(f"{d}/sobre-nosotros.html", "w").write(page(site, "sobre-nosotros", "Sobre nosotros | " + site['name'], "Quién está detrás de " + site['name'] + " y cómo hacemos nuestras calculadoras.", about, h1="Sobre " + site['name']))
     urls = [site['base']] + [site['base'] + p[0] + ".html" for p in pages] + [site['base'] + "sobre-nosotros.html"]
+    # lastmod real: solo cambia cuando cambia el contenido de la página (sin contar la fecha del día), para que Google confíe en el sitemap
+    import hashlib
+    lmf = f"lastmod_{site['domain']}.json"
+    try:
+        lm = json.load(open(lmf))
+    except Exception:
+        lm = {}
+    _dd = datetime.date.fromisoformat(TODAY)
+    def _norm(t):
+        return t.replace(TODAY, "").replace(f"{MESES[_dd.month - 1]} de {_dd.year}", "")
+    for u in urls:
+        fn = f"{d}/index.html" if u == site['base'] else f"{d}/{u[len(site['base']):]}"
+        h = hashlib.sha1(_norm(open(fn).read()).encode()).hexdigest()
+        if lm.get(u, {}).get("h") != h:
+            lm[u] = {"h": h, "d": TODAY}
+    json.dump(lm, open(lmf, "w"), indent=0, ensure_ascii=False)
     open(f"{d}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+        + "".join(f"<url><loc>{u}</loc><lastmod>{lm[u]['d']}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     og_images(site, [("index", site['home_h1'])] + [(p[0], p[5] if len(p) > 5 and p[5] else p[1].split(' | ')[0]) for p in pages] + [("sobre-nosotros", "Sobre " + site['name'])] + [(x[0], x[1].split(' | ')[0]) for x in legal(site)] + [("404", "Página no encontrada")])
     open(f"{d}/CNAME", "w").write(site["domain"] + "\n")
     open(f"{d}/.nojekyll", "w").write("")

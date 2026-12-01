@@ -1,0 +1,46 @@
+# Páginas para pedir indexación en Search Console
+
+La tarea "Revisar AdSense y Search Console" pide la indexación (Inspección de URLs → «Solicitar indexación») de las páginas de esta lista que aún no estén indexadas, por orden, como mucho 10 por web en cada revisión (Google limita las solicitudes diarias). Al pedirla, añade la fecha al final de la línea («· pedida AAAA-MM-DD»); si Search Console dice que ya está indexada, añade «· indexada AAAA-MM-DD». No vuelvas a pedir una página antes de 14 días.
+La tarea de gestión diaria añade aquí las páginas nuevas o muy mejoradas (al principio de la lista de su web).
+
+## cochecuentas.es
+- https://cochecuentas.es/
+- https://cochecuentas.es/historial-coche-matricula.html
+- https://cochecuentas.es/matriculaciones.html
+- https://cochecuentas.es/gasolineras-baratas.html
+- https://cochecuentas.es/etiqueta-dgt.html
+- https://cochecuentas.es/coste-viaje-coche.html
+- https://cochecuentas.es/kilometraje-dietas.html
+- https://cochecuentas.es/llenar-deposito.html
+- https://cochecuentas.es/cuota-financiacion-coche.html
+- https://cochecuentas.es/ultima-matricula.html
+- https://cochecuentas.es/transferencia-coche.html
+- https://cochecuentas.es/coche-o-tren.html
+
+## calculadoradias.es
+- https://calculadoradias.es/
+- https://calculadoradias.es/dias-entre-fechas.html
+- https://calculadoradias.es/dias-habiles.html
+- https://calculadoradias.es/calendario-laboral-2027.html
+- https://calculadoradias.es/puentes-2027.html
+- https://calculadoradias.es/calculadora-vacaciones.html
+- https://calculadoradias.es/cuantos-dias-faltan.html
+- https://calculadoradias.es/premio-loteria-navidad.html
+- https://calculadoradias.es/calculadora-jubilacion.html
+- https://calculadoradias.es/paga-extra-navidad.html
+- https://calculadoradias.es/sumar-dias.html
+- https://calculadoradias.es/calcular-edad.html
+
+## gastoluz.es
+- https://gastoluz.es/
+- https://gastoluz.es/precio-luz-hoy.html
+- https://gastoluz.es/calcular-factura-luz.html
+- https://gastoluz.es/consumo-electrodomesticos.html
+- https://gastoluz.es/calefaccion-mas-barata.html
+- https://gastoluz.es/coste-calefaccion-electrica.html
+- https://gastoluz.es/consumo-luces-navidad.html
+- https://gastoluz.es/ahorro-led.html
+- https://gastoluz.es/estufa-butano-vs-electrica.html
+- https://gastoluz.es/pvpc-o-tarifa-fija.html
+- https://gastoluz.es/calcular-factura-gas.html
+- https://gastoluz.es/potencia-contratada.html
