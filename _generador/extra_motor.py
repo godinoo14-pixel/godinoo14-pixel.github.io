@@ -1615,10 +1615,10 @@ for _k, _t in enumerate(P):
 #     Los datos los genera .github/matr/build.py en el workflow de publicación (matr/index.json, matr/AAAAMM/es.json y matr/AAAAMM/p/PROV.json). ---
 S['tools'].insert(3, ("matriculaciones", "Matriculaciones por marca, modelo y provincia", "Cuántos coches de cada marca y modelo se han matriculado cada mes en tu comunidad, provincia o pueblo, con datos de la DGT.", "Matriculaciones"))
 S['aff']["matriculaciones"] = ext(INFORME_URL, "Informe de un coche por matrícula") + SEG
-P.append(("matriculaciones", "Matriculaciones de coches por marca, modelo, provincia y municipio 2026 (DGT) | CocheCuentas",
-"Cuántos coches se han matriculado cada mes por marca y modelo en tu comunidad, provincia o municipio: datos oficiales de la DGT de 2026, con el mes en curso actualizado a diario. Turismos, motos, furgonetas, eléctricos e híbridos.",
-"""<p class="lead">Elige el mes, la zona y, si quieres, la marca y el modelo: te decimos <b>cuántos vehículos se han matriculado</b>, cuáles son las marcas y modelos más vendidos y en qué provincias o municipios. Por ejemplo, <a href="?prov=MA&amp;marca=LAND%20ROVER&amp;modelo=RANGE%20ROVER%20SPORT" id="ej">cuántos Land Rover Range Rover Sport se han matriculado en Málaga</a>.</p>
-<div class="card"><div class="row"><div><label for="mes">Mes</label><select id="mes"><option value="">Cargando…</option></select></div>
+P.append(("matriculaciones", "Matriculaciones de coches por marca, modelo, provincia y municipio 2025 y 2026 (DGT) | CocheCuentas",
+"Cuántos coches se han matriculado por marca y modelo en tu comunidad, provincia o municipio, mes a mes y por años: datos oficiales de la DGT de 2025 y 2026, comparación con el año anterior y el mes en curso actualizado a diario.",
+"""<p class="lead">Elige el año y el mes (o el año entero), la zona y, si quieres, la marca y el modelo: te decimos <b>cuántos vehículos se han matriculado</b>, cómo ha cambiado frente al año anterior o al mes anterior, cuáles son las marcas y modelos más vendidos y en qué provincias o municipios. Por ejemplo, <a href="?prov=MA&amp;marca=LAND%20ROVER&amp;modelo=RANGE%20ROVER%20SPORT" id="ej">cuántos Land Rover Range Rover Sport se han matriculado en Málaga</a>.</p>
+<div class="card"><div class="row"><div><label for="an">Año</label><select id="an"><option value="">Cargando…</option></select></div><div><label for="mes">Mes</label><select id="mes"><option value="">Cargando…</option></select></div>
 <div><label for="tp">Tipo de vehículo</label><select id="tp"><option value="tt" selected>Turismos y todoterrenos</option><option value="1">Solo turismos</option><option value="2">Solo todoterrenos</option><option value="3">Motos</option><option value="4">Ciclomotores y cuadriciclos ligeros</option><option value="5">Furgonetas y camionetas</option><option value="6">Camiones y tractocamiones</option><option value="7">Autobuses</option><option value="8">Tractores y maquinaria</option><option value="9">Remolques y semirremolques</option><option value="all">Todos los vehículos</option></select></div>
 <div><label for="ca">Comunidad autónoma</label><select id="ca"><option value="">Toda España</option></select></div>
 <div><label for="pr">Provincia</label><select id="pr"><option value="">Todas</option></select></div>
@@ -1626,12 +1626,15 @@ P.append(("matriculaciones", "Matriculaciones de coches por marca, modelo, provi
 <div><label for="fu">Combustible</label><select id="fu"><option value="">Todos</option><option value="1">Gasolina</option><option value="2">Diésel</option><option value="3">Eléctrico</option><option value="4">Híbrido enchufable</option><option value="5">Híbrido (no enchufable)</option><option value="6">Gas (GLP o gas natural)</option></select></div>
 <div><label for="ma">Marca</label><input id="ma" list="lma" autocomplete="off" placeholder="Todas (ej.: LAND ROVER)"><datalist id="lma"></datalist></div>
 <div><label for="mo">Modelo (o parte del nombre)</label><input id="mo" list="lmo" autocomplete="off" placeholder="Todos (ej.: RANGE ROVER SPORT)"><datalist id="lmo"></datalist></div>
-<div><label for="nu">Nuevos o usados</label><select id="nu"><option value="">Todos</option><option value="N">Nuevos</option><option value="U">Usados importados</option></select></div></div>
+<div><label for="nu">Nuevos o usados</label><select id="nu"><option value="">Todos</option><option value="N">Nuevos</option><option value="U">Usados importados</option></select></div>
+<div><label for="cmp">Comparar con</label><select id="cmp"><option value="a">El mismo mes del año anterior</option><option value="p">El mes anterior</option><option value="">No comparar</option></select></div></div>
 <button onclick="calc()">Ver matriculaciones</button><div class="res" id="r" aria-live="polite"></div>
+<button id="evb" type="button" style="background:#fff;color:inherit;border:1px solid #cfd3df">Ver la evolución mes a mes</button><div id="ev"></div>
 <p class="note" id="fd">Datos: microdatos de matriculaciones de la Dirección General de Tráfico.</p></div>
-<h2>De dónde salen los datos</h2><p>Usamos los <b>microdatos de matriculaciones</b> que la Dirección General de Tráfico publica en abierto: un registro por cada vehículo matriculado, con su marca, su modelo, el tipo de vehículo, el combustible y el municipio de su domicilio, sin ningún dato de la persona o empresa titular. Los meses cerrados salen del fichero mensual de la DGT; el mes en curso (y el anterior, hasta que la DGT publica su fichero mensual, a mediados del mes siguiente) se va sumando con los ficheros diarios, así que verás la fecha hasta la que hay datos. Actualizamos la página cada día.</p>
+<h2>De dónde salen los datos</h2><p>Usamos los <b>microdatos de matriculaciones</b> que la Dirección General de Tráfico publica en abierto: un registro por cada vehículo matriculado, con su marca, su modelo, el tipo de vehículo, el combustible y el municipio de su domicilio, sin ningún dato de la persona o empresa titular. Tenemos todos los meses de <b>2025 y 2026</b>. Los meses cerrados salen del fichero mensual de la DGT; el mes en curso (y el anterior, hasta que la DGT publica su fichero mensual, a mediados del mes siguiente) se va sumando con los ficheros diarios, así que verás la fecha hasta la que hay datos. Actualizamos la página cada día.</p>
 <p>Contamos las <b>matriculaciones definitivas</b>: las ordinarias, las de vehículos especiales, las rematriculaciones y los pasos de matrícula temporal a definitiva. No contamos las matrículas temporales ni sus prórrogas. Los «usados importados» son vehículos que ya circulaban en otro país y se matriculan por primera vez en España.</p>
 <h2>Cómo leer las cifras por provincia y municipio</h2><p>La provincia y el municipio son los del <b>domicilio del vehículo</b> (el de su titular), no los del concesionario. Por eso <b>Madrid</b> suma muchas más matriculaciones de las que le tocarían por población: allí tienen su sede la mayoría de las empresas de renting y alquiler, que matriculan miles de coches que luego circulan por toda España. Lo mismo pasa, a menor escala, en municipios donde tiene su sede una gran empresa o una flota. En octubre de 2026 se matricularon en España <b>116.224 turismos y todoterrenos</b>, y un tercio (39.295) tenían domicilio en la provincia de Madrid.</p>
+<p>En todo <b>2025</b> se matricularon <b>1.337.794 turismos y todoterrenos</b>, y de enero al 27 de noviembre de <b>2026</b>, 1.279.341. Para comparar con el año anterior, elige un mes y deja «Comparar con: el mismo mes del año anterior»: verás la diferencia en unidades y en porcentaje con los mismos filtros de marca, modelo y zona. Si el mes aún está en curso, la comparación no es justa hasta que termine.</p>
 <p>El modelo es el nombre que figura en la ficha técnica, que a veces incluye la marca («TOYOTA COROLLA») o la versión («RANGE ROVER EVOQUE 4WD»). Por eso el buscador de modelo encuentra todos los que <b>contienen</b> el texto que escribes: «RANGE ROVER» suma todos los Range Rover y «RANGE ROVER SPORT», solo el Sport.</p>
 <h2>Lo más matriculado en octubre de 2026</h2><table><tr><th>Turismos y todoterrenos</th><th>Cuota</th></tr><tr><td>Híbridos no enchufables</td><td>38,3 %</td></tr><tr><td>Gasolina</td><td>19,8 %</td></tr><tr><td>Eléctricos</td><td>15,1 %</td></tr><tr><td>Híbridos enchufables</td><td>13,5 %</td></tr><tr><td>Diésel</td><td>9,5 %</td></tr><tr><td>Gas</td><td>3,8 %</td></tr></table>
 <p>El modelo más matriculado fue el <b>Dacia Sandero</b> (3.333 unidades), por delante del Toyota Corolla (2.232) y el Toyota C-HR (2.042); por marcas, Volkswagen, Toyota y Kia. Cambia el mes y la zona para ver qué se vende donde vives.</p>
@@ -1640,20 +1643,26 @@ P.append(("matriculaciones", "Matriculaciones de coches por marca, modelo, provi
 [("¿Cómo saber cuántos coches de un modelo se han matriculado en mi provincia?", "Elige el mes y la provincia, escribe la marca y el modelo (o parte de su nombre) y pulsa «Ver matriculaciones». Si eliges también el municipio, verás las de tu pueblo o ciudad. Los datos son los microdatos oficiales de la DGT."),
  ("¿Cuántos coches se matriculan al mes en España?", "Según los microdatos de la DGT, en octubre de 2026 se matricularon 116.224 turismos y todoterrenos, y unos 173.000 vehículos de todo tipo contando motos, furgonetas, camiones y remolques. Unos 15.600 de esos turismos eran usados importados."),
  ("¿Por qué Madrid tiene tantas matriculaciones?", "Porque la provincia que cuenta es la del domicilio del titular, y en Madrid tienen su sede la mayoría de las empresas de renting y alquiler de coches. Matriculan allí vehículos que luego circulan por toda España."),
+ ("¿Puedo comparar con el año pasado?", "Sí. Elige un mes y, en «Comparar con», el mismo mes del año anterior o el mes anterior: verás la diferencia en unidades y en porcentaje con los mismos filtros. Con «Todo el año» se compara con el año anterior completo, y el botón «Ver la evolución mes a mes» muestra todos los meses de 2025 y 2026."),
  ("¿Cada cuánto se actualizan los datos?", "Cada día. El mes en curso se va completando con los ficheros diarios de la DGT, y cuando la DGT publica el fichero mensual (a mediados del mes siguiente) lo sustituimos por las cifras definitivas.")],
 "Matriculaciones por marca, modelo, provincia y municipio",
 """const PN={VI:'Álava',AB:'Albacete',A:'Alicante',AL:'Almería',AV:'Ávila',BA:'Badajoz',IB:'Illes Balears',B:'Barcelona',BU:'Burgos',CC:'Cáceres',CA:'Cádiz',CS:'Castellón',CR:'Ciudad Real',CO:'Córdoba',C:'A Coruña',CU:'Cuenca',GI:'Girona',GR:'Granada',GU:'Guadalajara',SS:'Gipuzkoa',H:'Huelva',HU:'Huesca',J:'Jaén',LE:'León',L:'Lleida',LO:'La Rioja',LU:'Lugo',M:'Madrid',MA:'Málaga',MU:'Murcia',NA:'Navarra',OU:'Ourense',O:'Asturias',P:'Palencia',GC:'Las Palmas',PO:'Pontevedra',SA:'Salamanca',TF:'Santa Cruz de Tenerife',S:'Cantabria',SG:'Segovia',SE:'Sevilla',SO:'Soria',T:'Tarragona',TE:'Teruel',TO:'Toledo',V:'Valencia',VA:'Valladolid',BI:'Bizkaia',ZA:'Zamora',Z:'Zaragoza',CE:'Ceuta',ML:'Melilla',EX:'Extranjero',DS:'Desconocida'};
 const CAS=[['Andalucía','AL CA CO GR H J MA SE'],['Aragón','HU TE Z'],['Asturias','O'],['Illes Balears','IB'],['Canarias','GC TF'],['Cantabria','S'],['Castilla y León','AV BU LE P SA SG SO VA ZA'],['Castilla-La Mancha','AB CR CU GU TO'],['Cataluña','B GI L T'],['Comunitat Valenciana','A CS V'],['Extremadura','BA CC'],['Galicia','C LU OU PO'],['Comunidad de Madrid','M'],['Región de Murcia','MU'],['Navarra','NA'],['País Vasco','BI SS VI'],['La Rioja','LO'],['Ceuta','CE'],['Melilla','ML']];
 const FN={1:'Gasolina',2:'Diésel',3:'Eléctrico',4:'Híbrido enchufable',5:'Híbrido',6:'Gas',0:'Otros'},MN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-const $=id=>document.getElementById(id),F={};let IX=null,busy=0;
+const $=id=>document.getElementById(id),F={};let IX=null,ALL=[],busy=0;
 const J=u=>F[u]||(F[u]=fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json();}).catch(e=>{delete F[u];throw e;}));
-const ml=k=>MN[+k.slice(4)-1]+' de '+k.slice(0,4);
+const ml=k=>k.length==4?'el año '+k:MN[+k.slice(4)-1]+' de '+k.slice(0,4);
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const up=s=>s.trim().toUpperCase().replace(/\\s+/g,' ');
+const info=k=>ALL.find(x=>x.mes==k);
 function provs(){const c=$('ca').value;return c?CAS[+c][1].split(' '):null;}
 function fillPr(){const c=provs(),cur=$('pr').value,ks=(c||Object.keys(PN).filter(k=>k!='EX'&&k!='DS')).sort((a,b)=>PN[a].localeCompare(PN[b]));$('pr').innerHTML='<option value="">Todas</option>'+ks.map(k=>'<option value="'+k+'">'+PN[k]+'</option>').join('');if(ks.includes(cur))$('pr').value=cur;}
+function fillMes(keep){const y=$('an').value,ms=IX.meses.filter(m=>m.mes.slice(0,4)==y);
+$('mes').innerHTML='<option value="'+y+'">Todo el año'+(ms.length<12?' (hasta '+MN[+ms[ms.length-1].mes.slice(4)-1]+')':'')+'</option>'+ms.slice().reverse().map(m=>'<option value="'+m.mes+'">'+cap(MN[+m.mes.slice(4)-1])+(m.fuente=='diario'&&m.hasta?' (hasta el '+m.hasta.slice(0,5)+')':'')+'</option>').join('');
+$('mes').value=keep&&info(keep)&&keep.slice(0,4)==y?keep:(ms.length?ms[ms.length-1].mes:y);}
 async function fillMu(keep){const p=$('pr').value,m=$('mu');if(!p){m.innerHTML='<option value="">Elige antes una provincia</option>';m.disabled=true;return;}
-try{const d=await J('matr/'+$('mes').value+'/p/'+p+'.json');m.innerHTML='<option value="">Todos los municipios</option>'+d.U.map((u,i)=>'<option value="'+esc(u[0]||u[1])+'">'+esc(u[1]||u[0])+'</option>').join('');m.disabled=false;if(keep)m.value=keep;}catch(e){m.innerHTML='<option value="">Sin datos</option>';}}
+try{const d=await J('matr/'+$('mes').value+'/p/'+p+'.json');m.innerHTML='<option value="">Todos los municipios</option>'+d.U.map(u=>'<option value="'+esc(u[0]||u[1])+'">'+esc(u[1]||u[0])+'</option>').join('');m.disabled=false;if(keep)m.value=keep;}catch(e){m.innerHTML='<option value="">Sin datos</option>';}}
 function q(){const t=$('tp').value;return {mes:$('mes').value,t:t=='all'?null:t=='tt'?[1,2]:[+t],ca:provs(),pr:$('pr').value,mu:$('mu').value,f:$('fu').value===''?null:+$('fu').value,nu:$('nu').value,ma:up($('ma').value),mo:up($('mo').value)};}
 async function agg(mes,Q){const pf=!!Q.pr,d=await J('matr/'+mes+(pf?'/p/'+Q.pr+'.json':'/es.json'));const R={n:0,ma:{},mo:{},g:{},f:{}};
 const sp=Q.ca&&!pf?new Set(Q.ca):null;
@@ -1661,44 +1670,58 @@ for(const r of d.r){const t=r[3];if(Q.t&&!Q.t.includes(t))continue;if(Q.f!==null
 let g;if(pf){const u=d.U[r[0]];if(Q.mu&&(u[0]||u[1])!==Q.mu)continue;g=u[1]||u[0];}else{g=d.P[r[0]];if(sp&&!sp.has(g))continue;g=PN[g]||g;}
 const ma=d.M[r[1]];if(Q.ma&&ma!==Q.ma)continue;const mo=d.O[r[2]];if(Q.mo&&!mo.includes(Q.mo)&&!(ma+' '+mo).includes(Q.mo))continue;
 const n=r[6];R.n+=n;R.ma[ma]=(R.ma[ma]||0)+n;const mk=mo.startsWith(ma)?mo:ma+' '+mo;R.mo[mk]=(R.mo[mk]||0)+n;R.g[g]=(R.g[g]||0)+n;R.f[r[4]]=(R.f[r[4]]||0)+n;}
-R.M=d.M;R.O=d.O;R.d=d;return R;}
-function tbl(o,n,tot,h,cls){const a=Object.entries(o).sort((x,y)=>y[1]-x[1]).slice(0,n);if(!a.length)return '';return '<div style="overflow-x:auto"><table style="font-size:.9rem"><tr><th>'+h+'</th><th style="text-align:right">Unidades</th><th style="text-align:right">%</th></tr>'+a.map(x=>'<tr><td>'+(cls?'<a href="#" data-'+cls+'="'+esc(x[0])+'">'+esc(x[0])+'</a>':esc(x[0]))+'</td><td style="text-align:right;white-space:nowrap">'+nf(x[1],0)+'</td><td style="text-align:right;white-space:nowrap">'+nf(x[1]/tot*100,1)+' %</td></tr>').join('')+'</table></div>';}
-function lists(R,Q){const ms=Object.entries(R.ma).sort((a,b)=>b[1]-a[1]).slice(0,400).map(x=>x[0]);if(!Q.ma)$('lma').innerHTML=ms.map(m=>'<option value="'+esc(m)+'">').join('');
-const mos=Q.ma?Object.keys(R.mo).map(m=>m.startsWith(Q.ma+' ')?m.slice(Q.ma.length+1):m):[];$('lmo').innerHTML=mos.slice(0,300).map(m=>'<option value="'+esc(m)+'">').join('');}
-function url(Q){try{const p=new URLSearchParams();if(IX&&Q.mes!==IX.meses[IX.meses.length-1].mes)p.set('mes',Q.mes);if($('tp').value!='tt')p.set('tipo',$('tp').value);if($('ca').value)p.set('ca',$('ca').value);if(Q.pr)p.set('prov',Q.pr);if(Q.mu)p.set('mun',Q.mu);if(Q.f!==null)p.set('comb',Q.f);if(Q.nu)p.set('nu',Q.nu);if(Q.ma)p.set('marca',Q.ma);if(Q.mo)p.set('modelo',Q.mo);history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:''));}catch(e){}}
-async function calc(){if(!IX)return;const Q=q(),me=IX.meses.find(x=>x.mes==Q.mes);if(!me)return;const my=++busy;show('r','Contando matriculaciones…');
+return R;}
+function tbl(o,n,tot,h,cls,P){const a=Object.entries(o).sort((x,y)=>y[1]-x[1]).slice(0,n);if(!a.length)return '';const tc='style="text-align:right;white-space:nowrap"';
+return '<div style="overflow-x:auto"><table style="font-size:.9rem"><tr><th>'+h+'</th><th '+tc+'>Uds.</th><th '+tc+'>%</th>'+(P?'<th '+tc+'>Antes</th>':'')+'</tr>'+a.map(x=>'<tr><td>'+(cls?'<a href="#" data-'+cls+'="'+esc(x[0])+'">'+esc(x[0])+'</a>':esc(x[0]))+'</td><td '+tc+'>'+nf(x[1],0)+'</td><td '+tc+'>'+nf(x[1]/tot*100,1)+' %</td>'+(P?'<td '+tc+'>'+nf(P[x[0]]||0,0)+'</td>':'')+'</tr>').join('')+'</table></div>';}
+function lists(R,Q){if(!Q.ma)$('lma').innerHTML=Object.entries(R.ma).sort((a,b)=>b[1]-a[1]).slice(0,400).map(x=>'<option value="'+esc(x[0])+'">').join('');
+$('lmo').innerHTML=Q.ma?Object.keys(R.mo).map(m=>m.startsWith(Q.ma+' ')?m.slice(Q.ma.length+1):m).slice(0,300).map(m=>'<option value="'+esc(m)+'">').join(''):'';}
+function cmpKey(k){const c=$('cmp').value;if(!c)return null;if(k.length==4){const p=String(+k-1);return info(p)?p:null;}
+if(c=='a'){const p=(+k.slice(0,4)-1)+k.slice(4);return info(p)?p:null;}const i=IX.meses.findIndex(x=>x.mes==k);return i>0?IX.meses[i-1].mes:null;}
+function parcial(k){const x=info(k);return x&&x.hasta?x.hasta:null;}
+function url(Q){try{const p=new URLSearchParams(),last=IX.meses[IX.meses.length-1].mes;if(Q.mes!==last)p.set('mes',Q.mes);if($('tp').value!='tt')p.set('tipo',$('tp').value);if($('ca').value)p.set('ca',$('ca').value);if(Q.pr)p.set('prov',Q.pr);if(Q.mu)p.set('mun',Q.mu);if(Q.f!==null)p.set('comb',Q.f);if(Q.nu)p.set('nu',Q.nu);if(Q.ma)p.set('marca',Q.ma);if(Q.mo)p.set('modelo',Q.mo);if($('cmp').value!='a')p.set('comp',$('cmp').value||'no');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:''));}catch(e){}}
+function zonaTxt(Q){return Q.mu?$('mu').selectedOptions[0].text:Q.pr?PN[Q.pr]:Q.ca?CAS[+$('ca').value][0]:'España';}
+function queTxt(Q){const t=(Q.ma?Q.ma+(Q.mo&&!Q.mo.startsWith(Q.ma)?' '+Q.mo:''):Q.mo?Q.mo:$('tp').selectedOptions[0].text.toLowerCase())+(Q.f!==null?' · '+FN[Q.f].toLowerCase():'')+(Q.nu?' · '+(Q.nu=='N'?'nuevos':'usados importados'):'');return cap(t);}
+async function calc(){if(!IX)return;const Q=q();if(!info(Q.mes))return;const my=++busy;$('ev').innerHTML='';show('r','Contando matriculaciones…');
 let R;try{R=await agg(Q.mes,Q);}catch(e){show('r','No hemos podido cargar los datos de '+ml(Q.mes)+'. Vuelve a intentarlo en unos minutos.');return;}
 if(my!==busy)return;lists(R,Q);url(Q);
-const i=IX.meses.indexOf(me),pm=i>0?IX.meses[i-1]:null;let P=null;if(pm){try{P=await agg(pm.mes,Q);}catch(e){}}if(my!==busy)return;
-const zona=Q.mu?$('mu').selectedOptions[0].text:Q.pr?PN[Q.pr]:Q.ca?CAS[+$('ca').value][0]:'España';
-const que=(Q.ma?Q.ma+(Q.mo?' '+Q.mo:''):Q.mo?Q.mo:$('tp').selectedOptions[0].text.toLowerCase())+(Q.f!==null?' · '+FN[Q.f].toLowerCase():'')+(Q.nu?' · '+(Q.nu=='N'?'nuevos':'usados importados'):'');
-let h=esc(que.charAt(0).toUpperCase()+que.slice(1))+' matriculados en <b>'+esc(zona)+'</b> en '+ml(Q.mes)+(me.fuente=='diario'&&me.hasta?' (datos hasta el '+me.hasta+')':'')+':<b class="big">'+nf(R.n,0)+'</b>';
-if(P){const dif=P.n?(R.n-P.n)/P.n*100:null;h+='En '+ml(pm.mes)+': '+nf(P.n,0)+(dif!==null&&me.fuente!='diario'?' ('+(dif>=0?'+':'')+nf(dif,1)+' %)':'')+(me.fuente=='diario'?' · el mes de '+MN[+Q.mes.slice(4)-1]+' aún no está completo.':'.');}
-if(R.n){if(!Q.ma)h+='<h3 style="margin:16px 0 4px">Marcas más matriculadas</h3>'+tbl(R.ma,10,R.n,'Marca','ma');
-else if(!Q.mo)h+='<h3 style="margin:16px 0 4px">Modelos de '+esc(Q.ma)+'</h3>'+tbl(R.mo,10,R.n,'Modelo','mo');
-if(!Q.ma||Q.mo)h+='<h3 style="margin:16px 0 4px">Modelos más matriculados</h3>'+tbl(R.mo,10,R.n,'Modelo');
-if(!Q.mu)h+='<h3 style="margin:16px 0 4px">'+(Q.pr?'Por municipio':'Por provincia')+'</h3>'+tbl(R.g,10,R.n,Q.pr?'Municipio':'Provincia',Q.pr?'mu':'pr');
+const ck=cmpKey(Q.mes);let C=null;if(ck){try{C=await agg(ck,Q);}catch(e){}}if(my!==busy)return;
+const hp=parcial(Q.mes);let h=esc(queTxt(Q))+' matriculados en <b>'+esc(zonaTxt(Q))+'</b> en '+ml(Q.mes)+(hp?' (datos hasta el '+hp+')':'')+':<b class="big">'+nf(R.n,0)+'</b>';
+if(C){const dif=C.n?(R.n-C.n)/C.n*100:null,hc=parcial(ck);h+='En '+ml(ck)+(hc?' (hasta el '+hc+')':'')+': <b>'+nf(C.n,0)+'</b>';
+if(hp&&!hc)h+='. Ojo: '+ml(Q.mes)+' aún no está completo, así que la comparación todavía no es justa.';else if(dif!==null)h+=' → <b>'+(dif>=0?'+':'')+nf(dif,1)+' %</b> ('+(R.n-C.n>=0?'+':'')+nf(R.n-C.n,0)+' unidades).';else h+='.';}
+const P=C?C:null;
+if(R.n){if(!Q.ma)h+='<h3 style="margin:16px 0 4px">Marcas más matriculadas</h3>'+tbl(R.ma,10,R.n,'Marca','ma',P&&P.ma);
+else if(!Q.mo)h+='<h3 style="margin:16px 0 4px">Modelos de '+esc(Q.ma)+'</h3>'+tbl(R.mo,10,R.n,'Modelo','mo',P&&P.mo);
+if(!Q.ma||Q.mo)h+='<h3 style="margin:16px 0 4px">Modelos más matriculados</h3>'+tbl(R.mo,10,R.n,'Modelo',null,P&&P.mo);
+if(!Q.mu)h+='<h3 style="margin:16px 0 4px">'+(Q.pr?'Por municipio':'Por provincia')+'</h3>'+tbl(R.g,10,R.n,Q.pr?'Municipio':'Provincia',Q.pr?'mu':'pr',P&&P.g);
+if(P)h+='<p class="note">«Antes» = '+ml(ck)+'.</p>';
 h+='<p style="margin-top:12px">Por combustible: '+Object.entries(R.f).sort((a,b)=>b[1]-a[1]).map(x=>FN[x[0]]+' '+nf(x[1]/R.n*100,1)+' %').join(' · ')+'</p>';}
 else h+='<p>No hay matriculaciones con esos filtros. Prueba con parte del nombre del modelo (por ejemplo, «SPORT») o con otro mes.</p>';
 show('r',h);}
+async function evol(){const Q=q(),ev=$('ev'),ms=IX.meses.map(x=>x.mes),out=[];ev.innerHTML='<p class="note">Cargando '+ms.length+' meses…</p>';
+for(let i=0;i<ms.length;i++){try{out.push([ms[i],(await agg(ms[i],Q)).n]);}catch(e){out.push([ms[i],null]);}ev.innerHTML='<p class="note">Cargando meses… '+(i+1)+' de '+ms.length+'</p>';}
+const mx=Math.max(1,...out.map(x=>x[1]||0));
+ev.innerHTML='<div class="card" style="margin-top:14px"><b>'+esc(queTxt(Q))+' en '+esc(zonaTxt(Q))+', mes a mes</b><div style="overflow-x:auto"><table style="font-size:.9rem;margin-top:8px"><tr><th>Mes</th><th style="text-align:right">Unidades</th><th style="width:45%"></th><th style="text-align:right">vs. año anterior</th></tr>'+out.slice().reverse().map(([k,n])=>{const a=out.find(x=>x[0]==(+k.slice(0,4)-1)+k.slice(4)),hp=parcial(k);const d=a&&a[1]&&n!==null&&!hp?(n-a[1])/a[1]*100:null;
+return '<tr><td style="white-space:nowrap">'+cap(MN[+k.slice(4)-1]).slice(0,3)+' '+k.slice(0,4)+(hp?'*':'')+'</td><td style="text-align:right">'+(n===null?'—':nf(n,0))+'</td><td><div style="height:12px;border-radius:3px;background:#d9480f;width:'+Math.round((n||0)/mx*100)+'%"></div></td><td style="text-align:right;white-space:nowrap">'+(d===null?'':(d>=0?'+':'')+nf(d,1)+' %')+'</td></tr>';}).join('')+'</table></div>'+(out.some(x=>parcial(x[0]))?'<p class="note">* Mes aún incompleto.</p>':'')+'</div>';}
+$('evb').addEventListener('click',()=>evol());
 $('r').addEventListener('click',e=>{const a=e.target.closest('a[data-ma],a[data-mo],a[data-pr],a[data-mu]');if(!a)return;e.preventDefault();
 if(a.dataset.ma!==undefined){$('ma').value=a.dataset.ma;calc();}else if(a.dataset.mo!==undefined){$('mo').value=a.dataset.mo.startsWith($('ma').value+' ')?a.dataset.mo.slice($('ma').value.length+1):a.dataset.mo;calc();}
 else if(a.dataset.pr!==undefined){const k=Object.keys(PN).find(x=>PN[x]==a.dataset.pr);if(k){$('ca').value='';fillPr();$('pr').value=k;fillMu().then(calc);}}
 else{const o=[...$('mu').options].find(x=>x.text==a.dataset.mu);if(o){$('mu').value=o.value;calc();}}});
-['tp','fu','nu','mu'].forEach(id=>$(id).addEventListener('change',()=>calc()));
-['ma','mo'].forEach(id=>$(id).addEventListener('change',()=>calc()));
+['tp','fu','nu','mu','cmp','ma','mo'].forEach(id=>$(id).addEventListener('change',()=>calc()));
 $('ca').addEventListener('change',()=>{fillPr();$('pr').value='';fillMu();calc();});
 $('pr').addEventListener('change',()=>{fillMu().then(calc);});
+$('an').addEventListener('change',()=>{fillMes();fillMu($('mu').value).then(calc);});
 $('mes').addEventListener('change',()=>{fillMu($('mu').value).then(calc);});
 $('ej').addEventListener('click',e=>{e.preventDefault();$('ca').value='';fillPr();$('pr').value='MA';$('ma').value='LAND ROVER';$('mo').value='RANGE ROVER SPORT';fillMu().then(calc);});
 $('ca').innerHTML='<option value="">Toda España</option>'+CAS.map((c,i)=>'<option value="'+i+'">'+c[0]+'</option>').join('');fillPr();
-J('matr/index.json').then(async ix=>{IX=ix;const ms=ix.meses;if(!ms.length)throw 0;
-$('mes').innerHTML=ms.slice().reverse().map(m=>'<option value="'+m.mes+'">'+ml(m.mes).replace(/^./,c=>c.toUpperCase())+(m.fuente=='diario'&&m.hasta?' (hasta el '+m.hasta.slice(0,5)+')':'')+'</option>').join('');
+J('matr/index.json').then(async ix=>{IX=ix;ALL=ix.meses.concat(ix.anios||[]);if(!ix.meses.length)throw 0;
+const ys=[...new Set(ix.meses.map(m=>m.mes.slice(0,4)))].reverse();$('an').innerHTML=ys.map(y=>'<option>'+y+'</option>').join('');
 $('fd').textContent='Datos: microdatos de matriculaciones de la DGT, actualizados el '+ix.actualizado+'.';
 let p;try{p=new URLSearchParams(location.search);}catch(e){p=new URLSearchParams();}
-if(p.get('mes')&&ms.find(m=>m.mes==p.get('mes')))$('mes').value=p.get('mes');if(p.get('tipo'))$('tp').value=p.get('tipo');if(p.get('ca'))$('ca').value=p.get('ca');fillPr();
+const pm=p.get('mes');if(pm&&info(pm))$('an').value=pm.slice(0,4);fillMes(pm);
+if(p.get('tipo'))$('tp').value=p.get('tipo');if(p.get('ca'))$('ca').value=p.get('ca');fillPr();
 if(p.get('prov')&&PN[p.get('prov')])$('pr').value=p.get('prov');if(p.get('comb'))$('fu').value=p.get('comb');if(p.get('nu'))$('nu').value=p.get('nu');
-if(p.get('marca'))$('ma').value=p.get('marca');if(p.get('modelo'))$('mo').value=p.get('modelo');
+if(p.get('marca'))$('ma').value=p.get('marca');if(p.get('modelo'))$('mo').value=p.get('modelo');if(p.get('comp'))$('cmp').value=p.get('comp')=='no'?'':p.get('comp');
 await fillMu(p.get('mun')||'');calc();}).catch(()=>show('r','Los datos de matriculaciones no están disponibles ahora mismo. Vuelve a intentarlo más tarde.'));"""))
 # Enlaces desde páginas relacionadas y portada
 for _k, _t in enumerate(P):
