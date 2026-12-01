@@ -1349,3 +1349,67 @@ _add("calculadora-jubilacion", "<p>¿No sabes cuántos días llevas cotizados?",
 <p>¿No sabes cuántos días llevas cotizados?""")
 _set("calculadora-jubilacion", 4, lambda f: list(f) + [("Nací en 1962, ¿cuándo me jubilo?", "Cumples 65 en 2027, cuando ya rige la regla final: a los 65 si para entonces tienes 38 años y 6 meses cotizados y, si no, a los 67 (en 2029), o antes en cuanto completes ese periodo cotizado. Con 35 años cotizados podrías pedir la anticipada voluntaria hasta 2 años antes de tu edad ordinaria. Pon tu fecha exacta y tus años cotizados para ver el día."),
  ("¿Cuándo me jubilo si nací en 1960 o 1961?", "Depende del año en que cumplas la edad: en 2026 la edad ordinaria es 66 años y 10 meses (o 65 con 38 años y 3 meses cotizados), y desde 2027, 67 años (o 65 con 38 años y 6 meses). Por eso dos personas nacidas el mismo año pueden jubilarse con reglas distintas: la calculadora lo comprueba mes a mes con tu fecha de nacimiento.")])
+
+# --- Diseño nuevo (01/12/2026, petición de Pedro): el mismo de CocheCuentas, con categorías, buscador, portada con panel «Hoy» y calculadora rápida de días ---
+import re as _re
+from gen import icon as _icon
+S['logo_icon'] = "calendario"
+S['cats'] = [
+    ("fechas", "Contar días y fechas", "reloj", ["dias-entre-fechas", "dias-habiles", "sumar-dias", "cuantos-dias-faltan", "que-dia-de-la-semana", "semana-del-ano", "calcular-edad", "plazo-devolucion-garantia", "plazos-procesales"], "Contar días"),
+    ("calendario", "Calendario y festivos 2027", "calendario", ["calendario-laboral-2027", "puentes-2027", "horas-trabajo-2027", "calendario-turnos", "semana-santa", "fases-luna", "hora-amanecer-anochecer"], "Calendario 2027"),
+    ("trabajo", "Trabajo y nómina", "maletin", ["calculadora-vacaciones", "calculadora-horas", "paga-extra-navidad", "calcular-finiquito", "indemnizacion-despido", "calcular-antiguedad-laboral", "cuanto-cobro-de-baja"], "Trabajo y nómina"),
+    ("prestaciones", "Paro, jubilación y Seguridad Social", "paraguas", ["calcular-paro", "calculadora-jubilacion", "calcular-dias-cotizados", "permiso-nacimiento"], "Paro y jubilación"),
+    ("vida", "Familia y vida diaria", "corazon", ["calculadora-embarazo", "edad-perro-gato", "premio-loteria-navidad"], "Familia"),
+]
+_tl = {t[0] for t in S['tools']}; _cs = {x for c in S['cats'] for x in c[3]}
+assert _tl == _cs, ("herramientas sin categoría o sobrantes", _tl ^ _cs)
+S['popular'] = ["dias-entre-fechas", "dias-habiles", "calendario-laboral-2027", "puentes-2027", "calculadora-jubilacion", "cuantos-dias-faltan"]
+S['cat_desc'] = {
+    "fechas": "Días entre fechas, días hábiles, plazos, cuenta atrás, edad y qué día de la semana cae.",
+    "calendario": "Festivos oficiales del BOE por comunidad, puentes, turnos, Semana Santa y luna.",
+    "trabajo": "Vacaciones, horas, paga extra, finiquito, despido, antigüedad y baja médica.",
+    "prestaciones": "Cuánto paro te queda, cuándo te jubilas, días cotizados y permiso por nacimiento.",
+    "vida": "Embarazo, edad de tu mascota en años humanos y premio de la Lotería.",
+}
+S['foot_about'] = "Calculadoras de fechas, plazos y trabajo para España: días hábiles, festivos oficiales del BOE, vacaciones, finiquito o jubilación. Todo se calcula en tu navegador, gratis y sin registro."
+S['foot_data'] = "Festivos: calendario oficial publicado en el BOE."
+S['side_cta'] = '<div class="sbox cta"><b>¿Tienes un plazo que cumplir?</b><p>Cuenta los días hábiles sin fines de semana ni festivos nacionales.</p><a class="btn" href="dias-habiles.html">Contar días hábiles</a></div>'
+S['home_eyebrow'] = "Festivos oficiales de 2026 y 2027 según el BOE"
+_h = S['home_h1']
+S['home_h1_html'] = (_h.split(':', 1)[0] + ': <em>' + _h.split(':', 1)[1].strip() + '</em>') if ':' in _h else _h
+_lead = _re.search(r'<p class="lead">.*?</p>', S['home_intro'], _re.S).group(0)
+_chips = _re.findall(r'<a href="[^"]+">[^<]+</a>', _re.search(r'<nav class="share" aria-label="Lo más buscado estos días">.*?</nav>', S['home_intro'], _re.S).group(0))
+S['home_hero'] = (_lead +
+    '<div class="plate"><label>Cuenta los días entre dos fechas</label><div class="qgrid"><div><label for="qa" class="note">Desde</label><input type="date" id="qa"></div><div><label for="qb" class="note">Hasta</label><input type="date" id="qb"></div></div>'
+    '<div class="qres" id="qr" aria-live="polite">Elige dos fechas.</div></div>'
+    '<nav class="hchips" aria-label="Lo más buscado estos días"><span>Lo más buscado:</span>' + "".join(_chips) + '</nav>')
+S['home_side'] = ('<div class="live"><h2>' + _icon("rayo", 18) + 'Hoy</h2><p class="sub" id="lvf">Calculado con la fecha de hoy</p>'
+    '<a class="kpi" href="que-dia-de-la-semana.html"><span>Hoy es<small id="lv1s">—</small></span><b class="kv" id="lv1">—</b></a>'
+    '<a class="kpi" href="semana-del-ano.html"><span>Semana del año<small>Numeración ISO</small></span><b class="kv" id="lv2">—</b></a>'
+    '<a class="kpi" href="cuantos-dias-faltan.html"><span id="lv3t">Días para Navidad<small>Cuenta atrás</small></span><b class="kv" id="lv3">—</b></a>'
+    '<a class="kpi" href="calendario-laboral-2027.html"><span>Próximo festivo nacional<small id="lv4s">—</small></span><b class="kv" id="lv4">—</b></a>'
+    '<a class="kpi" href="dias-habiles.html"><span id="lv5t">Días laborables que quedan<small>De lunes a viernes, sin festivos nacionales</small></span><b class="kv" id="lv5">—</b></a></div>')
+S['home_trust'] = ('<div class="trust"><div class="w tgrid">'
+    '<div>' + _icon("calendario", 22) + 'Festivos oficiales del BOE de 2026 y 2027</div>'
+    '<div>' + _icon("rayo", 22) + 'Resultado al instante, sin esperas</div>'
+    '<div>' + _icon("check", 22) + 'Gratis, sin registro y sin descargas</div>'
+    '<div>' + _icon("candado", 22) + 'Tus fechas no salen de tu navegador</div></div></div>')
+_NAT = _re.search(r"const NAT=\[[^\]]*\];", DATEJS).group(0)
+S['home_js'] = _NAT + """
+(function(){const $=id=>document.getElementById(id),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const D=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/864e5);
+const hoy=new Date();hoy.setHours(0,0,0,0);const F=d=>d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+$('lv1').textContent=hoy.toLocaleDateString('es-ES',{day:'numeric',month:'short'}).replace('.','');const wd=hoy.toLocaleDateString('es-ES',{weekday:'long'});$('lv1s').textContent=wd.charAt(0).toUpperCase()+wd.slice(1)+' · '+hoy.getFullYear();
+const t=new Date(hoy);t.setDate(t.getDate()+3-((t.getDay()+6)%7));const w1=new Date(t.getFullYear(),0,4);$('lv2').textContent=1+Math.round((D(w1,t)-3+((w1.getDay()+6)%7))/7);
+let nv=new Date(hoy.getFullYear(),11,25);if(D(hoy,nv)<0)nv=new Date(hoy.getFullYear()+1,11,25);const dn=D(hoy,nv);
+if(dn===0){$('lv3t').innerHTML='¡Hoy es Navidad!<small>Feliz Navidad</small>';$('lv3').textContent='0';}else $('lv3').textContent=dn;
+const nx=NAT.map(s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);}).find(d=>D(hoy,d)>=0);
+if(nx){$('lv4').textContent=nx.toLocaleDateString('es-ES',{day:'numeric',month:'short'}).replace('.','');$('lv4s').textContent=F(nx)+(D(hoy,nx)?' · dentro de '+D(hoy,nx)+' días':' · hoy');}
+let lab=0;for(let d=new Date(hoy);d.getFullYear()===hoy.getFullYear();d.setDate(d.getDate()+1)){const w=d.getDay();if(w>0&&w<6&&!NAT.includes(iso(d)))lab++;}
+$('lv5').textContent=lab;$('lv5t').innerHTML='Días laborables que quedan en '+hoy.getFullYear()+'<small>Contando hoy, sin fines de semana ni festivos nacionales</small>';
+const qa=$('qa'),qb=$('qb'),fin=new Date(hoy.getFullYear(),11,31);qa.value=iso(hoy);qb.value=iso(fin);
+function q(){if(!qa.value||!qb.value){$('qr').textContent='Elige dos fechas.';return;}const p=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);};let a=p(qa.value),b=p(qb.value);if(b<a){const x=a;a=b;b=x;}
+const n=D(a,b);let h=0;for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1)){const w=d.getDay();if(w>0&&w<6&&!NAT.includes(iso(d)))h++;}
+$('qr').innerHTML='<b>'+n.toLocaleString('es-ES')+' días</b> naturales entre las dos fechas · <b style="font-size:1.1rem">'+h+'</b> días hábiles contando las dos (sin festivos nacionales). <a href="dias-entre-fechas.html">Más opciones →</a>';}
+qa.addEventListener('input',q);qb.addEventListener('input',q);q();})();"""
+S['home_intro'] = ''

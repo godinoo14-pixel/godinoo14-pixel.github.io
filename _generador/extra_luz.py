@@ -1411,3 +1411,58 @@ for _k, _t in enumerate(P):
             "document.querySelectorAll('.card input').forEach(x=>x.addEventListener('input',()=>calc()));")
         _l[3] = _l[3].replace('<label for="p">Precio kWh (€)</label>', '<label for="p">Precio kWh (€, con impuestos; ponemos la media de hoy del PVPC)</label>')
         P[_k] = tuple(_l)
+
+# --- Diseño nuevo (01/12/2026, petición de Pedro): el mismo de CocheCuentas, con categorías, buscador, portada con panel del PVPC de hoy y calculadora rápida de consumo ---
+import re as _re
+from gen import icon as _icon
+S['logo_icon'] = "bombilla"
+S['cats'] = [
+    ("precio", "Precio de la luz y facturas", "rayo", ["precio-luz-hoy", "calcular-factura-luz", "pvpc-o-tarifa-fija", "potencia-contratada", "bono-social-luz", "calculadora-kwh", "calcular-factura-gas"], "Precio y factura"),
+    ("calefaccion", "Calefacción y climatización", "termometro", ["calefaccion-mas-barata", "coste-calefaccion-electrica", "estufa-butano-vs-electrica", "consumo-aerotermia", "consumo-estufa-pellets", "consumo-calefaccion-gas", "coste-aire-acondicionado", "consumo-manta-electrica", "consumo-deshumidificador"], "Calefacción"),
+    ("electro", "Electrodomésticos y hogar", "enchufe", ["consumo-electrodomesticos", "consumo-lavadora", "consumo-lavavajillas", "consumo-secadora", "consumo-frigorifico", "consumo-horno-electrico", "consumo-induccion-vitroceramica", "consumo-freidora-aire", "coste-ducha-termo", "consumo-consola-ordenador", "consumo-luces-navidad", "ahorro-led"], "Electrodomésticos"),
+    ("solar", "Placas solares y coche eléctrico", "sol", ["calculadora-placas-solares", "bateria-placas-solares", "coste-cargar-coche-electrico"], "Solar y coche eléctrico"),
+]
+_tl = {t[0] for t in S['tools']}; _cs = {x for c in S['cats'] for x in c[3]}
+assert _tl == _cs, ("herramientas sin categoría o sobrantes", _tl ^ _cs)
+S['popular'] = ["precio-luz-hoy", "calcular-factura-luz", "consumo-electrodomesticos", "calefaccion-mas-barata", "coste-calefaccion-electrica", "ahorro-led"]
+S['cat_desc'] = {
+    "precio": "El PVPC de hoy por horas, tu factura de luz y de gas, la tarifa y la potencia que te convienen.",
+    "calefaccion": "Qué calefacción sale más barata: radiador, bomba de calor, gas, pellets, butano o aerotermia.",
+    "electro": "Lo que gasta cada aparato de casa al día y al mes, y a qué hora conviene ponerlo.",
+    "solar": "Placas solares, baterías y lo que cuesta cargar un coche eléctrico en casa.",
+}
+S['foot_about'] = "Calculadoras de consumo eléctrico y facturas de luz y gas para España, con el precio oficial PVPC de Red Eléctrica actualizado varias veces al día. Gratis y sin registro."
+S['foot_data'] = "Precio de la luz: PVPC de Red Eléctrica de España."
+S['side_cta'] = '<div class="sbox cta"><b>¿Cuándo está más barata la luz hoy?</b><p>Mira el precio de cada hora y pon la lavadora o el lavavajillas en la más barata.</p><a class="btn" href="precio-luz-hoy.html">Ver precio por horas</a></div>'
+S['home_eyebrow'] = "Precio oficial de la luz (PVPC) de Red Eléctrica, actualizado hoy"
+_h = S['home_h1']
+S['home_h1_html'] = (_h.split(':', 1)[0] + ': <em>' + _h.split(':', 1)[1].strip() + '</em>') if ':' in _h else _h
+_lead = _re.search(r'<p class="lead">.*?</p>', S['home_intro'], _re.S).group(0)
+_chips = _re.findall(r'<a href="[^"]+">[^<]+</a>', _re.search(r'<nav class="share" aria-label="Lo más buscado estos días">.*?</nav>', S['home_intro'], _re.S).group(0))
+S['home_hero'] = (_lead +
+    '<div class="plate"><label for="qe">¿Cuánto gasta un aparato con la luz de hoy?</label><select id="qe"><option value="2000">Radiador o calefactor (2.000 W)</option><option value="1000">Aire acondicionado en calor (1.000 W)</option><option value="2200">Horno eléctrico (2.200 W)</option><option value="2500">Secadora (2.500 W)</option><option value="1500">Termo eléctrico (1.500 W)</option><option value="100">Manta eléctrica (100 W)</option><option value="120">Televisión (120 W)</option><option value="">Otro aparato (escribe los vatios)</option></select>'
+    '<div class="qgrid" style="margin-top:12px"><div><label for="qw" class="note">Potencia (W)</label><input id="qw" inputmode="numeric" value="2000"></div><div><label for="qh" class="note">Horas al día</label><input id="qh" inputmode="decimal" value="3"></div></div>'
+    '<div class="qres" id="qr" aria-live="polite">Calculando…</div></div>'
+    '<nav class="hchips" aria-label="Lo más buscado estos días"><span>Lo más buscado:</span>' + "".join(_chips) + '</nav>')
+S['home_side'] = ('<div class="live"><h2>' + _icon("rayo", 18) + 'La luz hoy (PVPC)</h2><p class="sub" id="lvf">Precio con impuestos, por kWh</p>'
+    '<a class="kpi" href="precio-luz-hoy.html"><span>Precio medio hoy<small>Media de las 24 horas</small></span><b class="kv" id="lv1">—</b></a>'
+    '<a class="kpi" href="precio-luz-hoy.html"><span id="lv2t">Ahora<small>Hora actual</small></span><b class="kv" id="lv2">—</b></a>'
+    '<a class="kpi" href="precio-luz-hoy.html"><span>Hora más barata<small id="lv3s">—</small></span><b class="kv" id="lv3">—</b></a>'
+    '<a class="kpi" href="precio-luz-hoy.html"><span>Hora más cara<small id="lv4s">—</small></span><b class="kv" id="lv4">—</b></a></div>')
+S['home_trust'] = ('<div class="trust"><div class="w tgrid">'
+    '<div>' + _icon("datos", 22) + 'Precio oficial PVPC de Red Eléctrica</div>'
+    '<div>' + _icon("rayo", 22) + 'Actualizado varias veces al día</div>'
+    '<div>' + _icon("check", 22) + 'Gratis, sin registro y sin descargas</div>'
+    '<div>' + _icon("candado", 22) + 'Tus datos no salen de tu navegador</div></div></div>')
+S['home_js'] = """(function(){const $=id=>document.getElementById(id),TX=1.0511269632*1.21;let PM=0.15,HOY=false;
+const pr=x=>x.toLocaleString('es-ES',{minimumFractionDigits:3,maximumFractionDigits:3})+' €',hh=h=>String(h).padStart(2,'0')+':00';
+function q(){const w=parseFloat(String($('qw').value).replace(',','.'))||0,h=parseFloat(String($('qh').value).replace(',','.'))||0,k=w*h/1000;
+$('qr').innerHTML='<b>'+(k*PM).toLocaleString('es-ES',{style:'currency',currency:'EUR'})+' al día</b> · '+(k*PM*30).toLocaleString('es-ES',{style:'currency',currency:'EUR'})+' al mes<br>'+k.toLocaleString('es-ES',{maximumFractionDigits:2})+' kWh al día a '+pr(PM)+'/kWh'+(HOY?' (precio medio de hoy)':'')+'. <a href="consumo-electrodomesticos.html">Más aparatos →</a>';}
+$('qe').addEventListener('change',()=>{if($('qe').value)$('qw').value=$('qe').value;else $('qw').focus();q();});$('qw').addEventListener('input',q);$('qh').addEventListener('input',q);q();
+fetch('pvpc.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{const fd=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(new Date());const H=j.dias[fd];if(!H||H.length<20)return;
+const P=H.map(x=>[x[0],x[1]*TX]);PM=P.reduce((a,x)=>a+x[1],0)/P.length;HOY=true;q();$('lv1').textContent=pr(PM);
+const hn=Number(new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',hour:'2-digit',hourCycle:'h23'}).format(new Date())),c=P.find(x=>x[0]===hn);
+if(c){$('lv2').textContent=pr(c[1]);$('lv2t').innerHTML='Ahora<small>De '+hh(hn)+' a '+hh((hn+1)%24)+(c[1]<PM*0.9?' · hora barata':c[1]>PM*1.1?' · hora cara':'')+'</small>';}
+const mn=P.reduce((a,b)=>b[1]<a[1]?b:a),mx=P.reduce((a,b)=>b[1]>a[1]?b:a);$('lv3').textContent=pr(mn[1]);$('lv3s').textContent='De '+hh(mn[0])+' a '+hh((mn[0]+1)%24);$('lv4').textContent=pr(mx[1]);$('lv4s').textContent='De '+hh(mx[0])+' a '+hh((mx[0]+1)%24);
+$('lvf').textContent='Precio con impuestos por kWh · hoy, '+new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long'});}).catch(()=>{});})();"""
+S['home_intro'] = ''

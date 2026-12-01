@@ -29,6 +29,16 @@ ICONS = {
     "datos": '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
     "persona": '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
     "menu": '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    "calendario": '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    "reloj": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
+    "maletin": '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+    "paraguas": '<path d="M23 12a11 11 0 0 0-22 0z"/><path d="M12 12v8a2 2 0 0 0 4 0"/>',
+    "corazon": '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',
+    "termometro": '<path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/>',
+    "enchufe": '<path d="M9 2v6M15 2v6"/><path d="M6 8h12v4a6 6 0 0 1-12 0z"/><path d="M12 18v4"/>',
+    "sol": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    "bombilla": '<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>',
+    "candado": '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
 }
 def icon(name, size=20):
     return f'<svg class="i" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS.get(name, "")}</svg>'
@@ -55,7 +65,8 @@ header .w.hdw{display:flex;align-items:center;gap:8px;height:64px;padding:0 20px
 .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:.8rem;font-weight:500;color:#cbd5e1}
 .eyebrow i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.22)}
 .hero h1{color:#fff;font-size:3rem;margin:18px 0 16px;line-height:1.06;letter-spacing:-.035em}.hero h1 em{font-style:normal;color:ACCL}
-.hero .lead{color:#cbd5e1;font-size:1.12rem;max-width:580px;margin:0}
+.hero .lead{color:#cbd5e1;font-size:1.12rem;max-width:580px;margin:0}.hero .lead a{color:#fff;text-decoration-color:rgba(255,255,255,.45)}.hero .lead b{color:#fff}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.qgrid label{margin:0 0 6px}.qres{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--accbg);font-size:.95rem;line-height:1.5}.qres b{font-size:1.45rem;color:var(--accd);letter-spacing:-.02em}.qres a{font-weight:600}
 .plate{background:#fff;color:var(--ink);border-radius:18px;padding:20px;margin:28px 0 0;box-shadow:0 30px 70px rgba(0,0,0,.4);max-width:580px}
 .plate label{margin:0 0 10px;font-size:.92rem;font-weight:600;color:var(--ink)}
 .prow{display:flex;gap:10px}.prow .pl{flex:1;min-width:0}.prow button{width:auto;margin:0;padding:0 22px;white-space:nowrap}
@@ -74,7 +85,7 @@ header .w.hdw{display:flex;align-items:center;gap:8px;height:64px;padding:0 20px
 .shead{margin:60px 0 20px}.shead h2{margin:0}.shead p{margin:6px 0 0;color:var(--mut);max-width:640px}
 .kick{display:block;font-size:.76rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:ACC;margin-bottom:8px}
 .ic{width:44px;height:44px;border-radius:12px;background:var(--accbg);color:ACC;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
-.cats,.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cats,.feat{display:grid;grid-template-columns:repeat(var(--cc,3),1fr);gap:16px}
 .catc,.fcard{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s,transform .15s}
 .catc:hover,.fcard:hover,.tool:hover{border-color:ACC66;box-shadow:0 12px 28px rgba(15,23,42,.08);transform:translateY(-2px)}
 .catc b,.fcard b{display:block;font-size:1.02rem;margin-bottom:4px;letter-spacing:-.01em}.catc p,.fcard p{margin:0;color:var(--mut);font-size:.9rem;line-height:1.45}.catc small{display:block;margin-top:10px;color:var(--accd);font-weight:600;font-size:.84rem}
@@ -182,7 +193,7 @@ def v2_header(site):
     e = html.escape
     cn = "".join(f'<a href="index.html#{c[0]}">{c[4]}</a>' for c in site['cats'])
     mg = "".join(f'<div class="mcat"><b>{icon(c[2], 16)}{c[1]}</b>' + "".join(f'<a href="{sl}.html" data-k="{e(tl[sl][2])}">{tl[sl][1]}</a>' for sl in c[3] if sl in tl) + '</div>' for c in site['cats'])
-    return (f'<header class="hd"><div class="w hdw"><a class="logo" href="index.html" aria-label="{site["name"]}, inicio"><span class="lm">{icon("coche", 20)}</span><span class="lt">{site["logo"]}</span></a><nav class="cnav" aria-label="Categorías">{cn}</nav>'
+    return (f'<header class="hd"><div class="w hdw"><a class="logo" href="index.html" aria-label="{site["name"]}, inicio"><span class="lm">{icon(site.get("logo_icon", "coche"), 20)}</span><span class="lt">{site["logo"]}</span></a><nav class="cnav" aria-label="Categorías">{cn}</nav>'
             f'<button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Buscar calculadoras">{icon("lupa", 18)}<span>Buscar calculadora</span></button></div>'
             f'<div class="menu" id="menu" hidden><div class="w"><input id="q" type="search" placeholder="¿Qué quieres calcular? Ej.: ITV, gasolina, multa…" autocomplete="off" aria-label="Buscar una calculadora">'
             f'<p id="qn" class="note" hidden>No encontramos ninguna calculadora con ese nombre. Prueba con otra palabra.</p><div class="mgrid">{mg}</div></div></div></header>')
@@ -191,10 +202,10 @@ def v2_footer(site, net):
     tl = {t[0]: t for t in site['tools']}
     cats = "".join(f'<a href="index.html#{c[0]}">{c[1]}</a>' for c in site['cats'])
     pop = "".join(f'<a href="{x}.html">{tl[x][1]}</a>' for x in site.get('popular', [])[:6] if x in tl)
-    return (f'<footer><div class="w"><div class="fwrap"><div><a class="flogo" href="index.html"><span class="lm">{icon("coche", 20)}</span><span class="lt">{site["logo"]}</span></a><p>{site.get("foot_about", "")}</p></div>'
+    return (f'<footer><div class="w"><div class="fwrap"><div><a class="flogo" href="index.html"><span class="lm">{icon(site.get("logo_icon", "coche"), 20)}</span><span class="lt">{site["logo"]}</span></a><p>{site.get("foot_about", "")}</p></div>'
             f'<div class="fcol"><b>Categorías</b>{cats}</div><div class="fcol"><b>Las más usadas</b>{pop}</div>'
             f'<div class="fcol"><b>{site["name"]}</b><a href="sobre-nosotros.html">Sobre nosotros</a><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a><b style="margin-top:20px">Otras webs</b>{net.replace(" · ", "")}</div></div>'
-            f'<div class="fbot"><span>© {TODAY[:4]} {site["name"]}. Resultados orientativos; no sustituyen el asesoramiento de un profesional.</span><span>Datos oficiales: DGT y Ministerio para la Transición Ecológica.</span></div></div></footer>')
+            f'<div class="fbot"><span>© {TODAY[:4]} {site["name"]}. Resultados orientativos; no sustituyen el asesoramiento de un profesional.</span><span>{site.get("foot_data", "")}</span></div></div></footer>')
 
 def v2_side(site, slug):
     c = catmap(site).get(slug)
@@ -219,7 +230,7 @@ def v2_home_grid(site):
     secs = "".join(f'<section class="cat" id="{c[0]}"><h2 class="sec"><span class="ic">{icon(c[2])}</span>{c[1]}</h2><div class="grid">' + "".join(
         f'<a class="tool" href="{tl[x][0]}.html"><h3>{tl[x][1]}</h3><p>{tl[x][2]}</p></a>' for x in c[3] if x in tl) + '</div></section>' for c in site['cats'])
     return (f'<div class="shead"><span class="kick">Empieza aquí</span><h2>Las herramientas más usadas</h2><p>Lo que más consulta la gente cada día: la matrícula de un coche, la gasolina de hoy y lo que cuesta un viaje.</p></div><div class="feat">{feat}</div>'
-            f'<div class="shead" id="todas"><span class="kick">Todas las herramientas</span><h2>Explora por categorías</h2><p>{len(tl)} calculadoras gratuitas, ordenadas por lo que necesitas resolver.</p></div><div class="cats">{cards}</div>{secs}')
+            f'<div class="shead" id="todas"><span class="kick">Todas las herramientas</span><h2>Explora por categorías</h2><p>{len(tl)} calculadoras gratuitas, ordenadas por lo que necesitas resolver.</p></div><div class="cats"{' style="--cc:4"' if len(site['cats']) == 4 else ''}>{cards}</div>{secs}')
 
 def page(site, slug, title, desc, body, faqs=(), h1=None, extra_js=""):
     base = site['base']

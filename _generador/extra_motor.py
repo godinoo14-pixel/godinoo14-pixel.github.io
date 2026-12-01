@@ -1786,3 +1786,4 @@ const MN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','sep
 fetch('carb/index.json').then(r=>r.json()).then(j=>{const m=j.medias||{};if(m.g95)$('lv1').textContent=eu(m.g95);if(m.gA)$('lv2').textContent=eu(m.gA);if(j.fecha)$('lvf').textContent='Precios del Ministerio del '+String(j.fecha).split(' ')[0];}).catch(()=>{});
 fetch('dgt/ultima.json').then(r=>r.json()).then(u=>{if(u.serie)$('lv3').textContent=(u.numero!=null?String(u.numero).padStart(4,'0')+' ':'')+u.serie;}).catch(()=>{});
 fetch('matr/index.json').then(r=>r.json()).then(ix=>{const m=ix.meses[ix.meses.length-1];if(!m)return;$('lv4').textContent=m.total.toLocaleString('es-ES');$('lv4t').innerHTML='Matriculaciones en '+MN[+m.mes.slice(4)-1]+'<small>'+(m.hasta?'Hasta el '+m.hasta.slice(0,5)+' · todos los vehículos':'Todos los vehículos')+'</small>';}).catch(()=>{});})();"""
+S["foot_data"] = "Datos oficiales: DGT y Ministerio para la Transición Ecológica."
