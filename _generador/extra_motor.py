@@ -1728,3 +1728,61 @@ for _k, _t in enumerate(P):
     if _t[0] in ("ultima-matricula", "impuesto-matriculacion", "historial-coche-matricula"):
         _l = list(_t); _l[3] = _l[3] + '<p>¿Cuántos coches de cada marca y modelo se matriculan en tu provincia o en tu pueblo? Consúltalo mes a mes con los datos de la DGT en <a href="matriculaciones.html">matriculaciones por marca, modelo y provincia</a>.</p>'; P[_k] = tuple(_l)
 S['home_intro'] = S['home_intro'].replace('<a href="#contratos">Contratos</a></nav>', '<a href="matriculaciones.html">Matriculaciones por marca</a><a href="#contratos">Contratos</a></nav>', 1)
+
+# --- Remodelación (01/12/2026, petición de Pedro): diseño v2 de CocheCuentas. Categorías (id, nombre, icono, herramientas, nombre corto del menú),
+#     portada con la matrícula en grande y las herramientas por categorías, menú con buscador y herramientas relacionadas por categoría. ---
+S['cats'] = [
+    ("matricula", "Matrícula y DGT", "placa", ["historial-coche-matricula", "etiqueta-dgt", "cuando-pasar-itv", "ultima-matricula", "matriculaciones"], "Matrícula y DGT"),
+    ("gasolina", "Gasolina y viajes", "surtidor", ["gasolineras-baratas", "llenar-deposito", "coste-viaje-coche", "tiempo-viaje-coche", "coche-o-tren", "consumo-real-coche", "coste-por-km", "kilometraje-dietas"], "Gasolina y viajes"),
+    ("comprar", "Comprar, vender y financiar", "coche", ["que-coche-me-puedo-permitir", "cuota-financiacion-coche", "renting-vs-compra", "depreciacion-coche", "transferencia-coche", "electrico-vs-gasolina", "contrato-compraventa-coche", "contrato-senal-coche"], "Comprar y vender"),
+    ("impuestos", "Impuestos y gastos", "recibo", ["coste-anual-coche", "impuesto-circulacion", "impuesto-matriculacion", "desgravar-coche-autonomo"], "Impuestos"),
+    ("multas", "Multas, puntos y seguridad", "escudo", ["multa-exceso-velocidad", "radar-de-tramo", "plazo-pronto-pago-multa", "recuperar-puntos-carnet", "calculadora-alcoholemia", "distancia-frenado"], "Multas y carnet"),
+    ("mantenimiento", "Mantenimiento y eléctricos", "llave", ["cuando-cambiar-neumaticos", "equivalencia-neumaticos", "calculadora-anticongelante", "autonomia-coche-electrico-invierno"], "Mantenimiento"),
+]
+_tl = {t[0] for t in S['tools']}
+_cs = {x for c in S['cats'] for x in c[3]}
+assert _tl == _cs, ("herramientas sin categoría o sobrantes", _tl ^ _cs)
+import re as _re
+_chips = _re.search(r'<nav class="share" aria-label="Lo más buscado estos días">.*?</nav>', S['home_intro']).group(0).replace('<a href="#contratos">Contratos</a>', '')
+S['home_hero'] = ('<p class="lead">Consulta cualquier coche por su matrícula, mira el precio de la gasolina de hoy y calcula impuestos, multas, financiación y lo que te cuesta de verdad tu coche. Gratis, al momento y hecho por un profesional del sector.</p>'
+    '<form class="plate" onsubmit="var v=this.m.value.toUpperCase().replace(/[^A-Z0-9]/g,\'\');if(v)location.href=\'historial-coche-matricula.html?m=\'+v;return false">'
+    '<label for="hm">Consulta cualquier coche por su matrícula</label><div class="pl"><span class="eu">E</span><input id="hm" name="m" placeholder="1234 KLM" autocapitalize="characters" autocomplete="off" enterkeyhint="search" aria-label="Matrícula"></div>'
+    '<button>Consultar matrícula</button><p class="note">Etiqueta DGT oficial, año de matriculación, antigüedad y próxima ITV.</p></form>' + _chips)
+S['home_intro'] = ''
+
+# --- Remodelación v3 (01/12/2026): portada profesional con panel «Hoy en España» (precios medios del Ministerio, última matrícula y matriculaciones del mes, de carb/, dgt/ y matr/), herramientas destacadas, descripciones de categorías, lateral y pie ---
+from gen import icon as _icon
+S['popular'] = ["historial-coche-matricula", "gasolineras-baratas", "etiqueta-dgt", "coste-viaje-coche", "matriculaciones", "cuota-financiacion-coche"]
+S['cat_desc'] = {
+    "matricula": "Año, etiqueta, ITV y matriculaciones de cualquier coche con datos de la DGT.",
+    "gasolina": "Precios de hoy, gasolineras baratas y lo que cuesta cada viaje y cada kilómetro.",
+    "comprar": "Presupuesto, financiación, renting, transferencia y contratos para comprar o vender.",
+    "impuestos": "Impuesto de circulación y de matriculación, coste anual y lo que desgrava un autónomo.",
+    "multas": "Multas de velocidad, radares, pronto pago, puntos del carnet y alcoholemia.",
+    "mantenimiento": "Neumáticos, anticongelante y autonomía del coche eléctrico en invierno.",
+}
+S['foot_about'] = "Calculadoras gratuitas para conductores en España, creadas por un asesor comercial y tasador del sector del automóvil. Usamos datos oficiales de la DGT y del Ministerio para la Transición Ecológica, actualizados cada día."
+S['side_cta'] = '<div class="sbox cta"><b>¿Vas a comprar un coche usado?</b><p>Mira su año, su etiqueta DGT y su próxima ITV con solo la matrícula.</p><a class="btn" href="historial-coche-matricula.html">Consultar matrícula</a></div>'
+S['home_eyebrow'] = "Datos oficiales de la DGT y del Ministerio, actualizados cada día"
+S['home_h1_html'] = "Calculadoras de coche: <em>matrícula, gasolina y gastos</em>"
+_chips_links = _re.findall(r'<a href="[^"]+">[^<]+</a>', _chips)
+S['home_hero'] = ('<p class="lead">Consulta cualquier coche por su matrícula, encuentra la gasolina más barata de hoy y calcula impuestos, multas, financiación y lo que te cuesta de verdad tu coche. Gratis y sin registro.</p>'
+    '<form class="plate" onsubmit="var v=this.m.value.toUpperCase().replace(/[^A-Z0-9]/g,\'\');if(v)location.href=\'historial-coche-matricula.html?m=\'+v;return false">'
+    '<label for="hm">Consulta cualquier coche por su matrícula</label><div class="prow"><div class="pl"><span class="eu">E</span><input id="hm" name="m" placeholder="1234 KLM" autocapitalize="characters" autocomplete="off" enterkeyhint="search" aria-label="Matrícula"></div>'
+    '<button>Consultar</button></div><p class="note">Año de matriculación, etiqueta DGT oficial, antigüedad y próxima ITV, al momento.</p></form>'
+    '<nav class="hchips" aria-label="Lo más buscado estos días"><span>Lo más buscado:</span>' + "".join(_chips_links) + '</nav>')
+S['home_side'] = ('<div class="live"><h2>' + _icon("rayo", 18) + 'Hoy en España</h2><p class="sub" id="lvf">Datos oficiales actualizados a diario</p>'
+    '<a class="kpi" href="gasolineras-baratas.html"><span>Gasolina 95<small>Precio medio por litro</small></span><b class="kv" id="lv1">—</b></a>'
+    '<a class="kpi" href="gasolineras-baratas.html"><span>Diésel<small>Precio medio por litro</small></span><b class="kv" id="lv2">—</b></a>'
+    '<a class="kpi" href="ultima-matricula.html"><span>Última matrícula<small>Serie asignada por la DGT</small></span><b class="kv" id="lv3">—</b></a>'
+    '<a class="kpi" href="matriculaciones.html"><span id="lv4t">Matriculaciones este mes<small>Todos los vehículos</small></span><b class="kv" id="lv4">—</b></a></div>')
+S['home_trust'] = ('<div class="trust"><div class="w tgrid">'
+    '<div>' + _icon("datos", 22) + 'Datos oficiales de la DGT y del Ministerio</div>'
+    '<div>' + _icon("rayo", 22) + 'Precios y matrículas actualizados a diario</div>'
+    '<div>' + _icon("check", 22) + 'Gratis, sin registro y sin descargas</div>'
+    '<div>' + _icon("persona", 22) + 'Creado por un tasador del sector</div></div></div>')
+S['home_js'] = """(function(){const $=id=>document.getElementById(id),eu=n=>n.toLocaleString('es-ES',{minimumFractionDigits:3,maximumFractionDigits:3})+' €';
+const MN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+fetch('carb/index.json').then(r=>r.json()).then(j=>{const m=j.medias||{};if(m.g95)$('lv1').textContent=eu(m.g95);if(m.gA)$('lv2').textContent=eu(m.gA);if(j.fecha)$('lvf').textContent='Precios del Ministerio del '+String(j.fecha).split(' ')[0];}).catch(()=>{});
+fetch('dgt/ultima.json').then(r=>r.json()).then(u=>{if(u.serie)$('lv3').textContent=(u.numero!=null?String(u.numero).padStart(4,'0')+' ':'')+u.serie;}).catch(()=>{});
+fetch('matr/index.json').then(r=>r.json()).then(ix=>{const m=ix.meses[ix.meses.length-1];if(!m)return;$('lv4').textContent=m.total.toLocaleString('es-ES');$('lv4t').innerHTML='Matriculaciones en '+MN[+m.mes.slice(4)-1]+'<small>'+(m.hasta?'Hasta el '+m.hasta.slice(0,5)+' · todos los vehículos':'Todos los vehículos')+'</small>';}).catch(()=>{});})();"""

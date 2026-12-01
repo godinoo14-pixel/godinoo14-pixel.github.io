@@ -16,7 +16,125 @@ NETWORK = [("CocheCuentas", "https://cochecuentas.es/"), ("CalculadoraDías", "h
 OWNER = "Juan Pedro Godino Moreno"
 MAIL = 'el correo indicado en el <a href="/aviso-legal.html">aviso legal general del sitio</a>'
 
-def css(acc):
+ICONS = {
+    "placa": '<rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 12h3M12 12h6"/>',
+    "surtidor": '<path d="M3 22V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v17M2 22h13M6 8h5"/><path d="M14 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V8l-3-3"/>',
+    "coche": '<path d="M3 17v-4l2-5h14l2 5v4H3z"/><path d="M6 17v2M18 17v2"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/>',
+    "recibo": '<path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/>',
+    "escudo": '<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M12 8v5M12 16h.01"/>',
+    "llave": '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
+    "lupa": '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+    "check": '<path d="M20 6L9 17l-5-5"/>',
+    "rayo": '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
+    "datos": '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+    "persona": '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+    "menu": '<path d="M4 7h16M4 12h16M4 17h16"/>',
+}
+def icon(name, size=20):
+    return f'<svg class="i" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS.get(name, "")}</svg>'
+
+V2CSS = """:root{--ink:#0f172a;--ink2:#334155;--mut:#64748b;--line:#e2e8f0;--bg:#f8fafc;--accd:ACCD;--accbg:ACCBG}[hidden]{display:none!important}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+.w{max-width:1160px;padding:0 20px}a{color:var(--accd)}nav a{margin-left:0}
+h1{font-size:2.1rem;letter-spacing:-.025em;font-weight:800;line-height:1.15}h2{font-size:1.45rem;letter-spacing:-.015em;font-weight:700;margin-top:44px}h3{letter-spacing:-.01em}
+.hd{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);-webkit-backdrop-filter:saturate(180%) blur(10px);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+header .w.hdw{display:flex;align-items:center;gap:8px;height:64px;padding:0 20px;flex-wrap:nowrap}
+.hd .logo{display:flex;align-items:center;gap:10px;margin-right:auto;font-size:1.22rem;letter-spacing:-.02em;white-space:nowrap;color:var(--ink)}
+.hd .logo .lm,footer .lm{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,ACCL,ACC 55%,ACCD);color:#fff;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 6px 14px ACC40}
+.cnav{display:flex;gap:2px}.cnav a{padding:8px 10px;border-radius:8px;font-size:.9rem;font-weight:500;color:var(--ink2);text-decoration:none;white-space:nowrap}.cnav a:hover{background:#f1f5f9;color:var(--ink)}
+.mbtn{width:auto;margin:0 0 0 6px;padding:10px 16px;font-size:.92rem;font-weight:600;border-radius:10px;display:inline-flex;align-items:center;gap:7px;background:var(--ink);white-space:nowrap}.mbtn:hover{background:#1e293b}
+@media(max-width:1180px){.cnav{display:none}}
+.menu{border-top:1px solid var(--line);background:#fff;max-height:calc(100vh - 64px);overflow:auto;padding:18px 0 28px;box-shadow:0 24px 48px rgba(15,23,42,.14)}
+.menu input{font-size:1.05rem;padding:14px 16px;border-radius:12px;background:#f8fafc}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 32px;margin-top:6px}
+.mcat b{display:flex;align-items:center;gap:8px;margin:18px 0 6px;color:var(--ink);font-size:.78rem;text-transform:uppercase;letter-spacing:.07em}.mcat b svg{color:ACC}
+.mcat a{display:block;padding:8px 10px;margin:0 -10px;border-radius:8px;color:var(--ink2);text-decoration:none;font-size:.95rem}.mcat a:hover{background:var(--accbg);color:var(--accd)}
+.hero{position:relative;overflow:hidden;background:#0b1220;color:#fff;padding:60px 0 68px}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(640px 340px at 88% 0%,ACC59,transparent 70%),radial-gradient(560px 340px at 0% 110%,#1d4ed855,transparent 70%);pointer-events:none}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.85fr);gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:.8rem;font-weight:500;color:#cbd5e1}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.22)}
+.hero h1{color:#fff;font-size:3rem;margin:18px 0 16px;line-height:1.06;letter-spacing:-.035em}.hero h1 em{font-style:normal;color:ACCL}
+.hero .lead{color:#cbd5e1;font-size:1.12rem;max-width:580px;margin:0}
+.plate{background:#fff;color:var(--ink);border-radius:18px;padding:20px;margin:28px 0 0;box-shadow:0 30px 70px rgba(0,0,0,.4);max-width:580px}
+.plate label{margin:0 0 10px;font-size:.92rem;font-weight:600;color:var(--ink)}
+.prow{display:flex;gap:10px}.prow .pl{flex:1;min-width:0}.prow button{width:auto;margin:0;padding:0 22px;white-space:nowrap}
+.pl{display:flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff}
+.eu{background:#003399;color:#fff;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:5px 8px;font-size:.78rem;gap:3px}.eu:before{content:"\\2605";font-size:.55rem;color:#ffcc00}
+.pl input{border:0;border-radius:0;font-size:1.5rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:3px;text-transform:uppercase;text-align:center;font-weight:700;min-height:56px;box-shadow:none!important}
+.plate .note{margin:10px 0 0;font-size:.84rem}
+.hchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;align-items:center;font-size:.86rem;color:#94a3b8}
+.hchips a{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#e2e8f0;text-decoration:none;font-weight:500}.hchips a:hover{background:rgba(255,255,255,.15)}
+.live{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:24px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.live h2{color:#fff;font-size:1.02rem;margin:0 0 2px;display:flex;align-items:center;gap:8px}.live h2 svg{color:ACCL}.live .sub{color:#94a3b8;font-size:.8rem;margin:0 0 12px}
+.kpi{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid rgba(255,255,255,.09);text-decoration:none;color:#e2e8f0}
+.kpi span{font-size:.92rem;font-weight:500}.kpi small{display:block;color:#94a3b8;font-size:.76rem;font-weight:400;margin-top:2px}.kv{font-size:1.4rem;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}.kpi:hover .kv{color:ACCL}
+.trust{background:#fff;border-bottom:1px solid var(--line)}.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:20px 0}
+.tgrid div{display:flex;gap:10px;align-items:center;font-size:.9rem;color:var(--ink2);font-weight:500;line-height:1.35}.tgrid svg{color:ACC}
+.shead{margin:60px 0 20px}.shead h2{margin:0}.shead p{margin:6px 0 0;color:var(--mut);max-width:640px}
+.kick{display:block;font-size:.76rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:ACC;margin-bottom:8px}
+.ic{width:44px;height:44px;border-radius:12px;background:var(--accbg);color:ACC;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.cats,.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.catc,.fcard{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s,transform .15s}
+.catc:hover,.fcard:hover,.tool:hover{border-color:ACC66;box-shadow:0 12px 28px rgba(15,23,42,.08);transform:translateY(-2px)}
+.catc b,.fcard b{display:block;font-size:1.02rem;margin-bottom:4px;letter-spacing:-.01em}.catc p,.fcard p{margin:0;color:var(--mut);font-size:.9rem;line-height:1.45}.catc small{display:block;margin-top:10px;color:var(--accd);font-weight:600;font-size:.84rem}
+.fcard{flex-direction:column}.fcard .go{margin-top:auto;padding-top:6px;color:var(--accd);font-weight:600;font-size:.9rem}
+section.cat{scroll-margin-top:84px}h2.sec{display:flex;align-items:center;gap:12px;margin:56px 0 18px;scroll-margin-top:84px}h2.sec .ic{width:40px;height:40px}
+.grid{gap:14px}.tool{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;transition:border-color .15s,box-shadow .15s,transform .15s}
+.tool h3{color:var(--ink);font-size:1rem;margin:0 0 6px;padding-right:22px;line-height:1.35}.tool p{color:var(--mut);font-size:.9rem;line-height:1.5}
+.tool:after{content:"\\2192";position:absolute;top:16px;right:16px;color:ACC;font-weight:700;transition:transform .15s}.tool:hover:after{transform:translateX(3px)}
+.phead{background:#fff;border-bottom:1px solid var(--line);padding:22px 0 26px}
+.bc{font-size:.85rem;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px;margin:0}.bc a{color:var(--mut);text-decoration:none}.bc a:hover{color:var(--accd)}
+.phead h1{margin:10px 0 14px;max-width:900px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}.bdg{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:#f1f5f9;color:var(--ink2);font-size:.8rem;font-weight:500}.bdg svg{color:#16a34a}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:44px;align-items:start}
+.mn{min-width:0}.mn>p,.mn>ul,.mn>ol{max-width:780px}.mn>.lead:first-child{margin-top:24px}
+.side{position:sticky;top:88px;margin-top:24px;display:flex;flex-direction:column;gap:16px}
+.sbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.sbox .sh{display:flex;align-items:center;gap:10px;font-size:.95rem;margin-bottom:8px}.sbox .sh .ic{width:34px;height:34px;border-radius:10px}
+.sbox ul{list-style:none;margin:0;padding:0}.sbox li a{display:block;padding:8px 10px;margin:0 -10px;border-radius:8px;color:var(--ink2);text-decoration:none;font-size:.92rem;line-height:1.35}.sbox li a:hover{background:var(--accbg);color:var(--accd)}.sbox li a[aria-current]{background:#f1f5f9;color:var(--ink);font-weight:600}.sbox li small{color:var(--mut);float:right}
+.cta{background:#0b1220;border-color:#0b1220;color:#e2e8f0}.cta b{color:#fff;display:block;font-size:1rem}.cta p{color:#94a3b8;font-size:.9rem;margin:6px 0 14px}
+.btn{display:inline-block;background:ACC;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:10px;font-size:.92rem}.btn:hover{background:ACCD}
+.card{border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 10px 30px rgba(15,23,42,.05)}
+label{font-size:.88rem;font-weight:600;color:var(--ink2);margin:14px 0 6px}
+input,select,textarea{border:1px solid #cbd5e1;border-radius:10px;min-height:48px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:ACC;box-shadow:0 0 0 4px ACC24}
+button{border-radius:12px;font-weight:700;background:ACC;transition:background .15s,transform .05s}button:hover{background:ACCD}button:active{transform:translateY(1px)}
+.res{border-radius:14px;background:linear-gradient(180deg,ACC10,ACC06);border:1px solid ACC33;padding:20px}.res b.big{font-size:2.1rem;letter-spacing:-.025em;margin:4px 0 6px}
+table{border:1px solid var(--line);border-radius:12px;border-collapse:separate;border-spacing:0;overflow:hidden;background:#fff}th{background:#f8fafc;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);font-weight:600}td,th{border-bottom:1px solid var(--line);padding:10px 12px}tr:last-child td{border-bottom:0}
+.note{color:var(--mut)}.upd{display:none}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:0;margin:10px 0;background:#fff}.faq summary{list-style:none;padding:16px 48px 16px 18px;position:relative;font-weight:600}.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:1.4rem;color:ACC;font-weight:400}.faq details[open] summary:after{content:"\\2212"}.faq details p{margin:0;padding:0 18px 16px;color:var(--ink2)}
+.share{font-size:.88rem}.share a{background:#fff;border:1px solid var(--line);color:var(--ink2)}.share a:hover{border-color:ACC;color:var(--accd)}
+footer{background:#0b1220;color:#94a3b8;border:0;padding:52px 0 26px;margin-top:80px}
+.fwrap{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:36px}
+footer .flogo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:1.18rem;text-decoration:none;margin:0 0 12px;letter-spacing:-.02em}.hd .logo .lt,footer .flogo .lt{color:inherit}footer .flogo .lt span{color:ACCL}
+footer p{font-size:.88rem;line-height:1.65;margin:0 0 10px}footer b{display:block;color:#fff;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;margin:6px 0 12px}
+footer a{color:#cbd5e1;text-decoration:none;margin:0}footer a:hover{color:#fff}.fcol a{display:block;padding:5px 0;font-size:.9rem}
+.fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #1e293b;margin-top:36px;padding-top:20px;font-size:.84rem}.fbot nav{display:flex;flex-wrap:wrap;gap:18px}
+#ck{left:16px;right:auto;bottom:16px;max-width:430px;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.35);background:#0b1220;padding:18px;line-height:1.55}#ck button{border-radius:10px;padding:9px 18px}
+@media(max-width:1000px){.lay{grid-template-columns:1fr;gap:8px}.side{position:static}.fwrap{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr;gap:30px}.hero{padding:38px 0 44px}.cats,.feat{grid-template-columns:1fr 1fr}.tgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){table{display:block;overflow-x:auto;width:100%}td,th{padding:8px 7px}th{text-transform:none;letter-spacing:0}.w,header .w.hdw{padding-left:16px;padding-right:16px}.hero h1{font-size:2.05rem}h1{font-size:1.65rem}.cats,.feat,.fwrap{grid-template-columns:1fr}.prow{flex-direction:column}.prow button{padding:14px}.card{padding:18px}.mbtn span{display:none}.mbtn{padding:10px 12px}#ck{left:10px;right:10px;max-width:none}.shead{margin-top:44px}h2.sec{margin-top:44px}}"""
+
+V2JS = """(function(){var b=document.getElementById('mbtn'),m=document.getElementById('menu'),q=document.getElementById('q'),n=document.getElementById('qn');if(!b)return;
+function op(o){m.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');if(o)setTimeout(function(){q.focus();},30);}
+b.onclick=function(){op(m.hidden);};document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)op(false);});
+var N=function(s){return s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();};
+q.oninput=function(){var t=N(q.value.trim()),any=0;m.querySelectorAll('.mcat').forEach(function(c){var k=0;c.querySelectorAll('a').forEach(function(a){var ok=!t||N(a.textContent+' '+(a.getAttribute('data-k')||'')).indexOf(t)>-1;a.hidden=!ok;if(ok)k++;});c.hidden=!k;any+=k;});n.hidden=!!any;};
+q.onkeydown=function(e){if(e.key==='Enter'){var a=m.querySelector('.mcat a:not([hidden])');if(a)location.href=a.href;}};})();
+"""
+
+def _mix(acc, t, f):
+    r, g, b = (int(acc[i:i + 2], 16) for i in (1, 3, 5))
+    return "#%02x%02x%02x" % tuple(round(c + (t - c) * f) for c in (r, g, b))
+
+def css(acc, v2=False):
+    if not v2:
+        return _css(acc)
+    return _css(acc) + "\n" + V2CSS.replace("ACCBG", acc + "14").replace("ACCD", _mix(acc, 0, .18)).replace("ACCL", _mix(acc, 255, .38)).replace("ACC", acc)
+
+def _css(acc):
     return """*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d2433;background:#f6f7fb;line-height:1.6}
 a{color:ACC}header{background:#fff;border-bottom:1px solid #e5e7ef}header .w{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;flex-wrap:wrap}
 .logo{font-weight:800;font-size:1.25rem;text-decoration:none;color:#1d2433}.logo span{color:ACC}nav a{margin-left:14px;font-size:.92rem;text-decoration:none;color:#4a5165}
@@ -56,6 +174,53 @@ def ga_js(site):
     return ("window.loadGA=function(){if(window._ga)return;window._ga=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=" + gid + "';document.head.appendChild(s);"
             "window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());" + ("gtag('config','" + gid + "');" if gid.startswith("G-") else "") + "};\n")
 
+def catmap(site):
+    return {sl: c for c in site.get('cats', []) for sl in c[3]}
+
+def v2_header(site):
+    tl = {t[0]: t for t in site['tools']}
+    e = html.escape
+    cn = "".join(f'<a href="index.html#{c[0]}">{c[4]}</a>' for c in site['cats'])
+    mg = "".join(f'<div class="mcat"><b>{icon(c[2], 16)}{c[1]}</b>' + "".join(f'<a href="{sl}.html" data-k="{e(tl[sl][2])}">{tl[sl][1]}</a>' for sl in c[3] if sl in tl) + '</div>' for c in site['cats'])
+    return (f'<header class="hd"><div class="w hdw"><a class="logo" href="index.html" aria-label="{site["name"]}, inicio"><span class="lm">{icon("coche", 20)}</span><span class="lt">{site["logo"]}</span></a><nav class="cnav" aria-label="Categorías">{cn}</nav>'
+            f'<button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Buscar calculadoras">{icon("lupa", 18)}<span>Buscar calculadora</span></button></div>'
+            f'<div class="menu" id="menu" hidden><div class="w"><input id="q" type="search" placeholder="¿Qué quieres calcular? Ej.: ITV, gasolina, multa…" autocomplete="off" aria-label="Buscar una calculadora">'
+            f'<p id="qn" class="note" hidden>No encontramos ninguna calculadora con ese nombre. Prueba con otra palabra.</p><div class="mgrid">{mg}</div></div></div></header>')
+
+def v2_footer(site, net):
+    tl = {t[0]: t for t in site['tools']}
+    cats = "".join(f'<a href="index.html#{c[0]}">{c[1]}</a>' for c in site['cats'])
+    pop = "".join(f'<a href="{x}.html">{tl[x][1]}</a>' for x in site.get('popular', [])[:6] if x in tl)
+    return (f'<footer><div class="w"><div class="fwrap"><div><a class="flogo" href="index.html"><span class="lm">{icon("coche", 20)}</span><span class="lt">{site["logo"]}</span></a><p>{site.get("foot_about", "")}</p></div>'
+            f'<div class="fcol"><b>Categorías</b>{cats}</div><div class="fcol"><b>Las más usadas</b>{pop}</div>'
+            f'<div class="fcol"><b>{site["name"]}</b><a href="sobre-nosotros.html">Sobre nosotros</a><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a><b style="margin-top:20px">Otras webs</b>{net.replace(" · ", "")}</div></div>'
+            f'<div class="fbot"><span>© {TODAY[:4]} {site["name"]}. Resultados orientativos; no sustituyen el asesoramiento de un profesional.</span><span>Datos oficiales: DGT y Ministerio para la Transición Ecológica.</span></div></div></footer>')
+
+def v2_side(site, slug):
+    c = catmap(site).get(slug)
+    tl = {t[0]: t for t in site['tools']}
+    out = ""
+    if c:
+        out += (f'<div class="sbox"><b class="sh"><span class="ic">{icon(c[2], 18)}</span>{c[1]}</b><ul>' + "".join(
+            f'<li><a href="{x}.html"' + (' aria-current="page"' if x == slug else '') + f'>{tl[x][1]}</a></li>' for x in c[3] if x in tl) + '</ul></div>')
+    out += site.get('side_cta', '')
+    out += ('<div class="sbox"><b class="sh">Todas las categorías</b><ul>' + "".join(
+        f'<li><a href="index.html#{k[0]}">{k[1]} <small>{len([x for x in k[3] if x in tl])}</small></a></li>' for k in site['cats']) + '</ul></div>')
+    return out
+
+def v2_related(site, slug):
+    return ""
+
+def v2_home_grid(site):
+    tl = {t[0]: t for t in site['tools']}
+    cm = catmap(site)
+    feat = "".join(f'<a class="fcard" href="{x}.html"><span class="ic">{icon(cm[x][2], 22)}</span><b>{tl[x][1]}</b><p>{tl[x][2]}</p><span class="go">Abrir herramienta →</span></a>' for x in site.get('popular', []) if x in tl)
+    cards = "".join(f'<a class="catc" href="#{c[0]}"><span class="ic">{icon(c[2], 22)}</span><span><b>{c[1]}</b><p>{site.get("cat_desc", {}).get(c[0], "")}</p><small>{len([x for x in c[3] if x in tl])} herramientas →</small></span></a>' for c in site['cats'])
+    secs = "".join(f'<section class="cat" id="{c[0]}"><h2 class="sec"><span class="ic">{icon(c[2])}</span>{c[1]}</h2><div class="grid">' + "".join(
+        f'<a class="tool" href="{tl[x][0]}.html"><h3>{tl[x][1]}</h3><p>{tl[x][2]}</p></a>' for x in c[3] if x in tl) + '</div></section>' for c in site['cats'])
+    return (f'<div class="shead"><span class="kick">Empieza aquí</span><h2>Las herramientas más usadas</h2><p>Lo que más consulta la gente cada día: la matrícula de un coche, la gasolina de hoy y lo que cuesta un viaje.</p></div><div class="feat">{feat}</div>'
+            f'<div class="shead" id="todas"><span class="kick">Todas las herramientas</span><h2>Explora por categorías</h2><p>{len(tl)} calculadoras gratuitas, ordenadas por lo que necesitas resolver.</p></div><div class="cats">{cards}</div>{secs}')
+
 def page(site, slug, title, desc, body, faqs=(), h1=None, extra_js=""):
     base = site['base']
     url = base + ("" if slug == "index" else slug + ".html")
@@ -64,9 +229,12 @@ def page(site, slug, title, desc, body, faqs=(), h1=None, extra_js=""):
     if slug == "index":
         ld.append({"@context": "https://schema.org", "@type": "WebSite", "name": site['name'], "url": base, "inLanguage": "es-ES"})
     else:
-        ld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": site['name'], "item": base},
-            {"@type": "ListItem", "position": 2, "name": (h1 or title.split(' | ')[0]), "item": url}]})
+        _c = catmap(site).get(slug)
+        _it = [{"@type": "ListItem", "position": 1, "name": site['name'], "item": base}]
+        if _c:
+            _it.append({"@type": "ListItem", "position": 2, "name": _c[1], "item": base + "#" + _c[0]})
+        _it.append({"@type": "ListItem", "position": len(_it) + 1, "name": (h1 or title.split(' | ')[0]), "item": url})
+        ld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": _it})
     if is_tool:
         ld.append({"@context": "https://schema.org", "@type": "WebApplication", "name": (h1 or title.split(' | ')[0]), "url": url,
                    "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "es-ES",
@@ -77,7 +245,10 @@ def page(site, slug, title, desc, body, faqs=(), h1=None, extra_js=""):
     faqh = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faqs)
     faqh = f'<h2>Preguntas frecuentes</h2><div class="faq">{faqh}</div>' if faqs else ""
     rel = ""
-    if slug not in ("index", "aviso-legal", "privacidad", "cookies", "404"):
+    v2 = bool(site.get('cats'))
+    if v2 and slug not in ("index", "aviso-legal", "privacidad", "cookies", "404", "sobre-nosotros"):
+        rel = v2_related(site, slug)
+    elif slug not in ("index", "aviso-legal", "privacidad", "cookies", "404"):
         rel = '<h2>Otras calculadoras</h2><div class="grid">' + "".join(
             f'<a class="tool" href="{t[0]}.html"><h3>{t[1]}</h3><p>{t[2]}</p></a>' for t in site['tools'] if t[0] != slug) + '</div>'
     a = site.get('aff', {}).get(slug)
@@ -97,22 +268,50 @@ def page(site, slug, title, desc, body, faqs=(), h1=None, extra_js=""):
         "h('total');h('d-'+k);h('p-" + slug + "');"
         "try{if(localStorage.getItem('ck')==='1'&&localStorage.getItem('uv')!==k){localStorage.setItem('uv',k);h('u-'+k);}}catch(e){}})();\n")
     navl = "".join(f'<a href="{t[0]}.html">{t[3]}</a>' for t in [x for x in site['tools'] if x[3]][:3]) + site.get('nav_extra', '')
+    _h1 = h1 or title.split(' | ')[0]
+    after = ""
+    fonts = ""
+    if v2:
+        fonts = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">'
+        hdr = v2_header(site)
+        _c = catmap(site).get(slug)
+        upd = ""
+        if slug == "index":
+            top = (f'<div class="hero"><div class="w hgrid"><div><span class="eyebrow"><i></i>{site.get("home_eyebrow", "")}</span><h1>{site.get("home_h1_html", _h1)}</h1>{site.get("home_hero", "")}</div>'
+                   f'<div>{site.get("home_side", "")}</div></div></div>{site.get("home_trust", "")}\n<main class="w">')
+        else:
+            bc = '<nav class="bc" aria-label="Estás en"><a href="index.html">Inicio</a><span>›</span>' + (f'<a href="index.html#{_c[0]}">{_c[1]}</a><span>›</span>' if _c else '') + '</nav>'
+            bd = ""
+            if is_tool:
+                bd = (f'<div class="meta"><span class="bdg">{icon("check", 14)}Actualizado: {MESES[_d.month - 1]} de {_d.year}</span><span class="bdg">{icon("check", 14)}Gratis y sin registro</span>'
+                      + (f'<span class="bdg">{_c[1]}</span>' if _c else '') + '</div>')
+            top = f'<div class="phead"><div class="w">{bc}<h1>{_h1}</h1>{bd}</div></div>'
+            if is_tool:
+                top += '<div class="w lay"><main class="mn">'
+                after = f'<aside class="side" aria-label="Más herramientas">{v2_side(site, slug)}</aside></div>'
+            else:
+                top += '<main class="w">'
+        ftr = v2_footer(site, ' · '.join(f'<a href="{u}">{n}</a>' for n, u in NETWORK if n != site['name']))
+    else:
+        hdr = f'<header><div class="w"><a class="logo" href="index.html">{site["logo"]}</a><nav>{navl}</nav></div></header>'
+        top = f'<main class="w"><h1>{_h1}</h1>'
+        ftr = (f'<footer><div class="w"><p>© {TODAY[:4]} {site["name"]} · Resultados orientativos; no sustituyen asesoramiento profesional.</p>\n'
+               f'<p>Más calculadoras gratis: {net}</p><a href="sobre-nosotros.html">Sobre nosotros</a><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a></div></footer>')
     e = html.escape
     return f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{url}">
 <meta property="og:site_name" content="{site['name']}"><meta property="og:locale" content="es_ES"><meta property="og:image" content="{base}og/{slug}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="{site['acc']}"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="{site['acc']}"><link rel="icon" href="favicon.svg" type="image/svg+xml">{fonts}<link rel="stylesheet" href="style.css">
 {('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+ADSENSE_CLIENT+'" crossorigin="anonymous"></script>') if ADSENSE_CLIENT else "<!-- AdSense: rellena ADSENSE_CLIENT en gen.py -->"}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head><body>
-<header><div class="w"><a class="logo" href="index.html">{site['logo']}</a><nav>{navl}</nav></div></header>
-<main class="w"><h1>{h1 or title.split(' | ')[0]}</h1>{upd}{body}{share}
-{aff}{faqh}{rel}</main>
-<footer><div class="w"><p>© {TODAY[:4]} {site['name']} · Resultados orientativos; no sustituyen asesoramiento profesional.</p>
-<p>Más calculadoras gratis: {net}</p><a href="sobre-nosotros.html">Sobre nosotros</a><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a></div></footer>
+{hdr}
+{top}{upd}{body}{share}
+{aff}{faqh}{rel}</main>{after}
+{ftr}
 <div id="ck">Usamos cookies propias y de terceros (Google) para analítica y publicidad. <a href="cookies.html" style="color:#fff">Más info</a><br><button id="cka">Aceptar</button><button class="no" id="ckr">Rechazar</button></div>
 <script>
-{ga_js(site)}{JS_BASE}{counter}
+{ga_js(site)}{JS_BASE}{V2JS if v2 else ''}{counter}
 {extra_js}
 if(typeof calc==='function'){{try{{const r=document.getElementById('r');if(r&&r.style.display!=='block')calc();}}catch(e){{}}}}
 </script></body></html>"""
@@ -156,12 +355,12 @@ def og_images(site, items):
 def build(site, pages):
     d = site['dir']
     os.makedirs(d, exist_ok=True)
-    open(f"{d}/style.css", "w").write(css(site['acc']))
+    open(f"{d}/style.css", "w").write(css(site['acc'], bool(site.get('cats'))))
     grid = '<div class="grid">' + "".join(
         f'<a class="tool" href="{t[0]}.html"><h3>{t[1]}</h3><p>{t[2]}</p></a>' for t in site['tools']) + '</div>'
     home = ("index", site['home_title'], site['home_desc'],
-            site['home_intro'] + grid + site['home_extra'],
-            site.get('home_faq', ()), site['home_h1'], "")
+            site['home_intro'] + (v2_home_grid(site) if site.get('cats') else grid) + site['home_extra'],
+            site.get('home_faq', ()), site['home_h1'], site.get('home_js', ""))
     for p in [home] + pages:
         slug, t, ds, b = p[:4]
         faqs = p[4] if len(p) > 4 else ()
