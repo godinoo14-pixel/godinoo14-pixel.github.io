@@ -1,5 +1,6 @@
 import json, os, html, urllib.parse, datetime
 TODAY = datetime.date.today().isoformat()
+MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 # === CONFIGURACIÓN DE MONETIZACIÓN ===
 ADSENSE_CLIENT = "ca-pub-3194168303618877"   # p.ej. "ca-pub-1234567890123456" cuando AdSense te apruebe
 GA_ID = "GTM-5RTXD6QD"          # p.ej. "G-ABC123XYZ" (Google Analytics); se usa GA_IDS por dominio si está relleno
@@ -82,7 +83,8 @@ def page(site, slug, title, desc, body, faqs=(), h1=None, extra_js=""):
     a = site.get('aff', {}).get(slug)
     aff = f'<div class="card affbox"><b>Te puede interesar</b><div>{a}</div><p class="note">Enlaces patrocinados: si compras a través de ellos podemos recibir una comisión sin coste para ti.</p></div>' if a else ''
     net = ' · '.join(f'<a href="{u}">{n}</a>' for n, u in NETWORK if n != site['name'])
-    upd = '<p class="upd">Actualizado: noviembre de 2026 · Gratis y sin registro</p>' if is_tool else ''
+    _d = datetime.date.fromisoformat(TODAY)
+    upd = f'<p class="upd">Actualizado: {MESES[_d.month - 1]} de {_d.year} · Gratis y sin registro</p>' if is_tool else ''
     q = urllib.parse.quote
     share = (f'<div class="share"><span>¿Te ha sido útil? Compártela:</span>'
              f'<a href="https://wa.me/?text={q(title.split(" | ")[0] + " " + url)}" rel="noopener" target="_blank">WhatsApp</a>'
@@ -106,7 +108,7 @@ def page(site, slug, title, desc, body, faqs=(), h1=None, extra_js=""):
 <header><div class="w"><a class="logo" href="index.html">{site['logo']}</a><nav>{navl}</nav></div></header>
 <main class="w"><h1>{h1 or title.split(' | ')[0]}</h1>{upd}{body}{share}
 {aff}{faqh}{rel}</main>
-<footer><div class="w"><p>© 2026 {site['name']} · Resultados orientativos; no sustituyen asesoramiento profesional.</p>
+<footer><div class="w"><p>© {TODAY[:4]} {site['name']} · Resultados orientativos; no sustituyen asesoramiento profesional.</p>
 <p>Más calculadoras gratis: {net}</p><a href="sobre-nosotros.html">Sobre nosotros</a><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a></div></footer>
 <div id="ck">Usamos cookies propias y de terceros (Google) para analítica y publicidad. <a href="cookies.html" style="color:#fff">Más info</a><br><button id="cka">Aceptar</button><button class="no" id="ckr">Rechazar</button></div>
 <script>

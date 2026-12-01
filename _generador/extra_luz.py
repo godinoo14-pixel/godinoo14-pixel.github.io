@@ -512,7 +512,7 @@ document.querySelectorAll('.card input,.card select').forEach(e=>e.addEventListe
 calc();"""))
 
 # --- Portada: accesos a lo más buscado en temporada (Navidad e invierno) ---
-S['home_intro'] += '<nav class="share" aria-label="Lo más buscado estos días"><span>Lo más buscado estos días:</span><a href="precio-luz-hoy.html">Precio de la luz hoy</a><a href="consumo-luces-navidad.html">Luces de Navidad</a><a href="coste-calefaccion-electrica.html">Radiador eléctrico</a><a href="estufa-butano-vs-electrica.html">Butano o eléctrica</a><a href="consumo-manta-electrica.html">Manta eléctrica</a><a href="consumo-horno-electrico.html">Horno en Navidad</a></nav>'
+S['home_intro'] += '<nav class="share" aria-label="Lo más buscado estos días"><span>Lo más buscado estos días:</span><a href="precio-luz-hoy.html">Precio de la luz hoy</a><a href="calefaccion-mas-barata.html">Calefacción más barata</a><a href="consumo-luces-navidad.html">Luces de Navidad</a><a href="coste-calefaccion-electrica.html">Radiador eléctrico</a><a href="consumo-calefaccion-gas.html">Calefacción de gas</a><a href="estufa-butano-vs-electrica.html">Butano o eléctrica</a></nav>'
 
 # --- Cuánto consume un horno eléctrico (con el PVPC de la hora a la que lo enciendes) ---
 S['tools'].insert(4, ("consumo-horno-electrico", "Cuánto consume un horno eléctrico", "kWh y euros de cada horneado según potencia, temperatura y la hora del PVPC: del asado de Navidad a una pizza.", "Horno"))
@@ -1311,3 +1311,59 @@ for _k, _t in enumerate(P):
         assert "Tu termo eléctrico gasta al mes" in _l[6]
         _l[6] = _l[6] + "\ndocument.getElementById('pt').addEventListener('change',()=>calc());"
         P[_k] = tuple(_l)
+
+# --- Nueva (01/12/2026, 6:23): ¿cuál es la calefacción más barata? Comparador de todos los sistemas con los mismos precios que las páginas hermanas:
+#     bombona 19,55 € (BOE-A-2026-23896, revisar el tercer martes de enero de 2027), pellets 5,92 €/saco (AVEBIOM jul-sep 2026), gas TUR 2 (BOE-A-2026-20389, revisar el 1/1/2027) y luz PVPC de hoy ---
+S['tools'].insert(2, ("calefaccion-mas-barata", "¿Cuál es la calefacción más barata?", "Bomba de calor, gas, pellets, butano o radiador: cuánto cuesta cada una al mes para calentar tu casa o una habitación.", "Calefacción más barata"))
+S['aff']["calefaccion-mas-barata"] = amz("termostato inteligente wifi calefaccion", "Termostatos programables") + amz("burlete puerta", "Burletes para puertas y ventanas") + amz("termometro higrometro digital", "Termómetros de habitación") + amz("detector monoxido de carbono", "Detectores de monóxido de carbono")
+P.append(("calefaccion-mas-barata", "¿Cuál es la calefacción más barata? Comparador de coste al mes 2026 | GastoLuz",
+"¿Qué calefacción gasta menos? Compara al momento lo que cuesta calentar tu casa o una habitación con bomba de calor, aerotermia, gas, pellets, butano o radiador eléctrico, con el precio de la luz de hoy.",
+"""<p class="lead">Pon los metros que quieres calentar y cuántas horas enciendes la calefacción. Te decimos <b>cuál es la calefacción más barata</b> para ti y cuánto cuesta cada sistema al día, al mes y en todo el invierno: bomba de calor (aire acondicionado), aerotermia, caldera de gas, estufa de pellets, estufa de butano y radiador eléctrico, con el precio de la luz de hoy.</p>
+<div class="card"><div class="row"><div><label for="m2">Metros cuadrados a calentar</label><input id="m2" inputmode="numeric" value="25"></div>
+<div><label for="h">Horas al día encendida</label><input id="h" inputmode="decimal" value="5"></div>
+<div><label for="zo">Zona climática</label><select id="zo"><option value="0.8">Cálida: Málaga, Sevilla, Valencia, Murcia</option><option value="1" selected>Media: Barcelona, Bilbao, A Coruña, Granada</option><option value="1.2">Fría: Madrid, Zaragoza, Valladolid</option><option value="1.4">Muy fría: Burgos, León, Soria</option></select></div>
+<div><label for="ai">Aislamiento</label><select id="ai"><option value="0.75">Bueno (desde 2007 o reformada)</option><option value="1" selected>Medio (años 80 a 2006)</option><option value="1.3">Malo (antes de 1980, sin reformar)</option></select></div>
+<div><label for="d">Días de calefacción en el invierno</label><input id="d" inputmode="numeric" value="120"></div>
+<div><label for="p">Precio de la luz (€/kWh, con impuestos)</label><input id="p" inputmode="decimal" value="0,15"></div></div>
+<p class="note" id="pn">Precio de la luz: pon el de tu factura.</p>
+<button onclick="calc()">Comparar calefacciones</button><div class="res" id="r" aria-live="polite"></div></div>
+<h2>Ranking: la calefacción más barata en 2026</h2><p>Lo que decide qué calefacción gasta menos es <b>cuánto cuesta cada kWh de calor</b> que llega a la habitación. Con los precios oficiales de este invierno y la luz a 0,15 €/kWh con impuestos, el orden es este (ejemplo: 25 m² en zona media, 2,5 kW de calor durante 5 horas al día):</p>
+<table><tr><th>Sistema</th><th>€ por kWh de calor</th><th>Al mes</th></tr>
+<tr><td>Aerotermia con suelo radiante (SCOP 4)</td><td>0,038 €</td><td>14,06 €</td></tr>
+<tr><td>Bomba de calor o aire acondicionado (SCOP 3,5)</td><td>0,043 €</td><td>16,07 €</td></tr>
+<tr><td>Caldera de gas natural con TUR 2</td><td>0,073 €</td><td>27,21 € + término fijo</td></tr>
+<tr><td>Estufa de pellets (saco a 5,92 €)</td><td>0,092 €</td><td>34,55 €</td></tr>
+<tr><td>Estufa de butano (bombona a 19,55 €)</td><td>0,123 €</td><td>46,18 €</td></tr>
+<tr><td>Radiador, calefactor o acumulador eléctrico</td><td>0,150 €</td><td>56,25 €</td></tr></table>
+<p>El orden cambia con el precio de la luz: con la bomba de calor (SCOP 3,5), cada kWh de calor cuesta el precio de la luz dividido entre 3,5. Si pagas la luz a más de <b>0,25 €/kWh</b>, como en las horas caras de los días fríos con la tarifa regulada, la caldera de gas le adelanta, y por encima de 0,32 €/kWh también los pellets. Por eso la calculadora usa el precio de la luz de hoy y reordena el ranking.</p>
+<p>La <b>bomba de calor</b> suele ganar porque no quema nada: mueve calor del aire de fuera hacia dentro y saca de 3 a 4 kWh de calor por cada kWh de luz. Un radiador eléctrico solo da 1 kWh de calor por cada kWh de luz, por eso es el más caro de usar, aunque el más barato de comprar. El <b>gas natural</b> es el segundo más barato, pero solo si ya tienes caldera y contrato: el término fijo de la TUR 2 suma unos 9,89 € al mes con IVA aunque no la enciendas.</p>
+<h2>De dónde salen los precios</h2><ul><li><b>Luz:</b> la media de hoy de la tarifa regulada (PVPC) de Red Eléctrica con impuesto eléctrico e IVA; en el <a href="precio-luz-hoy.html">precio de la luz hoy</a> verás las horas más baratas.</li>
+<li><b>Butano:</b> 19,55 € la bombona de 12,5 kg desde el 17 de noviembre de 2026 (precio máximo publicado en el BOE) y 12,7 kWh por kilo.</li>
+<li><b>Pellets:</b> 5,92 € el saco de 15 kg (media de julio a septiembre de 2026 según AVEBIOM), 4,76 kWh por kilo y estufa del 90 % de rendimiento.</li>
+<li><b>Gas natural:</b> TUR 2 de octubre a diciembre de 2026 (BOE), con el impuesto de hidrocarburos, IVA y una caldera estándar del 88 %.</li></ul>
+<p><b>Cómo se calcula:</b> calor necesario = metros × 0,1 kW × zona × aislamiento × horas (unos 100 W por m², como en las demás calculadoras de GastoLuz). Coste = kWh de calor × precio del kWh de calor de cada sistema.</p>
+<h2>¿Qué calefacción me conviene?</h2><ul><li><b>Piso de alquiler o sin gas:</b> un split de aire acondicionado con bomba de calor. Si ya lo tienes, es casi seguro tu opción más barata: <a href="coste-aire-acondicionado.html">calcula su gasto en modo calor</a>.</li>
+<li><b>Casa con caldera de gas:</b> sigue con ella, pero revisa la tarifa y el termostato en <a href="consumo-calefaccion-gas.html">cuánto gasta la calefacción de gas</a>.</li>
+<li><b>Casa unifamiliar en zona fría:</b> la <a href="consumo-aerotermia.html">aerotermia</a> tiene el coste de uso más bajo; la <a href="consumo-estufa-pellets.html">estufa de pellets</a> es más barata de instalar.</li>
+<li><b>Una habitación unas pocas horas:</b> la <a href="estufa-butano-vs-electrica.html">estufa de butano</a> sale más barata que el radiador en horas caras (con la habitación ventilada); el <a href="coste-calefaccion-electrica.html">radiador eléctrico</a> compensa en horas valle o para ratos cortos.</li>
+<li><b>Solo para el sofá o la cama:</b> una <a href="consumo-manta-electrica.html">manta eléctrica</a> gasta menos de 1 céntimo la hora.</li></ul>""",
+[("¿Cuál es la calefacción más barata de usar?", "Casi siempre la bomba de calor: un aire acondicionado en modo calor o una aerotermia dan de 3 a 4 kWh de calor por cada kWh de luz, así que cada kWh de calor sale a unos 0,04 € con la luz a 0,15 €/kWh. Después van el gas natural (unos 0,07 €), los pellets (0,09 €), el butano (0,12 €) y el radiador eléctrico (lo que cueste el kWh de luz). Si la luz pasa de unos 0,25 €/kWh, el gas natural sale más barato que la bomba de calor."),
+ ("¿Qué calefacción eléctrica gasta menos?", "El aire acondicionado con bomba de calor, con diferencia: gasta entre la tercera y la cuarta parte que un radiador, un calefactor, un panel o un acumulador para dar el mismo calor. Entre radiadores de aceite, cerámicos o de bajo consumo la diferencia es pequeña: todos convierten 1 kWh de luz en 1 kWh de calor."),
+ ("¿Es más barato el butano o la luz para calentarse?", "Con la bombona a 19,55 €, el calor del butano sale a unos 0,12 € por kWh. Es más barato que un radiador eléctrico si pagas más de 0,12-0,13 € por kWh de luz, pero bastante más caro que el aire acondicionado con bomba de calor."),
+ ("¿Cuánto cuesta calentar una casa de 90 m² al mes?", "En zona media, con aislamiento medio y 5 horas al día, una casa de 90 m² necesita unos 45 kWh de calor al día: unos 58 € al mes con bomba de calor, unos 98 € con gas natural (más el término fijo) y unos 200 € con radiadores eléctricos a 0,15 €/kWh. Pon tus datos en la calculadora para tu caso.")],
+"¿Cuál es la calefacción más barata?",
+"""const SIS=[['Aerotermia con suelo radiante (SCOP 4)','consumo-aerotermia',p=>p/4],['Bomba de calor o aire acondicionado (SCOP 3,5)','coste-aire-acondicionado',p=>p/3.5],['Caldera de gas natural (TUR 2) *','consumo-calefaccion-gas',()=>(0.05042762+0.00234)*1.21/0.88],['Estufa de pellets (saco a 5,92 €)','consumo-estufa-pellets',()=>5.92/15/(4.76*0.9)],['Estufa de butano (bombona a 19,55 €)','estufa-butano-vs-electrica',()=>19.55/12.5/12.7],['Radiador o calefactor eléctrico','coste-calefaccion-electrica',p=>p]];
+const sv=id=>document.getElementById(id).value;
+function calc(){const p=v('p'),dd=v('d'),kw=v('m2')*0.1*(+sv('zo'))*(+sv('ai')),e=kw*v('h');
+if(e<=0||p<=0){show('r','Escribe los metros, las horas al día y el precio de la luz.');return;}
+const L=SIS.map(x=>[x[0],x[1],x[2](p)]).sort((a,b)=>a[2]-b[2]),mn=L[0],mx=L[L.length-1];
+const t='<div style="overflow-x:auto"><table style="font-size:.9rem"><tr><th>Sistema</th><th>€/kWh de calor</th><th>Día</th><th>Mes</th><th>Invierno</th></tr>'+L.map((x,i)=>'<tr><td>'+(i==0?'<b>':'')+'<a href="'+x[1]+'.html">'+x[0]+'</a>'+(i==0?'</b>':'')+'</td><td>'+nf(x[2],3)+' €</td><td>'+eur(e*x[2])+'</td><td>'+eur(e*x[2]*30)+'</td><td><b>'+eur(e*x[2]*dd)+'</b></td></tr>').join('')+'</table></div>';
+show('r','La calefacción más barata para ti:<b class="big">'+mn[0].replace(' *','')+'</b>'+eur(e*mn[2]*30)+' al mes y '+eur(e*mn[2]*dd)+' en el invierno, frente a '+eur(e*mx[2]*30)+' al mes con '+mx[0].toLowerCase().replace(' *','')+'.<br>Necesitas unos <b>'+nf(kw,1)+' kW</b> de calor durante '+nf(v('h'),1)+' h: <b>'+nf(e,1)+' kWh al día</b>.'+t+'<p class="note">* Con gas se suma el término fijo de la TUR 2, unos 9,89 € al mes con IVA. Precios: luz a '+nf(p,3)+' €/kWh; butano, pellets y gas, los oficiales de este invierno.</p>');}
+document.querySelectorAll('.card input,.card select').forEach(x=>x.addEventListener('input',()=>calc()));
+fetch('pvpc.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{const k=Object.keys(j.dias).sort(),d=new Date(),t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),H=j.dias[t]||j.dias[k[k.length-1]];if(!H||H.length<20)return;
+const m=H.reduce((a,x)=>a+x[1],0)/H.length*1.0511*1.21;document.getElementById('p').value=m.toFixed(3).replace('.',',');document.getElementById('pn').innerHTML='Precio de la luz: media de hoy de la tarifa regulada (PVPC, Red Eléctrica) con impuesto eléctrico e IVA. Si tienes tarifa de mercado libre, pon el precio de tu factura.';calc();}).catch(()=>{});
+calc();"""))
+_CMB = '<p>¿Dudas entre varios sistemas? Compáralos todos de una vez en <a href="calefaccion-mas-barata.html">¿cuál es la calefacción más barata?</a></p>'
+for _k, _t in enumerate(P):
+    if _t[0] in ("estufa-butano-vs-electrica", "coste-calefaccion-electrica", "consumo-calefaccion-gas", "consumo-estufa-pellets", "consumo-aerotermia"):
+        _l = list(_t); _l[3] = _l[3] + _CMB; P[_k] = tuple(_l)
