@@ -1350,6 +1350,22 @@ _add("calculadora-jubilacion", "<p>¿No sabes cuántos días llevas cotizados?",
 _set("calculadora-jubilacion", 4, lambda f: list(f) + [("Nací en 1962, ¿cuándo me jubilo?", "Cumples 65 en 2027, cuando ya rige la regla final: a los 65 si para entonces tienes 38 años y 6 meses cotizados y, si no, a los 67 (en 2029), o antes en cuanto completes ese periodo cotizado. Con 35 años cotizados podrías pedir la anticipada voluntaria hasta 2 años antes de tu edad ordinaria. Pon tu fecha exacta y tus años cotizados para ver el día."),
  ("¿Cuándo me jubilo si nací en 1960 o 1961?", "Depende del año en que cumplas la edad: en 2026 la edad ordinaria es 66 años y 10 meses (o 65 con 38 años y 3 meses cotizados), y desde 2027, 67 años (o 65 con 38 años y 6 meses). Por eso dos personas nacidas el mismo año pueden jubilarse con reglas distintas: la calculadora lo comprueba mes a mes con tu fecha de nacimiento.")])
 
+# --- Mejora (02/12/2026, 6:23): Lotería de Navidad y del Niño (temporada: sorteos del 22/12 y 6/1). Título con «del Niño», tabla de premios del Niño por décimo con lo que se queda Hacienda (mismos importes que la calculadora) y FAQ del Niño ---
+_set("premio-loteria-navidad", 1, "Lotería de Navidad y del Niño: premio neto tras Hacienda (calculadora) | CalculadoraDías")
+_set("premio-loteria-navidad", 2, "Calcula cuánto cobras limpio de tu décimo o participación de la Lotería de Navidad (22/12/2026) o del Niño (6/1/2027): lo que se queda Hacienda (20 % desde 40.000 €), tabla de premios y hasta cuándo cobrar.")
+_add("premio-loteria-navidad", "<h2>Plazos y dónde cobrar</h2>", """<h2>Premios de la Lotería del Niño por décimo</h2><p>El sorteo del Niño se celebra el <b>miércoles 6 de enero de 2027</b> y tributa igual que el de Navidad: 20 % sobre lo que pase de 40.000 € por décimo. Como sus premios son más pequeños, solo el primero y el segundo pagan a Hacienda.</p>
+<table><tr><th>Premio del Niño (por décimo)</th><th>Bruto</th><th>Hacienda</th><th>Te queda</th></tr>
+<tr><td>Primer premio</td><td>200.000 €</td><td>32.000 €</td><td><b>168.000 €</b></td></tr>
+<tr><td>Segundo premio</td><td>75.000 €</td><td>7.000 €</td><td><b>68.000 €</b></td></tr>
+<tr><td>Tercer premio</td><td>25.000 €</td><td>0 €</td><td><b>25.000 €</b></td></tr>
+<tr><td>Terminación de 4 / 3 / 2 cifras</td><td>350 / 100 / 40 €</td><td>0 €</td><td>íntegro</td></tr>
+<tr><td>Reintegro</td><td>20 €</td><td>0 €</td><td>20 €</td></tr></table>
+<p><b>Ejemplo:</b> llevas una participación de 5 € del primer premio del Niño. Te corresponden 50.000 € (la cuarta parte de 200.000 €) con 10.000 € exentos: Hacienda retiene el 20 % de 40.000 €, es decir 8.000 €, y cobras <b>42.000 €</b>. Para cualquier otro caso, elige «Lotería del Niño» en la calculadora de arriba.</p>
+<h2>Plazos y dónde cobrar</h2>""")
+_set("premio-loteria-navidad", 4, lambda f: list(f) + [("¿Cuánto se queda Hacienda del primer premio del Niño?", "De un décimo de 20 € premiado con el primer premio del Niño (200.000 €), los primeros 40.000 € están exentos y el resto paga el 20 %: Hacienda retiene 32.000 € y cobras 168.000 €. El tercer premio (25.000 € por décimo) no paga nada."),
+    ("¿Cuándo es el sorteo de la Lotería del Niño 2027?", "El miércoles 6 de enero de 2027, día de Reyes, por la mañana. Los premios se pueden cobrar hasta el 6 de abril de 2027.")])
+S['home_intro'] = S['home_intro'].replace('<a href="premio-loteria-navidad.html">Lotería de Navidad</a>', '<a href="premio-loteria-navidad.html">Lotería de Navidad y del Niño</a>', 1)
+
 # --- Diseño nuevo (01/12/2026, petición de Pedro): el mismo de CocheCuentas, con categorías, buscador, portada con panel «Hoy» y calculadora rápida de días ---
 import re as _re
 from gen import icon as _icon

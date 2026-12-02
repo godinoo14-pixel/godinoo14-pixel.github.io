@@ -1729,6 +1729,36 @@ for _k, _t in enumerate(P):
         _l = list(_t); _l[3] = _l[3] + '<p>¿Cuántos coches de cada marca y modelo se matriculan en tu provincia o en tu pueblo? Consúltalo mes a mes con los datos de la DGT en <a href="matriculaciones.html">matriculaciones por marca, modelo y provincia</a>.</p>'; P[_k] = tuple(_l)
 S['home_intro'] = S['home_intro'].replace('<a href="#contratos">Contratos</a></nav>', '<a href="matriculaciones.html">Matriculaciones por marca</a><a href="#contratos">Contratos</a></nav>', 1)
 
+# --- Mejora (02/12/2026, 6:23): consumo real (página con visitas y búsqueda frecuente «km por litro a l/100 km»): conversor de l/100 km, km/l y millas por galón (EE. UU. y Reino Unido) con tabla de equivalencias, título y FAQ. La calculadora de repostajes no cambia ---
+for _k, _t in enumerate(P):
+    if _t[0] == "consumo-real-coche":
+        _l = list(_t)
+        _l[1] = "Calcular consumo real de un coche (l/100 km) y pasar de km/l a l/100 km | CocheCuentas"
+        _l[2] = "Calcula el consumo real de tu coche en l/100 km con tus repostajes y convierte km por litro, l/100 km y millas por galón (mpg). Coste por km y comparación con el WLTP."
+        _cv = """<h2>Conversor: km por litro, l/100 km y millas por galón</h2><p>En España el consumo se da en <b>litros cada 100 km</b>, pero en Latinoamérica se usa <b>km por litro</b> y en Estados Unidos y Reino Unido, <b>millas por galón</b> (mpg). Escribe un valor en cualquiera de las casillas y verás los demás.</p>
+<div class="card"><div class="row"><div><label for="cl">Litros cada 100 km</label><input id="cl" inputmode="decimal" value="6"></div>
+<div><label for="ck">Kilómetros por litro</label><input id="ck" inputmode="decimal"></div>
+<div><label for="cu">Millas por galón (EE. UU.)</label><input id="cu" inputmode="decimal"></div>
+<div><label for="cg">Millas por galón (Reino Unido)</label><input id="cg" inputmode="decimal"></div></div>
+<div class="res" id="cr" aria-live="polite"></div></div>
+<p><b>Fórmulas:</b> l/100 km = 100 ÷ km/l. Para las millas: l/100 km = 235,21 ÷ mpg de EE. UU. (galón de 3,785 litros) o 282,48 ÷ mpg del Reino Unido (galón imperial de 4,546 litros). Ojo, que l/100 km y km/l van al revés: cuanto <b>menos</b> l/100 km y <b>más</b> km/l, menos gasta el coche.</p>
+<table><tr><th>l/100 km</th><th>km/l</th><th>mpg EE. UU.</th><th>mpg Reino Unido</th></tr>
+<tr><td>4</td><td>25</td><td>58,8</td><td>70,6</td></tr><tr><td>5</td><td>20</td><td>47,0</td><td>56,5</td></tr>
+<tr><td>6</td><td>16,7</td><td>39,2</td><td>47,1</td></tr><tr><td>7</td><td>14,3</td><td>33,6</td><td>40,4</td></tr>
+<tr><td>8</td><td>12,5</td><td>29,4</td><td>35,3</td></tr><tr><td>10</td><td>10</td><td>23,5</td><td>28,2</td></tr><tr><td>12</td><td>8,3</td><td>19,6</td><td>23,5</td></tr></table>
+<h2>Por qué gastas más que el homologado</h2>"""
+        assert '<h2>Por qué gastas más que el homologado</h2>' in _l[3]
+        _l[3] = _l[3].replace('<h2>Por qué gastas más que el homologado</h2>', _cv, 1)
+        _l[4] = list(_l[4]) + [("¿Cómo paso de km por litro a litros cada 100 km?", "Divide 100 entre los km por litro. Un coche que hace 15 km con un litro gasta 100 ÷ 15 = 6,67 l/100 km. Al revés, 100 ÷ l/100 km te da los km por litro: 5 l/100 km son 20 km/l."),
+                               ("¿Cuántos l/100 km son 40 mpg?", "Si son millas por galón de Estados Unidos, 235,21 ÷ 40 = 5,9 l/100 km. Si el dato es del Reino Unido (galón imperial), 282,48 ÷ 40 = 7,1 l/100 km.")]
+        _l[6] = _l[6] + """
+const CV={cl:x=>x,ck:x=>100/x,cu:x=>235.215/x,cg:x=>282.481/x};
+function conv(src){const x=v(src);if(!(x>0)){show('cr','Escribe un número mayor que cero.');return;}const l=CV[src](x);
+['cl','ck','cu','cg'].forEach(id=>{if(id!==src)document.getElementById(id).value=nf(CV[id](l),id=='cl'?2:1);});
+show('cr','<b class="big">'+nf(l,2)+' l/100 km</b>'+nf(100/l,1)+' km por litro · '+nf(235.215/l,1)+' mpg (EE. UU.) · '+nf(282.481/l,1)+' mpg (Reino Unido)');}
+['cl','ck','cu','cg'].forEach(id=>document.getElementById(id).addEventListener('input',()=>conv(id)));conv('cl');"""
+        P[_k] = tuple(_l)
+
 # --- Remodelación (01/12/2026, petición de Pedro): diseño v2 de CocheCuentas. Categorías (id, nombre, icono, herramientas, nombre corto del menú),
 #     portada con la matrícula en grande y las herramientas por categorías, menú con buscador y herramientas relacionadas por categoría. ---
 S['cats'] = [

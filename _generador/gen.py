@@ -438,6 +438,12 @@ const rows=[];for(const [s,n] of P){{rows.push([n,s,(await g('p-'+s,150))||0]);r
         if lm.get(u, {}).get("h") != h:
             lm[u] = {"h": h, "d": TODAY}
     json.dump(lm, open(lmf, "w"), indent=0, ensure_ascii=False)
+    # dateModified del JSON-LD = misma fecha que el lastmod del sitemap (antes era la fecha de cada generación)
+    for u in urls:
+        fn = f"{d}/index.html" if u == site['base'] else f"{d}/{u[len(site['base']):]}"
+        _t = open(fn).read()
+        if lm[u]['d'] != TODAY and f'"dateModified": "{TODAY}"' in _t:
+            open(fn, "w").write(_t.replace(f'"dateModified": "{TODAY}"', f'"dateModified": "{lm[u]["d"]}"'))
     open(f"{d}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{u}</loc><lastmod>{lm[u]['d']}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     og_images(site, [("index", site['home_h1'])] + [(p[0], p[5] if len(p) > 5 and p[5] else p[1].split(' | ')[0]) for p in pages] + [("sobre-nosotros", "Sobre " + site['name'])] + [(x[0], x[1].split(' | ')[0]) for x in legal(site)] + [("404", "Página no encontrada")])

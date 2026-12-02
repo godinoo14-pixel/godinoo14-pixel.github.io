@@ -1412,13 +1412,66 @@ for _k, _t in enumerate(P):
         _l[3] = _l[3].replace('<label for="p">Precio kWh (€)</label>', '<label for="p">Precio kWh (€, con impuestos; ponemos la media de hoy del PVPC)</label>')
         P[_k] = tuple(_l)
 
+# --- Nueva (02/12/2026, 6:23): ¿cuánto gasta un toallero eléctrico? Búsqueda de invierno («toallero eléctrico consumo al mes») en la que los primeros resultados son artículos sin calculadora. Potencia × uso del termostato × horas con el PVPC de las horas de uso, potencia recomendada por m² y comparación con un calefactor de baño ---
+S['tools'].insert(6, ("consumo-toallero-electrico", "Consumo del toallero eléctrico", "Cuánto gasta al día y al mes según potencia, horas y hora de uso, con la luz de hoy.", "Toallero eléctrico"))
+S['aff']["consumo-toallero-electrico"] = amz("toallero electrico bajo consumo programable", "Toalleros eléctricos programables") + amz("enchufe programable temporizador", "Enchufes programables") + amz("calefactor baño pared", "Calefactores de baño de pared")
+P.append(("consumo-toallero-electrico", "¿Cuánto gasta un toallero eléctrico? Consumo al mes con la luz de hoy | GastoLuz",
+"Calcula cuánto gasta tu toallero o radiador toallero eléctrico al día y al mes según su potencia, las horas encendido y la hora de uso, con el precio PVPC de hoy. Potencia para tu baño y comparación con un calefactor.",
+"""<p class="lead">Pon la potencia de tu toallero, cuántas horas lo tienes encendido y a qué hora. Te decimos lo que gasta con el precio real de la luz de esas horas, a qué hora sale más barato y qué potencia necesita tu baño.</p>
+<div class="card"><div class="row"><div><label for="us">Cómo lo usas</label><select id="us" onchange="pre()"><option value="2|55|7">Antes de la ducha y para secar toallas (2 h)</option><option value="4|50|7">Mañana y noche (4 h)</option><option value="8|45|7">Encendido buena parte del día (8 h)</option><option value="24|35|0">Encendido todo el día con termostato (24 h)</option></select></div>
+<div><label for="w">Potencia del toallero (W)</label><input id="w" inputmode="decimal" value="500"></div>
+<div><label for="f">Uso medio de la potencia por el termostato (%)</label><input id="f" inputmode="decimal" value="55"></div>
+<div><label for="hd">Horas encendido al día</label><input id="hd" inputmode="decimal" value="2"></div>
+<div><label for="ho">Hora a la que lo enciendes</label><select id="ho"></select></div>
+<div><label for="dm">Días al mes</label><input id="dm" inputmode="numeric" value="30"></div>
+<div><label for="m2">Superficie del baño (m²)</label><input id="m2" inputmode="decimal" value="5"></div>
+<div><label for="p">Precio de la luz (€/kWh, si no usas el PVPC de hoy)</label><input id="p" inputmode="decimal" value="0,15"></div></div>
+<p class="note" id="pn">Cargando el precio de la luz por horas de hoy…</p>
+<button onclick="calc()">Calcular consumo</button><div class="res" id="r" aria-live="polite"></div></div>
+<h2>Cuánto gasta un toallero eléctrico</h2><p>Un toallero eléctrico es un radiador pequeño con forma de escalera: su resistencia calienta un fluido (aceite o agua con glicol) o directamente el metal, en los modelos «secos». Gasta su potencia completa solo mientras calienta. Cuando el termostato alcanza la temperatura, se desconecta a ratos, así que en la práctica consume entre el <b>35 y el 60 %</b> de la potencia de la etiqueta: más cuanto más frío está el baño y menos horas lo tienes encendido.</p>
+<p><b>Fórmula:</b> kWh al día = potencia (W) × uso medio (%) × horas ÷ 1.000. Coste = kWh × precio de la luz. Con la tarifa regulada (PVPC) el precio cambia cada hora, por eso te pedimos a qué hora lo enciendes.</p>
+<table><tr><th>Toallero (0,15 €/kWh)</th><th>kWh al día</th><th>Al día</th><th>Al mes</th></tr>
+<tr><td>500 W, 2 h al día (55 %)</td><td>0,55</td><td>0,08 €</td><td>2,48 €</td></tr>
+<tr><td>750 W, 4 h al día (50 %)</td><td>1,5</td><td>0,23 €</td><td>6,75 €</td></tr>
+<tr><td>500 W, 24 h con termostato (35 %)</td><td>4,2</td><td>0,63 €</td><td>18,90 €</td></tr>
+<tr><td>1.000 W, 24 h con termostato (35 %)</td><td>8,4</td><td>1,26 €</td><td>37,80 €</td></tr>
+<tr><td>Calefactor de baño 2.000 W, 30 min (90 %)</td><td>0,9</td><td>0,14 €</td><td>4,05 €</td></tr></table>
+<p><b>Ejemplo:</b> un toallero de 500 W encendido 2 horas antes y después de la ducha, con el termostato trabajando un 55 % del tiempo, gasta 0,55 kWh al día. Con la luz a 0,15 €/kWh son unos 8 céntimos al día y <b>2,50 € al mes</b>. Si lo dejas encendido todo el día, el gasto se multiplica por siete u ocho.</p>
+<h2>¿Qué potencia necesita mi baño?</h2><p>Si solo quieres secar y templar las toallas, basta con 300-500 W. Si el toallero es la única calefacción del baño, como orientación se suelen calcular unos <b>100 W por metro cuadrado</b> (algo más si el baño da al exterior o tiene ventana grande): un baño de 5 m² pide unos 500 W y uno de 8 m², unos 800 W. Un toallero corto en un baño grande estará siempre al máximo y tardará mucho en calentar.</p>
+<h2>Cómo gastar menos con el toallero</h2><ul><li><b>Prográmalo:</b> que se encienda 30-60 minutos antes de la ducha y se apague después. Si no trae programador, un enchufe programable cuesta pocos euros.</li><li><b>Evita dejarlo encendido todo el día</b> si no lo necesitas: es la forma más cara de usarlo.</li><li><b>Mira el precio por horas:</b> con el PVPC, encenderlo de madrugada o a mediodía puede costar la mitad que entre las 19:00 y las 22:00.</li><li><b>No lo tapes del todo</b> con toallas gruesas mientras calientas el baño: el calor no sale a la habitación y el termostato trabaja más.</li></ul>
+<p>Compara con lo que gasta un <a href="coste-calefaccion-electrica.html">radiador o calefactor eléctrico</a>, mira <a href="calefaccion-mas-barata.html">cuál es la calefacción más barata</a> o calcula el gasto del <a href="coste-ducha-termo.html">termo eléctrico al mes</a>. Para saber a qué hora está más barata la luz, consulta el <a href="precio-luz-hoy.html">precio de la luz hoy por horas</a>.</p>""",
+[("¿Cuánto gasta un toallero eléctrico al mes?", "Depende sobre todo de las horas. Uno de 500 W encendido 2 horas al día gasta unos 0,55 kWh diarios: unos 2,50 € al mes con la luz a 0,15 €/kWh. Si lo dejas encendido todo el día con termostato, unos 19 € al mes."),
+ ("¿Es mejor dejar el toallero encendido todo el día?", "No, salvo que el baño sea muy frío o húmedo. Encendido 24 horas gasta varias veces más que programado para antes y después de la ducha, y el baño se calienta en 30-60 minutos."),
+ ("¿Qué potencia de toallero necesito?", "Para secar toallas, 300-500 W. Si va a ser la calefacción del baño, como orientación unos 100 W por metro cuadrado: 500 W para un baño de 5 m² y 800 W para uno de 8 m²."),
+ ("¿Gasta más un toallero o un calefactor de baño?", "Por hora gasta más el calefactor (unos 2.000 W frente a 300-1.000 W), pero calienta en pocos minutos. Para un uso corto antes de la ducha pueden salir parecidos; para tener el baño templado muchas horas, el toallero con termostato gasta menos.")],
+"¿Cuánto gasta un toallero eléctrico?",
+"""let HP=null;const hs=document.getElementById('ho');for(let i=0;i<24;i++)hs.add(new Option(String(i).padStart(2,'0')+':00',i));hs.value=7;
+function pre(){const t=document.getElementById('us').value.split('|');document.getElementById('hd').value=t[0];document.getElementById('f').value=t[1];hs.value=t[2];calc();}
+function pm(h0,du){let s=0,w=0;for(let t=0;t<du;t+=0.25){s+=HP[Math.floor(h0+t)%24];w++;}return s/w*1.0511*1.21;}
+function calc(){const kw=v('w')/1000*v('f')/100,hd=Math.min(24,v('hd')),dm=v('dm'),h0=+hs.value,m2=v('m2');
+if(kw<=0||hd<=0){show('r','Escribe la potencia y las horas de uso.');return;}
+let pr=v('p'),tx='';if(HP){pr=pm(h0,hd);if(hd<24){let bh=0,bp=1e9;for(let h=0;h<24;h++){const x=pm(h,hd);if(x<bp){bp=x;bh=h;}}tx='<br>Hoy, la franja más barata para '+nf(hd,1)+' h empieza a las <b>'+String(bh).padStart(2,'0')+':00</b> ('+nf(bp,3)+' €/kWh).';}}
+const e=kw*hd,c=e*pr,ct=x=>x<1?nf(x*100,1)+' céntimos':eur(x);
+let h='Coste al mes:<b class="big">'+eur(c*dm)+'</b>Al día: <b>'+ct(c)+'</b> · '+nf(e,2)+' kWh al día a '+nf(pr,3)+' €/kWh'+(HP?' (PVPC de hoy desde las '+String(h0).padStart(2,'0')+':00, con impuestos)':'')+' · Invierno (5 meses): <b>'+eur(c*dm*5)+'</b>';
+if(m2>0){const need=m2*100,w=v('w');h+='<br>Para calentar un baño de '+nf(m2,1)+' m² se suelen recomendar unos <b>'+nf(need,0)+' W</b>: '+(w>=need*0.9?'tu toallero tiene potencia suficiente.':'el tuyo ('+nf(w,0)+' W) sirve para templar las toallas, pero le costará calentar el baño solo.');}
+show('r',h+tx);}
+fetch('pvpc.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{const k=Object.keys(j.dias).sort(),d=new Date(),t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),H=j.dias[t]||j.dias[k[k.length-1]];if(!H||H.length<24)throw 0;HP=[];H.forEach(x=>{HP[x[0]]=x[1];});
+document.getElementById('pn').innerHTML='Precio: tarifa regulada (PVPC) de Red Eléctrica hora a hora, con impuesto eléctrico e IVA. Si tienes una tarifa de precio fijo, escribe tu precio y pulsa <a href="#" onclick="HP=null;calc();return false">usar mi precio fijo</a>.';calc();}).catch(()=>{document.getElementById('pn').textContent='Usamos el precio que escribas. Pon el de tu factura (término de energía con impuestos).';calc();});
+document.querySelectorAll('.card input,.card select').forEach(e=>{if(e.id!=='us')e.addEventListener(e.tagName=='SELECT'?'change':'input',()=>calc());});
+calc();"""))
+for _k, _t in enumerate(P):
+    if _t[0] in ("coste-calefaccion-electrica", "calefaccion-mas-barata", "coste-ducha-termo"):
+        _l = list(_t)
+        _l[3] = _l[3] + '<p>¿Tienes toallero en el baño? Calcula <a href="consumo-toallero-electrico.html">cuánto gasta un toallero eléctrico al mes</a> según las horas que lo tienes encendido y el precio de la luz de hoy.</p>'
+        P[_k] = tuple(_l)
+
 # --- Diseño nuevo (01/12/2026, petición de Pedro): el mismo de CocheCuentas, con categorías, buscador, portada con panel del PVPC de hoy y calculadora rápida de consumo ---
 import re as _re
 from gen import icon as _icon
 S['logo_icon'] = "bombilla"
 S['cats'] = [
     ("precio", "Precio de la luz y facturas", "rayo", ["precio-luz-hoy", "calcular-factura-luz", "pvpc-o-tarifa-fija", "potencia-contratada", "bono-social-luz", "calculadora-kwh", "calcular-factura-gas"], "Precio y factura"),
-    ("calefaccion", "Calefacción y climatización", "termometro", ["calefaccion-mas-barata", "coste-calefaccion-electrica", "estufa-butano-vs-electrica", "consumo-aerotermia", "consumo-estufa-pellets", "consumo-calefaccion-gas", "coste-aire-acondicionado", "consumo-manta-electrica", "consumo-deshumidificador"], "Calefacción"),
+    ("calefaccion", "Calefacción y climatización", "termometro", ["calefaccion-mas-barata", "coste-calefaccion-electrica", "estufa-butano-vs-electrica", "consumo-aerotermia", "consumo-estufa-pellets", "consumo-calefaccion-gas", "coste-aire-acondicionado", "consumo-manta-electrica", "consumo-toallero-electrico", "consumo-deshumidificador"], "Calefacción"),
     ("electro", "Electrodomésticos y hogar", "enchufe", ["consumo-electrodomesticos", "consumo-lavadora", "consumo-lavavajillas", "consumo-secadora", "consumo-frigorifico", "consumo-horno-electrico", "consumo-induccion-vitroceramica", "consumo-freidora-aire", "coste-ducha-termo", "consumo-consola-ordenador", "consumo-luces-navidad", "ahorro-led"], "Electrodomésticos"),
     ("solar", "Placas solares y coche eléctrico", "sol", ["calculadora-placas-solares", "bateria-placas-solares", "coste-cargar-coche-electrico"], "Solar y coche eléctrico"),
 ]
