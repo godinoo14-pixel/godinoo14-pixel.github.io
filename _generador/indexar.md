@@ -4,10 +4,10 @@ La tarea "Revisar AdSense y Search Console" pide la indexación (Inspección de 
 La tarea de gestión diaria añade aquí las páginas nuevas o muy mejoradas (al principio de la lista de su web).
 
 ## cochecuentas.es
+- https://cochecuentas.es/gasolineras-baratas.html · muy mejorada 2026-12-03 (comparador con mapa)
 - https://cochecuentas.es/
 - https://cochecuentas.es/historial-coche-matricula.html
 - https://cochecuentas.es/matriculaciones.html
-- https://cochecuentas.es/gasolineras-baratas.html
 - https://cochecuentas.es/etiqueta-dgt.html
 - https://cochecuentas.es/coste-viaje-coche.html
 - https://cochecuentas.es/kilometraje-dietas.html
