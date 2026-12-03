@@ -81,7 +81,7 @@
    },
    "gastoluz.es": {
     "vistas": 0,
-    "unicos": 0
+    "unicos": null
    }
   },
   "2026-11-20": {
@@ -251,36 +251,51 @@
     "vistas": 6,
     "unicos": 0
    }
+  },
+  "2026-12-02": {
+   "cochecuentas.es": {
+    "vistas": 25,
+    "unicos": 1
+   },
+   "calculadoradias.es": {
+    "vistas": 4,
+    "unicos": 0
+   },
+   "gastoluz.es": {
+    "vistas": 5,
+    "unicos": 0
+   }
   }
  },
  "total": {
-  "cochecuentas.es": 108,
-  "calculadoradias.es": 48,
-  "gastoluz.es": 47
+  "cochecuentas.es": 131,
+  "calculadoradias.es": 51,
+  "gastoluz.es": 52
  },
  "paginas_desde_siempre": {
   "cochecuentas.es": {
-   "index": 52,
+   "index": 60,
+   "matriculaciones": 21,
    "historial-coche-matricula": 13,
-   "matriculaciones": 10,
    "ultima-matricula": 3,
    "depreciacion-coche": 2,
+   "cuota-financiacion-coche": 2,
+   "gasolineras-baratas": 2,
    "calculadora-alcoholemia": 2,
+   "contrato-compraventa-coche": 2,
    "coste-por-km": 1,
    "electrico-vs-gasolina": 1,
    "coste-anual-coche": 1,
    "coste-viaje-coche": 1,
    "equivalencia-neumaticos": 1,
    "renting-vs-compra": 1,
-   "cuota-financiacion-coche": 1,
-   "gasolineras-baratas": 1,
    "multa-exceso-velocidad": 1,
    "impuesto-circulacion": 1,
    "que-coche-me-puedo-permitir": 1,
    "consumo-real-coche": 1,
    "distancia-frenado": 1,
    "cuando-pasar-itv": 1,
-   "contrato-compraventa-coche": 1,
+   "radar-de-tramo": 1,
    "contrato-senal-coche": 1,
    "autonomia-coche-electrico-invierno": 1,
    "calculadora-anticongelante": 1,
@@ -290,8 +305,9 @@
    "sobre-nosotros": 1
   },
   "calculadoradias.es": {
-   "index": 22,
+   "index": 23,
    "semana-del-ano": 2,
+   "que-dia-de-la-semana": 2,
    "calendario-laboral-2027": 2,
    "calculadora-jubilacion": 2,
    "dias-entre-fechas": 1,
@@ -301,12 +317,12 @@
    "cuantos-dias-faltan": 1,
    "calculadora-vacaciones": 1,
    "calculadora-horas": 1,
-   "que-dia-de-la-semana": 1,
    "calculadora-embarazo": 1,
    "premio-loteria-navidad": 1,
    "paga-extra-navidad": 1,
    "indemnizacion-despido": 1,
    "puentes-2027": 1,
+   "plazo-devolucion-garantia": 1,
    "calcular-paro": 1,
    "permiso-nacimiento": 1,
    "hora-amanecer-anochecer": 1,
@@ -317,7 +333,7 @@
    "sobre-nosotros": 1
   },
   "gastoluz.es": {
-   "index": 27,
+   "index": 28,
    "precio-luz-hoy": 3,
    "ahorro-led": 2,
    "consumo-electrodomesticos": 1,
@@ -327,12 +343,15 @@
    "coste-calefaccion-electrica": 1,
    "calculadora-placas-solares": 1,
    "coste-ducha-termo": 1,
+   "calcular-factura-luz": 1,
    "consumo-freidora-aire": 1,
    "consumo-luces-navidad": 1,
    "estufa-butano-vs-electrica": 1,
    "consumo-secadora": 1,
    "consumo-manta-electrica": 1,
+   "consumo-deshumidificador": 1,
    "consumo-frigorifico": 1,
+   "consumo-induccion-vitroceramica": 1,
    "consumo-horno-electrico": 1,
    "pvpc-o-tarifa-fija": 1,
    "consumo-lavadora": 1,
@@ -343,5 +362,5 @@
    "sobre-nosotros": 1
   }
  },
- "actualizado": "2026-12-02 07:13"
+ "actualizado": "2026-12-03 07:28"
 }
