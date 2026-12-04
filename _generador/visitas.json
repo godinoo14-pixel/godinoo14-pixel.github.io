@@ -95,7 +95,7 @@
    },
    "gastoluz.es": {
     "vistas": 0,
-    "unicos": 0
+    "unicos": null
    }
   },
   "2026-11-21": {
@@ -265,17 +265,31 @@
     "vistas": 5,
     "unicos": 0
    }
+  },
+  "2026-12-03": {
+   "cochecuentas.es": {
+    "vistas": 11,
+    "unicos": 1
+   },
+   "calculadoradias.es": {
+    "vistas": 4,
+    "unicos": 0
+   },
+   "gastoluz.es": {
+    "vistas": 7,
+    "unicos": 0
+   }
   }
  },
  "total": {
-  "cochecuentas.es": 131,
-  "calculadoradias.es": 51,
-  "gastoluz.es": 52
+  "cochecuentas.es": 146,
+  "calculadoradias.es": 55,
+  "gastoluz.es": 60
  },
  "paginas_desde_siempre": {
   "cochecuentas.es": {
-   "index": 60,
-   "matriculaciones": 21,
+   "index": 65,
+   "matriculaciones": 28,
    "historial-coche-matricula": 13,
    "ultima-matricula": 3,
    "depreciacion-coche": 2,
@@ -300,12 +314,14 @@
    "autonomia-coche-electrico-invierno": 1,
    "calculadora-anticongelante": 1,
    "tiempo-viaje-coche": 1,
+   "cuando-cambiar-neumaticos": 1,
    "recuperar-puntos-carnet": 1,
    "plazo-pronto-pago-multa": 1,
+   "kilometraje-dietas": 1,
    "sobre-nosotros": 1
   },
   "calculadoradias.es": {
-   "index": 23,
+   "index": 25,
    "semana-del-ano": 2,
    "que-dia-de-la-semana": 2,
    "calendario-laboral-2027": 2,
@@ -326,14 +342,16 @@
    "calcular-paro": 1,
    "permiso-nacimiento": 1,
    "hora-amanecer-anochecer": 1,
+   "cuanto-cobro-de-baja": 1,
    "plazos-procesales": 1,
    "calcular-antiguedad-laboral": 1,
    "horas-trabajo-2027": 1,
    "fases-luna": 1,
+   "calcular-dias-cotizados": 1,
    "sobre-nosotros": 1
   },
   "gastoluz.es": {
-   "index": 28,
+   "index": 31,
    "precio-luz-hoy": 3,
    "ahorro-led": 2,
    "consumo-electrodomesticos": 1,
@@ -341,6 +359,7 @@
    "potencia-contratada": 1,
    "calculadora-kwh": 1,
    "coste-calefaccion-electrica": 1,
+   "coste-cargar-coche-electrico": 1,
    "calculadora-placas-solares": 1,
    "coste-ducha-termo": 1,
    "calcular-factura-luz": 1,
@@ -359,8 +378,12 @@
    "consumo-aerotermia": 1,
    "consumo-estufa-pellets": 1,
    "bono-social-luz": 1,
+   "calcular-factura-gas": 1,
+   "consumo-lavavajillas": 1,
+   "consumo-calefaccion-gas": 1,
+   "calefaccion-mas-barata": 1,
    "sobre-nosotros": 1
   }
  },
- "actualizado": "2026-12-03 07:28"
+ "actualizado": "2026-12-04 14:54"
 }
