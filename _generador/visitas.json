@@ -109,7 +109,7 @@
    },
    "gastoluz.es": {
     "vistas": 0,
-    "unicos": 0
+    "unicos": null
    }
   },
   "2026-11-22": {
@@ -279,17 +279,31 @@
     "vistas": 7,
     "unicos": 0
    }
+  },
+  "2026-12-04": {
+   "cochecuentas.es": {
+    "vistas": 7,
+    "unicos": 1
+   },
+   "calculadoradias.es": {
+    "vistas": 1,
+    "unicos": 0
+   },
+   "gastoluz.es": {
+    "vistas": 2,
+    "unicos": 0
+   }
   }
  },
  "total": {
-  "cochecuentas.es": 146,
-  "calculadoradias.es": 55,
+  "cochecuentas.es": 148,
+  "calculadoradias.es": 60,
   "gastoluz.es": 60
  },
  "paginas_desde_siempre": {
   "cochecuentas.es": {
    "index": 65,
-   "matriculaciones": 28,
+   "matriculaciones": 29,
    "historial-coche-matricula": 13,
    "ultima-matricula": 3,
    "depreciacion-coche": 2,
@@ -318,10 +332,12 @@
    "recuperar-puntos-carnet": 1,
    "plazo-pronto-pago-multa": 1,
    "kilometraje-dietas": 1,
+   "llenar-deposito": 1,
    "sobre-nosotros": 1
   },
   "calculadoradias.es": {
    "index": 25,
+   "puentes-2027": 5,
    "semana-del-ano": 2,
    "que-dia-de-la-semana": 2,
    "calendario-laboral-2027": 2,
@@ -337,7 +353,6 @@
    "premio-loteria-navidad": 1,
    "paga-extra-navidad": 1,
    "indemnizacion-despido": 1,
-   "puentes-2027": 1,
    "plazo-devolucion-garantia": 1,
    "calcular-paro": 1,
    "permiso-nacimiento": 1,
@@ -385,5 +400,5 @@
    "sobre-nosotros": 1
   }
  },
- "actualizado": "2026-12-04 14:54"
+ "actualizado": "2026-12-05 14:17"
 }
