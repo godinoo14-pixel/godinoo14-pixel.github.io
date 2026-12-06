@@ -123,7 +123,7 @@
    },
    "gastoluz.es": {
     "vistas": 0,
-    "unicos": 0
+    "unicos": null
    }
   },
   "2026-11-23": {
@@ -293,17 +293,31 @@
     "vistas": 2,
     "unicos": 0
    }
+  },
+  "2026-12-05": {
+   "cochecuentas.es": {
+    "vistas": 3,
+    "unicos": 1
+   },
+   "calculadoradias.es": {
+    "vistas": 7,
+    "unicos": 0
+   },
+   "gastoluz.es": {
+    "vistas": 2,
+    "unicos": 0
+   }
   }
  },
  "total": {
-  "cochecuentas.es": 148,
-  "calculadoradias.es": 60,
-  "gastoluz.es": 60
+  "cochecuentas.es": 154,
+  "calculadoradias.es": 63,
+  "gastoluz.es": 62
  },
  "paginas_desde_siempre": {
   "cochecuentas.es": {
-   "index": 65,
-   "matriculaciones": 29,
+   "index": 67,
+   "matriculaciones": 31,
    "historial-coche-matricula": 13,
    "ultima-matricula": 3,
    "depreciacion-coche": 2,
@@ -323,6 +337,7 @@
    "consumo-real-coche": 1,
    "distancia-frenado": 1,
    "cuando-pasar-itv": 1,
+   "transferencia-coche": 1,
    "radar-de-tramo": 1,
    "contrato-senal-coche": 1,
    "autonomia-coche-electrico-invierno": 1,
@@ -332,11 +347,12 @@
    "recuperar-puntos-carnet": 1,
    "plazo-pronto-pago-multa": 1,
    "kilometraje-dietas": 1,
+   "coche-o-tren": 1,
    "llenar-deposito": 1,
    "sobre-nosotros": 1
   },
   "calculadoradias.es": {
-   "index": 25,
+   "index": 27,
    "puentes-2027": 5,
    "semana-del-ano": 2,
    "que-dia-de-la-semana": 2,
@@ -362,11 +378,12 @@
    "calcular-antiguedad-laboral": 1,
    "horas-trabajo-2027": 1,
    "fases-luna": 1,
+   "edad-perro-gato": 1,
    "calcular-dias-cotizados": 1,
    "sobre-nosotros": 1
   },
   "gastoluz.es": {
-   "index": 31,
+   "index": 33,
    "precio-luz-hoy": 3,
    "ahorro-led": 2,
    "consumo-electrodomesticos": 1,
@@ -400,5 +417,5 @@
    "sobre-nosotros": 1
   }
  },
- "actualizado": "2026-12-05 14:17"
+ "actualizado": "2026-12-06 14:24"
 }
