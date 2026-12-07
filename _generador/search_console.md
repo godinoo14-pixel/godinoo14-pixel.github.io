@@ -22,6 +22,7 @@ Formato: fecha · web · consulta o página · clics · impresiones · CTR · po
 - 2026-11-28: las tres webs con 0 páginas indexadas y 1 no indexada ("Rastreada: actualmente sin indexar"). Sitemaps correctos (26, 30 y 27 páginas descubiertas). Indexación de las portadas solicitada.
 
 - 2026-12-03 (revisión de jueves): sin datos nuevos de Search Console ni AdSense. La ejecución corrió en la nube sin el portátil de Pedro (sin navegador integrado), así que no se pudo leer Search Console/AdSense ni pedir indexaciones; indexar.md sin cambios. Último dato: 28/11 (0 indexadas en las tres; AdSense «Preparando»).
+- 2026-12-07 (revisión de lunes): sin datos nuevos de Search Console ni AdSense. La ejecución corrió en la nube sin el portátil de Pedro (sin navegador integrado), así que no se pudo leer Search Console/AdSense ni pedir indexaciones; indexar.md sin cambios. Tampoco hubo acceso a los repos Cochecuentas, Calcularadoradias y Gastoluz (la tarea no puede añadirlos). Último dato: 28/11 (0 indexadas en las tres; AdSense «Preparando»).
 
 ## Cómo llegan los datos
 - 2026-11-29: Pedro da permiso para consultar su Search Console. La tarea "Revisar AdSense y Search Console de las 3 webs" lo lee con el navegador de su portátil (lunes y jueves, 19:47) y deja los datos en el prompt de la tarea de gestión; la gestión los pasa a este archivo.
