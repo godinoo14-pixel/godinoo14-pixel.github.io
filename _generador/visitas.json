@@ -137,7 +137,7 @@
    },
    "gastoluz.es": {
     "vistas": 0,
-    "unicos": 0
+    "unicos": null
    }
   },
   "2026-11-24": {
@@ -307,23 +307,37 @@
     "vistas": 2,
     "unicos": 0
    }
+  },
+  "2026-12-06": {
+   "cochecuentas.es": {
+    "vistas": 5,
+    "unicos": 0
+   },
+   "calculadoradias.es": {
+    "vistas": 1,
+    "unicos": 0
+   },
+   "gastoluz.es": {
+    "vistas": 4,
+    "unicos": 0
+   }
   }
  },
  "total": {
-  "cochecuentas.es": 154,
-  "calculadoradias.es": 63,
-  "gastoluz.es": 62
+  "cochecuentas.es": 158,
+  "calculadoradias.es": 65,
+  "gastoluz.es": 70
  },
  "paginas_desde_siempre": {
   "cochecuentas.es": {
-   "index": 67,
-   "matriculaciones": 31,
+   "index": 68,
+   "matriculaciones": 33,
    "historial-coche-matricula": 13,
    "ultima-matricula": 3,
+   "calculadora-alcoholemia": 3,
    "depreciacion-coche": 2,
    "cuota-financiacion-coche": 2,
    "gasolineras-baratas": 2,
-   "calculadora-alcoholemia": 2,
    "contrato-compraventa-coche": 2,
    "coste-por-km": 1,
    "electrico-vs-gasolina": 1,
@@ -352,7 +366,7 @@
    "sobre-nosotros": 1
   },
   "calculadoradias.es": {
-   "index": 27,
+   "index": 28,
    "puentes-2027": 5,
    "semana-del-ano": 2,
    "que-dia-de-la-semana": 2,
@@ -369,6 +383,7 @@
    "premio-loteria-navidad": 1,
    "paga-extra-navidad": 1,
    "indemnizacion-despido": 1,
+   "calcular-finiquito": 1,
    "plazo-devolucion-garantia": 1,
    "calcular-paro": 1,
    "permiso-nacimiento": 1,
@@ -383,39 +398,39 @@
    "sobre-nosotros": 1
   },
   "gastoluz.es": {
-   "index": 33,
-   "precio-luz-hoy": 3,
-   "ahorro-led": 2,
-   "consumo-electrodomesticos": 1,
+   "index": 37,
+   "precio-luz-hoy": 5,
+   "consumo-deshumidificador": 4,
+   "potencia-contratada": 3,
+   "ahorro-led": 3,
+   "calcular-factura-luz": 3,
+   "consumo-luces-navidad": 3,
+   "consumo-manta-electrica": 3,
+   "consumo-electrodomesticos": 2,
+   "calculadora-kwh": 2,
+   "calculadora-placas-solares": 2,
+   "consumo-freidora-aire": 2,
+   "consumo-frigorifico": 2,
+   "consumo-horno-electrico": 2,
+   "pvpc-o-tarifa-fija": 2,
+   "consumo-consola-ordenador": 2,
+   "consumo-aerotermia": 2,
+   "consumo-estufa-pellets": 2,
+   "bono-social-luz": 2,
+   "calcular-factura-gas": 2,
+   "consumo-calefaccion-gas": 2,
+   "calefaccion-mas-barata": 2,
    "coste-aire-acondicionado": 1,
-   "potencia-contratada": 1,
-   "calculadora-kwh": 1,
    "coste-calefaccion-electrica": 1,
    "coste-cargar-coche-electrico": 1,
-   "calculadora-placas-solares": 1,
    "coste-ducha-termo": 1,
-   "calcular-factura-luz": 1,
-   "consumo-freidora-aire": 1,
-   "consumo-luces-navidad": 1,
    "estufa-butano-vs-electrica": 1,
    "consumo-secadora": 1,
-   "consumo-manta-electrica": 1,
-   "consumo-deshumidificador": 1,
-   "consumo-frigorifico": 1,
    "consumo-induccion-vitroceramica": 1,
-   "consumo-horno-electrico": 1,
-   "pvpc-o-tarifa-fija": 1,
    "consumo-lavadora": 1,
-   "consumo-consola-ordenador": 1,
-   "consumo-aerotermia": 1,
-   "consumo-estufa-pellets": 1,
-   "bono-social-luz": 1,
-   "calcular-factura-gas": 1,
    "consumo-lavavajillas": 1,
-   "consumo-calefaccion-gas": 1,
-   "calefaccion-mas-barata": 1,
    "sobre-nosotros": 1
   }
  },
- "actualizado": "2026-12-06 14:24"
+ "actualizado": "2026-12-07 16:11"
 }
