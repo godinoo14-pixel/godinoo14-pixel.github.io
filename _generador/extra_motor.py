@@ -2009,6 +2009,19 @@ def _neum(l):
     l[4] = list(l[4]) + [("¿Qué significa 91V en un neumático?", "91 es el índice de carga: cada rueda aguanta hasta 615 kg. V es el código de velocidad: el neumático está homologado hasta 240 km/h. Los neumáticos nuevos deben tener como mínimo los índices que indica la ficha técnica del coche.")]
 _mt("equivalencia-neumaticos", _neum)
 
+# --- Mejora (10/12/2026, Pedro: «AHORA»): financiación de coche (tema con anunciantes que pagan más): amortizar antes y desistimiento según la Ley 16/2011 de contratos de crédito al consumo ---
+def _fin(l):
+    o = "<h2>Lo que debes mirar antes de firmar</h2>"; assert o in l[3]
+    l[3] = l[3].replace(o, """<h2>Tus derechos si financias el coche</h2>
+<p>Los préstamos para comprar un coche de particulares son créditos al consumo, y la <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2011-10970" rel="noopener" target="_blank">Ley 16/2011 de contratos de crédito al consumo</a> te da dos derechos importantes:</p>
+<ul><li><b>Devolverlo antes cuando quieras</b>, todo o en parte. La comisión por amortización anticipada no puede pasar del <b>1 %</b> de lo que adelantas si queda más de un año de préstamo, ni del <b>0,5 %</b> si queda menos. Al amortizar, te deben descontar los intereses y costes del tiempo que ya no vas a usar el dinero.</li>
+<li><b>Echarte atrás en 14 días naturales</b> desde la firma sin dar explicaciones (derecho de desistimiento). Tendrás que devolver el dinero y los intereses de esos días.</li></ul>
+<p>Ejemplo: si a los dos años de un préstamo a 5 años te quedan 10.000 € por pagar y los devuelves de golpe, la comisión máxima es de 100 €, frente a los intereses de tres años que te ahorras. Compara también si te compensa más un <a href="renting-vs-compra.html">renting</a> o calcular primero <a href="que-coche-me-puedo-permitir.html">qué coche te puedes permitir</a>.</p>
+""" + o, 1)
+    l[4] = list(l[4]) + [("¿Cuánto me cobran por cancelar antes la financiación del coche?", "Como máximo, el 1 % de lo que devuelves si queda más de un año para terminar el préstamo y el 0,5 % si queda menos, según la Ley 16/2011 de crédito al consumo. Mira en tu contrato la comisión exacta: puede ser menor o no haberla."),
+                         ("¿Puedo echarme atrás de una financiación ya firmada?", "Sí, en los 14 días naturales siguientes a la firma, sin dar explicaciones: es el derecho de desistimiento de los créditos al consumo. Debes avisar a la financiera y devolver el capital y los intereses de esos días.")]
+_mt("cuota-financiacion-coche", _fin)
+
 # --- Remodelación (01/12/2026, petición de Pedro): diseño v2 de CocheCuentas. Categorías (id, nombre, icono, herramientas, nombre corto del menú),
 #     portada con la matrícula en grande y las herramientas por categorías, menú con buscador y herramientas relacionadas por categoría. ---
 S['cats'] = [

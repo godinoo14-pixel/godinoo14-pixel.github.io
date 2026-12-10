@@ -1467,6 +1467,31 @@ _set("calcular-finiquito", 4, lambda f: list(f) + [
     ("¿Cuánto me corresponde al acabar un contrato temporal?", "El finiquito (días del último mes, vacaciones no disfrutadas y parte de las pagas extra) y, además, una indemnización de 12 días de salario por año trabajado, salvo en contratos de interinidad, sustitución o formativos. Con 8 meses de contrato son 8 días de salario."),
     ("¿Qué pasa si firmo el finiquito y no estoy de acuerdo?", "Si firmas poniendo «no conforme», dejas constancia de que no aceptas el importe y podrás reclamar la diferencia. Para reclamar cantidades tienes un año desde que termina el contrato; si es un despido, solo 20 días hábiles para impugnarlo.")])
 
+# --- Mejoras (10/12/2026, Pedro: «AHORA»): calendario laboral 2027 (6 vistas): días laborables de cada mes con los festivos comunes a toda España (comprobado con el calendario: 254 sin festivos autonómicos ni locales);
+#     días entre fechas (6 vistas): días de cada mes de 2026 y 2027 y días hábiles de diciembre y enero ---
+_add("calendario-laboral-2027", "<h2>Festivos de 2027 que caen en fin de semana</h2>", """<h2>Días laborables de cada mes en 2027</h2>
+<p>Días de lunes a viernes de cada mes, menos los <b>siete festivos comunes a toda España que caen entre semana</b> (1 y 6 de enero, Viernes Santo, 12 de octubre, 1 de noviembre, 6 y 8 de diciembre). A esta cifra réstale los festivos de tu comunidad y tus dos locales: la calculadora de arriba lo hace por ti.</p>
+<div style="overflow-x:auto"><table><tr><th>Mes</th><th>Días</th><th>Lunes a viernes</th><th>Festivos comunes entre semana</th><th>Laborables</th></tr>
+<tr><td>Enero</td><td>31</td><td>21</td><td>2</td><td>19</td></tr><tr><td>Febrero</td><td>28</td><td>20</td><td>0</td><td>20</td></tr>
+<tr><td>Marzo</td><td>31</td><td>23</td><td>1</td><td>22</td></tr><tr><td>Abril</td><td>30</td><td>22</td><td>0</td><td>22</td></tr>
+<tr><td>Mayo</td><td>31</td><td>21</td><td>0</td><td>21</td></tr><tr><td>Junio</td><td>30</td><td>22</td><td>0</td><td>22</td></tr>
+<tr><td>Julio</td><td>31</td><td>22</td><td>0</td><td>22</td></tr><tr><td>Agosto</td><td>31</td><td>22</td><td>0</td><td>22</td></tr>
+<tr><td>Septiembre</td><td>30</td><td>22</td><td>0</td><td>22</td></tr><tr><td>Octubre</td><td>31</td><td>21</td><td>1</td><td>20</td></tr>
+<tr><td>Noviembre</td><td>30</td><td>22</td><td>1</td><td>21</td></tr><tr><td>Diciembre</td><td>31</td><td>23</td><td>2</td><td>21</td></tr>
+<tr><td><b>Total</b></td><td><b>365</b></td><td><b>261</b></td><td><b>7</b></td><td><b>254</b></td></tr></table></div>
+<p>Al restar los festivos de tu comunidad que caen entre semana (normalmente 3 o 4), en la mayoría de comunidades quedan <b>251 días laborables</b>, y unos 249 si además tienes dos fiestas locales entre semana. Para pasarlos a horas de trabajo usa <a href="horas-trabajo-2027.html">horas de trabajo en 2027</a>, y para contar los días hábiles de un plazo concreto, <a href="dias-habiles.html">días hábiles entre dos fechas</a>.</p>
+<h2>Festivos de 2027 que caen en fin de semana</h2>""")
+_set("calendario-laboral-2027", 4, lambda f: list(f) + [
+    ("¿Cuántos días laborables tiene enero de 2027?", "19 días en toda España: enero tiene 21 días de lunes a viernes, y el 1 (viernes) y el 6 (miércoles) son festivos nacionales. Si tu municipio tiene alguna fiesta local en enero, réstala también.")])
+
+_add("dias-entre-fechas", "<h2>Días calendario, días naturales y días hábiles: la diferencia</h2>", """<h2>¿Cuántos días tiene cada mes?</h2>
+<table><tr><th>Días</th><th>Meses</th></tr><tr><td>31</td><td>Enero, marzo, mayo, julio, agosto, octubre y diciembre</td></tr>
+<tr><td>30</td><td>Abril, junio, septiembre y noviembre</td></tr><tr><td>28 o 29</td><td>Febrero: 28 en 2026 y 2027, 29 en 2028 (bisiesto)</td></tr></table>
+<p>Un truco para recordarlo: cierra el puño y cuenta los meses sobre los nudillos y los huecos entre ellos; los que caen en un nudillo tienen 31 días. Por eso, para plazos «de un mes» no sirve contar 30 días: se cuenta de fecha a fecha, y la calculadora de <a href="sumar-dias.html">sumar días a una fecha</a> te da el día exacto.</p>
+<h2>Días calendario, días naturales y días hábiles: la diferencia</h2>""")
+_set("dias-entre-fechas", 4, lambda f: list(f) + [
+    ("¿Cuántos días hay entre el 15 de diciembre y el 7 de enero?", "23 días de diferencia, o 24 si cuentas también el último día. Es un cálculo típico para saber cuánto duran unas vacaciones de Navidad: pon las dos fechas arriba y marca «incluir el día final» si quieres contar ambos días.")])
+
 # --- Diseño nuevo (01/12/2026, petición de Pedro): el mismo de CocheCuentas, con categorías, buscador, portada con panel «Hoy» y calculadora rápida de días ---
 import re as _re
 from gen import icon as _icon

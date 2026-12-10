@@ -1570,6 +1570,19 @@ _lza("consumo-secadora", "<h2>Trucos para gastar menos</h2>", """<h2>¿Qué gast
 _lz("consumo-secadora", 4, lambda f: list(f) + [
     ("¿Qué es más barato, secadora o tendedero eléctrico?", "Por colada, un tendedero eléctrico de 100-300 W gasta 0,6-1,5 kWh y una secadora de bomba de calor 1,5-2 kWh, así que el tendedero suele salir algo más barato, pero tarda mucho más. Una secadora de condensación gasta el doble o el triple que ambos.")])
 
+# --- Mejora (10/12/2026, Pedro: «AHORA»): calefacción más barata (6 vistas, temporada): a qué temperatura ponerla y cuánto ahorra cada grado (IDAE) ---
+_lza("calefaccion-mas-barata", "<h2>¿Qué calefacción me conviene?</h2>", """<h2>A qué temperatura poner la calefacción para gastar menos</h2>
+<p>Más que el sistema, lo que más pesa en la factura es la temperatura: según el IDAE, <b>cada grado de más sube el consumo alrededor de un 7 %</b>. Entre 19 y 21 °C de día y entre 15 y 17 °C de noche (o apagada) es suficiente para la mayoría de las casas.</p>
+<table><tr><th>Termostato</th><th>Consumo frente a 20 °C</th><th>Si a 20 °C gastas 50 € al mes</th></tr>
+<tr><td>19 °C</td><td>− 7 %</td><td>46,50 €</td></tr><tr><td>20 °C</td><td>—</td><td>50,00 €</td></tr>
+<tr><td>21 °C</td><td>+ 7 %</td><td>53,50 €</td></tr><tr><td>22 °C</td><td>+ 14 %</td><td>57,00 €</td></tr><tr><td>23 °C</td><td>+ 21 %</td><td>60,50 €</td></tr></table>
+<ul><li>Ventila 10 minutos por la mañana con la calefacción apagada: basta para renovar el aire sin enfriar las paredes.</li>
+<li>Por la noche, baja persianas y corre cortinas; y no tapes radiadores ni splits con muebles o ropa.</li>
+<li>Con radiadores eléctricos o bomba de calor y tarifa regulada, adelanta el calor a las horas baratas que ves en el <a href="precio-luz-hoy.html">precio de la luz hoy</a>.</li></ul>
+<h2>¿Qué calefacción me conviene?</h2>""")
+_lz("calefaccion-mas-barata", 4, lambda f: list(f) + [
+    ("¿A qué temperatura hay que poner la calefacción?", "Entre 19 y 21 °C durante el día y entre 15 y 17 °C por la noche, según las recomendaciones del IDAE. Cada grado de más sube el consumo alrededor de un 7 %: pasar de 22 a 20 °C ahorra cerca de un 14 %.")])
+
 # --- Diseño nuevo (01/12/2026, petición de Pedro): el mismo de CocheCuentas, con categorías, buscador, portada con panel del PVPC de hoy y calculadora rápida de consumo ---
 import re as _re
 from gen import icon as _icon
