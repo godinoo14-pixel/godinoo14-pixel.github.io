@@ -1525,6 +1525,37 @@ S['home_intro'] = _re_l.sub(r'<nav class="share" aria-label="Lo más buscado est
     '<nav class="share" aria-label="Lo más buscado estos días"><span>Lo más buscado estos días:</span><a href="precio-luz-hoy.html">Precio de la luz hoy</a><a href="consumo-luces-navidad.html">Luces de Navidad</a><a href="calefaccion-mas-barata.html">Calefacción más barata</a><a href="consumo-electrodomesticos.html">Consumo de electrodomésticos</a><a href="calcular-factura-luz.html">Calcular la factura</a><a href="ahorro-led.html">Bombillas LED</a></nav>',
     S['home_intro'], count=1, flags=_re_l.S)
 
+# --- Mejoras (10/12/2026, ejecución extra pedida por Pedro): las dos páginas de herramienta más cortas.
+#     Calculadora kWh: qué se puede hacer con 1 kWh y cuántos kWh gasta una casa. Cargar el coche eléctrico: coste de cargar del 10 al 80 % por tamaño de batería. ---
+_lza("calculadora-kwh", "<h2>W, kW y kWh: la diferencia</h2>", """<h2>¿Qué se puede hacer con 1 kWh?</h2>
+<p>Un kWh cuesta entre 10 y 30 céntimos según tu tarifa y la hora. Para hacerte una idea de cuánto «da de sí», esto es lo que permite cada aparato con 1 kWh:</p>
+<table><tr><th>Aparato</th><th>Con 1 kWh</th></tr>
+<tr><td>Bombilla LED de 9 W</td><td>Unas 110 horas encendida</td></tr>
+<tr><td>Cargar el móvil</td><td>Unas 60 cargas completas</td></tr>
+<tr><td>Portátil (50 W)</td><td>20 horas de trabajo</td></tr>
+<tr><td>Televisor LED (100 W)</td><td>10 horas</td></tr>
+<tr><td>Frigorífico combi</td><td>Alrededor de un día</td></tr>
+<tr><td>Lavadora en programa eco</td><td>Un lavado, algo más</td></tr>
+<tr><td>Radiador de 1.500 W</td><td>40 minutos a plena potencia</td></tr>
+<tr><td>Horno o secador de 2.000 W</td><td>30 minutos a plena potencia</td></tr>
+<tr><td>Coche eléctrico (17 kWh/100 km)</td><td>Unos 6 km</td></tr></table>
+<p>Un piso medio en España sin calefacción eléctrica gasta entre <b>250 y 350 kWh al mes</b>. El dato exacto del tuyo viene en la factura, en el apartado de consumo; con él puedes simular lo que pagarías con otra tarifa en la calculadora de la <a href="calcular-factura-luz.html">factura de la luz</a> o en <a href="pvpc-o-tarifa-fija.html">PVPC o tarifa fija</a>.</p>
+<h2>W, kW y kWh: la diferencia</h2>""")
+_lz("calculadora-kwh", 4, lambda f: list(f) + [
+    ("¿Cuánto es 1 kWh en euros?", "Lo que marque tu tarifa: con la tarifa regulada (PVPC) suele estar entre 0,10 y 0,30 € según la hora, impuestos aparte, y en las ofertas de precio fijo, entre 0,12 y 0,18 €. Con 1 kWh tienes, por ejemplo, 10 horas de televisor o 30 minutos de horno.")])
+
+_lza("coste-cargar-coche-electrico", "<h2>Cómo se calcula</h2>", """<h2>Cuánto cuesta cargar del 10 al 80 % según la batería</h2>
+<p>Es la carga típica en un viaje o de una semana normal. Calculado con un 10 % de pérdidas de carga:</p>
+<div style="overflow-x:auto"><table><tr><th>Batería útil</th><th>Energía de la red</th><th>Casa (0,12 €/kWh)</th><th>Casa (0,20 €/kWh)</th><th>Cargador público (0,49 €/kWh)</th></tr>
+<tr><td>40 kWh (utilitario)</td><td>30,8 kWh</td><td>3,70 €</td><td>6,16 €</td><td>15,09 €</td></tr>
+<tr><td>60 kWh (compacto)</td><td>46,2 kWh</td><td>5,54 €</td><td>9,24 €</td><td>22,64 €</td></tr>
+<tr><td>77 kWh (berlina o SUV)</td><td>59,3 kWh</td><td>7,11 €</td><td>11,86 €</td><td>29,05 €</td></tr>
+<tr><td>100 kWh (SUV grande)</td><td>77,0 kWh</td><td>9,24 €</td><td>15,40 €</td><td>37,73 €</td></tr></table></div>
+<p>Cargar en casa de madrugada cuesta la cuarta o la quinta parte que en un cargador rápido. En un viaje en Navidad con el coche eléctrico, ten en cuenta que con frío la autonomía baja: calcula cuántas paradas necesitas con la <a href="https://cochecuentas.es/autonomia-coche-electrico-invierno.html" rel="noopener" target="_blank">autonomía del eléctrico en invierno</a> de CocheCuentas, y mira las horas más baratas para cargar en el <a href="precio-luz-hoy.html">precio de la luz hoy</a>.</p>
+<h2>Cómo se calcula</h2>""")
+_lz("coste-cargar-coche-electrico", 4, lambda f: list(f) + [
+    ("¿Cuánto cuesta cargar un coche eléctrico al 80 %?", "Depende de la batería y del precio del kWh. Para pasar del 10 al 80 % en una batería de 60 kWh hacen falta unos 46 kWh de la red: unos 5,50 € en casa a 0,12 €/kWh y unos 22,60 € en un cargador público a 0,49 €/kWh.")])
+
 # --- Diseño nuevo (01/12/2026, petición de Pedro): el mismo de CocheCuentas, con categorías, buscador, portada con panel del PVPC de hoy y calculadora rápida de consumo ---
 import re as _re
 from gen import icon as _icon

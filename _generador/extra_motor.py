@@ -1924,6 +1924,58 @@ S['home_intro'] = _re_m.sub(r'<nav class="share" aria-label="Lo más buscado est
     '<nav class="share" aria-label="Lo más buscado estos días"><span>Lo más buscado estos días:</span><a href="matriculaciones.html">Coches más vendidos 2026</a><a href="historial-coche-matricula.html">Consultar matrícula</a><a href="gasolineras-baratas.html">Gasolineras baratas</a><a href="coste-viaje-coche.html">Viaje en coche en Navidad</a><a href="calculadora-alcoholemia.html">Alcoholemia en Navidad</a><a href="ultima-matricula.html">Última matrícula</a><a href="#contratos">Contratos</a></nav>',
     S['home_intro'], count=1, flags=_re_m.S)
 
+# --- Mejoras (10/12/2026, ejecución extra pedida por Pedro): las páginas de herramienta más cortas (coste del viaje en coche y renting o compra) ampliadas
+#     y enlaces en el texto (no solo en el menú) hacia historial por matrícula, matriculaciones, gasolineras, alcoholemia y kilometraje desde páginas hermanas ---
+def _mt(slug, fn):
+    for k, t in enumerate(P):
+        if t[0] == slug:
+            l = list(t); fn(l); P[k] = tuple(l); return
+    raise KeyError(slug)
+def _viaje(l):
+    l[1] = "¿Cuánto cuesta un viaje en coche? Calculadora de gasolina, peajes y gasto por persona | CocheCuentas"
+    l[2] = "Calcula cuánto cuesta un viaje en coche en gasolina o diésel, ida o ida y vuelta, con peajes y parking, y cuánto pone cada ocupante. Tabla de consumos reales y coste entre las principales ciudades."
+    o = "<h2>Consejos para el viaje</h2>"; assert o in l[3]
+    l[3] = l[3].replace(o, """<h2>Ejemplo: repartir los gastos de un viaje de Navidad</h2>
+<p>Cuatro amigos van de Madrid a Valencia y vuelven: unos 710 km por la A-3, que no tiene peaje. Con un compacto de gasolina que gasta 6 L/100 km en autovía y el litro a 1,50 €, el viaje consume 42,6 litros: <b>63,90 €</b> de gasolina. Si aparcan dos días en un parking a 18 € el día, suman 36 €. Total: <b>99,90 €, unos 25 € por persona</b>, conductor incluido. Con el mismo coche y solo dos personas serían 50 € cada uno: en ese caso compara con el tren en <a href="coche-o-tren.html">coche, tren, autobús o avión</a>.</p>
+<table><tr><th>Ocupantes</th><th>Por persona (ejemplo de 99,90 €)</th></tr><tr><td>1</td><td>99,90 €</td></tr><tr><td>2</td><td>49,95 €</td></tr><tr><td>3</td><td>33,30 €</td></tr><tr><td>4</td><td>24,98 €</td></tr><tr><td>5</td><td>19,98 €</td></tr></table>
+<h2>Antes de salir: lista rápida</h2><ul>
+<li><b>Reposta barato:</b> busca la gasolinera más barata de tu ruta en el <a href="gasolineras-baratas.html">mapa de gasolineras</a>; la diferencia entre la más cara y la más barata de una misma zona puede pasar de 15 céntimos por litro.</li>
+<li><b>Ruedas y anticongelante:</b> en invierno, revisa la presión y el dibujo con <a href="cuando-cambiar-neumaticos.html">¿cuándo cambiar los neumáticos?</a> y el <a href="calculadora-anticongelante.html">anticongelante</a> si vas a zonas frías.</li>
+<li><b>Paradas:</b> la DGT recomienda descansar cada 2 horas o 200 km; calcula la hora de llegada con el <a href="tiempo-viaje-coche.html">tiempo de viaje con paradas</a>.</li>
+<li><b>Comidas y cenas:</b> si el conductor va a beber, mira cuánto tarda en bajar el alcohol en la <a href="calculadora-alcoholemia.html">calculadora de alcoholemia</a> o decidid antes quién conduce.</li>
+<li><b>Si es por trabajo:</b> la empresa puede pagarte hasta 0,26 € por km sin que tribute: calcula lo tuyo en <a href="kilometraje-dietas.html">¿a cuánto se paga el kilometraje?</a></li></ul>
+""" + o, 1)
+    l[4] = list(l[4]) + [("¿Cuánto cuesta un viaje de ida y vuelta en coche?", "Multiplica los kilómetros de ida por dos, por el consumo y por el precio del litro, y divide entre 100; después suma peajes y parking. Por ejemplo, 710 km de ida y vuelta con 6 L/100 km y el litro a 1,50 € son 63,90 € de combustible. En la calculadora elige «Ida y vuelta» y lo hace sola."),
+                         ("¿Cuánto debe pagar cada uno en un viaje compartido?", "Lo justo es dividir combustible, peajes y parking entre todos los ocupantes, conductor incluido. Si el coche es de uno de ellos, algunos grupos añaden algo por el desgaste: entre 0,05 y 0,10 € por km es una referencia razonable para neumáticos y mantenimiento.")]
+_mt("coste-viaje-coche", _viaje)
+def _renting(l):
+    l[1] = "Renting o compra de coche: ¿qué sale más barato? Calculadora con ejemplo real | CocheCuentas"
+    o = "<h2>Qué incluye normalmente el renting</h2>"; assert o in l[3]
+    l[3] = l[3].replace(o, """<h2>¿Cuándo suele compensar cada opción?</h2>
+<table><tr><th>Tu caso</th><th>Suele salir mejor</th><th>Por qué</th></tr>
+<tr><td>Haces menos de 15.000 km al año y cambias de coche cada 3-4 años</td><td>Renting</td><td>Pagas la peor parte de la depreciación del coche nuevo, pero sin sorpresas de mantenimiento ni la venta al final.</td></tr>
+<tr><td>Te quedas el coche 8 años o más</td><td>Compra</td><td>A partir del quinto año el coche pierde poco valor al año y ya no pagas cuota.</td></tr>
+<tr><td>Haces muchos kilómetros (más de 25.000 al año)</td><td>Compra o un renting con muchos km incluidos</td><td>El exceso de kilómetros se paga aparte y encarece mucho la cuota.</td></tr>
+<tr><td>Eres autónomo o empresa</td><td>Depende</td><td>La cuota de renting puede ser gasto deducible según el uso del coche; compara con <a href="desgravar-coche-autonomo.html">lo que desgrava comprarlo</a>.</td></tr>
+<tr><td>Puedes comprar un usado de 3-4 años</td><td>Compra del usado</td><td>Otro ya pagó la mayor caída de valor; revisa antes su <a href="historial-coche-matricula.html">historial por matrícula</a>.</td></tr></table>
+<h2>Qué mirar en un contrato de renting</h2><ul>
+<li><b>Kilómetros al año incluidos</b> y precio de cada km de más (y si te devuelven algo por los que no hagas).</li>
+<li><b>Penalización por cancelar</b> antes de tiempo.</li>
+<li><b>Franquicia del seguro</b>: lo que pagas tú en cada parte de daños.</li>
+<li><b>Desgaste admitido</b> al devolverlo: arañazos, golpes y llantas que te pueden cobrar.</li>
+<li>Si incluye <b>neumáticos, coche de sustitución</b> y asistencia en carretera.</li></ul>
+<p>Para ver qué modelos se matriculan más este año, muchos de ellos de flotas de renting, consulta las <a href="matriculaciones.html">matriculaciones y coches más vendidos</a>.</p>
+""" + o, 1)
+    l[4] = list(l[4]) + [("¿Compensa el renting para particulares?", "Compensa sobre todo si haces pocos kilómetros, quieres cambiar de coche cada 3-4 años y prefieres una cuota fija con seguro y mantenimiento incluidos. Si vas a quedarte el coche muchos años o haces muchos kilómetros, comprar suele salir más barato. Pon tus números en la calculadora para tu caso.")]
+_mt("renting-vs-compra", _renting)
+def _addp(slug, txt, need):
+    def f(l):
+        if need not in l[3]: l[3] = l[3] + txt
+    _mt(slug, f)
+_addp("cuando-pasar-itv", '<p>Si no sabes de qué año es el coche, la fecha de matriculación sale con solo la matrícula en el <a href="historial-coche-matricula.html">historial por matrícula</a>, junto con su próxima ITV y su etiqueta DGT.</p>', 'href="historial-coche-matricula.html"')
+_addp("depreciacion-coche", '<p>¿Vas a vender o comprar uno de segunda mano? Comprueba su año real en el <a href="historial-coche-matricula.html">historial por matrícula</a> y mira cuántos se matriculan de ese modelo en <a href="matriculaciones.html">matriculaciones por marca y modelo</a>: los modelos muy vendidos tienen más oferta de usados.</p>', 'href="matriculaciones.html"')
+_addp("coste-por-km", '<p>Para bajar el coste por kilómetro, reposta en la gasolinera más barata de tu zona con el <a href="gasolineras-baratas.html">mapa de gasolineras de hoy</a>. Si usas tu coche para trabajar, mira cuánto te tiene que pagar la empresa en <a href="kilometraje-dietas.html">¿a cuánto se paga el kilometraje?</a></p>', 'href="kilometraje-dietas.html"')
+
 # --- Remodelación (01/12/2026, petición de Pedro): diseño v2 de CocheCuentas. Categorías (id, nombre, icono, herramientas, nombre corto del menú),
 #     portada con la matrícula en grande y las herramientas por categorías, menú con buscador y herramientas relacionadas por categoría. ---
 S['cats'] = [

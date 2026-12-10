@@ -1425,6 +1425,34 @@ S['home_intro'] = _re_f.sub(r'<nav class="share" aria-label="Lo más buscado est
     '<nav class="share" aria-label="Lo más buscado estos días"><span>Lo más buscado estos días:</span><a href="premio-loteria-navidad.html">Lotería de Navidad y del Niño</a><a href="paga-extra-navidad.html">Paga extra de Navidad</a><a href="cuantos-dias-faltan.html">Días para Navidad</a><a href="puentes-2027.html">Puentes 2027</a><a href="calendario-laboral-2027.html">Calendario laboral 2027</a><a href="dias-entre-fechas.html">Días entre fechas</a></nav>',
     S['home_intro'], count=1, flags=_re_f.S)
 
+# --- Mejoras (10/12/2026, ejecución extra pedida por Pedro): las dos páginas de herramienta más cortas.
+#     Semana del año: semanas de diciembre de 2026 y enero de 2027 (comprobadas con ISO 8601) y FAQ de Navidad.
+#     Sumar días: tabla «desde hoy» que se calcula al abrir la página (7 a 365 días naturales) y ejemplos de plazos. ---
+_add("semana-del-ano", "<h2>Semana del año en Excel", """<h2>Semanas de diciembre de 2026 y enero de 2027</h2>
+<table><tr><th>Semana</th><th>Del lunes</th><th>Al domingo</th><th>Qué cae</th></tr>
+<tr><td>49 de 2026</td><td>30 de noviembre</td><td>6 de diciembre</td><td>Día de la Constitución (domingo)</td></tr>
+<tr><td>50 de 2026</td><td>7 de diciembre</td><td>13 de diciembre</td><td>Inmaculada (martes 8)</td></tr>
+<tr><td>51 de 2026</td><td>14 de diciembre</td><td>20 de diciembre</td><td>Última semana completa antes de Navidad</td></tr>
+<tr><td>52 de 2026</td><td>21 de diciembre</td><td>27 de diciembre</td><td>Lotería (martes 22), Nochebuena y Navidad (viernes 25)</td></tr>
+<tr><td>53 de 2026</td><td>28 de diciembre</td><td>3 de enero de 2027</td><td>Nochevieja y Año Nuevo (viernes 1)</td></tr>
+<tr><td>1 de 2027</td><td>4 de enero</td><td>10 de enero</td><td>Reyes (miércoles 6) y sorteo del Niño</td></tr>
+<tr><td>2 de 2027</td><td>11 de enero</td><td>17 de enero</td><td>Primera semana sin festivos del año</td></tr></table>
+<p>Fíjate en que el 1, el 2 y el 3 de enero de 2027 todavía pertenecen a la <b>semana 53 de 2026</b>. Si en tu empresa planificáis por número de semana, comprueba qué año pone el calendario antes de apuntar una entrega a principios de enero.</p>
+<h2>Semana del año en Excel""")
+_set("semana-del-ano", 4, lambda f: list(f) + [
+    ("¿En qué semana cae la Navidad de 2026?", "En la semana 52 de 2026, que va del lunes 21 al domingo 27 de diciembre: incluye el sorteo de la Lotería (martes 22), Nochebuena (jueves 24) y Navidad (viernes 25). Nochevieja y Año Nuevo caen en la semana 53."),
+    ("¿Cuántas semanas quedan para acabar el año?", "Mira arriba la semana de hoy: 2026 tiene 53 semanas ISO, así que resta tu semana de 53. A partir del lunes 4 de enero de 2027 empieza la semana 1 del año nuevo.")])
+
+_add("sumar-dias", "<h2>Plazos más habituales</h2>", """<h2>¿Qué fecha será dentro de…? (desde hoy)</h2>
+<p>Fechas contando días naturales desde hoy, sin incluir el día de hoy. Se calculan solas cada vez que abres la página.</p>
+<div style="overflow-x:auto"><table id="dh"><tr><th>Dentro de</th><th>Fecha</th></tr><tr><td colspan="2">Calculando…</td></tr></table></div>
+<script>(function(){var t=document.getElementById('dh');if(!t)return;var d0=new Date();d0.setHours(12,0,0,0);var N=[7,10,14,15,20,30,45,60,90,100,120,180,365],h='<tr><th>Dentro de</th><th>Fecha</th></tr>';
+N.forEach(function(n){var d=new Date(d0.getTime());d.setDate(d.getDate()+n);h+='<tr><td>'+n+' días</td><td>'+d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'</td></tr>';});t.innerHTML=h;})();</script>
+<p>Para un plazo en días <b>hábiles</b>, elige «Hábiles» en la calculadora de arriba: salta los fines de semana y los festivos nacionales, y puedes añadir los de tu comunidad y tu municipio, que están en el <a href="calendario-laboral-2027.html">calendario laboral 2027</a>.</p>
+<h2>Plazos más habituales</h2>""")
+_set("sumar-dias", 4, lambda f: list(f) + [
+    ("¿Qué día será dentro de 15 días?", "Mira la tabla «¿Qué fecha será dentro de…?», que se calcula desde hoy al abrir la página, o pon cualquier fecha y 15 días en la calculadora. Si los 15 días son hábiles, elige «Hábiles» y descontará fines de semana y festivos.")])
+
 # --- Diseño nuevo (01/12/2026, petición de Pedro): el mismo de CocheCuentas, con categorías, buscador, portada con panel «Hoy» y calculadora rápida de días ---
 import re as _re
 from gen import icon as _icon
