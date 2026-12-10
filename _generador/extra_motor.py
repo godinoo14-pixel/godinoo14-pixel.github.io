@@ -1976,6 +1976,39 @@ _addp("cuando-pasar-itv", '<p>Si no sabes de qué año es el coche, la fecha de 
 _addp("depreciacion-coche", '<p>¿Vas a vender o comprar uno de segunda mano? Comprueba su año real en el <a href="historial-coche-matricula.html">historial por matrícula</a> y mira cuántos se matriculan de ese modelo en <a href="matriculaciones.html">matriculaciones por marca y modelo</a>: los modelos muy vendidos tienen más oferta de usados.</p>', 'href="matriculaciones.html"')
 _addp("coste-por-km", '<p>Para bajar el coste por kilómetro, reposta en la gasolinera más barata de tu zona con el <a href="gasolineras-baratas.html">mapa de gasolineras de hoy</a>. Si usas tu coche para trabajar, mira cuánto te tiene que pagar la empresa en <a href="kilometraje-dietas.html">¿a cuánto se paga el kilometraje?</a></p>', 'href="kilometraje-dietas.html"')
 
+# --- Mejoras (10/12/2026, «retoma» de Pedro): kilometraje (página de la consulta de Search Console «a cuánto se paga el kilometraje»): tabla de importes exentos por km y cómo justificarlo;
+#     equivalencia de neumáticos: tabla de índices de carga y de velocidad (búsqueda muy frecuente al cambiar ruedas) ---
+def _kms(l):
+    o = "<h2>Ejemplo</h2>"; assert o in l[3]
+    l[3] = l[3].replace(o, """<h2>Tabla: lo que te pueden pagar sin tributar por los km</h2>
+<table><tr><th>Kilómetros (ida y vuelta)</th><th>Importe exento a 0,26 €/km</th><th>Gasolina que gastas (6 L/100 km a 1,50 €/L)</th></tr>
+<tr><td>50 km</td><td>13,00 €</td><td>4,50 €</td></tr><tr><td>100 km</td><td>26,00 €</td><td>9,00 €</td></tr>
+<tr><td>200 km</td><td>52,00 €</td><td>18,00 €</td></tr><tr><td>500 km</td><td>130,00 €</td><td>45,00 €</td></tr>
+<tr><td>1.000 km al mes</td><td>260,00 €</td><td>90,00 €</td></tr></table>
+<p>La diferencia entre las dos columnas no es ganancia: tiene que cubrir también el seguro, el desgaste de neumáticos y frenos, el mantenimiento y la pérdida de valor del coche. Mira lo que te cuesta de verdad cada kilómetro con el <a href="coste-anual-coche.html">coste anual real de un coche</a>.</p>
+<h2>Cómo justificar los kilómetros</h2><ul>
+<li>Apunta en una hoja de gastos la <b>fecha, el origen y el destino, el motivo</b> del desplazamiento y los km de cada viaje.</li>
+<li>Guarda los tiques de <b>peajes y aparcamiento</b>: se pagan aparte y también están exentos si se justifican.</li>
+<li>La empresa debe poder acreditar que el viaje fue por trabajo; si Hacienda no lo ve probado, puede considerar el pago como salario.</li>
+<li>Para calcular los km de un trayecto y lo que gastas en él, usa la calculadora del <a href="coste-viaje-coche.html">coste de un viaje en coche</a>.</li></ul>
+""" + o, 1)
+    l[4] = list(l[4]) + [("¿Cuánto me tienen que pagar por 100 km?", "Si tu empresa paga el máximo exento, 26 € por 100 km (0,26 € por km), más los peajes y el aparcamiento que justifiques. Si tu convenio fija otra cantidad, se aplica la del convenio, y lo que pase de 0,26 € por km tributa en el IRPF.")]
+_mt("kilometraje-dietas", _kms)
+def _neum(l):
+    o = "<h2>Neumáticos de invierno, all season y cadenas</h2>"; assert o in l[3]
+    l[3] = l[3].replace(o, """<h2>Índice de carga y de velocidad: qué significa «91V»</h2>
+<p>Detrás de la medida viene un número y una letra, por ejemplo <b>205/55 R16 91V</b>. El número es el <b>índice de carga</b> (el peso máximo que aguanta cada rueda) y la letra, el <b>código de velocidad</b> (la velocidad máxima del neumático). Al cambiar de medida, los nuevos tienen que tener al menos los índices que figuran en la ficha técnica de tu coche.</p>
+<div class="row"><div style="overflow-x:auto"><table><tr><th>Índice de carga</th><th>Kg por rueda</th></tr>
+<tr><td>82</td><td>475 kg</td></tr><tr><td>84</td><td>500 kg</td></tr><tr><td>86</td><td>530 kg</td></tr><tr><td>88</td><td>560 kg</td></tr>
+<tr><td>91</td><td>615 kg</td></tr><tr><td>94</td><td>670 kg</td></tr><tr><td>97</td><td>730 kg</td></tr><tr><td>100</td><td>800 kg</td></tr><tr><td>104</td><td>900 kg</td></tr></table></div>
+<div style="overflow-x:auto"><table><tr><th>Código de velocidad</th><th>Velocidad máxima</th></tr>
+<tr><td>Q</td><td>160 km/h</td></tr><tr><td>R</td><td>170 km/h</td></tr><tr><td>S</td><td>180 km/h</td></tr><tr><td>T</td><td>190 km/h</td></tr>
+<tr><td>H</td><td>210 km/h</td></tr><tr><td>V</td><td>240 km/h</td></tr><tr><td>W</td><td>270 km/h</td></tr><tr><td>Y</td><td>300 km/h</td></tr></table></div></div>
+<p>Un 91V aguanta 615 kg por rueda (casi 2.500 kg entre las cuatro) y está homologado hasta 240 km/h. Montar un índice menor que el de la ficha técnica es motivo de rechazo en la ITV, y puede dar problemas con el seguro si tienes un accidente. Los neumáticos de invierno pueden llevar un código de velocidad algo menor si la ficha lo permite, normalmente con una pegatina en el salpicadero que avise de la velocidad máxima.</p>
+""" + o, 1)
+    l[4] = list(l[4]) + [("¿Qué significa 91V en un neumático?", "91 es el índice de carga: cada rueda aguanta hasta 615 kg. V es el código de velocidad: el neumático está homologado hasta 240 km/h. Los neumáticos nuevos deben tener como mínimo los índices que indica la ficha técnica del coche.")]
+_mt("equivalencia-neumaticos", _neum)
+
 # --- Remodelación (01/12/2026, petición de Pedro): diseño v2 de CocheCuentas. Categorías (id, nombre, icono, herramientas, nombre corto del menú),
 #     portada con la matrícula en grande y las herramientas por categorías, menú con buscador y herramientas relacionadas por categoría. ---
 S['cats'] = [

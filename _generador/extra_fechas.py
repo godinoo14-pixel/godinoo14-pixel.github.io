@@ -1453,6 +1453,20 @@ N.forEach(function(n){var d=new Date(d0.getTime());d.setDate(d.getDate()+n);h+='
 _set("sumar-dias", 4, lambda f: list(f) + [
     ("¿Qué día será dentro de 15 días?", "Mira la tabla «¿Qué fecha será dentro de…?», que se calcula desde hoy al abrir la página, o pon cualquier fecha y 15 días en la calculadora. Si los 15 días son hábiles, elige «Hábiles» y descontará fines de semana y festivos.")])
 
+# --- Mejora (10/12/2026, «retoma» de Pedro): finiquito (5 vistas; fin de año, muchos contratos terminan el 31/12): fin de contrato temporal con sus 12 días por año, qué hacer antes de firmar y plazos para reclamar (ET arts. 49.1.c y 59) ---
+_add("calcular-finiquito", "<h2>Finiquito e indemnización no son lo mismo</h2>", """<h2>Si se te acaba un contrato temporal</h2>
+<p>Muchos contratos terminan el 31 de diciembre. Al terminar un contrato temporal, además del finiquito, tienes derecho a una <b>indemnización de 12 días de salario por año trabajado</b> (artículo 49.1.c del Estatuto de los Trabajadores), salvo en los contratos de interinidad o sustitución y los formativos. Ejemplo: con 1.800 € al mes más dos pagas (unos 69 € de salario diario) y 8 meses de contrato, son 12 × 8 ÷ 12 = 8 días: unos <b>550 €</b> además del finiquito. Si el contrato no cumplía los requisitos de temporalidad o encadenaste contratos, puede que en realidad fuese indefinido: consulta a un abogado laboralista o a tu sindicato.</p>
+<h2>Antes de firmar el finiquito</h2><ul>
+<li>Pide el documento con antelación y <b>revisa cada concepto</b> con esta calculadora: días del mes, vacaciones y pagas extra.</li>
+<li>Si no estás de acuerdo, puedes firmar poniendo <b>«no conforme»</b> o «recibí»: así dejas constancia de que lo recibes pero no aceptas el importe.</li>
+<li>Puedes pedir que esté presente un <b>representante de los trabajadores</b> en la firma (artículo 49.2 del Estatuto).</li>
+<li>Para reclamar cantidades tienes <b>un año</b>; para impugnar un despido, solo <b>20 días hábiles</b>: cuéntalos con la calculadora de <a href="plazos-procesales.html">plazos procesales</a>.</li></ul>
+<p>Si te despiden, calcula aparte la <a href="indemnizacion-despido.html">indemnización por despido</a> y lo que cobrarás de <a href="calcular-paro.html">paro</a>.</p>
+<h2>Finiquito e indemnización no son lo mismo</h2>""")
+_set("calcular-finiquito", 4, lambda f: list(f) + [
+    ("¿Cuánto me corresponde al acabar un contrato temporal?", "El finiquito (días del último mes, vacaciones no disfrutadas y parte de las pagas extra) y, además, una indemnización de 12 días de salario por año trabajado, salvo en contratos de interinidad, sustitución o formativos. Con 8 meses de contrato son 8 días de salario."),
+    ("¿Qué pasa si firmo el finiquito y no estoy de acuerdo?", "Si firmas poniendo «no conforme», dejas constancia de que no aceptas el importe y podrás reclamar la diferencia. Para reclamar cantidades tienes un año desde que termina el contrato; si es un despido, solo 20 días hábiles para impugnarlo.")])
+
 # --- Diseño nuevo (01/12/2026, petición de Pedro): el mismo de CocheCuentas, con categorías, buscador, portada con panel «Hoy» y calculadora rápida de días ---
 import re as _re
 from gen import icon as _icon

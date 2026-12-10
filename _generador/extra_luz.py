@@ -1556,6 +1556,20 @@ _lza("coste-cargar-coche-electrico", "<h2>Cómo se calcula</h2>", """<h2>Cuánto
 _lz("coste-cargar-coche-electrico", 4, lambda f: list(f) + [
     ("¿Cuánto cuesta cargar un coche eléctrico al 80 %?", "Depende de la batería y del precio del kWh. Para pasar del 10 al 80 % en una batería de 60 kWh hacen falta unos 46 kWh de la red: unos 5,50 € en casa a 0,12 €/kWh y unos 22,60 € en un cargador público a 0,49 €/kWh.")])
 
+# --- Mejora (10/12/2026, «retoma» de Pedro): secadora (página más corta de GastoLuz, temporada de invierno): qué gasta menos para secar la ropa en invierno (secadora, tendedero eléctrico, deshumidificador) ---
+_lza("consumo-secadora", "<h2>Trucos para gastar menos</h2>", """<h2>¿Qué gasta menos para secar la ropa en invierno?</h2>
+<p>En invierno la ropa tarda mucho en secarse tendida dentro de casa, y además sube la humedad. Estas son las opciones eléctricas habituales para una lavadora de unos 7-8 kg (consumos orientativos):</p>
+<div style="overflow-x:auto"><table><tr><th>Cómo secas</th><th>Potencia</th><th>Por colada</th><th>Coste (0,15 €/kWh)</th></tr>
+<tr><td>Secadora de bomba de calor</td><td>600 – 1.000 W, 2-3 h</td><td>1,5 – 2 kWh</td><td>0,23 – 0,30 €</td></tr>
+<tr><td>Tendedero eléctrico</td><td>100 – 300 W, 4-6 h</td><td>0,6 – 1,5 kWh</td><td>0,09 – 0,23 €</td></tr>
+<tr><td>Deshumidificador junto al tendedero</td><td>200 – 300 W, 6-8 h</td><td>1,5 – 2,4 kWh</td><td>0,23 – 0,36 €</td></tr>
+<tr><td>Secadora de condensación</td><td>2.000 – 2.500 W, 2 h</td><td>4 – 5 kWh</td><td>0,60 – 0,75 €</td></tr>
+<tr><td>Tender cerca de un radiador encendido</td><td>Lo que gaste el radiador</td><td>—</td><td>Solo compensa si el radiador ya estaba encendido</td></tr></table></div>
+<p>Si ya tienes secadora de bomba de calor, es la forma más rápida y de las más baratas. El tendedero eléctrico gasta poco pero tarda más y no quita la humedad del aire; el deshumidificador sí la quita, y además protege la casa de condensaciones y moho. Calcula el tuyo en la calculadora del <a href="consumo-deshumidificador.html">deshumidificador</a>.</p>
+<h2>Trucos para gastar menos</h2>""")
+_lz("consumo-secadora", 4, lambda f: list(f) + [
+    ("¿Qué es más barato, secadora o tendedero eléctrico?", "Por colada, un tendedero eléctrico de 100-300 W gasta 0,6-1,5 kWh y una secadora de bomba de calor 1,5-2 kWh, así que el tendedero suele salir algo más barato, pero tarda mucho más. Una secadora de condensación gasta el doble o el triple que ambos.")])
+
 # --- Diseño nuevo (01/12/2026, petición de Pedro): el mismo de CocheCuentas, con categorías, buscador, portada con panel del PVPC de hoy y calculadora rápida de consumo ---
 import re as _re
 from gen import icon as _icon
