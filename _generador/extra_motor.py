@@ -1854,6 +1854,76 @@ show('cr','<b class="big">'+nf(l,2)+' l/100 km</b>'+nf(100/l,1)+' km por litro �
 ['cl','ck','cu','cg'].forEach(id=>document.getElementById(id).addEventListener('input',()=>conv(id)));conv('cl');"""
         P[_k] = tuple(_l)
 
+import re as _re_m
+# --- Mejoras (10/12/2026, 6:23; foco de Pedro en visitas y AdSense): portada de CocheCuentas (guía por situaciones con enlaces a las páginas con visitas y a las aún no indexadas, FAQ en portada y «Lo más buscado» de temporada),
+#     matriculaciones (34 vistas: ranking de los coches y marcas más vendidos del año y de los eléctricos, calculado en el navegador con matr/AAAA/es.json; la carga de datos de la herramienta no cambia)
+#     y alcoholemia (temporada de Navidad: cuánto tarda en bajar el alcohol con ejemplos, controles de diciembre y alternativas para volver) ---
+for _k, _t in enumerate(P):
+    if _t[0] == "matriculaciones":
+        _l = list(_t)
+        _l[1] = "Coches más vendidos en España 2026 y matriculaciones por marca, modelo y provincia (DGT) | CocheCuentas"
+        _l[2] = "¿Cuáles son los coches más vendidos en España en 2026? Ranking de modelos, marcas y eléctricos con los datos oficiales de la DGT, y matriculaciones de cualquier marca y modelo por comunidad, provincia o municipio, mes a mes."
+        _l[5] = "Coches más vendidos y matriculaciones por marca, modelo y provincia"
+        _old = "<h2>De dónde salen los datos</h2>"
+        assert _old in _l[3]
+        _l[3] = _l[3].replace(_old, """<h2 id="ranking">Los coches más vendidos en España en <span id="rky">2026</span></h2>
+<p id="rkp">Ranking de turismos y todoterrenos matriculados en lo que va de año, calculado con los microdatos oficiales de la DGT (nuevos y usados importados). Se actualiza cada día.</p>
+<div id="rk" aria-live="polite"><p class="note">Cargando el ranking…</p></div>
+<p>¿Quieres el ranking de tu provincia, de un mes concreto o solo de diésel o híbridos? Usa los filtros de arriba: al elegir la zona y el combustible, la tabla «Modelos más matriculados» te da el ranking exacto.</p>
+""" + _old, 1)
+        _l[4] = [("¿Cuál es el coche más vendido en España en 2026?", "Lo tienes en el ranking de esta página, calculado cada día con los microdatos de matriculaciones de la DGT para turismos y todoterrenos. En octubre de 2026, por ejemplo, el modelo más matriculado fue el Dacia Sandero, con 3.333 unidades."),
+                 ("¿Cuál es el coche eléctrico más vendido?", "En el ranking de esta página hay una tabla solo con los eléctricos de batería matriculados en el año. Si quieres verlo por mes o por provincia, elige «Eléctrico» en el filtro de combustible.")] + list(_l[4])
+        _l[6] = _l[6] + r"""
+(function(){const el=document.getElementById('rk');if(!el)return;const f=n=>n.toLocaleString('es-ES'),e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const MS=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+fetch('matr/index.json').then(r=>r.json()).then(ix=>{const ms=ix.meses||[];if(!ms.length)throw 0;const y=ms[ms.length-1].mes.slice(0,4),my=ms.filter(m=>m.mes.slice(0,4)==y),la=my[my.length-1];
+return fetch('matr/'+y+'/es.json').then(r=>r.json()).then(d=>{const mo={},ma={},ev={};let t=0,te=0;
+for(const r of d.r){if(r[3]!==1&&r[3]!==2)continue;const a=d.M[r[1]],o=d.O[r[2]],k=o.startsWith(a)?o:a+' '+o,n=r[6];t+=n;ma[a]=(ma[a]||0)+n;mo[k]=(mo[k]||0)+n;if(r[4]===3){te+=n;ev[k]=(ev[k]||0)+n;}}
+if(!t)throw 0;const top=(o,n)=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,n);
+const tb=(h,a,tt)=>'<div style="overflow-x:auto"><table style="font-size:.9rem"><tr><th>#</th><th>'+h+'</th><th style="text-align:right">Unidades</th><th style="text-align:right">Cuota</th></tr>'+a.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+e(x[0])+'</td><td style="text-align:right">'+f(x[1])+'</td><td style="text-align:right">'+(x[1]/tt*100).toLocaleString('es-ES',{maximumFractionDigits:1})+' %</td></tr>').join('')+'</table></div>';
+const per='de enero a '+MS[+la.mes.slice(4)-1]+' de '+y+(la.hasta?' (datos hasta el '+la.hasta+')':'');
+document.getElementById('rky').textContent=y;
+document.getElementById('rkp').innerHTML='Turismos y todoterrenos matriculados en España '+e(per)+': <b>'+f(t)+'</b> en total, de ellos <b>'+f(te)+'</b> eléctricos de batería ('+(te/t*100).toLocaleString('es-ES',{maximumFractionDigits:1})+' %). Datos oficiales de la DGT, actualizados cada día.';
+el.innerHTML='<h3 style="margin:12px 0 4px">Los 15 modelos más vendidos</h3>'+tb('Modelo',top(mo,15),t)+'<h3 style="margin:16px 0 4px">Las 10 marcas más vendidas</h3>'+tb('Marca',top(ma,10),t)+(te?'<h3 style="margin:16px 0 4px">Los 10 coches eléctricos más vendidos</h3>'+tb('Modelo eléctrico',top(ev,10),te):'');});
+}).catch(()=>{el.innerHTML='<p class="note">El ranking no está disponible ahora mismo. Puedes verlo con los filtros de arriba eligiendo «Todo el año».</p>';});})();"""
+        P[_k] = tuple(_l)
+    elif _t[0] == "calculadora-alcoholemia":
+        _l = list(_t)
+        _l[1] = "Calculadora de alcoholemia: ¿cuánto tarda en bajar el alcohol? Tasa en aire y sangre | CocheCuentas"
+        _l[2] = "Calcula tu tasa de alcohol en aire y en sangre y cuántas horas tarda en bajar según lo que has bebido y tu peso. Ejemplos con cañas, vino y copas, límites de la DGT, multas y puntos."
+        _old = "<h2>Mitos que no bajan la tasa</h2>"
+        assert _old in _l[3]
+        _l[3] = _l[3].replace(_old, """<h2>¿Cuánto tarda en bajar el alcohol? Ejemplos</h2>
+<p>Tasa máxima teórica y horas hasta eliminar todo el alcohol, contadas desde la primera copa, con la misma fórmula de la calculadora. Son medias: a ti te puede durar bastante más.</p>
+<div style="overflow-x:auto"><table><tr><th>Lo que bebes</th><th>Hombre de 80 kg</th><th>Mujer de 60 kg</th></tr>
+<tr><td>1 caña (8 g de alcohol)</td><td>0,07 mg/l en aire · 0 en 1 h</td><td>0,12 mg/l · 0 en 1 h 40 min</td></tr>
+<tr><td>2 cañas o 1 copa de vino</td><td>0,15 mg/l · 0 en 2 h</td><td>0,24 mg/l · 0 en 3 h 15 min</td></tr>
+<tr><td>1 cubata</td><td>0,17 mg/l · 0 en 2 h 15 min</td><td>0,28 mg/l · 0 en 3 h 45 min</td></tr>
+<tr><td>2 copas de vino</td><td>0,29 mg/l · 0 en 3 h 50 min</td><td>0,47 mg/l · 0 en 6 h 20 min</td></tr>
+<tr><td>Cena de Navidad: 2 vinos, 1 cava y 1 cubata</td><td>0,54 mg/l · 0 en 7 h 15 min</td><td>0,89 mg/l · 0 en casi 12 h</td></tr></table></div>
+<p>Fíjate en la última fila: después de una comida o cena larga de empresa o de familia, a la mañana siguiente todavía puedes dar positivo si has dormido pocas horas. Y para un conductor novel (límite de 0,15 mg/l en aire), dos cañas ya le ponen en el límite. Con tu peso y lo que has bebido de verdad, usa la calculadora de arriba.</p>
+<h2>Controles de alcohol en Navidad</h2>
+<p>En diciembre la DGT y las policías locales suelen hacer campañas especiales de control de alcohol y drogas, con controles a cualquier hora y en cualquier vía, también por la mañana. Si vas a beber en una comida o cena, decide antes cómo vuelves: alguien que no beba, taxi, VTC o transporte público. Si el viaje es largo, compara el precio de ir en coche o en tren con la calculadora de <a href="coche-o-tren.html">coche, tren, autobús o avión</a>, y si vas en coche, calcula el <a href="coste-viaje-coche.html">coste del viaje</a> y la <a href="tiempo-viaje-coche.html">hora de llegada con paradas</a>.</p>
+""" + _old, 1)
+        _l[4] = list(_l[4]) + [("¿Cuánto tarda en bajar una cerveza?", "Una caña de 200 ml (unos 8 g de alcohol) se elimina en 1 o 2 horas según tu peso y sexo: en un hombre de 80 kg, alrededor de 1 hora; en una mujer de 60 kg, unos 100 minutos. Un tercio tarda algo más. Es una media: depende de cada persona."),
+                               ("¿Puedo dar positivo al día siguiente?", "Sí. El hígado elimina unos 0,15 g/l por hora, así que tras una cena con varias copas el alcohol puede durar 8-12 horas en sangre. Si te acuestas tarde y conduces temprano, puedes seguir por encima del límite.")]
+        P[_k] = tuple(_l)
+
+S['home_extra'] = S['home_extra'] + """<h2>¿Qué necesitas resolver hoy?</h2>
+<p><b>Vas a comprar un coche de segunda mano.</b> Empieza por el <a href="historial-coche-matricula.html">historial por matrícula</a> (año, etiqueta DGT y próxima ITV) y comprueba si los kilómetros cuadran con su edad. Mira cuánto debería valer con la <a href="depreciacion-coche.html">calculadora de depreciación</a>, lo que pagarás de impuestos con la <a href="transferencia-coche.html">transferencia</a> y, antes de pagar, firma un <a href="contrato-compraventa-coche.html">contrato de compraventa</a>.</p>
+<p><b>Quieres saber qué se vende.</b> En <a href="matriculaciones.html">matriculaciones y coches más vendidos</a> tienes el ranking del año y lo matriculado por marca, modelo, provincia o municipio con los datos de la DGT, y en <a href="ultima-matricula.html">¿por qué letra van las matrículas?</a>, la última serie asignada hoy.</p>
+<p><b>Te vas de viaje en Navidad.</b> Busca las <a href="gasolineras-baratas.html">gasolineras más baratas</a> en el mapa, mira cuánto cuesta <a href="llenar-deposito.html">llenar el depósito hoy</a>, calcula la <a href="coste-viaje-coche.html">gasolina y los peajes del viaje</a> entre los que vais y compara con el tren en <a href="coche-o-tren.html">coche o tren</a>. Si hay comida o cena por medio, la <a href="calculadora-alcoholemia.html">calculadora de alcoholemia</a> te explica cuánto tarda en bajar el alcohol.</p>
+<p><b>Usas tu coche para trabajar.</b> Comprueba <a href="kilometraje-dietas.html">a cuánto se paga el kilometraje</a> y las dietas exentas, y si eres autónomo, <a href="desgravar-coche-autonomo.html">cuánto desgrava el coche</a>.</p>"""
+S['home_faq'] = [
+    ("¿Cómo puedo consultar un coche por su matrícula gratis?", "Escribe la matrícula en el buscador de la portada o en el historial por matrícula: te decimos el año de matriculación, la antigüedad, la etiqueta medioambiental oficial de la DGT y cuándo le toca la próxima ITV. No mostramos datos de los propietarios."),
+    ("¿De dónde salen los precios de la gasolina?", "Del geoportal de carburantes del Ministerio para la Transición Ecológica, que publica los precios de todas las gasolineras de España. Los descargamos cada día, así que el comparador y las medias de la portada son los del día."),
+    ("¿Cuáles son los coches más vendidos este año?", "Lo tienes en matriculaciones y coches más vendidos, con el ranking de modelos, marcas y eléctricos calculado cada día con los microdatos de la DGT."),
+    ("¿Las calculadoras son gratis?", "Sí, todas son gratuitas, sin registro y funcionan en el navegador. Los datos que escribes en las calculadoras y en los contratos no se envían a ningún servidor."),
+]
+S['home_intro'] = _re_m.sub(r'<nav class="share" aria-label="Lo más buscado estos días">.*?</nav>',
+    '<nav class="share" aria-label="Lo más buscado estos días"><span>Lo más buscado estos días:</span><a href="matriculaciones.html">Coches más vendidos 2026</a><a href="historial-coche-matricula.html">Consultar matrícula</a><a href="gasolineras-baratas.html">Gasolineras baratas</a><a href="coste-viaje-coche.html">Viaje en coche en Navidad</a><a href="calculadora-alcoholemia.html">Alcoholemia en Navidad</a><a href="ultima-matricula.html">Última matrícula</a><a href="#contratos">Contratos</a></nav>',
+    S['home_intro'], count=1, flags=_re_m.S)
+
 # --- Remodelación (01/12/2026, petición de Pedro): diseño v2 de CocheCuentas. Categorías (id, nombre, icono, herramientas, nombre corto del menú),
 #     portada con la matrícula en grande y las herramientas por categorías, menú con buscador y herramientas relacionadas por categoría. ---
 S['cats'] = [

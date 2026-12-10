@@ -1366,6 +1366,65 @@ _set("premio-loteria-navidad", 4, lambda f: list(f) + [("¿Cuánto se queda Haci
     ("¿Cuándo es el sorteo de la Lotería del Niño 2027?", "El miércoles 6 de enero de 2027, día de Reyes, por la mañana. Los premios se pueden cobrar hasta el 6 de abril de 2027.")])
 S['home_intro'] = S['home_intro'].replace('<a href="premio-loteria-navidad.html">Lotería de Navidad</a>', '<a href="premio-loteria-navidad.html">Lotería de Navidad y del Niño</a>', 1)
 
+# --- Mejoras (10/12/2026, 6:23; foco de Pedro en visitas y AdSense): las tres páginas de temporada con más visitas.
+#     Lotería (6 vistas): probabilidad de premio y reparto con el dossier oficial de Navidad 2026 de Loterías y Apuestas del Estado (205 series, 15.304 premios por serie, 70 % a premios).
+#     Paga extra (7 vistas): título con «cuánto cobro y cuándo se cobra», tabla de neto por IRPF, cuándo la cobran trabajadores, funcionarios, pensionistas y parados.
+#     Puentes 2027 (7 vistas): tabla de todos los puentes nacionales con qué días pedir y días libres seguidos (fechas comprobadas con el calendario y FEST27). ---
+_add("premio-loteria-navidad", "<h2>Plazos y dónde cobrar</h2>", """<h2>¿Qué probabilidad hay de que te toque la Lotería de Navidad?</h2>
+<p>En el sorteo del 22 de diciembre de 2026 hay <b>100.000 números</b> y <b>205 series</b> de cada número. Según el dossier oficial de Loterías y Apuestas del Estado, cada serie reparte <b>15.304 premios</b>, así que la probabilidad de que un décimo tenga algún premio es del <b>15,3 %</b>. Pero 9.999 de esos premios son el reintegro (te devuelven los 20 €): sin contarlo, la probabilidad de ganar dinero es del <b>5,3 %</b>, y la de que te toque el Gordo, de 1 entre 100.000 (0,001 %).</p>
+<table><tr><th>Lo que te puede tocar en un décimo</th><th>Números premiados</th><th>Probabilidad</th></tr>
+<tr><td>El Gordo (400.000 €)</td><td>1</td><td>0,001 %</td></tr>
+<tr><td>Segundo, tercero, cuartos y quintos premios</td><td>12</td><td>0,012 %</td></tr>
+<tr><td>Pedrea, aproximaciones, centenas y dos últimas cifras (de 100 € a 2.000 €)</td><td>5.292</td><td>5,3 %</td></tr>
+<tr><td>Reintegro (20 €)</td><td>9.999</td><td>10 %</td></tr>
+<tr><td><b>Algún premio</b></td><td><b>15.304</b></td><td><b>15,3 %</b></td></tr></table>
+<p>De lo que se recauda, el <b>70 %</b> se reparte en premios: de una emisión de 4.100 millones de euros, 2.870 millones van a premios. Dicho de otra forma, por cada décimo de 20 € se devuelven de media 14 € en premios, antes de la parte de Hacienda. El sorteo empieza a las 8:30 y dura unas cuatro horas.</p>
+<p class="note">Fuente: <a href="https://www.loteriasyapuestas.es/f/loterias/documentos/Loter%C3%ADa%20Nacional/Dossier%20de%20prensa/DOSSIER-NAVIDAD-2026.pdf" rel="noopener" target="_blank">dossier del Sorteo Extraordinario de Navidad 2026</a>, Loterías y Apuestas del Estado.</p>
+<h2>Plazos y dónde cobrar</h2>""")
+_set("premio-loteria-navidad", 4, lambda f: list(f) + [
+    ("¿Qué probabilidad hay de que me toque algo en la Lotería de Navidad?", "Un 15,3 %: hay 15.304 premios por cada 100.000 números de una serie, según el dossier oficial de 2026. Sin contar el reintegro, que solo te devuelve lo jugado, la probabilidad de ganar dinero es del 5,3 %, y la del Gordo, de 1 entre 100.000."),
+    ("¿A qué hora empieza el sorteo de la Lotería de Navidad?", "El martes 22 de diciembre de 2026 a las 8:30, cuando se constituye la mesa del sorteo. Dura unas cuatro horas; el Gordo puede salir en cualquier momento.")])
+
+_set("paga-extra-navidad", 1, "Paga extra de Navidad 2026: cuánto cobro y cuándo se cobra (calculadora por días trabajados) | CalculadoraDías")
+_set("paga-extra-navidad", 2, "Calcula cuánto cobras de paga extra de Navidad 2026 en bruto y en neto: proporcional a los días trabajados si entraste este año, jornada parcial e IRPF. Y cuándo se cobra si eres trabajador, funcionario, pensionista o estás en el paro.")
+_add("paga-extra-navidad", "<h2>Impuestos y cuándo se cobra</h2>", """<h2>¿Cuánto me queda limpio de la paga extra?</h2>
+<p>Como la paga extra no lleva cotización a la Seguridad Social en el mes en que se cobra, el neto es la paga bruta menos la retención de IRPF de tu nómina. Por eso la extra suele «lucir» más que una nómina normal del mismo importe.</p>
+<table><tr><th>Paga extra bruta</th><th>IRPF 10 %</th><th>IRPF 15 %</th><th>IRPF 20 %</th></tr>
+<tr><td>1.200 €</td><td>1.080 €</td><td>1.020 €</td><td>960 €</td></tr>
+<tr><td>1.500 €</td><td>1.350 €</td><td>1.275 €</td><td>1.200 €</td></tr>
+<tr><td>2.000 €</td><td>1.800 €</td><td>1.700 €</td><td>1.600 €</td></tr>
+<tr><td>2.500 €</td><td>2.250 €</td><td>2.125 €</td><td>2.000 €</td></tr></table>
+<h2>¿Cuándo se cobra la paga extra de Navidad 2026?</h2>
+<ul><li><b>Trabajadores por cuenta ajena:</b> cuando diga tu convenio; lo normal es antes de Navidad, en una nómina aparte o junto con la de diciembre.</li>
+<li><b>Funcionarios y empleados públicos:</b> con la nómina de diciembre.</li>
+<li><b>Pensionistas:</b> con la pensión de noviembre, que se cobra a finales de ese mes.</li>
+<li><b>En el paro:</b> la prestación contributiva por desempleo no tiene pagas extra, porque su parte proporcional ya va incluida en la base con la que se calcula.</li>
+<li><b>Con las pagas prorrateadas:</b> ya cobras una doceava parte cada mes, así que en diciembre no hay paga aparte.</li></ul>
+<h2>Impuestos y cuándo se cobra</h2>""")
+_set("paga-extra-navidad", 4, lambda f: list(f) + [
+    ("¿Cobro paga extra si estoy en el paro?", "No. La prestación contributiva por desempleo se paga en 12 mensualidades sin pagas extra, porque la parte proporcional de las pagas ya está incluida en la base reguladora. Si te despidieron este año, la parte de la paga que generaste en la empresa te la deben pagar en el finiquito."),
+    ("¿Cuánto es la paga extra si cobro 1.500 € brutos?", "Si tu convenio fija la paga extra igual que el salario mensual y has trabajado todo el año, 1.500 € brutos. Con una retención de IRPF del 15 %, te llegan 1.275 € netos, porque ese mes no se descuenta Seguridad Social.")])
+
+_add("puentes-2027", "<h2>Los puentes de 2027 en toda España</h2>", """<h2>Todos los puentes de 2027 de un vistazo</h2>
+<div style="overflow-x:auto"><table><tr><th>Puente</th><th>Festivo</th><th>Días que pedir</th><th>Días libres seguidos</th></tr>
+<tr><td>Año Nuevo</td><td>Viernes 1 de enero</td><td>Ninguno</td><td>3 (del 1 al 3 de enero)</td></tr>
+<tr><td>Reyes</td><td>Miércoles 6 de enero</td><td>Lunes 4 y martes 5</td><td>6 (del 1 al 6 de enero)</td></tr>
+<tr><td>Semana Santa</td><td>Jueves 25 y Viernes 26 de marzo</td><td>Ninguno</td><td>4 (5 donde el Lunes de Pascua es festivo)</td></tr>
+<tr><td>Fiesta Nacional</td><td>Martes 12 de octubre</td><td>Lunes 11</td><td>4 (del 9 al 12 de octubre)</td></tr>
+<tr><td>Todos los Santos</td><td>Lunes 1 de noviembre</td><td>Ninguno</td><td>3 (del 30 de octubre al 1 de noviembre)</td></tr>
+<tr><td>Constitución e Inmaculada</td><td>Lunes 6 y miércoles 8 de diciembre</td><td>Martes 7 (o 7, 9 y 10)</td><td>5 (del 4 al 8) o 9 (del 4 al 12 de diciembre)</td></tr>
+<tr><td>1 de mayo, 15 de agosto y Navidad</td><td>Sábado, domingo y sábado</td><td>—</td><td>Sin puente salvo traslado en tu comunidad</td></tr></table></div>
+<p>Con solo <b>4 días de vacaciones</b> (4 y 5 de enero, 11 de octubre y 7 de diciembre) encadenas 6 + 4 + 5 = <b>15 días libres</b>. Para saber cuántos días de vacaciones te quedan de este año, usa la <a href="calculadora-vacaciones.html">calculadora de vacaciones</a>, y para la cuenta atrás hasta el próximo festivo, <a href="cuantos-dias-faltan.html">¿cuántos días faltan?</a></p>
+<h2>Los puentes de 2027 en toda España</h2>""")
+_set("puentes-2027", 1, "Puentes 2027 en España: todos los puentes por comunidades y qué días pedir de vacaciones | CalculadoraDías")
+_set("puentes-2027", 4, lambda f: list(f) + [
+    ("¿Hay puente de Reyes en 2027?", "Sí: el 6 de enero de 2027 es miércoles. Pidiendo el lunes 4 y el martes 5 enlazas con Año Nuevo (viernes 1) y tienes 6 días libres seguidos, del 1 al 6 de enero. Si prefieres después, pide el jueves 7 y el viernes 8 y descansas del 6 al 10.")])
+
+import re as _re_f
+S['home_intro'] = _re_f.sub(r'<nav class="share" aria-label="Lo más buscado estos días">.*?</nav>',
+    '<nav class="share" aria-label="Lo más buscado estos días"><span>Lo más buscado estos días:</span><a href="premio-loteria-navidad.html">Lotería de Navidad y del Niño</a><a href="paga-extra-navidad.html">Paga extra de Navidad</a><a href="cuantos-dias-faltan.html">Días para Navidad</a><a href="puentes-2027.html">Puentes 2027</a><a href="calendario-laboral-2027.html">Calendario laboral 2027</a><a href="dias-entre-fechas.html">Días entre fechas</a></nav>',
+    S['home_intro'], count=1, flags=_re_f.S)
+
 # --- Diseño nuevo (01/12/2026, petición de Pedro): el mismo de CocheCuentas, con categorías, buscador, portada con panel «Hoy» y calculadora rápida de días ---
 import re as _re
 from gen import icon as _icon

@@ -1465,6 +1465,66 @@ for _k, _t in enumerate(P):
         _l[3] = _l[3] + '<p>¿Tienes toallero en el baño? Calcula <a href="consumo-toallero-electrico.html">cuánto gasta un toallero eléctrico al mes</a> según las horas que lo tienes encendido y el precio de la luz de hoy.</p>'
         P[_k] = tuple(_l)
 
+# --- Mejoras (10/12/2026, 6:23; foco de Pedro en visitas y AdSense): precio de la luz hoy (8 vistas: qué días de Navidad son enteros en periodo valle),
+#     luces de Navidad (temporada, aún sin indexar: título con «al día y en toda la Navidad», resumen al principio, enlaces y FAQ)
+#     y consumo de electrodomésticos (7 vistas: tabla de potencia en vatios de cada aparato, búsqueda «cuántos vatios consume») ---
+def _lz(slug, i, val):
+    for k, t in enumerate(P):
+        if t[0] == slug:
+            t = list(t); t[i] = val(t[i]) if callable(val) else val; P[k] = tuple(t); return
+    raise KeyError(slug)
+def _lza(slug, old, new):
+    def f(b):
+        assert old in b, (slug, old); return b.replace(old, new, 1)
+    _lz(slug, 3, f)
+
+_lza("precio-luz-hoy", "<h2>Cómo pagar menos luz en invierno</h2>", """<h2>El precio de la luz en Navidad: qué días son más baratos</h2>
+<p>En la tarifa 2.0TD, los <b>sábados, domingos y festivos nacionales de fecha fija</b> todas las horas van en el tramo <b>valle</b> de peajes y cargos, el más barato. Estas fiestas, la luz suele salir más barata durante todo el día:</p>
+<table><tr><th>Día</th><th>Peajes de todo el día en valle</th></tr>
+<tr><td>Martes 8 de diciembre de 2026 (Inmaculada)</td><td>Sí</td></tr>
+<tr><td>Jueves 24 de diciembre (Nochebuena)</td><td>No: es laborable, con horas punta por la tarde</td></tr>
+<tr><td>Viernes 25 de diciembre (Navidad)</td><td>Sí</td></tr>
+<tr><td>Sábado 26 y domingo 27 de diciembre</td><td>Sí (fin de semana)</td></tr>
+<tr><td>Jueves 31 de diciembre (Nochevieja)</td><td>No: es laborable</td></tr>
+<tr><td>Viernes 1 de enero de 2027 (Año Nuevo)</td><td>Sí</td></tr>
+<tr><td>Miércoles 6 de enero de 2027 (Reyes)</td><td>Sí</td></tr></table>
+<p>Ojo con <b>Nochebuena y Nochevieja</b>: son días laborables y las cenas se cocinan justo en la franja punta de 18:00 a 22:00. Si puedes, adelanta el horno a mediodía o usa la freidora de aire, que gasta menos. Calcula lo que cuesta un asado largo en la calculadora del <a href="consumo-horno-electrico.html">horno eléctrico</a>, lo que gastan las <a href="consumo-luces-navidad.html">luces de Navidad</a> y cuánto pagas al mes en la calculadora de la <a href="calcular-factura-luz.html">factura de la luz</a>.</p>
+<h2>Cómo pagar menos luz en invierno</h2>""")
+_lz("precio-luz-hoy", 4, lambda f: list(f) + [
+    ("¿Es más barata la luz el día de Navidad?", "Suele serlo: el 25 de diciembre, el 1 y el 6 de enero son festivos nacionales de fecha fija, y en la tarifa 2.0TD todas sus horas van en el tramo valle de peajes y cargos, como un domingo. Nochebuena y Nochevieja, en cambio, son laborables y tienen horas punta por la tarde.")])
+
+_lz("consumo-luces-navidad", 1, "¿Cuánto gastan las luces de Navidad? Consumo y coste al día y en toda la Navidad | GastoLuz")
+_lz("consumo-luces-navidad", 2, "Las luces de Navidad LED gastan muy poco: un árbol con dos guirnaldas, unos 50-60 céntimos al mes. Calcula el consumo y el coste de tus luces, el árbol, la cortina del balcón o un hinchable al día y en toda la Navidad con el precio de la luz de hoy.")
+_lz("consumo-luces-navidad", 3, lambda b: """<div class="card" style="border-left:4px solid #f59f00"><p style="margin:0"><b>Respuesta rápida:</b> una guirnalda LED de 100 luces gasta unos <b>5 W</b>. Encendida 5 horas al día son 0,025 kWh: <b>alrededor de 1 céntimo al día</b> con el precio de la tarde-noche y menos de 50 céntimos en toda la Navidad. Las bombillitas antiguas incandescentes gastan unas <b>8 veces más</b>, y un muñeco hinchable con ventilador, más que todo el árbol junto.</p></div>
+""" + b + """<p>¿Quieres saber cuánto suma todo lo demás en estas fiestas? Calcula el gasto de cada aparato de casa con el <a href="consumo-electrodomesticos.html">consumo de electrodomésticos</a>, cuánto gasta cada bombilla en <a href="ahorro-led.html">¿cuánto gasta una bombilla LED?</a> y lo que pagarás en la <a href="calcular-factura-luz.html">factura de la luz</a> de diciembre.</p>""")
+_lz("consumo-luces-navidad", 4, lambda f: list(f) + [
+    ("¿Qué gasta más, las luces de Navidad o el árbol?", "El árbol es solo el soporte: lo que gasta son las luces que le pongas. Con dos guirnaldas LED de 5 W, el árbol entero gasta 10 W, menos que una sola bombilla halógena. Lo que más gasta de la decoración son las figuras hinchables y las luces incandescentes antiguas.")])
+
+_lza("consumo-electrodomesticos", "<h2>Calcula el gasto de luz de toda tu casa</h2>", """<h2>¿Cuántos vatios consume cada electrodoméstico?</h2>
+<p>La potencia es lo que gasta el aparato mientras funciona a tope; lo que pagas depende además de las horas. Estos son los rangos habituales: el dato exacto del tuyo está en su etiqueta o en el manual.</p>
+<div style="overflow-x:auto"><table><tr><th>Aparato</th><th>Potencia habitual</th><th>Gasto por hora de uso (0,15 €/kWh)</th></tr>
+<tr><td>Horno eléctrico</td><td>2.000 – 3.000 W</td><td>0,30 – 0,45 € (menos cuando ya está caliente)</td></tr>
+<tr><td>Vitrocerámica o inducción (por fuego)</td><td>1.200 – 2.500 W</td><td>0,18 – 0,38 €</td></tr>
+<tr><td>Termo eléctrico</td><td>1.500 – 2.000 W</td><td>0,23 – 0,30 € mientras calienta</td></tr>
+<tr><td>Secadora (resistencia / bomba de calor)</td><td>2.500 / 800 – 1.000 W</td><td>0,38 / 0,12 – 0,15 €</td></tr>
+<tr><td>Lavadora y lavavajillas</td><td>1.800 – 2.200 W calentando agua</td><td>0,12 – 0,15 € por lavado eco</td></tr>
+<tr><td>Radiador o calefactor</td><td>1.000 – 2.500 W</td><td>0,15 – 0,38 €</td></tr>
+<tr><td>Plancha y secador de pelo</td><td>1.500 – 2.400 W</td><td>0,23 – 0,36 €</td></tr>
+<tr><td>Freidora de aire</td><td>1.400 – 1.800 W</td><td>0,21 – 0,27 €</td></tr>
+<tr><td>Microondas</td><td>800 – 1.200 W</td><td>0,12 – 0,18 €</td></tr>
+<tr><td>Frigorífico combi</td><td>100 – 200 W (unos 40 W de media)</td><td>unos 0,15 € al día</td></tr>
+<tr><td>Televisor LED</td><td>60 – 150 W</td><td>0,01 – 0,02 €</td></tr>
+<tr><td>Portátil / router wifi</td><td>45 – 65 W / 10 W</td><td>menos de 1 céntimo</td></tr></table></div>
+<p>Si juntas varios de los que calientan a la vez (horno, radiador y secadora) puedes superar la potencia contratada y que salte el ICP: comprueba cuánta necesitas en la calculadora de <a href="potencia-contratada.html">potencia contratada</a>.</p>
+<h2>Calcula el gasto de luz de toda tu casa</h2>""")
+_lz("consumo-electrodomesticos", 4, lambda f: list(f) + [
+    ("¿Cuántos vatios consume un horno eléctrico?", "Entre 2.000 y 3.000 W mientras calienta. Una vez alcanzada la temperatura, el termostato lo enciende y apaga, así que una hora de horno suele gastar entre 1 y 1,5 kWh: de 15 a 25 céntimos con el kWh a 0,15 €.")])
+
+import re as _re_l
+S['home_intro'] = _re_l.sub(r'<nav class="share" aria-label="Lo más buscado estos días">.*?</nav>',
+    '<nav class="share" aria-label="Lo más buscado estos días"><span>Lo más buscado estos días:</span><a href="precio-luz-hoy.html">Precio de la luz hoy</a><a href="consumo-luces-navidad.html">Luces de Navidad</a><a href="calefaccion-mas-barata.html">Calefacción más barata</a><a href="consumo-electrodomesticos.html">Consumo de electrodomésticos</a><a href="calcular-factura-luz.html">Calcular la factura</a><a href="ahorro-led.html">Bombillas LED</a></nav>',
+    S['home_intro'], count=1, flags=_re_l.S)
+
 # --- Diseño nuevo (01/12/2026, petición de Pedro): el mismo de CocheCuentas, con categorías, buscador, portada con panel del PVPC de hoy y calculadora rápida de consumo ---
 import re as _re
 from gen import icon as _icon

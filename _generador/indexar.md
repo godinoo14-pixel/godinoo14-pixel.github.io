@@ -4,10 +4,11 @@ La tarea "Revisar AdSense y Search Console" pide la indexación (Inspección de 
 La tarea de gestión diaria añade aquí las páginas nuevas o muy mejoradas (al principio de la lista de su web).
 
 ## cochecuentas.es
+- https://cochecuentas.es/ · muy mejorada 2026-12-10
+- https://cochecuentas.es/matriculaciones.html · muy mejorada 2026-12-10
+- https://cochecuentas.es/calculadora-alcoholemia.html · muy mejorada 2026-12-10
 - https://cochecuentas.es/gasolineras-baratas.html · muy mejorada 2026-12-03 (comparador con mapa) · pedida 2026-12-09
-- https://cochecuentas.es/
 - https://cochecuentas.es/historial-coche-matricula.html
-- https://cochecuentas.es/matriculaciones.html
 - https://cochecuentas.es/etiqueta-dgt.html
 - https://cochecuentas.es/coste-viaje-coche.html
 - https://cochecuentas.es/kilometraje-dietas.html
@@ -18,27 +19,27 @@ La tarea de gestión diaria añade aquí las páginas nuevas o muy mejoradas (al
 - https://cochecuentas.es/coche-o-tren.html
 
 ## calculadoradias.es
+- https://calculadoradias.es/premio-loteria-navidad.html · muy mejorada 2026-12-10 · indexada 2026-12-09
+- https://calculadoradias.es/paga-extra-navidad.html · muy mejorada 2026-12-10 · indexada 2026-12-09
+- https://calculadoradias.es/puentes-2027.html · muy mejorada 2026-12-10 · indexada 2026-12-09
 - https://calculadoradias.es/ · indexada 2026-12-09
 - https://calculadoradias.es/dias-entre-fechas.html · indexada 2026-12-09
 - https://calculadoradias.es/dias-habiles.html · indexada 2026-12-09
 - https://calculadoradias.es/calendario-laboral-2027.html · indexada 2026-12-09
-- https://calculadoradias.es/puentes-2027.html · indexada 2026-12-09
 - https://calculadoradias.es/calculadora-vacaciones.html · indexada 2026-12-09
 - https://calculadoradias.es/cuantos-dias-faltan.html · indexada 2026-12-09
-- https://calculadoradias.es/premio-loteria-navidad.html · indexada 2026-12-09
 - https://calculadoradias.es/calculadora-jubilacion.html
-- https://calculadoradias.es/paga-extra-navidad.html · indexada 2026-12-09
 - https://calculadoradias.es/sumar-dias.html
 - https://calculadoradias.es/calcular-edad.html
 
 ## gastoluz.es
+- https://gastoluz.es/precio-luz-hoy.html · muy mejorada 2026-12-10 · indexada 2026-12-09
+- https://gastoluz.es/consumo-luces-navidad.html · muy mejorada 2026-12-10
+- https://gastoluz.es/consumo-electrodomesticos.html · muy mejorada 2026-12-10 · indexada 2026-12-09
 - https://gastoluz.es/ · indexada 2026-12-09
-- https://gastoluz.es/precio-luz-hoy.html · indexada 2026-12-09
 - https://gastoluz.es/calcular-factura-luz.html
-- https://gastoluz.es/consumo-electrodomesticos.html · indexada 2026-12-09
 - https://gastoluz.es/calefaccion-mas-barata.html · indexada 2026-12-09
 - https://gastoluz.es/coste-calefaccion-electrica.html · indexada 2026-12-09
-- https://gastoluz.es/consumo-luces-navidad.html
 - https://gastoluz.es/ahorro-led.html
 - https://gastoluz.es/estufa-butano-vs-electrica.html
 - https://gastoluz.es/pvpc-o-tarifa-fija.html
