@@ -193,7 +193,7 @@
    },
    "gastoluz.es": {
     "vistas": 1,
-    "unicos": 0
+    "unicos": null
    }
   },
   "2026-11-28": {
@@ -352,7 +352,7 @@
   },
   "2026-12-09": {
    "cochecuentas.es": {
-    "vistas": 16,
+    "vistas": 19,
     "unicos": 1
    },
    "calculadoradias.es": {
@@ -363,49 +363,63 @@
     "vistas": 4,
     "unicos": 0
    }
+  },
+  "2026-12-10": {
+   "cochecuentas.es": {
+    "vistas": 31,
+    "unicos": 1
+   },
+   "calculadoradias.es": {
+    "vistas": 4,
+    "unicos": 0
+   },
+   "gastoluz.es": {
+    "vistas": 3,
+    "unicos": 1
+   }
   }
  },
  "total": {
-  "cochecuentas.es": 176,
-  "calculadoradias.es": 95,
-  "gastoluz.es": 85
+  "cochecuentas.es": 210,
+  "calculadoradias.es": 99,
+  "gastoluz.es": 88
  },
  "paginas_desde_siempre": {
   "cochecuentas.es": {
-   "index": 70,
-   "matriculaciones": 35,
-   "historial-coche-matricula": 13,
+   "index": 76,
+   "matriculaciones": 42,
+   "historial-coche-matricula": 18,
    "gasolineras-baratas": 9,
+   "ultima-matricula": 7,
+   "calculadora-alcoholemia": 7,
+   "cuota-financiacion-coche": 6,
+   "transferencia-coche": 6,
+   "kilometraje-dietas": 5,
+   "coche-o-tren": 5,
+   "equivalencia-neumaticos": 4,
+   "renting-vs-compra": 4,
    "electrico-vs-gasolina": 3,
-   "ultima-matricula": 3,
-   "calculadora-alcoholemia": 3,
    "contrato-compraventa-coche": 3,
+   "llenar-deposito": 3,
    "coste-por-km": 2,
    "depreciacion-coche": 2,
    "coste-viaje-coche": 2,
-   "cuota-financiacion-coche": 2,
    "multa-exceso-velocidad": 2,
+   "cuando-cambiar-neumaticos": 2,
    "coste-anual-coche": 1,
-   "equivalencia-neumaticos": 1,
-   "renting-vs-compra": 1,
    "impuesto-matriculacion": 1,
    "impuesto-circulacion": 1,
    "que-coche-me-puedo-permitir": 1,
    "consumo-real-coche": 1,
    "distancia-frenado": 1,
    "cuando-pasar-itv": 1,
-   "transferencia-coche": 1,
    "radar-de-tramo": 1,
    "contrato-senal-coche": 1,
    "autonomia-coche-electrico-invierno": 1,
    "calculadora-anticongelante": 1,
    "tiempo-viaje-coche": 1,
-   "cuando-cambiar-neumaticos": 1,
    "recuperar-puntos-carnet": 1,
    "plazo-pronto-pago-multa": 1,
-   "kilometraje-dietas": 1,
-   "coche-o-tren": 1,
-   "llenar-deposito": 1,
    "sobre-nosotros": 1
   },
   "calculadoradias.es": {
@@ -419,14 +433,16 @@
    "cuantos-dias-faltan": 5,
    "calcular-finiquito": 5,
    "calculadora-vacaciones": 4,
+   "sumar-dias": 3,
    "fases-luna": 3,
    "edad-perro-gato": 3,
    "semana-del-ano": 2,
    "calculadora-horas": 2,
    "que-dia-de-la-semana": 2,
    "calculadora-jubilacion": 2,
+   "cuanto-cobro-de-baja": 2,
    "calcular-antiguedad-laboral": 2,
-   "sumar-dias": 1,
+   "calcular-dias-cotizados": 2,
    "calcular-edad": 1,
    "calculadora-embarazo": 1,
    "indemnizacion-despido": 1,
@@ -434,11 +450,9 @@
    "calcular-paro": 1,
    "permiso-nacimiento": 1,
    "hora-amanecer-anochecer": 1,
-   "cuanto-cobro-de-baja": 1,
    "plazos-procesales": 1,
    "horas-trabajo-2027": 1,
    "semana-santa": 1,
-   "calcular-dias-cotizados": 1,
    "sobre-nosotros": 1
   },
   "gastoluz.es": {
@@ -446,10 +460,12 @@
    "precio-luz-hoy": 8,
    "consumo-electrodomesticos": 7,
    "calcular-factura-luz": 7,
+   "consumo-freidora-aire": 7,
+   "consumo-calefaccion-gas": 7,
+   "calefaccion-mas-barata": 7,
    "ahorro-led": 6,
    "coste-cargar-coche-electrico": 6,
    "calculadora-placas-solares": 6,
-   "consumo-freidora-aire": 6,
    "consumo-luces-navidad": 6,
    "consumo-frigorifico": 6,
    "consumo-horno-electrico": 6,
@@ -457,9 +473,8 @@
    "consumo-aerotermia": 6,
    "consumo-estufa-pellets": 6,
    "bono-social-luz": 6,
+   "calcular-factura-gas": 6,
    "consumo-lavavajillas": 6,
-   "consumo-calefaccion-gas": 6,
-   "calefaccion-mas-barata": 6,
    "potencia-contratada": 5,
    "calculadora-kwh": 5,
    "coste-calefaccion-electrica": 5,
@@ -469,7 +484,6 @@
    "consumo-induccion-vitroceramica": 5,
    "pvpc-o-tarifa-fija": 5,
    "consumo-consola-ordenador": 5,
-   "calcular-factura-gas": 5,
    "coste-aire-acondicionado": 4,
    "estufa-butano-vs-electrica": 4,
    "consumo-secadora": 4,
@@ -477,5 +491,5 @@
    "sobre-nosotros": 3
   }
  },
- "actualizado": "2026-12-10 20:37"
+ "actualizado": "2026-12-11 21:49"
 }
