@@ -203,7 +203,7 @@
    },
    "gastoluz.es": {
     "vistas": 5,
-    "unicos": 0
+    "unicos": null
    },
    "calculadoradias.es": {
     "vistas": 6,
@@ -377,16 +377,30 @@
     "vistas": 3,
     "unicos": 1
    }
+  },
+  "2026-12-11": {
+   "cochecuentas.es": {
+    "vistas": 7,
+    "unicos": 1
+   },
+   "calculadoradias.es": {
+    "vistas": 1,
+    "unicos": 0
+   },
+   "gastoluz.es": {
+    "vistas": 5,
+    "unicos": 0
+   }
   }
  },
  "total": {
-  "cochecuentas.es": 210,
-  "calculadoradias.es": 99,
-  "gastoluz.es": 88
+  "cochecuentas.es": 213,
+  "calculadoradias.es": 100,
+  "gastoluz.es": 92
  },
  "paginas_desde_siempre": {
   "cochecuentas.es": {
-   "index": 76,
+   "index": 77,
    "matriculaciones": 42,
    "historial-coche-matricula": 18,
    "gasolineras-baratas": 9,
@@ -394,13 +408,13 @@
    "calculadora-alcoholemia": 7,
    "cuota-financiacion-coche": 6,
    "transferencia-coche": 6,
+   "coche-o-tren": 6,
    "kilometraje-dietas": 5,
-   "coche-o-tren": 5,
    "equivalencia-neumaticos": 4,
    "renting-vs-compra": 4,
+   "llenar-deposito": 4,
    "electrico-vs-gasolina": 3,
    "contrato-compraventa-coche": 3,
-   "llenar-deposito": 3,
    "coste-por-km": 2,
    "depreciacion-coche": 2,
    "coste-viaje-coche": 2,
@@ -456,19 +470,19 @@
    "sobre-nosotros": 1
   },
   "gastoluz.es": {
-   "index": 40,
+   "index": 41,
    "precio-luz-hoy": 8,
    "consumo-electrodomesticos": 7,
+   "ahorro-led": 7,
+   "coste-cargar-coche-electrico": 7,
    "calcular-factura-luz": 7,
    "consumo-freidora-aire": 7,
+   "consumo-horno-electrico": 7,
    "consumo-calefaccion-gas": 7,
    "calefaccion-mas-barata": 7,
-   "ahorro-led": 6,
-   "coste-cargar-coche-electrico": 6,
    "calculadora-placas-solares": 6,
    "consumo-luces-navidad": 6,
    "consumo-frigorifico": 6,
-   "consumo-horno-electrico": 6,
    "consumo-lavadora": 6,
    "consumo-aerotermia": 6,
    "consumo-estufa-pellets": 6,
@@ -491,5 +505,5 @@
    "sobre-nosotros": 3
   }
  },
- "actualizado": "2026-12-11 21:49"
+ "actualizado": "2026-12-12 20:35"
 }
