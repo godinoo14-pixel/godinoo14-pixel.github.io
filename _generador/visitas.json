@@ -235,7 +235,7 @@
    },
    "gastoluz.es": {
     "vistas": 9,
-    "unicos": 0
+    "unicos": null
    }
   },
   "2026-12-01": {
@@ -398,30 +398,44 @@
     "unicos": 0
    },
    "calculadoradias.es": {
-    "vistas": 1,
+    "vistas": 2,
     "unicos": 0
    },
    "gastoluz.es": {
     "vistas": 3,
     "unicos": 0
    }
+  },
+  "2026-12-13": {
+   "cochecuentas.es": {
+    "vistas": 4,
+    "unicos": 0
+   },
+   "calculadoradias.es": {
+    "vistas": 5,
+    "unicos": 0
+   },
+   "gastoluz.es": {
+    "vistas": 1,
+    "unicos": 0
+   }
   }
  },
  "total": {
-  "cochecuentas.es": 215,
-  "calculadoradias.es": 101,
-  "gastoluz.es": 92
+  "cochecuentas.es": 221,
+  "calculadoradias.es": 106,
+  "gastoluz.es": 95
  },
  "paginas_desde_siempre": {
   "cochecuentas.es": {
-   "index": 78,
-   "matriculaciones": 42,
+   "index": 82,
+   "matriculaciones": 43,
    "historial-coche-matricula": 19,
    "gasolineras-baratas": 9,
    "ultima-matricula": 7,
    "calculadora-alcoholemia": 7,
+   "transferencia-coche": 7,
    "cuota-financiacion-coche": 6,
-   "transferencia-coche": 6,
    "coche-o-tren": 6,
    "kilometraje-dietas": 5,
    "equivalencia-neumaticos": 4,
@@ -451,7 +465,7 @@
    "sobre-nosotros": 1
   },
   "calculadoradias.es": {
-   "index": 31,
+   "index": 33,
    "dias-entre-fechas": 7,
    "paga-extra-navidad": 7,
    "puentes-2027": 7,
@@ -461,30 +475,30 @@
    "cuantos-dias-faltan": 5,
    "calcular-finiquito": 5,
    "calculadora-vacaciones": 4,
+   "calculadora-jubilacion": 4,
    "sumar-dias": 3,
    "fases-luna": 3,
    "edad-perro-gato": 3,
    "semana-del-ano": 2,
    "calculadora-horas": 2,
    "que-dia-de-la-semana": 2,
-   "calculadora-jubilacion": 2,
+   "calcular-paro": 2,
+   "hora-amanecer-anochecer": 2,
    "cuanto-cobro-de-baja": 2,
    "calcular-antiguedad-laboral": 2,
+   "horas-trabajo-2027": 2,
    "calcular-dias-cotizados": 2,
    "calcular-edad": 1,
    "calculadora-embarazo": 1,
    "indemnizacion-despido": 1,
    "plazo-devolucion-garantia": 1,
-   "calcular-paro": 1,
    "permiso-nacimiento": 1,
-   "hora-amanecer-anochecer": 1,
    "plazos-procesales": 1,
-   "horas-trabajo-2027": 1,
    "semana-santa": 1,
    "sobre-nosotros": 1
   },
   "gastoluz.es": {
-   "index": 41,
+   "index": 42,
    "precio-luz-hoy": 8,
    "consumo-electrodomesticos": 7,
    "ahorro-led": 7,
@@ -492,6 +506,7 @@
    "calcular-factura-luz": 7,
    "consumo-freidora-aire": 7,
    "consumo-horno-electrico": 7,
+   "calcular-factura-gas": 7,
    "consumo-calefaccion-gas": 7,
    "calefaccion-mas-barata": 7,
    "calculadora-placas-solares": 6,
@@ -501,7 +516,6 @@
    "consumo-aerotermia": 6,
    "consumo-estufa-pellets": 6,
    "bono-social-luz": 6,
-   "calcular-factura-gas": 6,
    "consumo-lavavajillas": 6,
    "potencia-contratada": 5,
    "calculadora-kwh": 5,
@@ -519,5 +533,5 @@
    "sobre-nosotros": 3
   }
  },
- "actualizado": "2026-12-13 20:02"
+ "actualizado": "2026-12-14 21:48"
 }
