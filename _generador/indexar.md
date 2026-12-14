@@ -24,8 +24,8 @@ La tarea de gestión diaria añade aquí las páginas nuevas o muy mejoradas (al
 - https://calculadoradias.es/calendario-laboral-2027.html · muy mejorada 2026-12-10 · indexada 2026-12-09
 - https://calculadoradias.es/dias-entre-fechas.html · muy mejorada 2026-12-10 · indexada 2026-12-09
 - https://calculadoradias.es/calcular-finiquito.html · muy mejorada 2026-12-10 · indexada 2026-12-10
-- https://calculadoradias.es/sumar-dias.html · muy mejorada 2026-12-10
-- https://calculadoradias.es/semana-del-ano.html · muy mejorada 2026-12-10
+- https://calculadoradias.es/sumar-dias.html · muy mejorada 2026-12-10 · pedida 2026-12-14
+- https://calculadoradias.es/semana-del-ano.html · muy mejorada 2026-12-10 · pedida 2026-12-14
 - https://calculadoradias.es/premio-loteria-navidad.html · muy mejorada 2026-12-10 · indexada 2026-12-09
 - https://calculadoradias.es/paga-extra-navidad.html · muy mejorada 2026-12-10 · indexada 2026-12-09
 - https://calculadoradias.es/puentes-2027.html · muy mejorada 2026-12-10 · indexada 2026-12-09
@@ -33,12 +33,12 @@ La tarea de gestión diaria añade aquí las páginas nuevas o muy mejoradas (al
 - https://calculadoradias.es/dias-habiles.html · indexada 2026-12-09
 - https://calculadoradias.es/calculadora-vacaciones.html · indexada 2026-12-09
 - https://calculadoradias.es/cuantos-dias-faltan.html · indexada 2026-12-09
-- https://calculadoradias.es/calculadora-jubilacion.html
-- https://calculadoradias.es/calcular-edad.html
+- https://calculadoradias.es/calculadora-jubilacion.html · indexada 2026-12-14
+- https://calculadoradias.es/calcular-edad.html · pedida 2026-12-14
 
 ## gastoluz.es
 - https://gastoluz.es/calefaccion-mas-barata.html · muy mejorada 2026-12-10 · indexada 2026-12-09
-- https://gastoluz.es/consumo-secadora.html · muy mejorada 2026-12-10
+- https://gastoluz.es/consumo-secadora.html · muy mejorada 2026-12-10 · indexada 2026-12-14
 - https://gastoluz.es/calculadora-kwh.html · muy mejorada 2026-12-10
 - https://gastoluz.es/coste-cargar-coche-electrico.html · muy mejorada 2026-12-10
 - https://gastoluz.es/precio-luz-hoy.html · muy mejorada 2026-12-10 · indexada 2026-12-09

@@ -1555,3 +1555,18 @@ const n=D(a,b);let h=0;for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1)){cons
 $('qr').innerHTML='<b>'+n.toLocaleString('es-ES')+' días</b> naturales entre las dos fechas · <b style="font-size:1.1rem">'+h+'</b> días hábiles contando las dos (sin festivos nacionales). <a href="dias-entre-fechas.html">Más opciones →</a>';}
 qa.addEventListener('input',q);qb.addEventListener('input',q);q();})();"""
 S['home_intro'] = ''
+
+
+# --- Títulos y descripciones para Google (14/12/2026, con datos de Search Console 28 días) ---
+# Cortos (Google corta a ~60 caracteres y ya muestra el nombre del sitio aparte) y con la búsqueda real al principio.
+# El H1 se mantiene como estaba.
+def _seo(over):
+    for i, p in enumerate(P):
+        if p[0] in over:
+            t, d = over[p[0]]
+            p = list(p) + [None] * (6 - len(p))
+            if not p[5]:
+                p[5] = p[1].split(' | ')[0]
+            p[1], p[2] = t, d
+            P[i] = tuple(p)
+_seo({'cuantos-dias-faltan': ('¿Cuántos días quedan para el 24 de diciembre? Cuenta atrás', 'Cuenta atrás en directo para Nochebuena, Navidad, las vacaciones, Nochevieja y Reyes: los días, horas y minutos que quedan. También para la fecha que tú elijas.'), 'que-dia-de-la-semana': ('¿Qué día cae? Día de la semana de cualquier fecha', 'Mira al momento qué día de la semana cae el sábado que viene, el 25 o el 31 de diciembre o cualquier fecha. Nochebuena 2026 es jueves y Reyes 2027, miércoles.'), 'fases-luna': ('¿Cuándo es la próxima luna llena? Fases de la luna 2027', 'Próxima luna llena y luna nueva con día y hora exacta en España, cómo está la luna hoy y el calendario lunar de 2026 y 2027 mes a mes.'), 'calcular-antiguedad-laboral': ('Calcular antigüedad laboral y trienios: años, meses y días', 'Pon tu fecha de alta y mira cuántos años, meses y días llevas en la empresa, cuántos trienios o quinquenios tienes y cuándo cumples el siguiente.'), 'premio-loteria-navidad': ('Lotería de Navidad 2026: cuánto cobras tras Hacienda', 'Calcula lo que te queda limpio de tu décimo: Hacienda retiene el 20 % de lo que pase de 40.000 €. Tabla de premios del 22 de diciembre y del Niño.')})

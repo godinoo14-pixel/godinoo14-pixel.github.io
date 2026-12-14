@@ -6,6 +6,25 @@
 ## Datos de rendimiento
 (Sin capturas todavía. Formato: fecha · web · consulta o página · clics · impresiones · CTR · posición)
 Formato: fecha · web · consulta o página · clics · impresiones · CTR · posición
+14/11–12/12/26 (28 días) · cochecuentas.es · TOTAL · 15 · 239 · 6,3 % · 35,5
+14/11–12/12/26 · cochecuentas.es · https://cochecuentas.es/ · 15 · 42 · 35,7 % · 33,3
+14/11–12/12/26 · cochecuentas.es · calculadora-alcoholemia.html · 0 · 69 · 0 % · 7,5
+14/11–12/12/26 · cochecuentas.es · cuota-financiacion-coche.html · 0 · 31 · 0 % · 34,1
+14/11–12/12/26 · cochecuentas.es · llenar-deposito.html · 0 · 15 · 0 % · 7,9
+14/11–12/12/26 · cochecuentas.es · consultas: a cuánto se paga el kilometraje (14), comprobar matrícula distintivo ambiental (5), calcular financiacion coche (4), como ver el historial de un coche gratis (3), renting o compra (3)
+14/11–12/12/26 (28 días) · calculadoradias.es · TOTAL · 1 · 851 · 0,1 % · 14,7
+14/11–12/12/26 · calculadoradias.es · cuantos-dias-faltan.html · 0 · 222 · 0 % · 9,6 (cuántos días quedan para el 24 de diciembre, cuánto falta para las vacaciones de Navidad)
+14/11–12/12/26 · calculadoradias.es · https://calculadoradias.es/ · 1 · 163 · 0,6 % · 26,5
+14/11–12/12/26 · calculadoradias.es · que-dia-de-la-semana.html · 0 · 131 · 0 % · 8,4 (qué día cae el sábado que viene, el 25/31 de diciembre)
+14/11–12/12/26 · calculadoradias.es · fases-luna.html · 0 · 119 · 0 % · 20,8 (¿cuándo es luna llena?)
+14/11–12/12/26 · calculadoradias.es · calcular-antiguedad-laboral.html · 0 · 82 · 0 % · 6,6
+14/11–12/12/26 · calculadoradias.es · premio-loteria-navidad.html · 0 · 69 · 0 % · 9,0
+14/11–12/12/26 · calculadoradias.es · index.html (duplicado de la portada) · 0 · 20 · 0 % · 18,7
+14/11–12/12/26 (28 días) · gastoluz.es · TOTAL · 5 · 541 · 0,9 % · 29,7
+14/11–12/12/26 · gastoluz.es · https://gastoluz.es/ · 3 · 136 · 2,2 % · 40,6
+14/11–12/12/26 · gastoluz.es · calcular-factura-gas.html · 0 · 96 · 0 % · 6,9
+14/11–12/12/26 · gastoluz.es · bono-social-luz.html · 0 · 71 · 0 % · 8,7
+14/11–12/12/26 · gastoluz.es · consumo-calefaccion-gas.html · 0 · 33 · 0 % · 19,5
 23–26/11/26 · gastoluz.es · gastoluz · 0 · 4 · 0 % · 5,2
 23–26/11/26 · gastoluz.es · calcular cuanta energia · 0 · 1 · 0 % · 26,0
 23–26/11/26 · gastoluz.es · calcular gasto luz · 0 · 1 · 0 % · 86,0
@@ -24,6 +43,7 @@ Formato: fecha · web · consulta o página · clics · impresiones · CTR · po
 - 2026-12-03 (revisión de jueves): sin datos nuevos de Search Console ni AdSense. La ejecución corrió en la nube sin el portátil de Pedro (sin navegador integrado), así que no se pudo leer Search Console/AdSense ni pedir indexaciones; indexar.md sin cambios. Último dato: 28/11 (0 indexadas en las tres; AdSense «Preparando»).
 - 2026-12-07 (revisión de lunes): sin datos nuevos de Search Console ni AdSense. La ejecución corrió en la nube sin el portátil de Pedro (sin navegador integrado), así que no se pudo leer Search Console/AdSense ni pedir indexaciones; indexar.md sin cambios. Tampoco hubo acceso a los repos Cochecuentas, Calcularadoradias y Gastoluz (la tarea no puede añadirlos). Último dato: 28/11 (0 indexadas en las tres; AdSense «Preparando»).
 - 2026-12-10 (revisión de jueves): sin datos nuevos de rendimiento ni AdSense. La ejecución corrió en la nube sin el portátil de Pedro (sin navegador integrado): no se pudo leer Search Console/AdSense ni pedir indexaciones; indexar.md sin cambios. Último estado de indexación: el del 09/12 en indexar.md (CalculadoraDías 9 y GastoLuz 6 páginas indexadas; CocheCuentas sin confirmar). Sin acceso a los repos Cochecuentas, Calcularadoradias y Gastoluz (ni commits ni workflows). AdSense: último dato 28/11, «Preparando».
+- 2026-12-14 (21:45, sesión con Pedro y el portátil): impresiones a 28 días: cochecuentas 239 (antes 28), calculadoradias 851, gastoluz 541; clics 15 / 1 / 5. Muchas páginas en posición 6-10 con 0 clics; en varias (factura del gas, bono social, alcoholemia, antigüedad) casi todas las impresiones no muestran consulta (probablemente respuestas con IA de Google). GastoLuz: 30 páginas con impresiones (casi todo indexado). AdSense: las tres «Preparando», propiedad verificada y revisión solicitada en verde; la columna ads.txt dice «No se encuentra» con fecha 24/11, pero ads.txt se sirve bien en las tres (lectura antigua). Indexación pedida hoy: calculadoradias sumar-dias, semana-del-ano, calcular-edad (jubilación ya indexada; consumo-secadora de GastoLuz ya indexada).
 
 ## Cómo llegan los datos
 - 2026-11-29: Pedro da permiso para consultar su Search Console. La tarea "Revisar AdSense y Search Console de las 3 webs" lo lee con el navegador de su portátil (lunes y jueves, 19:47) y deja los datos en el prompt de la tarea de gestión; la gestión los pasa a este archivo.
@@ -36,3 +56,4 @@ Formato: fecha · web · consulta o página · clics · impresiones · CTR · po
 - 2026-12-01 (Pedro: «encárgate de lo de Google»): revisados sitemaps (37/32/33 URL, todas las páginas públicas), robots.txt y canónicas: correctos. El sitemap ya no pone la fecha de hoy a todas las páginas cada día: lastmod solo cambia cuando cambia el contenido (lastmod_<dominio>.json en _generador/). Nueva lista _generador/indexar.md con las 12 páginas prioritarias de cada web: la revisión de lunes y jueves pide su indexación en Search Console (máx. 10 por web y revisión).
 - 2026-12-02 (6:23): sin datos nuevos de Search Console desde el 28/11. El JSON-LD dateModified de cada página usa ahora la misma fecha que el lastmod del sitemap (antes ponía la fecha del día en todas las páginas, una señal incoherente para Google). Mejoras de títulos: premio-loteria-navidad («Lotería de Navidad y del Niño: premio neto tras Hacienda»), consumo-real-coche («… y pasar de km/l a l/100 km»). Nueva consumo-toallero-electrico en GastoLuz.
 - 2026-12-10 (6:23): sin datos de rendimiento nuevos (solo la indexación del 09/12 en indexar.md). Con el foco de Pedro en visitas y AdSense, mejoradas a fondo páginas con visitas y de temporada (ver visitas.md); cochecuentas.es matriculaciones con «Coches más vendidos en España 2026» al principio del título (búsqueda de mucho volumen) y portada con guía por situaciones que enlaza a las páginas aún no indexadas. Marcadas en indexar.md como «muy mejorada 2026-12-10».
+- 2026-12-14 (21:45): títulos de ≤60 caracteres sin el nombre del sitio (Google ya lo muestra aparte) y descripciones de ≤160 con la búsqueda real al principio en las páginas con muchas impresiones y 0 clics: calculadoradias cuantos-dias-faltan, que-dia-de-la-semana, fases-luna, calcular-antiguedad-laboral, premio-loteria-navidad; gastoluz calcular-factura-gas, bono-social-luz, consumo-calefaccion-gas; cochecuentas calculadora-alcoholemia, llenar-deposito, cuota-financiacion-coche (función _seo() al final de cada extra_*.py; el H1 no cambia). Además, todos los enlaces a la portada van ahora a «/» en vez de «index.html» (Google había indexado calculadoradias.es/index.html como duplicado). Medir el CTR de estas páginas en la próxima revisión.

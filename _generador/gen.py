@@ -191,18 +191,18 @@ def catmap(site):
 def v2_header(site):
     tl = {t[0]: t for t in site['tools']}
     e = html.escape
-    cn = "".join(f'<a href="index.html#{c[0]}">{c[4]}</a>' for c in site['cats'])
+    cn = "".join(f'<a href="/#{c[0]}">{c[4]}</a>' for c in site['cats'])
     mg = "".join(f'<div class="mcat"><b>{icon(c[2], 16)}{c[1]}</b>' + "".join(f'<a href="{sl}.html" data-k="{e(tl[sl][2])}">{tl[sl][1]}</a>' for sl in c[3] if sl in tl) + '</div>' for c in site['cats'])
-    return (f'<header class="hd"><div class="w hdw"><a class="logo" href="index.html" aria-label="{site["name"]}, inicio"><span class="lm">{icon(site.get("logo_icon", "coche"), 20)}</span><span class="lt">{site["logo"]}</span></a><nav class="cnav" aria-label="Categorías">{cn}</nav>'
+    return (f'<header class="hd"><div class="w hdw"><a class="logo" href="/" aria-label="{site["name"]}, inicio"><span class="lm">{icon(site.get("logo_icon", "coche"), 20)}</span><span class="lt">{site["logo"]}</span></a><nav class="cnav" aria-label="Categorías">{cn}</nav>'
             f'<button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Buscar calculadoras">{icon("lupa", 18)}<span>Buscar calculadora</span></button></div>'
             f'<div class="menu" id="menu" hidden><div class="w"><input id="q" type="search" placeholder="¿Qué quieres calcular? Ej.: ITV, gasolina, multa…" autocomplete="off" aria-label="Buscar una calculadora">'
             f'<p id="qn" class="note" hidden>No encontramos ninguna calculadora con ese nombre. Prueba con otra palabra.</p><div class="mgrid">{mg}</div></div></div></header>')
 
 def v2_footer(site, net):
     tl = {t[0]: t for t in site['tools']}
-    cats = "".join(f'<a href="index.html#{c[0]}">{c[1]}</a>' for c in site['cats'])
+    cats = "".join(f'<a href="/#{c[0]}">{c[1]}</a>' for c in site['cats'])
     pop = "".join(f'<a href="{x}.html">{tl[x][1]}</a>' for x in site.get('popular', [])[:6] if x in tl)
-    return (f'<footer><div class="w"><div class="fwrap"><div><a class="flogo" href="index.html"><span class="lm">{icon(site.get("logo_icon", "coche"), 20)}</span><span class="lt">{site["logo"]}</span></a><p>{site.get("foot_about", "")}</p></div>'
+    return (f'<footer><div class="w"><div class="fwrap"><div><a class="flogo" href="/"><span class="lm">{icon(site.get("logo_icon", "coche"), 20)}</span><span class="lt">{site["logo"]}</span></a><p>{site.get("foot_about", "")}</p></div>'
             f'<div class="fcol"><b>Categorías</b>{cats}</div><div class="fcol"><b>Las más usadas</b>{pop}</div>'
             f'<div class="fcol"><b>{site["name"]}</b><a href="sobre-nosotros.html">Sobre nosotros</a><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a><b style="margin-top:20px">Otras webs</b>{net.replace(" · ", "")}</div></div>'
             f'<div class="fbot"><span>© {TODAY[:4]} {site["name"]}. Resultados orientativos; no sustituyen el asesoramiento de un profesional.</span><span>{site.get("foot_data", "")}</span></div></div></footer>')
@@ -216,7 +216,7 @@ def v2_side(site, slug):
             f'<li><a href="{x}.html"' + (' aria-current="page"' if x == slug else '') + f'>{tl[x][1]}</a></li>' for x in c[3] if x in tl) + '</ul></div>')
     out += site.get('side_cta', '')
     out += ('<div class="sbox"><b class="sh">Todas las categorías</b><ul>' + "".join(
-        f'<li><a href="index.html#{k[0]}">{k[1]} <small>{len([x for x in k[3] if x in tl])}</small></a></li>' for k in site['cats']) + '</ul></div>')
+        f'<li><a href="/#{k[0]}">{k[1]} <small>{len([x for x in k[3] if x in tl])}</small></a></li>' for k in site['cats']) + '</ul></div>')
     return out
 
 def v2_related(site, slug):
@@ -291,7 +291,7 @@ def page(site, slug, title, desc, body, faqs=(), h1=None, extra_js=""):
             top = (f'<div class="hero"><div class="w hgrid"><div><span class="eyebrow"><i></i>{site.get("home_eyebrow", "")}</span><h1>{site.get("home_h1_html", _h1)}</h1>{site.get("home_hero", "")}</div>'
                    f'<div>{site.get("home_side", "")}</div></div></div>{site.get("home_trust", "")}\n<main class="w">')
         else:
-            bc = '<nav class="bc" aria-label="Estás en"><a href="index.html">Inicio</a><span>›</span>' + (f'<a href="index.html#{_c[0]}">{_c[1]}</a><span>›</span>' if _c else '') + '</nav>'
+            bc = '<nav class="bc" aria-label="Estás en"><a href="/">Inicio</a><span>›</span>' + (f'<a href="/#{_c[0]}">{_c[1]}</a><span>›</span>' if _c else '') + '</nav>'
             bd = ""
             if is_tool:
                 bd = (f'<div class="meta"><span class="bdg">{icon("check", 14)}Actualizado: {MESES[_d.month - 1]} de {_d.year}</span><span class="bdg">{icon("check", 14)}Gratis y sin registro</span>'
@@ -304,7 +304,7 @@ def page(site, slug, title, desc, body, faqs=(), h1=None, extra_js=""):
                 top += '<main class="w">'
         ftr = v2_footer(site, ' · '.join(f'<a href="{u}">{n}</a>' for n, u in NETWORK if n != site['name']))
     else:
-        hdr = f'<header><div class="w"><a class="logo" href="index.html">{site["logo"]}</a><nav>{navl}</nav></div></header>'
+        hdr = f'<header><div class="w"><a class="logo" href="/">{site["logo"]}</a><nav>{navl}</nav></div></header>'
         top = f'<main class="w"><h1>{_h1}</h1>'
         ftr = (f'<footer><div class="w"><p>© {TODAY[:4]} {site["name"]} · Resultados orientativos; no sustituyen asesoramiento profesional.</p>\n'
                f'<p>Más calculadoras gratis: {net}</p><a href="sobre-nosotros.html">Sobre nosotros</a><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a></div></footer>')
@@ -381,11 +381,11 @@ def build(site, pages):
     for slug, t, ds, b in legal(site):
         open(f"{d}/{slug}.html", "w").write(page(site, slug, t, ds, b))
     open(f"{d}/404.html", "w").write(page(site, "404", "Página no encontrada | " + site['name'], "Página no encontrada",
-                                          '<p>Esta página no existe. <a href="index.html">Vuelve al inicio</a>.</p>'))
+                                          '<p>Esta página no existe. <a href="/">Vuelve al inicio</a>.</p>'))
     pages_list = [("index", "Portada")] + [(t[0], t[1]) for t in site['tools']]
     others = " · ".join(f'<a href="{u}estadisticas.html">{n}</a>' for n, u in NETWORK if n != site['name'])
     stats = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Estadísticas | {site['name']}</title><link rel="stylesheet" href="style.css"></head><body>
-<header><div class="w"><a class="logo" href="index.html">{site['logo']}</a></div></header><main class="w"><h1>Visitas de {site['name']}</h1>
+<header><div class="w"><a class="logo" href="/">{site['logo']}</a></div></header><main class="w"><h1>Visitas de {site['name']}</h1>
 <p class="note">Panel privado: no aparece en Google ni está enlazado. Otras webs: {others}</p>
 <div class="card"><div class="grid" id="sum" style="grid-template-columns:repeat(2,1fr)"></div><div id="bars" style="display:flex;align-items:flex-end;gap:3px;height:140px;margin-top:16px"></div><div id="bl" style="display:flex;justify-content:space-between;font-size:.75rem;color:#6b7185"></div></div>
 <div class="card"><b>Páginas más vistas (desde siempre)</b><table id="pg"></table></div>

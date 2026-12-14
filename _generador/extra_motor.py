@@ -939,7 +939,7 @@ S['home_extra'] = ('<h2 id="contratos">Contratos para comprar y vender coches</h
  '</div>') + S['home_extra']
 S['home_intro'] = S['home_intro'].replace('<a href="etiqueta-dgt.html">Etiqueta DGT</a></nav>', '<a href="etiqueta-dgt.html">Etiqueta DGT</a><a href="#contratos">Contratos</a></nav>')
 
-S['nav_extra'] = '<a href="index.html#contratos">Contratos</a>'
+S['nav_extra'] = '<a href="/#contratos">Contratos</a>'
 
 # --- Autonomía de un coche eléctrico en invierno: pérdida por frío, calefacción y autopista, y paradas para un viaje ---
 S['tools'].insert(5, ("autonomia-coche-electrico-invierno", "Autonomía del eléctrico en invierno", "Cuántos km reales hace tu eléctrico con frío, con o sin bomba de calor, y cuántas paradas necesitas en un viaje.", "Eléctrico en invierno"))
@@ -2080,3 +2080,18 @@ fetch('carb/index.json').then(r=>r.json()).then(j=>{const m=j.medias||{};if(m.g9
 fetch('dgt/ultima.json').then(r=>r.json()).then(u=>{if(u.serie)$('lv3').textContent=(u.numero!=null?String(u.numero).padStart(4,'0')+' ':'')+u.serie;}).catch(()=>{});
 fetch('matr/index.json').then(r=>r.json()).then(ix=>{const m=ix.meses[ix.meses.length-1];if(!m)return;$('lv4').textContent=m.total.toLocaleString('es-ES');$('lv4t').innerHTML='Matriculaciones en '+MN[+m.mes.slice(4)-1]+'<small>'+(m.hasta?'Hasta el '+m.hasta.slice(0,5)+' · todos los vehículos':'Todos los vehículos')+'</small>';}).catch(()=>{});})();"""
 S["foot_data"] = "Datos oficiales: DGT y Ministerio para la Transición Ecológica."
+
+
+# --- Títulos y descripciones para Google (14/12/2026, con datos de Search Console 28 días) ---
+# Cortos (Google corta a ~60 caracteres y ya muestra el nombre del sitio aparte) y con la búsqueda real al principio.
+# El H1 se mantiene como estaba.
+def _seo(over):
+    for i, p in enumerate(P):
+        if p[0] in over:
+            t, d = over[p[0]]
+            p = list(p) + [None] * (6 - len(p))
+            if not p[5]:
+                p[5] = p[1].split(' | ')[0]
+            p[1], p[2] = t, d
+            P[i] = tuple(p)
+_seo({'calculadora-alcoholemia': ('Calculadora de alcoholemia: ¿cuánto tarda en bajar?', 'Estima tu tasa de alcohol en aire y en sangre según lo que has bebido y tu peso, y cuántas horas tarda en bajar. Límites de la DGT, multas y puntos.'), 'llenar-deposito': ('¿Cuánto cuesta llenar el depósito hoy? Precio por provincia', 'Lo que cuesta hoy llenar el depósito de gasolina o diésel con los precios oficiales del Ministerio: media de España, tu provincia y la gasolinera más barata.'), 'cuota-financiacion-coche': ('Calculadora de financiación de coche: cuota y TAE', 'Calcula la cuota mensual al financiar un coche, la TAE real con la comisión de apertura y los intereses totales. Tabla de cuotas por cada 10.000 €.')})

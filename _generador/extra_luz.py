@@ -1637,3 +1637,18 @@ if(c){$('lv2').textContent=pr(c[1]);$('lv2t').innerHTML='Ahora<small>De '+hh(hn)
 const mn=P.reduce((a,b)=>b[1]<a[1]?b:a),mx=P.reduce((a,b)=>b[1]>a[1]?b:a);$('lv3').textContent=pr(mn[1]);$('lv3s').textContent='De '+hh(mn[0])+' a '+hh((mn[0]+1)%24);$('lv4').textContent=pr(mx[1]);$('lv4s').textContent='De '+hh(mx[0])+' a '+hh((mx[0]+1)%24);
 $('lvf').textContent='Precio con impuestos por kWh · hoy, '+new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long'});}).catch(()=>{});})();"""
 S['home_intro'] = ''
+
+
+# --- Títulos y descripciones para Google (14/12/2026, con datos de Search Console 28 días) ---
+# Cortos (Google corta a ~60 caracteres y ya muestra el nombre del sitio aparte) y con la búsqueda real al principio.
+# El H1 se mantiene como estaba.
+def _seo(over):
+    for i, p in enumerate(P):
+        if p[0] in over:
+            t, d = over[p[0]]
+            p = list(p) + [None] * (6 - len(p))
+            if not p[5]:
+                p[5] = p[1].split(' | ')[0]
+            p[1], p[2] = t, d
+            P[i] = tuple(p)
+_seo({'calcular-factura-gas': ('Simulador de la factura del gas con la tarifa TUR (2026)', 'Calcula cuánto pagarás de gas natural con la tarifa regulada TUR 1, TUR 2 o el precio de tu compañía: término fijo, consumo, impuesto, contador e IVA.'), 'bono-social-luz': ('Bono social de la luz 2026: calcula tu descuento', 'Cuánto te descuenta el bono social eléctrico (42,5 % o 57,5 % hasta el 31/12/2026), cuántos kWh entran con descuento y si tu renta cumple el límite.'), 'consumo-calefaccion-gas': ('¿Cuánto gasta la calefacción de gas al mes? Calculadora', 'Coste al mes y al año de la calefacción de gas según los metros de tu casa, la zona, el aislamiento y el termostato, y cuánto ahorras bajando un grado.')})
