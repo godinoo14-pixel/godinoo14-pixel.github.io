@@ -310,7 +310,7 @@ def page(site, slug, title, desc, body, faqs=(), h1=None, extra_js=""):
                f'<p>Más calculadoras gratis: {net}</p><a href="sobre-nosotros.html">Sobre nosotros</a><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a></div></footer>')
     e = html.escape
     return f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">
+<title>{e(title.rsplit(" | ", 1)[0] if len(title) > 60 and title.endswith(" | " + site["name"]) else title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{url}">
 <meta property="og:site_name" content="{site['name']}"><meta property="og:locale" content="es_ES"><meta property="og:image" content="{base}og/{slug}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="{site['acc']}"><link rel="icon" href="favicon.svg" type="image/svg+xml">{fonts}<link rel="stylesheet" href="style.css">
