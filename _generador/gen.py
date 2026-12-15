@@ -229,7 +229,7 @@ def v2_home_grid(site):
     cards = "".join(f'<a class="catc" href="#{c[0]}"><span class="ic">{icon(c[2], 22)}</span><span><b>{c[1]}</b><p>{site.get("cat_desc", {}).get(c[0], "")}</p><small>{len([x for x in c[3] if x in tl])} herramientas →</small></span></a>' for c in site['cats'])
     secs = "".join(f'<section class="cat" id="{c[0]}"><h2 class="sec"><span class="ic">{icon(c[2])}</span>{c[1]}</h2><div class="grid">' + "".join(
         f'<a class="tool" href="{tl[x][0]}.html"><h3>{tl[x][1]}</h3><p>{tl[x][2]}</p></a>' for x in c[3] if x in tl) + '</div></section>' for c in site['cats'])
-    return (f'<div class="shead"><span class="kick">Empieza aquí</span><h2>Las herramientas más usadas</h2><p>Lo que más consulta la gente cada día: la matrícula de un coche, la gasolina de hoy y lo que cuesta un viaje.</p></div><div class="feat">{feat}</div>'
+    return (f'<div class="shead"><span class="kick">Empieza aquí</span><h2>Las herramientas más usadas</h2><p>{site.get("popular_sub","Las calculadoras que más se consultan cada día.")}</p></div><div class="feat">{feat}</div>'
             f'<div class="shead" id="todas"><span class="kick">Todas las herramientas</span><h2>Explora por categorías</h2><p>{len(tl)} calculadoras gratuitas, ordenadas por lo que necesitas resolver.</p></div><div class="cats"{' style="--cc:4"' if len(site['cats']) == 4 else ''}>{cards}</div>{secs}')
 
 def page(site, slug, title, desc, body, faqs=(), h1=None, extra_js=""):

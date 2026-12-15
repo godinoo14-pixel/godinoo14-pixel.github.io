@@ -1422,7 +1422,7 @@ _set("puentes-2027", 4, lambda f: list(f) + [
 
 import re as _re_f
 S['home_intro'] = _re_f.sub(r'<nav class="share" aria-label="Lo más buscado estos días">.*?</nav>',
-    '<nav class="share" aria-label="Lo más buscado estos días"><span>Lo más buscado estos días:</span><a href="premio-loteria-navidad.html">Lotería de Navidad y del Niño</a><a href="paga-extra-navidad.html">Paga extra de Navidad</a><a href="cuantos-dias-faltan.html">Días para Navidad</a><a href="puentes-2027.html">Puentes 2027</a><a href="calendario-laboral-2027.html">Calendario laboral 2027</a><a href="dias-entre-fechas.html">Días entre fechas</a></nav>',
+    '<nav class="share" aria-label="Lo más buscado estos días"><span>Lo más buscado estos días:</span><a href="premio-loteria-navidad.html">Lotería de Navidad y del Niño</a><a href="cuantos-dias-faltan.html">Días para Navidad</a><a href="que-dia-de-la-semana.html">¿Qué día cae?</a><a href="fases-luna.html">Luna llena de Nochebuena</a><a href="paga-extra-navidad.html">Paga extra de Navidad</a><a href="puentes-2027.html">Puentes 2027</a></nav>',
     S['home_intro'], count=1, flags=_re_f.S)
 
 # --- Mejoras (10/12/2026, ejecución extra pedida por Pedro): las dos páginas de herramienta más cortas.
@@ -1571,3 +1571,97 @@ def _seo(over):
             P[i] = tuple(p)
 _seo({'cuantos-dias-faltan': ('¿Cuántos días quedan para el 24 de diciembre? Cuenta atrás', 'Cuenta atrás en directo para Nochebuena, Navidad, las vacaciones, Nochevieja y Reyes: los días, horas y minutos que quedan. También para la fecha que tú elijas.'), 'que-dia-de-la-semana': ('¿Qué día cae? Día de la semana de cualquier fecha', 'Mira al momento qué día de la semana cae el sábado que viene, el 25 o el 31 de diciembre o cualquier fecha. Nochebuena 2026 es jueves y Reyes 2027, miércoles.'), 'fases-luna': ('¿Cuándo es la próxima luna llena? Fases de la luna 2027', 'Próxima luna llena y luna nueva con día y hora exacta en España, cómo está la luna hoy y el calendario lunar de 2026 y 2027 mes a mes.'), 'calcular-antiguedad-laboral': ('Calcular antigüedad laboral y trienios: años, meses y días', 'Pon tu fecha de alta y mira cuántos años, meses y días llevas en la empresa, cuántos trienios o quinquenios tienes y cuándo cumples el siguiente.'), 'premio-loteria-navidad': ('Lotería de Navidad 2026: cuánto cobras tras Hacienda', 'Calcula lo que te queda limpio de tu décimo: Hacienda retiene el 20 % de lo que pase de 40.000 €. Tabla de premios del 22 de diciembre y del Niño.')})
 _seo({'dias-entre-fechas': ('Contador de días entre dos fechas: naturales y hábiles', 'Cuenta los días naturales (calendario) y hábiles entre dos fechas, sin fines de semana ni festivos nacionales, y las semanas y meses exactos.'), 'dias-habiles': ('Calculadora de días hábiles en España entre dos fechas', 'Cuenta los días hábiles entre dos fechas sin sábados, domingos ni festivos nacionales de 2026 y 2027, y añade los de tu comunidad. Con los de cada mes.')})
+
+
+# --- Mejoras (15/12/2026), con los datos de Search Console del 14/12: páginas con más impresiones y 0 clics, y la lotería (sorteo el 22/12) ---
+# Cuenta atrás (222 impresiones, posición 9,6): respuesta directa arriba, vacaciones escolares con calendarios oficiales y tabla día a día.
+S['popular_sub'] = "Lo que más se consulta cada día: días entre fechas, días hábiles, festivos y la cuenta atrás."
+_add("cuantos-dias-faltan", '<p class="lead">', """<p class="lead" id="ya"><b>Hoy, ¿cuántos días quedan?</b> Nochebuena es el jueves 24 de diciembre de 2026, Navidad el viernes 25, Nochevieja el jueves 31 y Reyes el miércoles 6 de enero de 2027.</p>
+<script>(function(){var e=document.getElementById('ya'),h=new Date();h=Date.UTC(h.getFullYear(),h.getMonth(),h.getDate());var L=[['el 24 de diciembre (Nochebuena)',11,24],['Navidad',11,25],['Nochevieja',11,31],['Reyes',0,6]],o=[];
+L.forEach(function(x){var y=new Date().getFullYear(),t=Date.UTC(y,x[1],x[2]);if(t<h)t=Date.UTC(y+1,x[1],x[2]);o.push([Math.round((t-h)/864e5),x[0]]);});o.sort(function(a,b){return a[0]-b[0];});
+e.innerHTML=o.map(function(x,i){var d=x[0]===0?'hoy es '+x[1].replace(/^el /,''):(x[0]===1?'queda <b>1 día</b>':'quedan <b>'+x[0]+' días</b>')+' para '+x[1];return i?d:d.charAt(0).toUpperCase()+d.slice(1);}).join(' · ')+'.';})();</script>
+<p>""")
+_add("cuantos-dias-faltan", '<option value="12-31">', '<option value="12-23">Vacaciones escolares de Navidad (23 de diciembre)</option><option value="12-31">')
+_add("cuantos-dias-faltan", "<h2>Cómo contamos los días</h2>", """<h2>¿Cuánto falta para las vacaciones de Navidad del colegio?</h2>
+<p>En el curso 2026-2027 las vacaciones escolares empiezan entre el <b>22 y el 24 de diciembre</b> según la comunidad, y la vuelta al cole es entre el <b>jueves 7 y el lunes 11 de enero de 2027</b>. Estas son las fechas que hemos comprobado en los calendarios oficiales:</p>
+<div style="overflow-x:auto"><table><tr><th>Comunidad</th><th>Último día de clase</th><th>Vuelta al cole</th><th>Calendario oficial</th></tr>
+<tr><td>Comunidad de Madrid</td><td>Martes 22 de diciembre</td><td>Lunes 11 de enero (7 y 8, no lectivos)</td><td><a href="https://www.comunidad.madrid/docs/2026-06/bocm-131-04-06-2026_orden-2034-calendario-escolar-curso-2026-27.pdf" rel="noopener" target="_blank">BOCM</a></td></tr>
+<tr><td>Castilla y León</td><td>Martes 22 de diciembre</td><td>Lunes 11 de enero</td><td><a href="https://www.educa.jcyl.es/en/calendario-escolar-e1c54.files/1893084-BOCYL-D-28052026-101-28.pdf" rel="noopener" target="_blank">BOCYL</a></td></tr>
+<tr><td>Canarias</td><td>Martes 22 de diciembre</td><td>Lunes 11 de enero</td><td><a href="https://www.gobiernodecanarias.org/boc/2026/075/1240.html" rel="noopener" target="_blank">BOC</a></td></tr>
+<tr><td>Aragón</td><td>Martes 22 de diciembre (por la mañana)</td><td>Jueves 7 de enero</td><td><a href="https://educa.aragon.es/documents/20126/2820569/Calendario+Escolar+2026-2027+-+Educaragon.pdf/50447fc8-06ec-56ce-0fb0-3906719f4b18?t=1786103855636" rel="noopener" target="_blank">Educaragón</a></td></tr>
+<tr><td>Andalucía (Cádiz)</td><td>Martes 22 de diciembre</td><td>Lunes 11 de enero</td><td><a href="https://www.juntadeandalucia.es/educacion/portales/documents/1197071/0/Resoluci%C3%B3n%20calendario%20escolar%202026_2027.pdf/5c97e0d2-d79a-e80a-9433-d3f1e305f8fd" rel="noopener" target="_blank">Junta, Cádiz</a></td></tr>
+<tr><td>Andalucía (Granada)</td><td>Martes 22 de diciembre</td><td>Jueves 7 de enero</td><td><a href="https://www.juntadeandalucia.es/educacion/portales/documents/1197087/4286700/Resoluci%C3%B3n%2027%20mayo%202026%20calendario%20escolar%20curso%202026-2027%20Granada%20-%20con%20anexos.pdf/f7a1efc3-e16c-b891-4179-8c29ab1288cf" rel="noopener" target="_blank">Junta, Granada</a></td></tr></table></div>
+<p class="note">En Andalucía cada provincia fija su calendario. Tu centro o tu municipio puede tener además días no lectivos propios: confírmalo en la web del colegio o de tu consejería de Educación.</p>
+<h2>Días que quedan para Nochebuena, Navidad y Reyes, día a día</h2>
+<div style="overflow-x:auto"><table><tr><th>Si hoy es…</th><th>Nochebuena (24)</th><th>Navidad (25)</th><th>Nochevieja (31)</th><th>Reyes (6 ene)</th></tr>
+""" + "".join(f"<tr><td>{['Mar.','Mié.','Jue.','Vie.','Sáb.','Dom.','Lun.'][(d-15)%7]} {d} dic.</td><td>{24-d or 'hoy'}</td><td>{25-d}</td><td>{31-d}</td><td>{37-d}</td></tr>" for d in range(15, 25)) + """</table></div>
+<p>¿Quieres saber en qué día de la semana cae otra fecha? Míralo en <a href="que-dia-de-la-semana.html">¿qué día cae?</a> Y si vas a mirar al cielo, esta Nochebuena hay <a href="fases-luna.html">luna llena</a>.</p>
+<h2>Cómo contamos los días</h2>""")
+_set("cuantos-dias-faltan", 4, lambda f: [("¿Cuántos días quedan para el 24 de diciembre?", "Lo tienes en la primera línea de esta página, calculado con la fecha de hoy. Como referencia: el 15 de diciembre quedan 9 días para Nochebuena, el 20 de diciembre quedan 4 y el 23 queda 1. En 2026 el 24 de diciembre es jueves."),
+    ("¿Cuándo empiezan las vacaciones de Navidad del colegio en 2026?", "Entre el 22 y el 24 de diciembre de 2026 según la comunidad. En Madrid, Castilla y León, Canarias y Aragón el último día de clase es el martes 22 de diciembre. Se vuelve a clase entre el 7 y el 11 de enero de 2027.")] + list(f))
+
+# ¿Qué día cae? (131 impresiones, posición 8,4; «qué día cae el sábado que viene»): próximos siete días y todos los sábados y domingos hasta enero.
+_add("que-dia-de-la-semana", "<h2>¿Por qué cada año cambia el día?</h2>", """<h2>¿Qué día cae el sábado que viene?</h2>
+<p>Estas son las fechas de los próximos siete días y las de la semana siguiente. Se calculan solas al abrir la página.</p>
+<div style="overflow-x:auto"><table id="pd"><tr><th>Día</th><th>El próximo</th><th>El siguiente</th></tr><tr><td>Sábado</td><td>19 de diciembre de 2026</td><td>26 de diciembre de 2026</td></tr><tr><td>Domingo</td><td>20 de diciembre de 2026</td><td>27 de diciembre de 2026</td></tr></table></div>
+<script>(function(){var t=document.getElementById('pd'),h='<tr><th>Día</th><th>El próximo</th><th>El siguiente</th></tr>',b=new Date();b.setHours(12,0,0,0);
+var f=function(n){var d=new Date(b.getTime());d.setDate(d.getDate()+n);return d;},o={day:'numeric',month:'long'};
+for(var i=1;i<8;i++){var d=f(i),w=d.toLocaleDateString('es-ES',{weekday:'long'}),s=d.getDay()%6===0;w=w.charAt(0).toUpperCase()+w.slice(1);h+='<tr><td>'+(s?'<b>'+w+'</b>':w)+(i===1?' (mañana)':'')+'</td><td>'+(s?'<b>':'')+d.toLocaleDateString('es-ES',o)+(s?'</b>':'')+'</td><td>'+f(i+7).toLocaleDateString('es-ES',o)+'</td></tr>';}t.innerHTML=h;})();</script>
+<p>En España decimos «el sábado que viene» para el próximo sábado del calendario. Si hoy ya es viernes o hay dudas, di la fecha: «el sábado 26» no se puede entender mal.</p>
+<h2>Fines de semana de diciembre de 2026 y enero de 2027</h2>
+<table><tr><th>Sábado</th><th>Domingo</th><th>Qué hay cerca</th></tr>
+<tr><td>19 de diciembre</td><td>20 de diciembre</td><td>Último fin de semana antes de la Lotería (martes 22)</td></tr>
+<tr><td>26 de diciembre</td><td>27 de diciembre</td><td>Con Navidad en viernes 25, tres días seguidos</td></tr>
+<tr><td>2 de enero</td><td>3 de enero</td><td>Con Año Nuevo en viernes 1, tres días seguidos</td></tr>
+<tr><td>9 de enero</td><td>10 de enero</td><td>Después de Reyes (miércoles 6)</td></tr>
+<tr><td>16 de enero</td><td>17 de enero</td><td>San Antón (domingo 17)</td></tr>
+<tr><td>23 de enero</td><td>24 de enero</td><td>Luna llena el viernes 22</td></tr>
+<tr><td>30 de enero</td><td>31 de enero</td><td>Último fin de semana del mes</td></tr></table>
+<h2>¿Por qué cada año cambia el día?</h2>""")
+_set("que-dia-de-la-semana", 4, lambda f: list(f) + [
+    ("¿Qué día cae el 25 y el 31 de diciembre de 2026?", "El 25 de diciembre de 2026, Navidad, cae en viernes. El 31 de diciembre de 2026, Nochevieja, cae en jueves, y el 1 de enero de 2027 en viernes."),
+    ("¿Qué día de la semana es Reyes en 2027?", "Miércoles: el 6 de enero de 2027. La cabalgata y la noche de Reyes son el martes 5 de enero.")])
+
+# Fases de la luna (119 impresiones, posición 20,8; «¿cuándo es luna llena?»): respuesta directa y luna llena de Nochebuena.
+# Comprobado con efemérides (PyEphem): llena 24/12/2026 01:28 UTC a 356.738 km, la más cercana de 2026; 22/1/2027 a 357.644 km.
+_add("fases-luna", "<h2>Las cuatro fases de la luna</h2>", """<h2>¿Cuándo es luna llena? Diciembre de 2026 y enero de 2027</h2>
+<p>La próxima luna llena es la madrugada del <b>jueves 24 de diciembre de 2026, a las 02:28</b> en la península (01:28 en Canarias): la noche del 23 al 24. En Nochebuena la verás todavía casi entera, alta en el cielo toda la noche. Es además la <b>superluna</b> más cercana del año: la Luna estará a unos 356.700 km de la Tierra, frente a los más de 406.000 km de la luna llena más lejana de 2026, la del 31 de mayo. Por eso se ve algo más grande y más brillante.</p>
+<table><tr><th>Fase</th><th>Fecha</th><th>Hora peninsular</th></tr>
+<tr><td>Luna nueva</td><td>Miércoles 9 de diciembre</td><td>01:51</td></tr>
+<tr><td>Cuarto creciente</td><td>Jueves 17 de diciembre</td><td>06:42</td></tr>
+<tr><td><b>Luna llena</b></td><td><b>Jueves 24 de diciembre</b></td><td><b>02:28</b></td></tr>
+<tr><td>Cuarto menguante</td><td>Miércoles 30 de diciembre</td><td>19:59</td></tr>
+<tr><td>Luna nueva</td><td>Jueves 7 de enero</td><td>21:24</td></tr>
+<tr><td>Cuarto creciente</td><td>Viernes 15 de enero</td><td>21:34</td></tr>
+<tr><td><b>Luna llena</b></td><td><b>Viernes 22 de enero</b></td><td><b>13:17</b></td></tr></table>
+<p>A la luna llena de diciembre se la llama <b>luna fría</b>, y a la de enero, <b>luna del lobo</b>: son nombres populares de los almanaques de Norteamérica, no astronómicos. La mejor hora para una foto es al anochecer, cuando sale por el este cerca del horizonte: mira <a href="hora-amanecer-anochecer.html">a qué hora anochece en tu ciudad</a>.</p>
+<h2>Las cuatro fases de la luna</h2>""")
+_set("fases-luna", 4, lambda f: list(f) + [
+    ("¿Hay luna llena en Nochebuena de 2026?", "Sí, prácticamente: la luna llena exacta es el 24 de diciembre de 2026 a las 02:28 de la madrugada (hora peninsular), así que la noche del 24 se ve casi entera, con cerca del 99 % iluminado."),
+    ("¿Cuándo es la próxima superluna?", "El 24 de diciembre de 2026, con la Luna a unos 356.700 km, la luna llena más cercana de 2026. La siguiente, el 22 de enero de 2027, queda casi igual de cerca, a unos 357.600 km.")])
+
+# Lotería de Navidad (69 impresiones, posición 9; sorteo el 22/12): reparto por lo que juegas y qué hacer si toca.
+_add("premio-loteria-navidad", "<h2>Premios de la Lotería del Niño por décimo</h2>", """<h2>Cuánto cobras según lo que juegas: participaciones y décimos compartidos</h2>
+<p>Dinero que te queda <b>limpio, después de Hacienda</b>, según los euros que lleves de ese número. Sirve igual para una participación de la oficina o del bar que para tu parte de un décimo a medias.</p>
+<div style="overflow-x:auto"><table><tr><th>Juegas</th><th>El Gordo</th><th>Segundo premio</th><th>Tercer premio</th><th>Pedrea</th></tr>
+<tr><td>1 €</td><td>16.400 €</td><td>5.400 €</td><td>2.400 €</td><td>5 €</td></tr>
+<tr><td>2 €</td><td>32.800 €</td><td>10.800 €</td><td>4.800 €</td><td>10 €</td></tr>
+<tr><td>4 €</td><td>65.600 €</td><td>21.600 €</td><td>9.600 €</td><td>20 €</td></tr>
+<tr><td>5 €</td><td>82.000 €</td><td>27.000 €</td><td>12.000 €</td><td>25 €</td></tr>
+<tr><td>10 € (medio décimo)</td><td>164.000 €</td><td>54.000 €</td><td>24.000 €</td><td>50 €</td></tr>
+<tr><td>20 € (un décimo)</td><td>328.000 €</td><td>108.000 €</td><td>48.000 €</td><td>100 €</td></tr></table></div>
+<p>Ojo con las participaciones que llevan <b>donativo</b>: si pagas 5 € y 1 € es para la asociación, solo juegas 4 €, y el premio se calcula sobre esos 4 €. Lo que juegas de verdad tiene que estar escrito en la participación.</p>
+<h2>Qué hacer si te toca el 22 de diciembre</h2>
+<ol><li><b>Comprueba el número</b> en la lista oficial cuando termine el sorteo, no solo en la tele o en un mensaje.</li>
+<li><b>Guarda el décimo</b>: es un documento al portador, y quien lo tiene lo cobra. Hazle una foto por las dos caras y no la publiques en redes.</li>
+<li>Si el décimo es <b>compartido</b>, deja por escrito quién juega y cuánto, y al cobrarlo identificad a todos los ganadores: así cada uno cobra su parte con su retención y nadie parece que os está donando dinero.</li>
+<li><b>No tengas prisa</b> ni aceptes que te lo compren: tienes tres meses para cobrarlo.</li></ol>
+<h2>Premios de la Lotería del Niño por décimo</h2>""")
+_set("premio-loteria-navidad", 4, lambda f: list(f) + [
+    ("¿Cuánto me toca si llevo una participación de 5 € del Gordo?", "Te quedan 82.000 € limpios. Te corresponden 100.000 € (la cuarta parte de 400.000 €), con 10.000 € exentos; Hacienda retiene el 20 % de los 90.000 € restantes, es decir, 18.000 €. Si parte de los 5 € es donativo, calcula solo con lo que juegas."),
+    ("¿Cuánto dinero es la pedrea por décimo?", "100 € por décimo (5 € por cada euro jugado), sin impuestos. Como el décimo cuesta 20 €, ganas 80 €.")])
+_seo({'paga-extra-navidad': ('Paga extra de Navidad 2026: cuánto cobro y cuándo', 'Calcula tu paga extra de Navidad en bruto y en neto según los días trabajados, la jornada y el IRPF. Cuándo la cobran trabajadores, funcionarios y pensionistas.'),
+ 'puentes-2027': ('Puentes 2027 por comunidades y qué días pedir', 'Todos los puentes de 2027 en España: con 4 días de vacaciones encadenas 15 libres. Elige tu comunidad y mira qué días pedir.'),
+ 'calendario-laboral-2027': ('Calendario laboral 2027 por comunidades (BOE)', 'Festivos de 2027 de tu comunidad según el BOE, puentes y días laborables de cada mes: 251 en la mayoría de comunidades. Añade tus festivos locales.'),
+ 'calcular-finiquito': ('Calcular finiquito 2026: vacaciones, pagas y días', 'Calcula tu finiquito con tus fechas: días del último mes, vacaciones no disfrutadas, pagas extra y fin de contrato temporal. Y qué revisar antes de firmar.'),
+ 'calculadora-vacaciones': ('¿Cuántos días de vacaciones me quedan? 2026 y 2027', 'Calcula los días de vacaciones que te corresponden según lo trabajado, los que te quedan y si te da tiempo a cogerlos antes del 31 de diciembre.')})

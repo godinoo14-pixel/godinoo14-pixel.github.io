@@ -1522,7 +1522,7 @@ _lz("consumo-electrodomesticos", 4, lambda f: list(f) + [
 
 import re as _re_l
 S['home_intro'] = _re_l.sub(r'<nav class="share" aria-label="Lo más buscado estos días">.*?</nav>',
-    '<nav class="share" aria-label="Lo más buscado estos días"><span>Lo más buscado estos días:</span><a href="precio-luz-hoy.html">Precio de la luz hoy</a><a href="consumo-luces-navidad.html">Luces de Navidad</a><a href="calefaccion-mas-barata.html">Calefacción más barata</a><a href="consumo-electrodomesticos.html">Consumo de electrodomésticos</a><a href="calcular-factura-luz.html">Calcular la factura</a><a href="ahorro-led.html">Bombillas LED</a></nav>',
+    '<nav class="share" aria-label="Lo más buscado estos días"><span>Lo más buscado estos días:</span><a href="precio-luz-hoy.html">Precio de la luz hoy</a><a href="consumo-luces-navidad.html">Luces de Navidad</a><a href="calefaccion-mas-barata.html">Calefacción más barata</a><a href="consumo-electrodomesticos.html">Consumo de electrodomésticos</a><a href="calcular-factura-luz.html">Calcular la factura</a><a href="bono-social-luz.html">Bono social en 2027</a><a href="calcular-factura-gas.html">Factura del gas</a></nav>',
     S['home_intro'], count=1, flags=_re_l.S)
 
 # --- Mejoras (10/12/2026, ejecución extra pedida por Pedro): las dos páginas de herramienta más cortas.
@@ -1652,3 +1652,53 @@ def _seo(over):
             p[1], p[2] = t, d
             P[i] = tuple(p)
 _seo({'calcular-factura-gas': ('Simulador de la factura del gas con la tarifa TUR (2026)', 'Calcula cuánto pagarás de gas natural con la tarifa regulada TUR 1, TUR 2 o el precio de tu compañía: término fijo, consumo, impuesto, contador e IVA.'), 'bono-social-luz': ('Bono social de la luz 2026: calcula tu descuento', 'Cuánto te descuenta el bono social eléctrico (42,5 % o 57,5 % hasta el 31/12/2026), cuántos kWh entran con descuento y si tu renta cumple el límite.'), 'consumo-calefaccion-gas': ('¿Cuánto gasta la calefacción de gas al mes? Calculadora', 'Coste al mes y al año de la calefacción de gas según los metros de tu casa, la zona, el aislamiento y el termostato, y cuánto ahorras bajando un grado.')})
+
+
+# --- Mejoras (15/12/2026): bono social (71 impresiones, posición 8,7): qué pasa en 2027; factura del gas (96, posición 6,9): tabla de facturas y cambio de la TUR el 1 de enero;
+#     freidora de aire (la página más corta, 7 vistas): tabla de consumo por minutos y potencia. Títulos cortos en las páginas con visitas. ---
+S['popular_sub'] = "Lo que más se consulta cada día: el precio de la luz de hoy, la factura y lo que gasta cada aparato."
+def _lzf(slug, faq, first=False):
+    _lz(slug, 4, lambda f: (list(faq) + list(f)) if first else (list(f) + list(faq)))
+_lza("bono-social-luz", "<h2>Cómo se calcula</h2>", """<h2>¿Qué pasa con el bono social en 2027?</h2>
+<p>Los descuentos reforzados del 42,5 % y el 57,5 % terminan el <b>31 de diciembre de 2026</b>. A 15 de diciembre de 2026 no nos consta ninguna prórroga publicada en el BOE. Si no la hay, desde el <b>1 de enero de 2027</b> se aplican los porcentajes del <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2017-11505" rel="noopener" target="_blank">Real Decreto 897/2017</a>: 35 % y 50 %. El bono no desaparece ni hay que volver a pedirlo: solo baja el descuento.</p>
+<div style="overflow-x:auto"><table><tr><th>Pareja con 250 kWh al mes</th><th>Descuento en 2026</th><th>Desde 2027, sin prórroga</th><th>Diferencia</th></tr>
+<tr><td>Consumidor vulnerable</td><td>42,5 %: 15,71 € al mes</td><td>35 %: 12,94 € al mes</td><td>2,77 € más al mes</td></tr>
+<tr><td>Vulnerable severo</td><td>57,5 %: 21,26 € al mes</td><td>50 %: 18,49 € al mes</td><td>2,77 € más al mes</td></tr></table></div>
+<p>Son las cifras del ejemplo de abajo (9,50 € de potencia y 37,50 € de energía). La calculadora cambia sola a los porcentajes de 2027 a partir del 1 de enero; si el Gobierno aprueba una prórroga, la actualizaremos.</p>
+<p><b>Un motivo para pedirlo antes de fin de año:</b> quien tiene el bono social eléctrico a 31 de diciembre recibe al año siguiente el <b>bono social térmico</b>, una ayuda en un solo pago para la calefacción, el agua caliente o la cocina, sin tener que solicitarla.</p>
+<h2>Cómo se calcula</h2>""")
+_lzf("bono-social-luz", [("¿Cuánto descuenta el bono social de la luz en 2027?", "Si no se aprueba una prórroga, el 35 % para los consumidores vulnerables y el 50 % para los vulnerables severos, los porcentajes del Real Decreto 897/2017. Los actuales, 42,5 % y 57,5 %, terminan el 31 de diciembre de 2026. A 15 de diciembre no nos consta ninguna prórroga publicada."),
+ ("¿Tengo que volver a pedir el bono social en enero?", "No por el cambio de porcentaje: el descuento nuevo se aplica solo. Lo que sí caduca es el propio bono, que dura dos años y hay que renovar si sigues cumpliendo los requisitos.")], True)
+_lza("calcular-factura-gas", "<h2>Cómo se calcula la factura del gas</h2>", """<h2>¿Cuánto se paga de gas al mes? Tabla con la TUR</h2>
+<p>Factura de 30 días con la tarifa regulada de octubre a diciembre de 2026, con el impuesto de hidrocarburos y el IVA del 21 % incluidos y sin el alquiler del contador:</p>
+<div style="overflow-x:auto"><table><tr><th>Consumo al mes</th><th>Uso típico</th><th>Tarifa</th><th>Pagas</th></tr>
+<tr><td>100 kWh</td><td>Agua caliente, 1-2 personas</td><td>TUR 1</td><td>11,21 €</td></tr>
+<tr><td>200 kWh</td><td>Agua caliente y cocina, 3-4 personas</td><td>TUR 1</td><td>17,85 €</td></tr>
+<tr><td>500 kWh</td><td>Piso con calefacción, mes suave</td><td>TUR 2</td><td>41,67 €</td></tr>
+<tr><td>700 kWh</td><td>Piso con calefacción, diciembre</td><td>TUR 2</td><td>54,44 €</td></tr>
+<tr><td>1.000 kWh</td><td>Piso grande, mes frío</td><td>TUR 2</td><td>73,60 €</td></tr>
+<tr><td>1.300 kWh</td><td>Casa poco aislada, enero</td><td>TUR 2</td><td>92,75 €</td></tr></table></div>
+<p>Si tu factura es bimestral, duplica la cifra del consumo mensual. Si pagas bastante más con los mismos kWh, mira el precio del kWh y los servicios añadidos de tu contrato.</p>
+<h2>¿Cuándo cambia el precio del gas? Enero de 2027</h2>
+<p>La TUR se revisa cada tres meses: los precios de esta página valen hasta el <b>31 de diciembre de 2026</b> y los nuevos, que se publican en el BOE a finales de mes, se aplican desde el <b>1 de enero de 2027</b>. Si tu factura va a caballo entre diciembre y enero, cada periodo se cobra con su precio. Con una oferta del mercado libre, el precio cambia cuando lo diga tu contrato.</p>
+<h2>Cómo se calcula la factura del gas</h2>""")
+_lzf("calcular-factura-gas", [("¿Cuándo cambia la tarifa TUR de gas?", "Cada trimestre: el 1 de enero, el 1 de abril, el 1 de julio y el 1 de octubre. La próxima revisión es la del 1 de enero de 2027 y se publica en el BOE a finales de diciembre."),
+ ("¿Cuánto se paga por 500 kWh de gas?", "Con la TUR 2 de octubre a diciembre de 2026, unos 41,67 € en una factura de 30 días, con impuestos y sin contar el alquiler del contador.")])
+_lza("consumo-freidora-aire", "<h2>Cuándo compensa cada uno</h2>", """<h2>Consumo de una freidora de aire según los minutos</h2>
+<p>Coste de cada uso con la luz a 0,15 €/kWh, según la potencia que pone en la etiqueta de tu freidora:</p>
+<div style="overflow-x:auto"><table><tr><th>Tiempo</th><th>1.400 W</th><th>1.500 W</th><th>1.800 W</th><th>2.000 W</th><th>Para qué</th></tr>
+<tr><td>10 min</td><td>2,8 cts.</td><td>3,0 cts.</td><td>3,6 cts.</td><td>4,0 cts.</td><td>Recalentar, verduras finas</td></tr>
+<tr><td>15 min</td><td>4,2 cts.</td><td>4,5 cts.</td><td>5,4 cts.</td><td>6,0 cts.</td><td>Patatas congeladas, croquetas</td></tr>
+<tr><td>20 min</td><td>5,6 cts.</td><td>6,0 cts.</td><td>7,2 cts.</td><td>8,0 cts.</td><td>Patatas frescas, alitas</td></tr>
+<tr><td>30 min</td><td>8,4 cts.</td><td>9,0 cts.</td><td>10,8 cts.</td><td>12,0 cts.</td><td>Muslos de pollo, bizcocho</td></tr>
+<tr><td>40 min</td><td>11,2 cts.</td><td>12,0 cts.</td><td>14,4 cts.</td><td>16,0 cts.</td><td>Pollo entero pequeño</td></tr></table></div>
+<p>Una freidora más potente no siempre gasta más: calienta antes y suele acabar unos minutos antes. Lo que de verdad dispara el consumo es hacer dos o tres tandas. Para la cena de Navidad, con un asado para seis u ocho personas, sale mejor el horno: calcula <a href="consumo-horno-electrico.html">cuánto gasta el horno con cordero o pavo</a> y elige la hora con el <a href="precio-luz-hoy.html">precio de la luz de hoy</a>.</p>
+<h2>Cuándo compensa cada uno</h2>""")
+_lzf("consumo-freidora-aire", [("¿Cuánto gasta una freidora de aire en 20 minutos?", "Una de 1.500 W, unos 0,4 kWh: 6 céntimos con la luz a 0,15 €/kWh. Una de 2.000 W, unos 8 céntimos. Usarla así todos los días cuesta menos de 2,50 € al mes.")])
+_seo({'bono-social-luz': ('Bono social de la luz 2026 y 2027: calcula tu descuento', 'Qué descuento tienes hasta el 31/12/2026 (42,5 % o 57,5 %), cuánto baja en 2027 si no hay prórroga y si tu renta cumple el límite del bono social.'),
+ 'calcular-factura-gas': ('Calcular factura del gas: simulador con la TUR 2026', 'Pon tus kWh o m³ y calcula cuánto pagas de gas con la TUR 1, la TUR 2 o tu compañía, con impuestos. Tabla por consumo y cuándo cambia el precio en 2027.'),
+ 'consumo-freidora-aire': ('¿Cuánto gasta una freidora de aire? Tabla y calculadora', 'Una freidora de aire de 1.500 W gasta unos 6 céntimos en 20 minutos. Calcula la tuya por receta y compárala con el horno y el microondas.'),
+ 'precio-luz-hoy': ('Precio de la luz hoy por horas y mañana (PVPC)', 'Precio de la luz hora a hora hoy y mañana con los datos de Red Eléctrica: la hora más barata, la más cara y cuándo poner la lavadora.'),
+ 'consumo-electrodomesticos': ('Consumo de electrodomésticos: cuánta luz gasta cada uno', 'Calcula el consumo eléctrico de cada aparato y de toda tu casa, en kWh y en euros al mes, con una tabla de vatios de los electrodomésticos más comunes.'),
+ 'ahorro-led': ('¿Cuánto gasta una bombilla LED? Ahorro al mes y al año', 'Una LED de 9 W gasta unos 16 céntimos al mes. Calcula cuánto ahorras al cambiar halógenas o incandescentes y en cuántos meses recuperas el dinero.'),
+ 'consumo-luces-navidad': ('¿Cuánto gastan las luces de Navidad? Coste total', 'Calcula lo que gastan tus luces de Navidad al día y en todas las fiestas, LED o de incandescencia, del árbol al balcón, con el precio de la luz.')})
