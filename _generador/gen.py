@@ -288,6 +288,8 @@ def page(site, slug, title, desc, body, faqs=(), h1=None, extra_js=""):
     fonts = ""
     if v2:
         fonts = '<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>'
+        if site.get('domain') == 'cochecuentas.es' and ('carb/' in body or 'carb/' in extra_js):
+            fonts += '<script src="/carb-live.js"></script>'  # plan B de precios de carburantes (15/12/2026)
         hdr = v2_header(site)
         _c = catmap(site).get(slug)
         upd = ""
@@ -376,6 +378,8 @@ def build(site, pages):
         os.makedirs(f"{d}/fonts", exist_ok=True)
         _sh2.copyfile("vendor/inter/inter.woff2", f"{d}/fonts/inter.woff2")
         _sh2.copyfile("vendor/inter/OFL.txt", f"{d}/fonts/OFL.txt")
+        if site.get('domain') == 'cochecuentas.es':
+            _sh2.copyfile("vendor/carb-live.js", f"{d}/carb-live.js")
     grid = '<div class="grid">' + "".join(
         f'<a class="tool" href="{t[0]}.html"><h3>{t[1]}</h3><p>{t[2]}</p></a>' for t in site['tools']) + '</div>'
     home = ("index", site['home_title'], site['home_desc'],
