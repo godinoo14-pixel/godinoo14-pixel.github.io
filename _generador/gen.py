@@ -140,10 +140,14 @@ def _mix(acc, t, f):
     r, g, b = (int(acc[i:i + 2], 16) for i in (1, 3, 5))
     return "#%02x%02x%02x" % tuple(round(c + (t - c) * f) for c in (r, g, b))
 
+# Inter alojada en la propia web (15/12/2026): sin peticiones a Google Fonts (más rápido y sin enviar la IP del visitante a Google). Licencia SIL OFL en /fonts/OFL.txt.
+FONTFACE = "@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter.woff2) format('woff2')}\n"
+
+
 def css(acc, v2=False):
     if not v2:
         return _css(acc)
-    return _css(acc) + "\n" + V2CSS.replace("ACCBG", acc + "14").replace("ACCD", _mix(acc, 0, .18)).replace("ACCL", _mix(acc, 255, .38)).replace("ACC", acc)
+    return FONTFACE + _css(acc) + "\n" + V2CSS.replace("ACCBG", acc + "14").replace("ACCD", _mix(acc, 0, .18)).replace("ACCL", _mix(acc, 255, .38)).replace("ACC", acc)
 
 def _css(acc):
     return """*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d2433;background:#f6f7fb;line-height:1.6}
@@ -283,7 +287,7 @@ def page(site, slug, title, desc, body, faqs=(), h1=None, extra_js=""):
     after = ""
     fonts = ""
     if v2:
-        fonts = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">'
+        fonts = '<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>'
         hdr = v2_header(site)
         _c = catmap(site).get(slug)
         upd = ""
@@ -367,6 +371,11 @@ def build(site, pages):
     d = site['dir']
     os.makedirs(d, exist_ok=True)
     open(f"{d}/style.css", "w").write(css(site['acc'], bool(site.get('cats'))))
+    if site.get('cats'):
+        import shutil as _sh2
+        os.makedirs(f"{d}/fonts", exist_ok=True)
+        _sh2.copyfile("vendor/inter/inter.woff2", f"{d}/fonts/inter.woff2")
+        _sh2.copyfile("vendor/inter/OFL.txt", f"{d}/fonts/OFL.txt")
     grid = '<div class="grid">' + "".join(
         f'<a class="tool" href="{t[0]}.html"><h3>{t[1]}</h3><p>{t[2]}</p></a>' for t in site['tools']) + '</div>'
     home = ("index", site['home_title'], site['home_desc'],
