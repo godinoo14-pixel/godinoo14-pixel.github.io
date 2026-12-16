@@ -440,7 +440,7 @@
     "unicos": 1
    },
    "calculadoradias.es": {
-    "vistas": 2,
+    "vistas": 3,
     "unicos": 0
    },
    "gastoluz.es": {
@@ -451,8 +451,8 @@
  },
  "total": {
   "cochecuentas.es": 237,
-  "calculadoradias.es": 121,
-  "gastoluz.es": 103
+  "calculadoradias.es": 123,
+  "gastoluz.es": 104
  },
  "paginas_desde_siempre": {
   "cochecuentas.es": {
@@ -493,7 +493,7 @@
    "plazo-pronto-pago-multa": 1
   },
   "calculadoradias.es": {
-   "index": 34,
+   "index": 35,
    "premio-loteria-navidad": 10,
    "dias-entre-fechas": 9,
    "paga-extra-navidad": 9,
@@ -518,15 +518,15 @@
    "permiso-nacimiento": 2,
    "hora-amanecer-anochecer": 2,
    "cuanto-cobro-de-baja": 2,
+   "semana-santa": 2,
    "calcular-dias-cotizados": 2,
    "calculadora-embarazo": 1,
    "indemnizacion-despido": 1,
    "plazo-devolucion-garantia": 1,
-   "plazos-procesales": 1,
-   "semana-santa": 1
+   "plazos-procesales": 1
   },
   "gastoluz.es": {
-   "index": 43,
+   "index": 44,
    "bono-social-luz": 10,
    "calcular-factura-gas": 10,
    "precio-luz-hoy": 8,
@@ -561,5 +561,5 @@
    "sobre-nosotros": 3
   }
  },
- "actualizado": "2026-12-16 01:19"
+ "actualizado": "2026-12-16 16:22"
 }
