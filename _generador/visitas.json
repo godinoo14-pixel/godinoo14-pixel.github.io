@@ -277,7 +277,7 @@
    },
    "gastoluz.es": {
     "vistas": 7,
-    "unicos": 0
+    "unicos": null
    }
   },
   "2026-12-04": {
@@ -444,22 +444,36 @@
     "unicos": 0
    },
    "gastoluz.es": {
+    "vistas": 2,
+    "unicos": 0
+   }
+  },
+  "2026-12-16": {
+   "cochecuentas.es": {
     "vistas": 1,
+    "unicos": 0
+   },
+   "calculadoradias.es": {
+    "vistas": 2,
+    "unicos": 0
+   },
+   "gastoluz.es": {
+    "vistas": 10,
     "unicos": 0
    }
   }
  },
  "total": {
-  "cochecuentas.es": 237,
+  "cochecuentas.es": 238,
   "calculadoradias.es": 123,
-  "gastoluz.es": 104
+  "gastoluz.es": 113
  },
  "paginas_desde_siempre": {
   "cochecuentas.es": {
    "index": 86,
    "matriculaciones": 47,
    "historial-coche-matricula": 19,
-   "calculadora-alcoholemia": 11,
+   "calculadora-alcoholemia": 12,
    "gasolineras-baratas": 10,
    "ultima-matricula": 7,
    "transferencia-coche": 7,
@@ -477,6 +491,7 @@
    "cuando-cambiar-neumaticos": 3,
    "coste-viaje-coche": 2,
    "multa-exceso-velocidad": 2,
+   "calculadora-anticongelante": 2,
    "sobre-nosotros": 2,
    "coste-anual-coche": 1,
    "impuesto-matriculacion": 1,
@@ -487,7 +502,6 @@
    "cuando-pasar-itv": 1,
    "radar-de-tramo": 1,
    "contrato-senal-coche": 1,
-   "calculadora-anticongelante": 1,
    "tiempo-viaje-coche": 1,
    "recuperar-puntos-carnet": 1,
    "plazo-pronto-pago-multa": 1
@@ -526,40 +540,40 @@
    "plazos-procesales": 1
   },
   "gastoluz.es": {
-   "index": 44,
-   "bono-social-luz": 10,
-   "calcular-factura-gas": 10,
-   "precio-luz-hoy": 8,
-   "consumo-electrodomesticos": 7,
-   "ahorro-led": 7,
-   "coste-cargar-coche-electrico": 7,
-   "calcular-factura-luz": 7,
-   "consumo-freidora-aire": 7,
-   "consumo-horno-electrico": 7,
-   "consumo-lavavajillas": 7,
-   "consumo-calefaccion-gas": 7,
-   "calefaccion-mas-barata": 7,
-   "calculadora-placas-solares": 6,
-   "consumo-luces-navidad": 6,
-   "consumo-frigorifico": 6,
-   "consumo-lavadora": 6,
-   "consumo-aerotermia": 6,
-   "consumo-estufa-pellets": 6,
-   "potencia-contratada": 5,
-   "calculadora-kwh": 5,
-   "coste-calefaccion-electrica": 5,
-   "coste-ducha-termo": 5,
-   "consumo-manta-electrica": 5,
-   "consumo-deshumidificador": 5,
-   "consumo-induccion-vitroceramica": 5,
-   "pvpc-o-tarifa-fija": 5,
-   "consumo-consola-ordenador": 5,
-   "coste-aire-acondicionado": 4,
-   "estufa-butano-vs-electrica": 4,
-   "consumo-secadora": 4,
-   "consumo-toallero-electrico": 4,
-   "sobre-nosotros": 3
+   "index": 49,
+   "calcular-factura-gas": 13,
+   "bono-social-luz": 12,
+   "precio-luz-hoy": 10,
+   "calcular-factura-luz": 10,
+   "consumo-electrodomesticos": 9,
+   "ahorro-led": 9,
+   "coste-cargar-coche-electrico": 9,
+   "consumo-freidora-aire": 9,
+   "consumo-horno-electrico": 9,
+   "consumo-lavavajillas": 9,
+   "consumo-calefaccion-gas": 9,
+   "calefaccion-mas-barata": 9,
+   "calculadora-placas-solares": 8,
+   "consumo-luces-navidad": 8,
+   "consumo-frigorifico": 8,
+   "consumo-lavadora": 8,
+   "consumo-aerotermia": 8,
+   "consumo-estufa-pellets": 8,
+   "potencia-contratada": 7,
+   "coste-calefaccion-electrica": 7,
+   "coste-ducha-termo": 7,
+   "consumo-manta-electrica": 7,
+   "consumo-deshumidificador": 7,
+   "consumo-induccion-vitroceramica": 7,
+   "pvpc-o-tarifa-fija": 7,
+   "consumo-consola-ordenador": 7,
+   "coste-aire-acondicionado": 6,
+   "calculadora-kwh": 6,
+   "estufa-butano-vs-electrica": 6,
+   "consumo-secadora": 6,
+   "consumo-toallero-electrico": 6,
+   "sobre-nosotros": 5
   }
  },
- "actualizado": "2026-12-16 16:22"
+ "actualizado": "2026-12-17 11:57"
 }
