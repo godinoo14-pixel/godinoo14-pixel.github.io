@@ -1702,3 +1702,49 @@ _seo({'bono-social-luz': ('Bono social de la luz 2026 y 2027: calcula tu descuen
  'consumo-electrodomesticos': ('Consumo de electrodomésticos: cuánta luz gasta cada uno', 'Calcula el consumo eléctrico de cada aparato y de toda tu casa, en kWh y en euros al mes, con una tabla de vatios de los electrodomésticos más comunes.'),
  'ahorro-led': ('¿Cuánto gasta una bombilla LED? Ahorro al mes y al año', 'Una LED de 9 W gasta unos 16 céntimos al mes. Calcula cuánto ahorras al cambiar halógenas o incandescentes y en cuántos meses recuperas el dinero.'),
  'consumo-luces-navidad': ('¿Cuánto gastan las luces de Navidad? Coste total', 'Calcula lo que gastan tus luces de Navidad al día y en todas las fiestas, LED o de incandescencia, del árbol al balcón, con el precio de la luz.')})
+
+
+# --- Mejoras (18/12/2026; AdSense rechazó gastoluz.es el 17/12 y el foco de Pedro es visitas y AdSense): fuentes oficiales en cada herramienta
+#     (bloque «Fuentes y método» de gen.py), sin enlaces a Amazon mientras no haya ID de afiliado (gen.py), «Sobre GastoLuz» con quién hay detrás y de dónde salen los datos,
+#     luces de Navidad (temporada): lo que cuesta toda la temporada según la decoración; LED (9 vistas): la etiqueta energética de las bombillas y los lúmenes ---
+_REE = ("Red Eléctrica de España: precios del mercado eléctrico y del PVPC", "https://www.ree.es/")
+_IDAE = ("IDAE: guías de ahorro y eficiencia energética", "https://www.idae.es/")
+_EPREL = ("EPREL: base de datos europea de etiquetado energético", "https://eprel.ec.europa.eu/")
+_CNMC = ("Comparador de ofertas de luz y gas de la CNMC", "https://comparador.cnmc.gob.es/")
+_TUR = ("BOE: tarifa de último recurso (TUR) de gas, 1/10 a 31/12/2026", "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20389")
+_BUT = ("BOE: precio máximo de la bombona de butano (noviembre de 2026)", "https://www.boe.es/boe/dias/2026/11/16/pdfs/BOE-A-2026-23896.pdf")
+S['src_default'] = [_REE, _IDAE, _EPREL]
+S['src'] = {
+    "precio-luz-hoy": [_REE, _CNMC], "calcular-factura-luz": [_REE, _CNMC, _IDAE], "pvpc-o-tarifa-fija": [_REE, _CNMC], "potencia-contratada": [_CNMC, _REE],
+    "bono-social-luz": [("Real Decreto 897/2017 del bono social, BOE", "https://www.boe.es/buscar/act.php?id=BOE-A-2017-11505"), ("Web oficial del bono social", "https://www.bonosocial.gob.es/"), _CNMC],
+    "calcular-factura-gas": [_TUR, _CNMC], "consumo-calefaccion-gas": [_TUR, _IDAE], "consumo-aerotermia": [_TUR, _REE, _IDAE],
+    "estufa-butano-vs-electrica": [_BUT, _REE, _IDAE], "consumo-estufa-pellets": [_BUT, _REE, _IDAE], "calefaccion-mas-barata": [_TUR, _BUT, _REE, _IDAE],
+    "calculadora-placas-solares": [("PVGIS: producción solar por ubicación (Comisión Europea)", "https://re.jrc.ec.europa.eu/pvg_tools/es/"), _REE, _IDAE],
+    "bateria-placas-solares": [("PVGIS: producción solar por ubicación (Comisión Europea)", "https://re.jrc.ec.europa.eu/pvg_tools/es/"), _REE, _IDAE],
+    "coste-cargar-coche-electrico": [_REE, _IDAE], "calculadora-kwh": [_REE, _IDAE],
+}
+S['about_data'] = "<p>El precio de la luz por horas es el PVPC oficial que publica <a href=\"https://www.ree.es/\" rel=\"noopener\" target=\"_blank\">Red Eléctrica de España</a>: lo descargamos varias veces al día y lo usan el precio de hoy, la portada y las calculadoras de consumo. Las tarifas reguladas del gas y del butano y el bono social salen del <a href=\"https://www.boe.es/\" rel=\"noopener\" target=\"_blank\">BOE</a>, y los consumos de referencia de los aparatos, de sus etiquetas energéticas y de las guías del IDAE. Cada calculadora enlaza sus fuentes en el apartado «Fuentes y método».</p>"
+_lza("consumo-luces-navidad", "<h2>Cómo se calcula</h2>", """<h2>¿Cuánto cuestan las luces en toda la Navidad?</h2>
+<p>Coste de tener la decoración encendida <b>del 1 de diciembre al 6 de enero (37 días), 5 horas al día</b> al anochecer, con la luz a 0,25 €/kWh con impuestos, un precio habitual de la tarde-noche con PVPC (el de hoy lo tienes en el <a href="precio-luz-hoy.html">precio de la luz por horas</a>):</p>
+<div style="overflow-x:auto"><table><tr><th>Decoración</th><th>Potencia</th><th>Consumo en 37 días</th><th>Coste total</th></tr>
+<tr><td>Árbol con 2 guirnaldas LED</td><td>10 W</td><td>1,9 kWh</td><td><b>0,46 €</b></td></tr>
+<tr><td>Árbol LED y cortina LED en el balcón</td><td>34 W</td><td>6,3 kWh</td><td><b>1,57 €</b></td></tr>
+<tr><td>Árbol con 2 guirnaldas incandescentes</td><td>80 W</td><td>14,8 kWh</td><td><b>3,70 €</b></td></tr>
+<tr><td>Casa decorada: árbol, 2 cortinas, reno LED y proyector</td><td>96 W</td><td>17,8 kWh</td><td><b>4,44 €</b></td></tr>
+<tr><td>Lo mismo, encendido 12 horas al día</td><td>96 W</td><td>42,6 kWh</td><td><b>10,66 €</b></td></tr>
+<tr><td>Muñeco hinchable con ventilador</td><td>60 W</td><td>11,1 kWh</td><td><b>2,78 €</b></td></tr></table></div>
+<p>La conclusión: con LED, la decoración de un piso cuesta menos de lo que se paga por un café, y lo que de verdad la encarece son las horas (dejarla toda la noche multiplica el gasto por más de dos) y lo que lleva motor. En la factura de enero se notan mucho más el horno de las comidas de Navidad y la calefacción: compara con la <a href="consumo-horno-electrico.html">calculadora del horno</a> y la <a href="calefaccion-mas-barata.html">calefacción más barata</a>.</p>
+<h2>Cómo se calcula</h2>""")
+_lzf("consumo-luces-navidad", [("¿Cuánto cuesta tener las luces de Navidad encendidas todo diciembre?", "Un árbol con dos guirnaldas LED (10 W) encendido 5 horas al día del 1 de diciembre al 6 de enero gasta 1,9 kWh: unos 46 céntimos con la luz a 0,25 €/kWh. Una casa bien decorada con LED (unos 100 W), alrededor de 4,50 €. Con bombillitas incandescentes, varias veces más.")])
+_lza("ahorro-led", "<h2>Cómo se calcula el ahorro</h2>", """<h2>Lúmenes y etiqueta energética: cómo elegir la bombilla</h2>
+<p>Para comparar bombillas, mira los <b>lúmenes</b> (la luz que da) y no los vatios (lo que gasta). Estas son las equivalencias que usa la normativa europea con las antiguas incandescentes:</p>
+<div style="overflow-x:auto"><table><tr><th>Incandescente</th><th>Lúmenes</th><th>LED típica</th><th>Uso habitual</th></tr>
+<tr><td>40 W</td><td>470 lm</td><td>4,5-5 W</td><td>Mesilla, pasillo</td></tr>
+<tr><td>60 W</td><td>806 lm</td><td>7-9 W</td><td>Dormitorio, lámpara de pie</td></tr>
+<tr><td>75 W</td><td>1.055 lm</td><td>9-11 W</td><td>Salón, cocina</td></tr>
+<tr><td>100 W</td><td>1.521 lm</td><td>13-15 W</td><td>Techo de estancia grande</td></tr></table></div>
+<p>Desde septiembre de 2021, las bombillas llevan la <b>etiqueta energética de la A a la G</b> (Reglamento (UE) 2019/2015), que se calcula con los lúmenes por vatio: hacen falta 210 lm/W para la A, 185 para la B, 160 para la C, 135 para la D, 110 para la E y 85 para la F. Por eso la mayoría de las LED normales, con unos 90-110 lm/W, salen con una <b>E o una F</b>: no es que gasten mucho, es que la escala se hizo exigente para dejar margen a las LED que vendrán. Una LED de 806 lm y 9 W (90 lm/W) es de clase F y aun así gasta un 85 % menos que la incandescente de 60 W. El código QR de la etiqueta lleva a su ficha en la base de datos europea EPREL, con la potencia y los lúmenes medidos.</p>
+<p><b>Ejemplo:</b> dos LED de 806 lm, una de 9 W (F) y otra de 6 W (D), encendidas 4 horas al día. La de 6 W gasta 4,4 kWh menos al año: unos 66 céntimos a 0,15 €/kWh. Compensa si cuesta poco más; si la diferencia de precio es de varios euros, tardas años en recuperarla.</p>
+<h2>Cómo se calcula el ahorro</h2>""")
+_lzf("ahorro-led", [("¿Por qué mi bombilla LED tiene una F en la etiqueta energética?", "Porque desde 2021 la escala va de la A a la G y es muy exigente: la A pide 210 lúmenes por vatio y una LED corriente da unos 90-110, que es una E o una F. Aun así, una LED de clase F gasta alrededor de un 85 % menos que una incandescente que dé la misma luz."),
+ ("¿Cuántos lúmenes necesito para un salón?", "Como referencia, entre 100 y 200 lúmenes por metro cuadrado para una luz general cómoda: unos 2.000-3.000 lm en un salón de 15-20 m², repartidos entre la lámpara de techo y las de apoyo. Una bombilla de 806 lm equivale a la antigua de 60 W.")])

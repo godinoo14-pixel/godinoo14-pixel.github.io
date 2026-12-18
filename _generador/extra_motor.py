@@ -2143,3 +2143,52 @@ _seo({'historial-coche-matricula': ('Historial de un coche gratis por matrícula
  'matriculaciones': ('Coches más vendidos en España 2026, por marca y zona', 'Ranking de los coches más vendidos en 2026 con datos de la DGT y matriculaciones por marca, modelo, provincia y municipio, mes a mes.'),
  'coste-viaje-coche': ('¿Cuánto cuesta un viaje en coche? Gasolina y peajes', 'Calcula la gasolina, los peajes y lo que paga cada persona en tu viaje en coche, con el precio medio del combustible de hoy en España.'),
  'kilometraje-dietas': ('¿A cuánto se paga el kilometraje en 2026? Calculadora', 'El kilometraje exento es de 0,26 € por km en 2026. Calcula lo que te corresponde por tus viajes de trabajo, las dietas exentas y lo que tributa.')})
+
+
+# --- Mejoras (18/12/2026; foco de Pedro: visitas y AdSense): fuentes oficiales en cada herramienta (bloque «Fuentes y método» de gen.py),
+#     alcoholemia (12 vistas, 69 impresiones en posición 7,5): la campaña de la DGT del 14 al 20/12 contada en pasado-presente para que no caduque y Nochevieja,
+#     portada: bloque «Conducir en invierno» con enlaces a las páginas que aún no reciben visitas. ---
+_DGT = ("Dirección General de Tráfico (DGT)", "https://www.dgt.es/")
+_LTRAF = ("Texto refundido de la Ley de Tráfico (RDL 6/2015), BOE", "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722")
+_RGV = ("Reglamento General de Vehículos (RD 2822/1998), BOE", "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826")
+_INF = ("Informe de un vehículo: sede electrónica de la DGT", "https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/")
+_GEO = ("Geoportal de precios de carburantes del Ministerio para la Transición Ecológica", "https://geoportalgasolineras.es/")
+_CRED = ("Ley 16/2011 de contratos de crédito al consumo, BOE", "https://www.boe.es/buscar/act.php?id=BOE-A-2011-10970")
+_BDE = ("Banco de España: información para ciudadanos", "https://www.bde.es/wbe/es/para-ciudadanos/")
+_AEAT = ("Agencia Tributaria", "https://sede.agenciatributaria.gob.es/")
+S['src_default'] = [_DGT, _LTRAF]
+S['src'] = {
+    "historial-coche-matricula": [_INF, ("«Informe de un vehículo», revista Tráfico y Seguridad Vial de la DGT", "https://revista.dgt.es/es/tramites/2025/1015-Informe-de-un-vehiculo.shtml"), _DGT],
+    "etiqueta-dgt": [_DGT, _INF], "ultima-matricula": [_DGT, ("Matriculaciones mensuales: microdatos de la DGT", "https://www.dgt.es/menusecundario/dgt-en-cifras/matraba-listados/matriculaciones-automoviles-mensual.html")],
+    "matriculaciones": [("Matriculaciones mensuales: microdatos de la DGT", "https://www.dgt.es/menusecundario/dgt-en-cifras/matraba-listados/matriculaciones-automoviles-mensual.html"), _DGT],
+    "transferencia-coche": [_INF, _DGT, _AEAT], "contrato-compraventa-coche": [_INF, _DGT], "contrato-senal-coche": [_DGT],
+    "calculadora-alcoholemia": [("Anexo IV de la Ley de Tráfico (infracciones y puntos), BOE", "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722"), ("Nota de prensa de la DGT: campaña de alcohol y drogas (14/12/2026)", "https://www.dgt.es/comunicacion/notas-de-prensa/20261214-campana-vigilancia-alcohol-drogas"), _DGT],
+    "gasolineras-baratas": [_GEO], "llenar-deposito": [_GEO], "coste-viaje-coche": [_GEO, _DGT], "coche-o-tren": [_GEO], "coste-por-km": [_GEO], "coste-anual-coche": [_GEO, _AEAT],
+    "consumo-real-coche": [_GEO], "electrico-vs-gasolina": [_GEO], "tiempo-viaje-coche": [_DGT, _LTRAF],
+    "kilometraje-dietas": [("Gastos de locomoción exentos: Agencia Tributaria", "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c03-rendimientos-trabajo/consideracion-fiscal-dietas-asignaciones-gastos-viaje/gastos-locomocion.html"), ("La Moncloa: Hacienda actualiza la compensación por kilometraje", "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/hacienda/Paginas/2023/170723-hacienda-actualiza-compensacion-kilometraje.aspx")],
+    "desgravar-coche-autonomo": [("Ley 37/1992 del IVA, BOE", "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"), _AEAT],
+    "cuota-financiacion-coche": [_CRED, _BDE], "renting-vs-compra": [_CRED, _BDE], "que-coche-me-puedo-permitir": [_BDE, _CRED],
+    "impuesto-circulacion": [("Art. 95 del texto refundido de la Ley de Haciendas Locales (RDL 2/2004), BOE", "https://www.boe.es/buscar/act.php?id=BOE-A-2004-4214")],
+    "impuesto-matriculacion": [_AEAT, _DGT], "depreciacion-coche": [_AEAT, _DGT],
+    "recuperar-puntos-carnet": [("Consulta de puntos: sede electrónica de la DGT", "https://sede.dgt.gob.es/es/permisos-de-conducir/permiso-por-puntos/consulta-de-puntos/"), _LTRAF],
+    "multa-exceso-velocidad": [_LTRAF, ("Multas: sede electrónica de la DGT", "https://sede.dgt.gob.es/es/multas/")], "radar-de-tramo": [_LTRAF, _DGT],
+    "plazo-pronto-pago-multa": [("Multas: sede electrónica de la DGT", "https://sede.dgt.gob.es/es/multas/"), _LTRAF],
+    "cuando-pasar-itv": [("ITV: información de la Administración (administracion.gob.es)", "https://administracion.gob.es/pag_Home/Tu-espacio-europeo/derechos-obligaciones/ciudadanos/vehiculos/itv.html"), _RGV],
+    "equivalencia-neumaticos": [_RGV, _DGT], "cuando-cambiar-neumaticos": [_RGV, _DGT], "distancia-frenado": [_DGT],
+    "calculadora-anticongelante": [_DGT], "autonomia-coche-electrico-invierno": [_DGT],
+}
+def _alc2(l):
+    a = 'La DGT ha puesto en marcha una <b>campaña especial hasta el domingo 20 de diciembre de 2026</b>, con'
+    assert a in l[3]
+    l[3] = l[3].replace(a, 'Del <b>14 al 20 de diciembre de 2026</b> la DGT hace una campaña especial, con', 1)
+    b = 'Las policías locales que se suman la refuerzan en las ciudades.'
+    assert b in l[3]
+    l[3] = l[3].replace(b, b + ' Pasada esa semana los controles siguen: en Nochevieja, Año Nuevo y Reyes puede haberlos a cualquier hora, también por la mañana.</p>\n'
+        '<h2>Nochevieja y Año Nuevo: lo que conviene saber</h2>\n<p>La cena de Nochevieja empieza tarde y la fiesta suele alargarse, así que el problema no es la vuelta a casa de madrugada (que muchos ya hacen en taxi) sino <b>el coche del día 1 por la mañana o a mediodía</b>. Con la eliminación media de 0,15 g/l por hora, quien termina de beber a las 4:00 con 1,0 g/l en sangre no vuelve a cero hasta pasadas las 10:30, y una persona que elimina más despacio, bastante después. Para un conductor novel o profesional, el límite es de 0,3 g/l en sangre (0,15 mg/l en aire), así que el margen es todavía menor.</p>\n'
+        '<p>Tres decisiones que evitan el problema: dejar el coche en casa si la cena es fuera, decidir antes quién conduce y no bebe nada, y no coger el coche el día 1 hasta haber dormido de verdad y haber pasado las horas que te da la calculadora con un margen amplio. Para la vuelta de las fiestas, mira el <a href="coste-viaje-coche.html">coste del viaje</a>, la <a href="tiempo-viaje-coche.html">hora de llegada con paradas</a> y si te sale mejor el <a href="coche-o-tren.html">tren o el autobús</a>.', 1)
+    l[4] = [(q, "La DGT hizo una campaña especial del 14 al 20 de diciembre de 2026, con más de 30.000 pruebas de alcohol y drogas al día. Fuera de esa semana también hay controles, a cualquier hora y en cualquier vía, también en Nochevieja, Año Nuevo y Reyes.") if q.startswith("¿Cuándo hay controles de alcohol en Navidad") else (q, a2) for q, a2 in l[4]]
+    l[4] = list(l[4]) + [("¿A qué hora puedo conducir el 1 de enero si he bebido en Nochevieja?", "Depende de cuánto hayas bebido y de cuándo paraste, no de las horas que hayas dormido. El cuerpo elimina de media 0,15 g/l por hora: con 1,0 g/l en sangre a las 4:00, no estarías a cero hasta pasadas las 10:30, y hay personas que tardan bastante más. Calcula tu caso arriba y deja un margen amplio.")]
+_mt("calculadora-alcoholemia", _alc2)
+S['home_extra'] = S['home_extra'].replace('<p><b>Usas tu coche para trabajar.</b>', '<p><b>Conduces en pleno invierno.</b> Mira si tus ruedas están para cambiar con <a href="cuando-cambiar-neumaticos.html">¿cuándo cambiar los neumáticos?</a> y la <a href="equivalencia-neumaticos.html">equivalencia de medidas</a>, comprueba la mezcla del radiador con la <a href="calculadora-anticongelante.html">calculadora de anticongelante</a> y cuántos metros necesitas para parar sobre mojado en la <a href="distancia-frenado.html">distancia de frenado</a>. Si tu coche es eléctrico, calcula cuánta <a href="autonomia-coche-electrico-invierno.html">autonomía pierde con el frío</a>, y si la ITV te caduca en estas fechas, mira <a href="cuando-pasar-itv.html">cuándo pasarla</a>.</p>\n<p><b>Usas tu coche para trabajar.</b>', 1)
+assert 'autonomia-coche-electrico-invierno.html">autonomía pierde' in S['home_extra']
+S['about_data'] = "<p>Los datos en directo salen de fuentes públicas oficiales: el fichero de distintivos ambientales y los microdatos de matriculaciones de la <a href=\"https://www.dgt.es/\" rel=\"noopener\" target=\"_blank\">DGT</a>, que descargamos cada día, y los precios de las gasolineras que publica el Ministerio para la Transición Ecológica. Las fórmulas de impuestos, multas y plazos siguen la normativa publicada en el <a href=\"https://www.boe.es/\" rel=\"noopener\" target=\"_blank\">BOE</a>, que enlazamos en cada página. No mostramos datos de los titulares de los vehículos.</p>"

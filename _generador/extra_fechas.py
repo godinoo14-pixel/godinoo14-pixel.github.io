@@ -1665,3 +1665,38 @@ _seo({'paga-extra-navidad': ('Paga extra de Navidad 2026: cuánto cobro y cuánd
  'calendario-laboral-2027': ('Calendario laboral 2027 por comunidades (BOE)', 'Festivos de 2027 de tu comunidad según el BOE, puentes y días laborables de cada mes: 251 en la mayoría de comunidades. Añade tus festivos locales.'),
  'calcular-finiquito': ('Calcular finiquito 2026: vacaciones, pagas y días', 'Calcula tu finiquito con tus fechas: días del último mes, vacaciones no disfrutadas, pagas extra y fin de contrato temporal. Y qué revisar antes de firmar.'),
  'calculadora-vacaciones': ('¿Cuántos días de vacaciones me quedan? 2026 y 2027', 'Calcula los días de vacaciones que te corresponden según lo trabajado, los que te quedan y si te da tiempo a cogerlos antes del 31 de diciembre.')})
+
+
+# --- Mejoras (18/12/2026; foco de Pedro: visitas y AdSense): fuentes oficiales en cada herramienta (bloque «Fuentes y método» de gen.py) y
+#     días hábiles (7 vistas): los días hábiles que quedan de aquí a Reyes, semana a semana, y si el 24 y el 31 de diciembre son hábiles ---
+_FEST = ("BOE: fiestas laborales de 2027 (Resolución de 8 de octubre de 2026)", "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254")
+_ET = ("Estatuto de los Trabajadores (RDL 2/2015), BOE", "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430")
+_L39 = ("Ley 39/2015 del Procedimiento Administrativo Común (art. 30, cómputo de plazos), BOE", "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565")
+_SS = ("Seguridad Social", "https://www.seg-social.es/")
+_VL = ("Informe de vida laboral: Importass de la Seguridad Social", "https://portal.seg-social.gob.es/wps/portal/importass/importass/tramites/informeVidaLaboral")
+S['src_default'] = [_FEST]
+S['src'] = {
+    "dias-habiles": [_L39, _FEST], "sumar-dias": [_L39, _FEST], "plazos-procesales": [_L39, _FEST], "dias-entre-fechas": [_FEST],
+    "calendario-laboral-2027": [_FEST], "puentes-2027": [_FEST], "horas-trabajo-2027": [_FEST, _ET], "calendario-turnos": [_FEST, _ET],
+    "calcular-finiquito": [("Arts. 31, 38, 49 y 53 del Estatuto de los Trabajadores, BOE", "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a49"), _SS],
+    "indemnizacion-despido": [("Arts. 53 y 56 del Estatuto de los Trabajadores, BOE", "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430"), _SS],
+    "paga-extra-navidad": [("Art. 31 del Estatuto de los Trabajadores (gratificaciones extraordinarias), BOE", "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a31"), ("Agencia Tributaria", "https://sede.agenciatributaria.gob.es/")],
+    "calculadora-vacaciones": [("Art. 38 del Estatuto de los Trabajadores (vacaciones), BOE", "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a38"), _FEST],
+    "calcular-antiguedad-laboral": [_VL, _ET], "calcular-dias-cotizados": [_VL, _SS], "calcular-paro": [_SS, _VL], "cuanto-cobro-de-baja": [_SS, ("Sede electrónica de la Seguridad Social", "https://sede.seg-social.gob.es/")],
+    "calculadora-jubilacion": [_SS, _VL], "permiso-nacimiento": [("La Moncloa: solicitud del permiso por nacimiento y cuidado del menor", "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/inclusion/Paginas/2025/solicitud-permiso-nacimiento-y-cuidado-menor.aspx"), _SS],
+    "plazo-devolucion-garantia": [("Garantías: Centro Europeo del Consumidor (Ministerio de Consumo)", "https://portal-cec.consumo.gob.es/es/informacion-general/temas-de-consumo/garantias")],
+    "premio-loteria-navidad": [("Loterías y Apuestas del Estado", "https://www.loteriasyapuestas.es/"), ("Dossier de prensa del Sorteo de Navidad 2026 (SELAE)", "https://www.loteriasyapuestas.es/f/loterias/documentos/Loter%C3%ADa%20Nacional/Dossier%20de%20prensa/DOSSIER-NAVIDAD-2026.pdf"), ("Agencia Tributaria", "https://sede.agenciatributaria.gob.es/")],
+    "fases-luna": [("Observatorio Astronómico Nacional (IGN): efemérides", "https://astronomia.ign.es/")], "hora-amanecer-anochecer": [("Observatorio Astronómico Nacional (IGN)", "https://astronomia.ign.es/")],
+    "semana-santa": [_FEST], "semana-del-ano": [], "que-dia-de-la-semana": [], "calcular-edad": [], "edad-perro-gato": [], "calculadora-horas": [], "calculadora-embarazo": [], "cuantos-dias-faltan": [_FEST],
+}
+_add("dias-habiles", "<h2>Días hábiles de cada mes de 2027</h2>", """<h2>Días hábiles que quedan hasta Reyes, semana a semana</h2>
+<p>Navidad, Año Nuevo y Reyes caen entre semana esta vez, así que las tres semanas de fiestas tienen <b>4 días hábiles</b> cada una en toda España. El 24 y el 31 de diciembre son jueves y, para la Administración, son días hábiles normales salvo que tu comunidad o tu ayuntamiento los declaren festivos.</p>
+<div style="overflow-x:auto"><table><tr><th>Semana</th><th>Lunes a viernes</th><th>Festivo nacional</th><th>Días hábiles</th></tr>
+<tr><td>Del 21 al 27 de diciembre de 2026</td><td>5</td><td>Viernes 25 (Navidad)</td><td><b>4</b></td></tr>
+<tr><td>Del 28 de diciembre al 3 de enero</td><td>5</td><td>Viernes 1 (Año Nuevo)</td><td><b>4</b></td></tr>
+<tr><td>Del 4 al 10 de enero de 2027</td><td>5</td><td>Miércoles 6 (Reyes)</td><td><b>4</b></td></tr></table></div>
+<p><b>Ejemplo:</b> te notifican una resolución el viernes 18 de diciembre de 2026 y tienes 10 días hábiles para responder. El plazo empieza a contar el lunes 21 y, sin festivos autonómicos ni locales, el décimo día hábil es el <b>martes 5 de enero de 2027</b>: cuentan el 21, 22, 23 y 24 de diciembre, el 28, 29, 30 y 31, y el 4 y el 5 de enero (el 25 y el 1 son festivos). Cuéntalo siempre con la calculadora de <a href="sumar-dias.html">sumar días hábiles</a>, que descuenta los festivos nacionales y te deja añadir los de tu zona. En los juzgados el cálculo es otro, porque del 24 de diciembre al 6 de enero son inhábiles: usa los <a href="plazos-procesales.html">plazos procesales</a>.</p>
+<h2>Días hábiles de cada mes de 2027</h2>""")
+_set("dias-habiles", 4, lambda f: list(f) + [("¿El 24 y el 31 de diciembre son días hábiles?", "En 2026 caen en jueves y, para los plazos de la Administración, son hábiles salvo que tu comunidad o tu municipio los declaren festivos. En los juzgados no: del 24 de diciembre al 6 de enero son días inhábiles para los plazos procesales."),
+    ("¿Cuántos días hábiles quedan en 2026?", "Desde el lunes 21 de diciembre quedan 8 días hábiles en toda España: del 21 al 24 y del 28 al 31 de diciembre. El viernes 25, Navidad, es festivo nacional. Si en tu comunidad hay algún festivo más esos días, réstalo.")])
+S['about_data'] = "<p>Los festivos nacionales y de cada comunidad salen de la resolución de fiestas laborales que publica cada año el <a href='https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254' rel='noopener' target='_blank'>BOE</a>; los cálculos laborales siguen el Estatuto de los Trabajadores y la normativa de la Seguridad Social, y los plazos administrativos, la Ley 39/2015. En cada calculadora enlazamos la norma que usa.</p>"
