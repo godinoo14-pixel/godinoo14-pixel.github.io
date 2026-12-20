@@ -1816,3 +1816,16 @@ for _i, _p in enumerate(P):
     if _p[0] in _by and 'class="relguia"' not in _p[3]:
         _l = " · ".join(f'<a href="{_g}.html">{_GT[_g]}</a>' for _g in _by[_p[0]] if _g in _GT)
         _p = list(_p); _p[3] = _p[3] + f'<p class="relguia" style="margin-top:22px"><b>Guía relacionada:</b> {_l}</p>'; P[_i] = tuple(_p)
+
+
+# --- Títulos de temporada que cambian solos según la fecha de generación (20/12/2026) ---
+# Datos: Nochevieja 2026 jueves 31/12; Reyes y sorteo del Niño miércoles 6/1/2027; Jueves Santo 2027 = 25/3 (BOE-A-2026-21254).
+_hoy = datetime.date.today()
+if datetime.date(2026, 12, 25) <= _hoy <= datetime.date(2026, 12, 31):
+    _seo({'cuantos-dias-faltan': ('¿Cuántos días faltan para Nochevieja y 2027? Cuenta atrás', 'Cuenta atrás en directo para Nochevieja (jueves 31), Año Nuevo y Reyes (miércoles 6 de enero): días, horas y minutos que quedan. También para la fecha que elijas.')})
+elif datetime.date(2027, 1, 1) <= _hoy <= datetime.date(2027, 1, 6):
+    _seo({'cuantos-dias-faltan': ('¿Cuántos días faltan para Reyes 2027? Cuenta atrás', 'Cuenta atrás en directo para el Día de Reyes (miércoles 6 de enero de 2027), la vuelta al cole y Semana Santa. También para la fecha que tú elijas.')})
+elif datetime.date(2027, 1, 7) <= _hoy <= datetime.date(2027, 3, 25):
+    _seo({'cuantos-dias-faltan': ('¿Cuántos días faltan para Semana Santa 2027? Cuenta atrás', 'Cuenta atrás en directo para Semana Santa 2027 (Jueves Santo 25 de marzo), las vacaciones y cualquier fecha que elijas: días, horas y minutos.')})
+if datetime.date(2026, 12, 23) <= _hoy <= datetime.date(2027, 1, 7):
+    _seo({'premio-loteria-navidad': ('Lotería del Niño 2027: cuánto cobras tras Hacienda', 'Calcula lo que te queda limpio de tu premio del Niño (6 de enero) o de Navidad: Hacienda retiene el 20 % de lo que pase de 40.000 € por décimo.')})
