@@ -14,7 +14,7 @@ S['tools'] += [("calculadora-vacaciones", "Calculadora de días de vacaciones", 
 
 P.append(("calculadora-vacaciones", "Calculadora de vacaciones 2026 y 2027: días que me corresponden | CalculadoraDías",
 "Calcula los días de vacaciones que te corresponden según lo trabajado (30 naturales o 22 laborables), cuántos te quedan antes del 31 de diciembre y cuánto valen en el finiquito.",
-"""<p class="lead">Pon desde cuándo trabajas este año y los días que ya has disfrutado. Te decimos las vacaciones generadas, las que te quedan y lo que valen si dejas la empresa.</p>
+"""<p class="lead">Pon desde cuándo trabajas este año y los días que ya has disfrutado. Verás las vacaciones generadas, las que te quedan y lo que valen si dejas la empresa.</p>
 <div class="card"><div class="row"><div><label for="a">Fecha de inicio (alta o 1 de enero)</label><input id="a" type="date" value="2026-01-01"></div>
 <div><label for="b">Fecha de fin (31 de diciembre, baja o hoy)</label><input id="b" type="date" value="2026-12-31"></div>
 <div><label for="d">Días de vacaciones al año</label><select id="d"><option value="30">30 días naturales</option><option value="22">22 días laborables</option><option value="x">Otro (convenio)</option></select></div>
@@ -73,7 +73,7 @@ document.querySelectorAll('.card input').forEach(x=>x.addEventListener('input',(
 
 P.append(("que-dia-de-la-semana", "¿Qué día de la semana cae? Cualquier fecha, Navidad y Reyes 2027 | CalculadoraDías",
 "Descubre qué día de la semana cae cualquier fecha: Nochebuena 2026 es jueves, Reyes 2027 miércoles. Tu cumpleaños, una boda o el día en que naciste, y cómo cae los próximos años.",
-"""<p class="lead">Elige una fecha y te decimos qué día de la semana fue o será, y cómo cae en los próximos años.</p>
+"""<p class="lead">Elige una fecha y verás qué día de la semana fue o será, y cómo cae en los próximos años.</p>
 <div class="card"><label for="a">Fecha</label><input id="a" type="date" value="2027-12-25"><button onclick="calc()">Ver día</button><div class="res" id="r"></div></div>
 <h2>¿Por qué cada año cambia el día?</h2><p>Un año normal tiene 365 días, es decir, 52 semanas y 1 día. Por eso una misma fecha avanza un día de la semana cada año, y dos cuando hay un 29 de febrero de por medio. Así, si tu cumpleaños es martes este año, el que viene será miércoles.</p>
 <h2>Qué día cae cada fiesta de estas Navidades y de 2027</h2>
@@ -152,7 +152,7 @@ S['tools'].insert(3, ("calculadora-jubilacion", "¿Cuándo me jubilo?", "Fecha e
 S['aff']["calculadora-jubilacion"] = amz("libro planificar jubilacion", "Libros para planificar la jubilación") + amz("agenda 2027", "Agendas 2027")
 P.append(("calculadora-jubilacion", "Calculadora de jubilación: ¿cuándo me jubilo? Fecha exacta 2027 | CalculadoraDías",
 "Calcula el día exacto en que podrás jubilarte según tu fecha de nacimiento y los años cotizados: 65 o 67 años con las reglas de 2027, jubilación anticipada y cuenta atrás.",
-"""<p class="lead">Pon tu fecha de nacimiento y lo que llevas cotizado y te decimos el día en que podrás jubilarte, a qué edad y cuánto te falta.</p>
+"""<p class="lead">Pon tu fecha de nacimiento y lo que llevas cotizado y te mostramos el día en que podrás jubilarte, a qué edad y cuánto te falta.</p>
 <div class="card"><label for="a">Fecha de nacimiento</label><input id="a" type="date" value="1962-05-15">
 <div class="row"><div><label for="cy">Años cotizados hasta hoy</label><input id="cy" inputmode="numeric" value="36"></div>
 <div><label for="cm">Meses adicionales</label><input id="cm" inputmode="numeric" value="0"></div></div>
@@ -190,7 +190,7 @@ S['tools'].insert(4, ("calculadora-embarazo", "Semanas de embarazo y fecha de pa
 S['aff']["calculadora-embarazo"] = amz("diario embarazo", "Diarios y agendas de embarazo") + amz("almohada embarazo", "Almohadas de embarazo")
 P.append(("calculadora-embarazo", "Calculadora de embarazo: semanas y fecha probable de parto | CalculadoraDías",
 "¿De cuántas semanas estás? Calcula la fecha probable de parto, el trimestre, los meses y el calendario de ecografías y pruebas a partir de tu última regla o de la ecografía.",
-"""<p class="lead">Pon el primer día de tu última regla (o la fecha de la ecografía) y te decimos de cuántas semanas estás, la fecha probable de parto y cuándo tocan las pruebas.</p>
+"""<p class="lead">Pon el primer día de tu última regla (o la fecha de la ecografía) y calculamos de cuántas semanas estás, la fecha probable de parto y cuándo tocan las pruebas.</p>
 <div class="card"><label for="m">Calcular a partir de</label><select id="m" onchange="modo();calc()"><option value="f">Primer día de la última regla</option><option value="c">Fecha de concepción</option><option value="e">Una ecografía (semanas y días que te dieron)</option></select>
 <div class="row"><div><label for="a" id="al">Primer día de la última regla</label><input id="a" type="date"></div>
 <div id="bc"><label for="cl">Duración de tu ciclo (días)</label><input id="cl" inputmode="numeric" value="28"></div>
@@ -231,7 +231,7 @@ S['tools'].insert(1, ("premio-loteria-navidad", "Premio de la Lotería de Navida
 S['aff']["premio-loteria-navidad"] = amz("cartera porta decimos loteria", "Fundas para guardar décimos") + amz("agenda 2027", "Agendas 2027")
 P.append(("premio-loteria-navidad", "Calculadora Lotería de Navidad 2026: premio neto tras Hacienda | CalculadoraDías",
 "Calcula el premio neto de tu décimo o participación de la Lotería de Navidad (22 de diciembre) o del Niño: retención del 20 % a partir de 40.000 €, fecha límite para cobrar y dónde hacerlo.",
-"""<p class="lead">Elige el sorteo, el premio y lo que juegas de ese número (un décimo son 20 €). Te decimos cuánto se queda Hacienda, lo que cobras limpio y hasta qué día puedes cobrarlo.</p>
+"""<p class="lead">Elige el sorteo, el premio y lo que juegas de ese número (un décimo son 20 €). Sabrás cuánto se queda Hacienda, lo que cobras limpio y hasta qué día puedes cobrarlo.</p>
 <div class="card"><label for="so">Sorteo</label><select id="so" onchange="lista()"><option value="n">Lotería de Navidad · martes 22 de diciembre de 2026</option><option value="k">Lotería del Niño · miércoles 6 de enero de 2027</option></select>
 <label for="pz">Premio</label><select id="pz" onchange="calc()"></select>
 <div class="row"><div><label for="ju">Lo que juegas de ese número (€)</label><input id="ju" inputmode="decimal" value="20"></div>
@@ -415,8 +415,8 @@ S['tools'].insert(1, ("puentes-2027", "Puentes 2027: aprovecha tus vacaciones", 
 S['aff']["puentes-2027"] = amz("calendario pared 2027", "Calendarios 2027") + amz("maleta cabina", "Maletas de cabina") + ext("https://www.booking.com/", "Buscar alojamiento para tu escapada")
 _opts2 = "".join(f'<option value="{c}"{" selected" if c=="MD" else ""}>{n}</option>' for c, n in CCAA)
 P.append(("puentes-2027", "Puentes 2027: qué días pedir para tener más vacaciones | CalculadoraDías",
-"Puentes 2027 en tu comunidad y planificador de vacaciones: dinos cuántos días tienes y te decimos qué fechas pedir para encadenar el máximo de días libres. Festivos oficiales del BOE.",
-"""<p class="lead">Elige tu comunidad y cuántos días de vacaciones quieres usar. Te decimos qué días pedir en 2027 para juntarlos con fines de semana y festivos y conseguir el máximo de días libres seguidos.</p>
+"Puentes 2027 en tu comunidad y planificador de vacaciones: dinos cuántos días tienes y verás qué fechas pedir para encadenar el máximo de días libres. Festivos oficiales del BOE.",
+"""<p class="lead">Elige tu comunidad y cuántos días de vacaciones quieres usar. Te mostramos qué días pedir en 2027 para juntarlos con fines de semana y festivos y conseguir el máximo de días libres seguidos.</p>
 <div class="card"><div class="row"><div><label for="cc">Comunidad autónoma</label><select id="cc">""" + _opts2 + """</select></div>
 <div><label for="n">Días de vacaciones (laborables) a usar</label><input id="n" inputmode="numeric" value="10"></div>
 <div><label for="mx">Días como máximo por escapada</label><select id="mx"><option value="99">Sin límite</option><option value="5" selected>Hasta 5 días (una semana)</option><option value="3">Hasta 3 días (puentes cortos)</option><option value="1">Solo 1 día (puentes)</option></select></div>
@@ -470,8 +470,8 @@ calc();"""))
 S['tools'].insert(2, ("plazo-devolucion-garantia", "Plazo de devolución y garantía", "Hasta qué día puedes devolver una compra online y cuándo termina la garantía de 3 años.", "Devoluciones"))
 S['aff']["plazo-devolucion-garantia"] = amz("archivador tickets facturas", "Archivadores para tickets y garantías") + amz("cinta embalar dispensador", "Cinta y cajas para devoluciones") + ext("https://www.consumo.gob.es/", "Ministerio de Consumo: tus derechos")
 P.append(("plazo-devolucion-garantia", "Plazo de devolución de compras online y garantía: calculadora | CalculadoraDías",
-"Plazo de devolución y garantía de tu compra: pon la fecha en que la recibiste y te decimos hasta qué día puedes devolverla (14 días online) y cuándo vence la garantía de 3 años.",
-"""<p class="lead">Pon cuándo recibiste el pedido o compraste en la tienda y te decimos hasta qué día puedes devolverlo, cuánto tiempo tiene la tienda para reembolsarte y hasta cuándo te cubre la garantía legal. Ideal para los regalos de Black Friday, Navidad y Reyes.</p>
+"Plazo de devolución y garantía de tu compra: pon la fecha en que la recibiste y calculamos hasta qué día puedes devolverla (14 días online) y cuándo vence la garantía de 3 años.",
+"""<p class="lead">Pon cuándo recibiste el pedido o compraste en la tienda y sabrás hasta qué día puedes devolverlo, cuánto tiempo tiene la tienda para reembolsarte y hasta cuándo te cubre la garantía legal. Ideal para los regalos de Black Friday, Navidad y Reyes.</p>
 <div class="card"><div class="row"><div><label for="t">Dónde compraste</label><select id="t"><option value="o">Online, por teléfono o a distancia</option><option value="f">En tienda física</option><option value="x">Fuera del establecimiento (a domicilio, excursión…)</option></select></div>
 <div><label for="g">Qué compraste</label><select id="g"><option value="n">Producto nuevo</option><option value="s">Producto de segunda mano</option><option value="d">Contenido o servicio digital</option></select></div>
 <div><label for="a">Fecha de entrega o de compra</label><input id="a" type="date" data-today></div>
@@ -513,7 +513,7 @@ S['tools'].insert(5, ("calcular-paro", "¿Cuánto paro me corresponde?", "Días 
 S['aff']["calcular-paro"] = amz("libro entrevista de trabajo", "Libros para preparar entrevistas") + amz("agenda 2027", "Agendas 2027")
 P.append(("calcular-paro", "¿Cuánto paro me corresponde? Calculadora de días y fecha de fin | CalculadoraDías",
 "Calcula cuánto paro te corresponde según los días cotizados en los últimos 6 años (de 120 a 720 días), hasta qué fecha lo cobrarás y cuánto te falta para el siguiente tramo.",
-"""<p class="lead">Pon lo que has trabajado en los últimos 6 años y el día en que empiezas a cobrar. Te decimos cuántos días de paro te corresponden, hasta qué fecha y cuánto te falta para el siguiente tramo.</p>
+"""<p class="lead">Pon lo que has trabajado en los últimos 6 años y el día en que empiezas a cobrar. Verás cuántos días de paro te corresponden, hasta qué fecha y cuánto te falta para el siguiente tramo.</p>
 <div class="card"><div class="row"><div><label for="an">Años trabajados en los últimos 6 años</label><input id="an" inputmode="numeric" value="3"></div>
 <div><label for="me">Meses (además de los años)</label><input id="me" inputmode="numeric" value="4"></div>
 <div><label for="dc">O días cotizados exactos (opcional)</label><input id="dc" inputmode="numeric" value="" placeholder="Del informe de vida laboral"></div>
@@ -557,7 +557,7 @@ S['tools'].insert(3, ("permiso-nacimiento", "Permiso por nacimiento: fechas de t
 S['aff']["permiso-nacimiento"] = amz("agenda bebe primer año", "Agendas del primer año del bebé") + amz("vigilabebes", "Vigilabebés") + amz("mochila portabebes ergonomica", "Mochilas portabebés")
 P.append(("permiso-nacimiento", "Permiso por nacimiento 2026: calculadora de las 20 semanas | CalculadoraDías",
 "Nuevo permiso por nacimiento de 20 semanas (34 monoparental) para nacidos desde el 26/11/2026: calcula el fin de las 6 obligatorias, los plazos y tu vuelta al trabajo.",
-"""<p class="lead">Pon la fecha de nacimiento (o la prevista) y te decimos cuántas semanas te corresponden, hasta qué día van las 6 obligatorias, cuándo vuelves al trabajo si las coges seguidas y hasta cuándo puedes usar las semanas flexibles.</p>
+"""<p class="lead">Pon la fecha de nacimiento (o la prevista) y te mostramos cuántas semanas te corresponden, hasta qué día van las 6 obligatorias, cuándo vuelves al trabajo si las coges seguidas y hasta cuándo puedes usar las semanas flexibles.</p>
 <div class="card"><div class="row"><div><label for="a">Fecha de nacimiento (o prevista)</label><input id="a" type="date" data-today></div>
 <div><label for="q">¿Quién lo disfruta?</label><select id="q"><option value="o">Progenitor distinto de la madre biológica</option><option value="m">Madre biológica</option></select></div>
 <div><label for="an">Semanas antes del parto (solo madre biológica)</label><select id="an"><option value="0">Ninguna</option><option value="1">1 semana</option><option value="2">2 semanas</option><option value="3">3 semanas</option><option value="4">4 semanas</option></select></div>
@@ -619,7 +619,7 @@ S['tools'].insert(4, ("hora-amanecer-anochecer", "¿A qué hora amanece y anoche
 S['aff']["hora-amanecer-anochecer"] = amz("lampara despertador luz amanecer", "Despertadores con luz de amanecer") + amz("lampara luz dia invierno 10000 lux", "Lámparas de luz de día") + amz("linterna frontal led recargable", "Linternas frontales")
 P.append(("hora-amanecer-anochecer", "¿A qué hora anochece hoy? Hora de amanecer y anochecer en tu ciudad | CalculadoraDías",
 "Hora de salida y puesta del sol hoy o cualquier día en 56 ciudades de España (con Canarias y el cambio de hora), horas de luz, el día más corto y cuándo empieza a anochecer más tarde.",
-"""<p class="lead">Elige tu ciudad y una fecha: te decimos a qué hora sale y se pone el sol (hora oficial, con el cambio de hora ya aplicado), cuántas horas de luz hay y cuánto cambian respecto a la víspera.</p>
+"""<p class="lead">Elige tu ciudad y una fecha: calculamos a qué hora sale y se pone el sol (hora oficial, con el cambio de hora ya aplicado), cuántas horas de luz hay y cuánto cambian respecto a la víspera.</p>
 <div class="card"><div class="row"><div><label for="c">Ciudad</label><select id="c">""" + _copt + """</select></div>
 <div><label for="a">Fecha</label><input id="a" type="date" data-today></div></div>
 <button onclick="calc()">Ver amanecer y anochecer</button><div class="res" id="r" aria-live="polite"></div></div>
@@ -706,7 +706,7 @@ S['tools'].insert(5, ("cuanto-cobro-de-baja", "¿Cuánto cobro de baja?", "Lo qu
 S['aff']["cuanto-cobro-de-baja"] = amz("estatuto de los trabajadores 2026", "Estatuto de los Trabajadores") + amz("agenda 2027 dia por pagina", "Agendas 2027")
 P.append(("cuanto-cobro-de-baja", "¿Cuánto cobro de baja? Calculadora de la baja médica por días | CalculadoraDías",
 "Calcula cuánto cobras de baja por enfermedad común o accidente: 60 % de la base reguladora del día 4 al 20 y 75 % desde el día 21, quién paga cada tramo y cuánto te llega en cada nómina.",
-"""<p class="lead">Pon tu sueldo, el día en que empezó la baja y cuántos días dura (o la fecha de alta). Te decimos cuánto cobras en total, en cada tramo y en la nómina de cada mes, y quién te lo paga.</p>
+"""<p class="lead">Pon tu sueldo, el día en que empezó la baja y cuántos días dura (o la fecha de alta). Sabrás cuánto cobras en total, en cada tramo y en la nómina de cada mes, y quién te lo paga.</p>
 <div class="card"><div class="row"><div><label for="ti">Tipo de baja</label><select id="ti"><option value="c">Enfermedad común o accidente no laboral</option><option value="l">Accidente de trabajo o enfermedad profesional</option></select></div>
 <div><label for="sb">Sueldo bruto mensual (€)</label><input id="sb" inputmode="decimal" value="1800"></div>
 <div><label for="np">Número de pagas</label><select id="np"><option value="14">14 (dos pagas extra)</option><option value="12">12 o pagas prorrateadas</option><option value="15">15</option></select></div>
@@ -769,7 +769,7 @@ S['tools'].insert(3, ("plazos-procesales", "Calculadora de plazos procesales", "
 S['aff']["plazos-procesales"] = amz("ley de enjuiciamiento civil 2026", "Ley de Enjuiciamiento Civil") + amz("agenda abogados 2027", "Agendas jurídicas 2027")
 P.append(("plazos-procesales", "Calculadora de plazos procesales: días hábiles judiciales con agosto y Navidad | CalculadoraDías",
 "Calcula cuándo vence un plazo judicial en días hábiles: sin sábados, domingos, festivos, agosto ni del 24 de diciembre al 6 de enero. Con el día de gracia hasta las 15:00 y el detalle de cada día descontado.",
-"""<p class="lead">Pon la fecha en que se tiene por hecha la notificación y los días del plazo. Te decimos el último día para presentar el escrito, el día de gracia y qué días se han descontado: fines de semana, festivos, agosto y el periodo de Navidad.</p>
+"""<p class="lead">Pon la fecha en que se tiene por hecha la notificación y los días del plazo. Verás el último día para presentar el escrito, el día de gracia y qué días se han descontado: fines de semana, festivos, agosto y el periodo de Navidad.</p>
 <div class="card"><div class="row"><div><label for="a">Fecha de la notificación</label><input id="a" type="date" data-today></div>
 <div><label for="n">Plazo (días hábiles)</label><input id="n" inputmode="numeric" value="20"></div></div>
 <label for="j">Tipo de procedimiento</label><select id="j"><option value="g">Civil, contencioso-administrativo, penal o social ordinario</option><option value="u">Urgente: en lo social, despido, vacaciones, conflicto colectivo, derechos fundamentales y demás modalidades habilitadas</option></select>""" + FEST + """
@@ -807,9 +807,9 @@ for _k, _t in enumerate(P):
     if _t[0] == "sumar-dias":
         _l = list(_t)
         _l[1] = "Sumar días a una fecha: qué día será dentro de 30, 60 o 90 días | CalculadoraDías"
-        _l[2] = "Suma o resta días a una fecha y te decimos qué día será (o fue) con el día de la semana: dentro de 15, 30, 60 o 90 días naturales o hábiles, sin festivos. Para plazos, devoluciones, contratos y recetas."
+        _l[2] = "Suma o resta días a una fecha y te mostramos qué día será (o fue) con el día de la semana: dentro de 15, 30, 60 o 90 días naturales o hábiles, sin festivos. Para plazos, devoluciones, contratos y recetas."
         _l[3] = _l[3].replace('<p class="lead">Calcula la fecha de vencimiento de un plazo sumando o restando días naturales o hábiles.</p>',
-            '<p class="lead">Pon una fecha y cuántos días quieres sumar o restar. Te decimos qué día será con el día de la semana, en días naturales o en días hábiles (sin fines de semana ni festivos), y una tabla con los plazos más usados.</p>', 1)
+            '<p class="lead">Pon una fecha y cuántos días quieres sumar o restar. Calculamos qué día será con el día de la semana, en días naturales o en días hábiles (sin fines de semana ni festivos), y una tabla con los plazos más usados.</p>', 1)
         _l[3] = _l[3] + """<h2>Días naturales o hábiles</h2><p>Los <b>días naturales</b> son todos los del calendario, incluidos fines de semana y festivos: así se cuentan, por ejemplo, los 14 días para devolver una compra online o los plazos de muchos contratos. Los <b>días hábiles</b> son de lunes a viernes sin festivos: así se cuentan los plazos administrativos (Ley 39/2015) y los judiciales, en los que además agosto y del 24 de diciembre al 6 de enero no cuentan.</p>
 <p><b>Ejemplo:</b> desde el viernes 27 de noviembre de 2026, 30 días naturales llevan al <b>domingo 27 de diciembre de 2026</b>. Los mismos 30 días contados como hábiles, sin fines de semana ni festivos nacionales (8 y 25 de diciembre y 1 y 6 de enero), llevan al <b>jueves 14 de enero de 2027</b>.</p>
 <h2>Plazos más habituales</h2><table><tr><th>Plazo</th><th>Cómo se cuenta</th></tr><tr><td>Devolver una compra a distancia</td><td>14 días naturales desde que recibes el producto</td></tr><tr><td>Recurso de alzada o reposición</td><td>1 mes, de fecha a fecha</td></tr><tr><td>Alegaciones en un procedimiento administrativo</td><td>10 o 15 días hábiles</td></tr><tr><td>Demanda por despido</td><td>20 días hábiles</td></tr><tr><td>Garantía de un producto nuevo</td><td>3 años desde la entrega (mira el <a href="plazo-devolucion-garantia.html">plazo de devolución y garantía</a>)</td></tr></table>"""
@@ -829,7 +829,7 @@ S['tools'].insert(6, ("calcular-antiguedad-laboral", "Calcular antigüedad en la
 S['aff']["calcular-antiguedad-laboral"] = amz("estatuto de los trabajadores 2026", "Estatuto de los Trabajadores") + amz("archivador documentos", "Archivadores para nóminas y contratos")
 P.append(("calcular-antiguedad-laboral", "Calcular antigüedad en la empresa y trienios: años, meses y días | CalculadoraDías",
 "Calcula tu antigüedad laboral en años, meses y días desde la fecha de alta, cuántos trienios, quinquenios o sexenios llevas, cuándo cumples el siguiente y cuánto cobras de plus de antigüedad al mes y al año.",
-"""<p class="lead">Pon la fecha en que entraste en la empresa. Te decimos cuánto tiempo llevas en años, meses y días, cuántos trienios (o quinquenios, o sexenios) tienes cumplidos, en qué fecha llega el siguiente y, si sabes lo que paga tu convenio por cada uno, cuánto suma al mes y al año.</p>
+"""<p class="lead">Pon la fecha en que entraste en la empresa. Sabrás cuánto tiempo llevas en años, meses y días, cuántos trienios (o quinquenios, o sexenios) tienes cumplidos, en qué fecha llega el siguiente y, si sabes lo que paga tu convenio por cada uno, cuánto suma al mes y al año.</p>
 <div class="card"><div class="row"><div><label for="a">Fecha de alta en la empresa</label><input id="a" type="date" value="2017-03-15"></div>
 <div><label for="b">Calcular a fecha de</label><input id="b" type="date" data-today></div>
 <div><label for="pe">Tu convenio paga por</label><select id="pe"><option value="3">Trienios (cada 3 años)</option><option value="5">Quinquenios (cada 5 años)</option><option value="6">Sexenios (cada 6 años)</option><option value="2">Bienios (cada 2 años)</option><option value="4">Cuatrienios (cada 4 años)</option></select></div>
@@ -881,7 +881,7 @@ for _k, _t in enumerate(P):
         _l[1] = "Calcular días hábiles entre dos fechas: días laborables sin festivos | CalculadoraDías"
         _l[2] = "Cuenta los días hábiles y laborables entre dos fechas sin sábados, domingos ni festivos nacionales de 2026 y 2027, y añade los de tu comunidad. Con los días hábiles de cada mes de 2027 y cómo se cuentan los plazos administrativos."
         _l[3] = _l[3].replace('<p class="lead">Calcula los días laborables entre dos fechas, ambas incluidas, quitando fines de semana y festivos.</p>',
-            '<p class="lead">Pon dos fechas y te decimos cuántos días hábiles (laborables) hay entre ellas, ambas incluidas, sin sábados, domingos ni festivos nacionales. Añade los festivos de tu comunidad o tu municipio para afinar el resultado.</p>', 1)
+            '<p class="lead">Pon dos fechas y verás cuántos días hábiles (laborables) hay entre ellas, ambas incluidas, sin sábados, domingos ni festivos nacionales. Añade los festivos de tu comunidad o tu municipio para afinar el resultado.</p>', 1)
         _l[3] = _l[3].replace('<div class="res" id="r"></div></div>', '<div class="res" id="r" aria-live="polite"></div></div>', 1)
         _l[3] = _l[3] + """<h2>Días hábiles de cada mes de 2027</h2><p>Días de lunes a viernes de cada mes de 2027 y los que quedan quitando los festivos nacionales que caen entre semana. Si en tu comunidad hay otros festivos (Jueves Santo, el día de la comunidad, los locales), réstalos o añádelos en la calculadora.</p>
 <table><tr><th>Mes de 2027</th><th>Lunes a viernes</th><th>Días hábiles</th><th>Festivos nacionales entre semana</th></tr>
@@ -906,7 +906,7 @@ for _c, _n in CCAA:
 _tab27 = "".join(f"<tr><td>{n}</td><td>{l}</td><td>{l-2}</td><td>{(l-2-22)*8:,}".replace(",", ".") + " h</td></tr>" for n, l in _lab27)
 P.append(("horas-trabajo-2027", "¿Cuántas horas se trabajan en 2027? Días laborables por comunidad | CalculadoraDías",
 "Calcula cuántos días laborables tiene 2027 en tu comunidad y cuántas horas trabajarás en el año y en cada mes según tu jornada semanal, tus festivos locales y tus vacaciones. Festivos oficiales del BOE.",
-"""<p class="lead">Elige tu comunidad, tu jornada semanal y los días de vacaciones. Te decimos cuántos días laborables tiene 2027 para ti, cuántas horas trabajarás en todo el año y en cada mes, y lo comparamos con el máximo legal de 40 horas semanales.</p>
+"""<p class="lead">Elige tu comunidad, tu jornada semanal y los días de vacaciones. Te mostramos cuántos días laborables tiene 2027 para ti, cuántas horas trabajarás en todo el año y en cada mes, y lo comparamos con el máximo legal de 40 horas semanales.</p>
 <div class="card"><div class="row"><div><label for="cc">Comunidad autónoma</label><select id="cc">""" + _opts3 + """</select></div>
 <div><label for="hs">Horas a la semana</label><input id="hs" inputmode="decimal" value="40"></div>
 <div><label for="ds">Días que trabajas a la semana</label><select id="ds"><option value="5">5 días (lunes a viernes)</option><option value="6">6 días (lunes a sábado)</option></select></div>
@@ -1102,8 +1102,8 @@ for _k, _t in enumerate(P):
         _l = list(_t)
         _l[1] = "Días entre dos fechas: calculadora de días calendario (naturales) y hábiles | CalculadoraDías"
         _l[2] = "Calcula cuántos días hay entre dos fechas: días calendario o naturales, días hábiles sin fines de semana ni festivos nacionales, semanas, meses y años exactos. Con opción de incluir el último día."
-        _l[3] = _l[3].replace('<p class="lead">Elige dos fechas y te decimos cuántos días naturales hay entre ellas, cuánto es en años, meses y días, y cuántos caen entre semana y en fin de semana.</p>',
-            '<p class="lead">Elige dos fechas y te decimos cuántos <b>días calendario</b> (días naturales) hay entre ellas, cuántos son <b>días hábiles</b> sin fines de semana ni festivos nacionales, y cuánto es en años, meses y días.</p>', 1)
+        _l[3] = _l[3].replace('<p class="lead">Elige dos fechas y calculamos cuántos días naturales hay entre ellas, cuánto es en años, meses y días, y cuántos caen entre semana y en fin de semana.</p>',
+            '<p class="lead">Elige dos fechas y sabrás cuántos <b>días calendario</b> (días naturales) hay entre ellas, cuántos son <b>días hábiles</b> sin fines de semana ni festivos nacionales, y cuánto es en años, meses y días.</p>', 1)
         _l[3] = _l[3].replace('<h2>¿Necesitas contar solo días laborables?</h2>', _DCAL, 1)
         _l[4] = [("¿Qué son los días calendario?", "Son los días naturales: todos los días seguidos del calendario, incluidos fines de semana y festivos. Del 1 al 31 de diciembre hay 31 días calendario contando los dos extremos, pero solo 21 días hábiles en 2026.")] + list(_l[4])
         _l[6] = _l[6].replace("""show('r','Entre las dos fechas hay:<b class="big">'+nf(n,0)+' días</b>'""", """let hb=0;for(let i=0;i<n;i++){const x=new Date(a.getFullYear(),a.getMonth(),a.getDate()+i),w=x.getDay();if(w>0&&w<6&&!NAT.includes(iso(x)))hb++;}const fy=a.getFullYear()>=2026&&e.getFullYear()<=2027;
@@ -1126,7 +1126,7 @@ _PAT = [("D D D D L L L L", "4x4: 4 días de trabajo y 4 libres", 12), ("D D D D
 _po = "".join(f'<option value="{s}|{h}"{" selected" if i==0 else ""}>{n}</option>' for i, (s, n, h) in enumerate(_PAT))
 P.append(("calendario-turnos", "Calendario de turnos 2027: cuadrante 4x4, 5x2, 6x3 o rotativo | CalculadoraDías",
 "Crea gratis tu calendario de turnos de 2027: 4x4, 5x2, 6x3, 2x2, 24x48 o rotativo de mañana, tarde y noche. Ve qué días trabajas, festivos y fines de semana que te tocan y las horas del año.",
-"""<p class="lead">Elige tu turno y el primer día del ciclo (un día en el que empiezas a trabajar después de librar). Te hacemos el cuadrante de todo el año, te decimos qué días trabajas en Navidad, Nochevieja y Reyes, cuántos festivos y fines de semana te tocan y cuántas horas haces.</p>
+"""<p class="lead">Elige tu turno y el primer día del ciclo (un día en el que empiezas a trabajar después de librar). Te hacemos el cuadrante de todo el año, verás qué días trabajas en Navidad, Nochevieja y Reyes, cuántos festivos y fines de semana te tocan y cuántas horas haces.</p>
 <div class="card"><label for="pt">Tipo de turno</label><select id="pt">""" + _po + """</select>
 <label for="sq">Secuencia del ciclo (M = mañana, T = tarde, N = noche, D = día de trabajo, L = libre)</label><input id="sq" value="D D D D L L L L" autocomplete="off">
 <div class="row"><div><label for="fi">Primer día del ciclo</label><input id="fi" type="date" value="2026-12-01"></div>
@@ -1215,7 +1215,7 @@ S['tools'].insert(6, ("edad-perro-gato", "Edad de tu perro o gato en años human
 S['aff']["edad-perro-gato"] = amz("pienso perro senior", "Pienso para perros senior") + amz("rascador gato", "Rascadores para gatos") + amz("cama ortopedica perro", "Camas ortopédicas para perros")
 P.append(("edad-perro-gato", "Edad de mi perro en años humanos (y de mi gato): calculadora | CalculadoraDías",
 "Calcula la edad de tu perro o tu gato en años humanos según su tamaño, con su fecha de nacimiento: equivalencia por la tabla veterinaria y por la fórmula científica, etapa de vida y días hasta su cumpleaños.",
-"""<p class="lead">Elige si es perro o gato, su tamaño y su fecha de nacimiento (o los años que tiene): te decimos su edad equivalente en años humanos, en qué etapa de su vida está y cuánto falta para su cumpleaños.</p>
+"""<p class="lead">Elige si es perro o gato, su tamaño y su fecha de nacimiento (o los años que tiene): te mostramos su edad equivalente en años humanos, en qué etapa de su vida está y cuánto falta para su cumpleaños.</p>
 <div class="card"><div class="row"><div><label for="an">Animal</label><select id="an"><option value="p">Perro</option><option value="g">Gato</option></select></div>
 <div><label for="tm">Tamaño adulto (perros)</label><select id="tm"><option value="4">Pequeño (menos de 10 kg)</option><option value="5" selected>Mediano (10-25 kg)</option><option value="6">Grande (25-45 kg)</option><option value="7">Gigante (más de 45 kg)</option></select></div>
 <div><label for="fn">Fecha de nacimiento</label><input id="fn" type="date"></div>
@@ -1268,11 +1268,11 @@ for _k, _t in enumerate(P):
         P[_k] = tuple(_l)
 
 # --- Nueva (30/11/2026, 6:23): calcular días cotizados con varios contratos: total sin contar dos veces el pluriempleo, años-meses-días como la vida laboral, días en los últimos 6 años (paro) y en los últimos 15 (jubilación). Tiempo parcial = días completos desde el 1/10/2023 (RDL 2/2023) ---
-S['tools'].insert(4, ("calcular-dias-cotizados", "Calcular días cotizados", "Suma tus contratos y te decimos los días, años y meses cotizados, sin contar dos veces el pluriempleo, y lo que te da para el paro y la jubilación.", "Días cotizados"))
+S['tools'].insert(4, ("calcular-dias-cotizados", "Calcular días cotizados", "Suma tus contratos y calculamos los días, años y meses cotizados, sin contar dos veces el pluriempleo, y lo que te da para el paro y la jubilación.", "Días cotizados"))
 S['aff']["calcular-dias-cotizados"] = amz("libro jubilacion pension", "Libros sobre jubilación y pensiones") + amz("archivador documentos A4", "Archivadores para nóminas y contratos")
 P.append(("calcular-dias-cotizados", "Calcular días cotizados: años, meses y días de tus contratos | CalculadoraDías",
 "Calcula cuántos días has cotizado sumando tus contratos (sin contar dos veces los que se solapan), en años, meses y días como la vida laboral, y cuántos tienes en los últimos 6 años para el paro y para jubilarte.",
-"""<p class="lead">Escribe la fecha de alta y de baja de cada trabajo. Te decimos cuántos días has cotizado en total, en años, meses y días, cuántos llevas en los últimos 6 años (lo que cuenta para el paro) y cuánto te falta para los mínimos de la jubilación.</p>
+"""<p class="lead">Escribe la fecha de alta y de baja de cada trabajo. Sabrás cuántos días has cotizado en total, en años, meses y días, cuántos llevas en los últimos 6 años (lo que cuenta para el paro) y cuánto te falta para los mínimos de la jubilación.</p>
 <div class="card"><div id="pers"></div>
 <button type="button" id="add" style="background:#fff;color:inherit;border:1px solid #cfd3df;margin-top:10px">+ Añadir otro periodo</button>
 <label for="fr">Fecha de referencia (hoy o el día en que te quedas en paro)</label><input id="fr" type="date" data-today>
@@ -1650,7 +1650,7 @@ _add("premio-loteria-navidad", "<h2>Premios de la Lotería del Niño por décimo
 <tr><td>5 €</td><td>82.000 €</td><td>27.000 €</td><td>12.000 €</td><td>25 €</td></tr>
 <tr><td>10 € (medio décimo)</td><td>164.000 €</td><td>54.000 €</td><td>24.000 €</td><td>50 €</td></tr>
 <tr><td>20 € (un décimo)</td><td>328.000 €</td><td>108.000 €</td><td>48.000 €</td><td>100 €</td></tr></table></div>
-<p>Ojo con las participaciones que llevan <b>donativo</b>: si pagas 5 € y 1 € es para la asociación, solo juegas 4 €, y el premio se calcula sobre esos 4 €. Lo que juegas de verdad tiene que estar escrito en la participación.</p>
+<p>Ojo con las participaciones que llevan <b>donativo</b>: si pagas 5 € y 1 € es para la asociación, solo juegas 4 €, y el premio se calcula sobre esos 4 €. Lo que juegas tiene que estar escrito en la participación.</p>
 <h2>Qué hacer si te toca el 22 de diciembre</h2>
 <ol><li><b>Comprueba el número</b> en la lista oficial cuando termine el sorteo, no solo en la tele o en un mensaje.</li>
 <li><b>Guarda el décimo</b>: es un documento al portador, y quien lo tiene lo cobra. Hazle una foto por las dos caras y no la publiques en redes.</li>

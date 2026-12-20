@@ -63,7 +63,7 @@ PW = [("Frigorífico", 200, 1), ("Iluminación", 200, 1), ("TV y ordenador", 300
 pwh = "".join(f'<label class="chk"><input type="checkbox" {"checked" if c else ""}><span>{n}</span><input type="number" value="{w}"> W</label>' for n, w, c in PW)
 P.append(("potencia-contratada", "Qué potencia de luz contratar: calculadora de kW y ahorro | GastoLuz",
 "Calcula qué potencia eléctrica necesitas según los aparatos que usas a la vez, si te conviene bajarla o subirla y cuánto ahorras al año en el término de potencia, impuestos incluidos.",
-"""<p class="lead">Marca los aparatos que <b>sueles usar a la vez</b> en el momento de más consumo del día y escribe la potencia que tienes ahora (viene en tu factura). Te decimos la potencia que necesitas y cuánto ahorrarías o pagarías de más al año.</p>
+"""<p class="lead">Marca los aparatos que <b>sueles usar a la vez</b> en el momento de más consumo del día y escribe la potencia que tienes ahora (viene en tu factura). Calculamos la potencia que necesitas y cuánto ahorrarías o pagarías de más al año.</p>
 <div class="card">""" + pwh + """<div class="row"><div><label for="ka">Potencia contratada ahora (kW)</label><input id="ka" inputmode="decimal" value="5,75"></div>
 <div><label for="mg">Margen de seguridad</label><select id="mg"><option value="1.1">10 % (recomendado)</option><option value="1">Ninguno: ajustado al máximo</option><option value="1.2">20 %: prefiero que no salte nunca</option></select></div>
 <div><label for="p1">Precio potencia punta (€/kW y día)</label><input id="p1" inputmode="decimal" value="0,10"></div>
@@ -137,7 +137,7 @@ fetch('pvpc.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{const k=Object.
 
 P.append(("ahorro-led", "¿Cuánto ahorro con bombillas LED? Calculadora de ahorro al año | GastoLuz",
 "Calcula cuánto ahorras al año cambiando bombillas incandescentes o halógenas por LED, cuántos kWh dejas de gastar y en cuántos meses se amortizan.",
-"""<p class="lead">Pon cuántas bombillas tienes, su potencia y las horas que están encendidas: te decimos cuánto ahorras al año con LED y en cuántos meses recuperas lo que cuestan.</p>
+"""<p class="lead">Pon cuántas bombillas tienes, su potencia y las horas que están encendidas: sabrás cuánto ahorras al año con LED y en cuántos meses recuperas lo que cuestan.</p>
 <div class="card"><div class="row"><div><label for="n">Número de bombillas</label><input id="n" inputmode="numeric" value="10"></div>
 <div><label for="o">Potencia bombilla actual (W)</label><input id="o" inputmode="decimal" value="60"></div>
 <div><label for="l">Potencia LED equivalente (W)</label><input id="l" inputmode="decimal" value="9"></div><div><label for="h">Horas al día</label><input id="h" inputmode="decimal" value="4"></div>

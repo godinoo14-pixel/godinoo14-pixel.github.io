@@ -236,7 +236,7 @@ P.append(("consumo-luces-navidad", "Consumo de las luces de Navidad: cuánto gas
 [("¿Cuánto gastan las luces de Navidad al mes?", "Muy poco si son LED: un árbol con un par de guirnaldas de 5 W encendidas 5 horas al día gasta unos 1,5 kWh al mes: alrededor de 50 céntimos con impuestos. Con guirnaldas incandescentes de 40 W el gasto se multiplica por ocho."),
  ("¿Cuánto consume una tira de luces LED de Navidad?", "Una guirnalda LED de 100 luces consume entre 4 y 6 W, es decir, unos 0,005 kWh por hora: alrededor de 2 céntimos por cada 10 horas encendida."),
  ("¿Gasta más dejar las luces de Navidad encendidas toda la noche?", "Sí: el consumo es proporcional a las horas. Pasar de 5 a 24 horas al día multiplica el gasto casi por cinco. Un enchufe con temporizador evita olvidos."),
- ("¿Las luces de Navidad suben mucho la factura de la luz?", "Con LED, normalmente menos de 3 € en toda la temporada. Lo que de verdad sube la factura en invierno es la calefacción eléctrica y el termo, no los adornos.")],
+ ("¿Las luces de Navidad suben mucho la factura de la luz?", "Con LED, normalmente menos de 3 € en toda la temporada. Lo que más sube la factura en invierno es la calefacción eléctrica y el termo, no los adornos.")],
 "Calculadora del consumo de las luces de Navidad",
 """const IT=[['Guirnalda LED (100 luces)',2,5],['Guirnalda incandescente (100 luces)',0,40],['Cortina LED de balcón o ventana',1,24],['Figura luminosa LED',0,30],['Proyector LED de fachada',0,8],['Otros adornos',0,10]];
 document.getElementById('it').innerHTML=IT.map((x,i)=>'<div class="chk"><input type="number" min="0" id="q'+i+'" value="'+x[1]+'" aria-label="Cantidad de '+x[0]+'" oninput="calc()"><span>'+x[0]+'</span><input type="number" min="0" id="w'+i+'" value="'+x[2]+'" aria-label="Vatios de '+x[0]+'" oninput="calc()" style="width:76px"> W</div>').join('');
@@ -259,7 +259,7 @@ S['tools'].insert(3, ("estufa-butano-vs-electrica", "Butano, radiador o bomba de
 S['aff']["estufa-butano-vs-electrica"] = amz("detector monoxido de carbono", "Detectores de monóxido de carbono") + amz("radiador bajo consumo termostato", "Radiadores con termostato") + amz("termometro higrometro digital", "Termómetros de habitación")
 P.append(("estufa-butano-vs-electrica", "Estufa de butano o eléctrica: ¿qué calefacción es más barata? | GastoLuz",
 "Compara lo que cuesta calentarte con estufa de butano (bombona a 19,55 €), radiador eléctrico o aire acondicionado con bomba de calor, con el precio de la luz de hoy. Coste por hora, mes e invierno.",
-"""<p class="lead">Indica cuánto calor necesitas y cuántas horas enciendes la calefacción. Te decimos lo que cuesta con <b>estufa de butano</b>, con <b>radiador o calefactor eléctrico</b> y con <b>bomba de calor</b> (aire acondicionado en modo calor), con el precio oficial de la bombona y el de la luz de hoy.</p>
+"""<p class="lead">Indica cuánto calor necesitas y cuántas horas enciendes la calefacción. Verás lo que cuesta con <b>estufa de butano</b>, con <b>radiador o calefactor eléctrico</b> y con <b>bomba de calor</b> (aire acondicionado en modo calor), con el precio oficial de la bombona y el de la luz de hoy.</p>
 <div class="card"><div class="row"><div><label for="kw">Calor necesario (kW)</label><input id="kw" inputmode="decimal" value="2,5"></div>
 <div><label for="h">Horas al día</label><input id="h" inputmode="decimal" value="5"></div>
 <div><label for="d">Días de calefacción en el invierno</label><input id="d" inputmode="numeric" value="120"></div>
@@ -298,7 +298,7 @@ S['tools'].insert(4, ("consumo-secadora", "Consumo de la secadora", "Cuánto cue
 S['aff']["consumo-secadora"] = amz("secadora bomba de calor", "Secadoras con bomba de calor") + amz("tendedero electrico", "Tendederos eléctricos") + amz("deshumidificador", "Deshumidificadores")
 P.append(("consumo-secadora", "¿Cuánto gasta una secadora? Coste por ciclo y mejor hora para ponerla | GastoLuz",
 "Calcula cuánto consume tu secadora por ciclo, al mes y al año: bomba de calor, condensación o evacuación. Con el precio de la luz por horas de hoy para ver a qué hora te sale más barata.",
-"""<p class="lead">Elige tu tipo de secadora y cuántas veces la pones. Te decimos lo que cuesta cada secado y, con el precio de la luz por horas de hoy, a qué hora te sale más barato ponerla.</p>
+"""<p class="lead">Elige tu tipo de secadora y cuántas veces la pones. Te mostramos lo que cuesta cada secado y, con el precio de la luz por horas de hoy, a qué hora te sale más barato ponerla.</p>
 <div class="card"><div class="row"><div><label for="ti">Tipo de secadora (8 kg)</label><select id="ti" onchange="tipo()"><option value="1.8|3">Bomba de calor</option><option value="4.5|2">Condensación</option><option value="4.8|2">Evacuación</option></select></div>
 <div><label for="kw">Consumo por ciclo a carga completa (kWh)</label><input id="kw" inputmode="decimal" value="1,8"></div>
 <div><label for="du">Duración del ciclo (horas)</label><input id="du" inputmode="decimal" value="3"></div>
@@ -336,7 +336,7 @@ S['tools'].insert(5, ("consumo-manta-electrica", "Consumo de la manta eléctrica
 S['aff']["consumo-manta-electrica"] = amz("manta electrica sofa", "Mantas eléctricas") + amz("calientacamas electrico", "Calientacamas") + amz("brasero electrico mesa camilla", "Braseros eléctricos")
 P.append(("consumo-manta-electrica", "¿Cuánto gasta una manta eléctrica? Coste por hora y al mes | GastoLuz",
 "Calcula cuánto gasta tu manta eléctrica, calientacamas, almohadilla o brasero por hora, al día y al mes con el precio de la luz por horas de hoy, y cuánto ahorras frente a un radiador o calefactor.",
-"""<p class="lead">Elige el aparato, cuántas horas lo usas y a qué hora lo enciendes. Te decimos lo que cuesta con el precio real de la luz de esas horas y cuánto ahorras frente a calentar la habitación con un radiador.</p>
+"""<p class="lead">Elige el aparato, cuántas horas lo usas y a qué hora lo enciendes. Calculamos lo que cuesta con el precio real de la luz de esas horas y cuánto ahorras frente a calentar la habitación con un radiador.</p>
 <div class="card"><div class="row"><div><label for="ap">Aparato</label><select id="ap" onchange="pre()"><option value="100|60">Manta eléctrica de sofá (100 W)</option><option value="60|50">Calientacamas individual (60 W)</option><option value="120|50">Calientacamas de matrimonio (120 W)</option><option value="100|60">Almohadilla eléctrica (100 W)</option><option value="900|70">Brasero eléctrico de mesa camilla (900 W)</option></select></div>
 <div><label for="w">Potencia (W)</label><input id="w" inputmode="decimal" value="100"></div>
 <div><label for="f">Uso medio de la potencia (%)</label><input id="f" inputmode="decimal" value="60"></div>
@@ -382,7 +382,7 @@ S['tools'].insert(6, ("consumo-deshumidificador", "Consumo del deshumidificador"
 S['aff']["consumo-deshumidificador"] = amz("deshumidificador compresor 20 litros", "Deshumidificadores de compresor") + amz("deshumidificador desecante", "Deshumidificadores desecantes") + amz("higrometro digital", "Higrómetros para medir la humedad")
 P.append(("consumo-deshumidificador", "¿Cuánto gasta un deshumidificador? Coste al día y al mes | GastoLuz",
 "Calcula cuánto gasta tu deshumidificador de compresor o desecante al día y al mes con el precio de la luz por horas de hoy, cuánto cuesta cada litro de agua y si sale más barato que la secadora.",
-"""<p class="lead">Elige el tipo de deshumidificador, cuántas horas lo tienes encendido y a qué hora. Te decimos lo que cuesta con el precio real de la luz de esas horas y cuánto pagas por cada litro de agua que saca.</p>
+"""<p class="lead">Elige el tipo de deshumidificador, cuántas horas lo tienes encendido y a qué hora. Sabrás lo que cuesta con el precio real de la luz de esas horas y cuánto pagas por cada litro de agua que saca.</p>
 <div class="card"><div class="row"><div><label for="ap">Tipo de deshumidificador</label><select id="ap"><option value="200|10|70">Compresor pequeño (200 W, 10 l/día)</option><option value="300|20|70" selected>Compresor mediano (300 W, 20 l/día)</option><option value="450|30|75">Compresor grande (450 W, 30 l/día)</option><option value="600|10|80">Desecante (600 W, 10 l/día)</option><option value="30|0.3|100">Peltier mini (30 W, 0,3 l/día)</option></select></div>
 <div><label for="w">Potencia (W)</label><input id="w" inputmode="decimal" value="300"></div>
 <div><label for="l">Capacidad de extracción (litros/día)</label><input id="l" inputmode="decimal" value="20"></div>
@@ -428,7 +428,7 @@ S['tools'].insert(5, ("consumo-frigorifico", "Consumo del frigorífico", "Lo que
 S['aff']["consumo-frigorifico"] = amz("frigorifico combi clase A", "Frigoríficos combi de clase A") + amz("termometro frigorifico", "Termómetros para nevera") + ENCH
 P.append(("consumo-frigorifico", "¿Cuánto gasta un frigorífico? Consumo al año y al mes | GastoLuz",
 "Calcula cuánto gasta tu frigorífico o congelador al día, al mes y al año con el kWh/año de su etiqueta energética y el precio de la luz de hoy, y en cuántos años amortizas uno nuevo.",
-"""<p class="lead">Busca en la etiqueta energética de tu nevera el consumo en kWh al año (o en la ficha del modelo) y te decimos lo que te cuesta. Si estás pensando en cambiarla, compárala con la nueva y verás cuánto ahorras y en cuántos años se paga.</p>
+"""<p class="lead">Busca en la etiqueta energética de tu nevera el consumo en kWh al año (o en la ficha del modelo) y verás lo que te cuesta. Si estás pensando en cambiarla, compárala con la nueva y verás cuánto ahorras y en cuántos años se paga.</p>
 <div class="card"><div class="row"><div><label for="ap">Tu frigorífico</label><select id="ap"><option value="">Escribo el dato de la etiqueta</option><option value="450">Combi antiguo, de hace 15-20 años (unos 450 kWh/año)</option><option value="300" selected>Combi de hace 10 años, clase A+ antigua (unos 300 kWh/año)</option><option value="230">Combi nuevo de clase E (unos 230 kWh/año)</option><option value="150">Combi nuevo de clase C (unos 150 kWh/año)</option><option value="400">Americano dos puertas (unos 400 kWh/año)</option><option value="200">Congelador vertical (unos 200 kWh/año)</option></select></div>
 <div><label for="k">Consumo de la etiqueta (kWh/año)</label><input id="k" inputmode="decimal" value="300"></div>
 <div><label for="n">Consumo del frigorífico nuevo (kWh/año, opcional)</label><input id="n" inputmode="decimal" value="150"></div>
@@ -519,7 +519,7 @@ S['tools'].insert(4, ("consumo-horno-electrico", "Cuánto consume un horno eléc
 S['aff']["consumo-horno-electrico"] = amz("termometro horno cocina", "Termómetros para horno y asados") + amz("enchufe medidor consumo", "Enchufes medidores de consumo") + amz("freidora de aire grande", "Freidoras de aire grandes")
 P.append(("consumo-horno-electrico", "Cuánto consume un horno eléctrico: kWh y coste con la luz de hoy | GastoLuz",
 "Calcula cuánto gasta tu horno eléctrico en cada receta según potencia, temperatura y minutos, con el precio PVPC de la hora a la que cocinas. Del asado de Navidad a una pizza.",
-"""<p class="lead">Elige la receta o pon la potencia de tu horno, la temperatura y el tiempo. Te decimos los kWh que gasta y cuánto cuesta con el precio de la luz de hoy a la hora a la que vas a cocinar.</p>
+"""<p class="lead">Elige la receta o pon la potencia de tu horno, la temperatura y el tiempo. Te mostramos los kWh que gasta y cuánto cuesta con el precio de la luz de hoy a la hora a la que vas a cocinar.</p>
 <div class="card"><label for="re">Receta (opcional)</label><select id="re"><option value="">Personalizada</option><option value="150,180,1">Cordero o cochinillo asado (2 h 30 min a 180 °C)</option><option value="180,170,1">Pavo relleno de 5 kg (3 h a 170 °C)</option><option value="40,200,1">Besugo o dorada al horno (40 min a 200 °C)</option><option value="60,200,1">Pollo asado (1 h a 200 °C)</option><option value="15,230,1">Pizza (15 min a 230 °C)</option><option value="12,180,1">Galletas o polvorones (12 min a 180 °C)</option><option value="45,180,1">Bizcocho o roscón (45 min a 180 °C)</option></select>
 <div class="row"><div><label for="w">Potencia del horno (W)</label><input id="w" inputmode="numeric" value="2500"></div>
 <div><label for="t">Temperatura (°C)</label><select id="t"><option>150</option><option>160</option><option>170</option><option selected>180</option><option>200</option><option>220</option><option>230</option><option>250</option></select></div>
@@ -566,7 +566,7 @@ S['tools'].insert(2, ("pvpc-o-tarifa-fija", "¿PVPC o tarifa fija?", "Compara la
 S['aff']["pvpc-o-tarifa-fija"] = CNMC + ENCH + amz("enchufe inteligente programable", "Enchufes programables")
 P.append(("pvpc-o-tarifa-fija", "¿PVPC o tarifa fija? Calculadora para saber qué te sale más barato | GastoLuz",
 "Calcula si te conviene más la tarifa regulada PVPC o una tarifa de precio fijo del mercado libre con tu consumo por tramos (punta, llano y valle) y los precios del PVPC de Red Eléctrica.",
-"""<p class="lead">Pon lo que consumes al mes y cómo se reparte entre punta, llano y valle (viene en tu factura), y el precio de la tarifa fija que te ofrecen. Comparamos el término de energía con los precios del PVPC publicados por Red Eléctrica y te decimos qué precio fijo tendría que tener la oferta para compensarte.</p>
+"""<p class="lead">Pon lo que consumes al mes y cómo se reparte entre punta, llano y valle (viene en tu factura), y el precio de la tarifa fija que te ofrecen. Comparamos el término de energía con los precios del PVPC publicados por Red Eléctrica y calculamos qué precio fijo tendría que tener la oferta para compensarte.</p>
 <div class="card"><div class="row"><div><label for="e">Consumo al mes (kWh)</label><input id="e" inputmode="decimal" value="250"></div>
 <div><label for="mo">Tu oferta de tarifa fija</label><select id="mo"><option value="1">Un precio único por kWh</option><option value="3">Tres precios (punta, llano y valle)</option></select></div>
 <div><label for="cp">Consumo en punta (%)</label><input id="cp" inputmode="decimal" value="30"></div>
@@ -616,7 +616,7 @@ for _k, _t in enumerate(P):
         _l = list(_t)
         _l[1] = "Pasar vatios a kWh y euros: calculadora de consumo eléctrico | GastoLuz"
         _l[2] = "Convierte vatios (W) a kWh y a euros: cuánto consume y cuánto cuesta cualquier aparato por hora, al día y al mes con el precio de la luz de hoy. Fórmula, tabla y ejemplos."
-        _l[3] = """<p class="lead">Pon la potencia del aparato (viene en su etiqueta, en vatios) y cuánto tiempo lo usas: te decimos los kWh que consume y lo que cuesta por hora, al día, al mes y al año.</p>
+        _l[3] = """<p class="lead">Pon la potencia del aparato (viene en su etiqueta, en vatios) y cuánto tiempo lo usas: verás los kWh que consume y lo que cuesta por hora, al día, al mes y al año.</p>
 <div class="card"><div class="row"><div><label for="w">Potencia (W)</label><input id="w" inputmode="decimal" value="1000"></div>
 <div><label for="h">Horas de uso al día</label><input id="h" inputmode="decimal" value="1"></div>
 <div><label for="mi">Minutos extra al día</label><input id="mi" inputmode="numeric" value="0"></div>
@@ -646,7 +646,7 @@ S['tools'].insert(5, ("consumo-lavadora", "Consumo de la lavadora", "Cuánto cue
 S['aff']["consumo-lavadora"] = amz("lavadora 9 kg clase A", "Lavadoras de clase A") + amz("enchufe inteligente programable", "Enchufes programables") + ENCH
 P.append(("consumo-lavadora", "¿Cuánto gasta una lavadora? Coste por lavado según programa y hora | GastoLuz",
 "Calcula cuánto cuesta poner la lavadora en luz y agua: programa eco, 30, 40, 60 o 90 °C y rápido, al mes y al año, con el precio de la luz por horas de hoy para saber a qué hora ponerla.",
-"""<p class="lead">Elige el programa, cuántas lavadoras pones a la semana y a qué hora. Te decimos lo que cuesta cada lavado en luz y agua y, con el precio de la luz por horas de hoy, a qué hora te sale más barato.</p>
+"""<p class="lead">Elige el programa, cuántas lavadoras pones a la semana y a qué hora. Verás lo que cuesta cada lavado en luz y agua y, con el precio de la luz por horas de hoy, a qué hora te sale más barato.</p>
 <div class="card"><div class="row"><div><label for="pg">Programa (lavadora de 8-9 kg)</label><select id="pg"><option value="0.6|3.5">Eco 40-60</option><option value="0.5|1.5">30 °C / sintéticos</option><option value="1.0|2.5" selected>Algodón 40 °C</option><option value="1.4|2.5">Algodón 60 °C</option><option value="2.2|2.5">Algodón 90 °C</option><option value="0.2|0.5">Rápido 15-30 min en frío</option></select></div>
 <div><label for="kw">Consumo por lavado (kWh)</label><input id="kw" inputmode="decimal" value="1"></div>
 <div><label for="du">Duración (horas)</label><input id="du" inputmode="decimal" value="2,5"></div>
@@ -697,7 +697,7 @@ for _k, _t in enumerate(P):
         _l = list(_t)
         _l[1] = "Calculadora de placas solares: cuántas necesito, ahorro y amortización | GastoLuz"
         _l[2] = "Calcula cuántas placas solares necesitas para tu casa según tu consumo y tu zona de España, cuánto ahorrarás al año con autoconsumo y compensación de excedentes y en cuántos años se amortiza."
-        _l[3] = """<p class="lead">Pon tu consumo anual (viene en tus facturas), tu zona y cómo está orientado el tejado. Te decimos cuántas placas necesitas, cuánto producen, cuánto ahorras al año y en cuántos años recuperas la inversión.</p>
+        _l[3] = """<p class="lead">Pon tu consumo anual (viene en tus facturas), tu zona y cómo está orientado el tejado. Te mostramos cuántas placas necesitas, cuánto producen, cuánto ahorras al año y en cuántos años recuperas la inversión.</p>
 <div class="card"><div class="row"><div><label for="c">Consumo anual (kWh)</label><input id="c" inputmode="numeric" value="4000"></div>
 <div><label for="zo">Zona</label><select id="zo"><option value="1175">Cornisa cantábrica y Galicia</option><option value="1425">Cataluña, Aragón, Navarra, La Rioja y Castilla y León</option><option value="1550" selected>Madrid, Castilla-La Mancha, C. Valenciana y Baleares</option><option value="1650">Andalucía, Murcia y Extremadura</option><option value="1725">Canarias</option></select></div>
 <div><label for="or">Orientación del tejado</label><select id="or"><option value="1">Sur</option><option value="0.95">Sureste o suroeste</option><option value="0.85">Este u oeste</option><option value="0.88">Cubierta plana con soportes</option></select></div>
@@ -730,7 +730,7 @@ S['tools'].insert(6, ("consumo-consola-ordenador", "Consumo de la PS5, Xbox o PC
 S['aff']["consumo-consola-ordenador"] = ENCH + amz("regleta con interruptor individual", "Regletas con interruptor") + amz("enchufe inteligente programable", "Enchufes programables")
 P.append(("consumo-consola-ordenador", "¿Cuánto gasta una PS5, una Xbox o un PC gaming? Consumo y coste al mes | GastoLuz",
 "Calcula cuánto consume tu consola o tu PC gaming y cuánto cuesta jugar: por hora, al mes y al año, con la tele o el monitor, el modo reposo y el precio de la luz por horas de hoy. PS5, PS5 Pro, Xbox Series X y S, Switch y PC.",
-"""<p class="lead">Elige tu consola u ordenador, cuántas horas juegas y a qué hora. Te decimos lo que cuesta cada hora de juego, al mes y al año, sumando la tele o el monitor y lo que gasta en reposo, con el precio de la luz por horas de hoy.</p>
+"""<p class="lead">Elige tu consola u ordenador, cuántas horas juegas y a qué hora. Calculamos lo que cuesta cada hora de juego, al mes y al año, sumando la tele o el monitor y lo que gasta en reposo, con el precio de la luz por horas de hoy.</p>
 <div class="card"><div class="row"><div><label for="ap">Aparato</label><select id="ap"><option value="200|2|100" selected>PS5 o PS5 Slim (unos 200 W jugando)</option><option value="230|2|100">PS5 Pro (unos 230 W)</option><option value="170|1|100">Xbox Series X (unos 170 W)</option><option value="80|1|100">Xbox Series S (unos 80 W)</option><option value="15|1|100">Nintendo Switch en la base (unos 15 W)</option><option value="350|3|30">PC gaming de gama media (unos 350 W)</option><option value="550|3|30">PC gaming de gama alta (unos 550 W)</option><option value="150|1|0">Portátil gaming (unos 150 W)</option></select></div>
 <div><label for="w">Consumo jugando (W)</label><input id="w" inputmode="decimal" value="200"></div>
 <div><label for="tv">Tele o monitor (W, 0 si no usas)</label><input id="tv" inputmode="decimal" value="100"></div>
@@ -784,7 +784,7 @@ for _k, _t in enumerate(P):
         _l[1] = "Consumo de electrodomésticos: cuánto gasta cada aparato al mes en euros | GastoLuz"
         _l[2] = "Calcula cuánto gasta cada electrodoméstico al día, al mes y al año en kWh y euros con el precio de la luz de hoy: frigorífico, horno, lavadora, termo, secadora, televisor, ordenador o consola. Con tabla de consumos típicos."
         _l[3] = _l[3].replace('<p class="lead">Elige un aparato (o pon su potencia en vatios), las horas de uso y el precio del kWh.</p>',
-            '<p class="lead">Elige un aparato (o pon su potencia en vatios) y las horas que lo usas. Te decimos lo que gasta al día, al mes y al año en kWh y en euros, con el precio medio de la luz de hoy.</p>', 1)
+            '<p class="lead">Elige un aparato (o pon su potencia en vatios) y las horas que lo usas. Sabrás lo que gasta al día, al mes y al año en kWh y en euros, con el precio medio de la luz de hoy.</p>', 1)
         _l[3] = _l[3].replace('<input id="p" inputmode="decimal" value="0,15">', '<input id="p" inputmode="decimal" value="0,18">', 1)
         _l[3] = _l[3].replace('<button onclick="calc()">Calcular consumo</button><div class="res" id="r"></div></div>',
             '<p class="note" id="pn">Precio del kWh: pon el de tu factura, con impuestos.</p><button onclick="calc()">Calcular consumo</button><div class="res" id="r" aria-live="polite"></div></div>', 1)
@@ -805,7 +805,7 @@ S['tools'].insert(5, ("consumo-aerotermia", "¿Cuánto gasta la aerotermia?", "C
 S['aff']["consumo-aerotermia"] = amz("termostato inteligente wifi calefaccion", "Termostatos inteligentes") + amz("termometro higrometro digital", "Termómetros de interior") + amz("burlete puerta", "Burletes para puertas y ventanas") + CNMC
 P.append(("consumo-aerotermia", "¿Cuánto gasta la aerotermia al mes? Consumo y coste frente al gas | GastoLuz",
 "Calcula cuánto consume y cuánto cuesta la aerotermia al mes y al año en calefacción y agua caliente según tu casa, tu zona y tus radiadores, con el precio de la luz de hoy, y compárala con una caldera de gas a la tarifa TUR vigente.",
-"""<p class="lead">Pon los metros de tu casa, la zona y el tipo de radiadores. Te decimos cuántos kWh de luz gasta la aerotermia en calefacción y agua caliente, cuánto cuesta al mes y al año con el precio de la luz de hoy y cuánto pagarías por lo mismo con una caldera de gas o con radiadores eléctricos.</p>
+"""<p class="lead">Pon los metros de tu casa, la zona y el tipo de radiadores. Verás cuántos kWh de luz gasta la aerotermia en calefacción y agua caliente, cuánto cuesta al mes y al año con el precio de la luz de hoy y cuánto pagarías por lo mismo con una caldera de gas o con radiadores eléctricos.</p>
 <div class="card"><div class="row"><div><label for="m2">Superficie a calentar (m²)</label><input id="m2" inputmode="numeric" value="90"></div>
 <div><label for="zo">Zona climática</label><select id="zo"><option value="0.6">Cálida: Málaga, Cádiz, Sevilla, Valencia, Alicante, Murcia</option><option value="1" selected>Media: Barcelona, Bilbao, A Coruña, Granada, Badajoz</option><option value="1.4">Fría: Madrid, Zaragoza, Valladolid, Pamplona</option><option value="1.8">Muy fría: Burgos, León, Soria, Ávila</option></select></div>
 <div><label for="ai">Aislamiento de la vivienda</label><select id="ai"><option value="40">Bueno (construida desde 2007 o reformada)</option><option value="80" selected>Medio (años 80 a 2006)</option><option value="120">Malo (anterior a 1980, sin reformar)</option></select></div>
@@ -865,7 +865,7 @@ for _k, _t in enumerate(P):
         _l = list(_t)
         _l[2] = "Precio de la luz hoy y mañana hora a hora en la tarifa regulada PVPC: horas más baratas y más caras, precio medio, cuánto cuesta poner la lavadora o cargar el coche ahora y el precio con impuestos. Datos oficiales de Red Eléctrica."
         _l[3] = _l[3].replace('<p class="note">Fuente: Red Eléctrica de España (REE), precios del mercado eléctrico, PVPC. Actualización automática varias veces al día.</p>', '', 1)
-        _l[3] = _l[3] + """<h2>Precio de la luz con impuestos</h2><p>Los precios de arriba no llevan impuestos. Para saber lo que pagas de verdad por cada kWh, súmale el <b>impuesto eléctrico</b> (5,11 %) y después el <b>IVA</b> (21 %): en la práctica, multiplica por 1,27. Una hora a 0,1500 €/kWh te cuesta unos 0,19 € con impuestos, y una a 0,2800 €/kWh, unos 0,36 €. A eso se suma, aparte, el término de potencia, que pagas aunque no enciendas nada.</p>
+        _l[3] = _l[3] + """<h2>Precio de la luz con impuestos</h2><p>Los precios de arriba no llevan impuestos. Para saber lo que pagas por cada kWh, súmale el <b>impuesto eléctrico</b> (5,11 %) y después el <b>IVA</b> (21 %): en la práctica, multiplica por 1,27. Una hora a 0,1500 €/kWh te cuesta unos 0,19 € con impuestos, y una a 0,2800 €/kWh, unos 0,36 €. A eso se suma, aparte, el término de potencia, que pagas aunque no enciendas nada.</p>
 <h2>Cuánto cuesta cada tarea en una hora barata y en una cara</h2><table><tr><th>Tarea</th><th>Consumo aprox.</th><th>Hora barata (0,12 €/kWh)</th><th>Hora cara (0,28 €/kWh)</th></tr>
 <tr><td>Lavadora a 40 °C</td><td>0,8 kWh</td><td>0,12 €</td><td>0,28 €</td></tr><tr><td>Lavavajillas, programa eco</td><td>0,9 kWh</td><td>0,14 €</td><td>0,32 €</td></tr><tr><td>Secadora de bomba de calor</td><td>1,5 kWh</td><td>0,23 €</td><td>0,53 €</td></tr><tr><td>Horno, 1 hora</td><td>1,2 kWh</td><td>0,18 €</td><td>0,43 €</td></tr><tr><td>Radiador de 2.000 W, 3 horas</td><td>4,5 kWh</td><td>0,69 €</td><td>1,60 €</td></tr><tr><td>Cargar 40 kWh en un coche eléctrico</td><td>40 kWh</td><td>6,10 €</td><td>14,24 €</td></tr></table>
 <p class="note">Con impuesto eléctrico e IVA. Una familia que pasa la lavadora, el lavavajillas y la secadora a las horas baratas puede ahorrar 5-8 € al mes solo con eso.</p>
@@ -880,7 +880,7 @@ S['tools'].insert(4, ("consumo-estufa-pellets", "¿Cuánto gasta una estufa de p
 S['aff']["consumo-estufa-pellets"] = amz("pellets saco 15 kg enplus a1", "Pellets ENplus A1") + amz("aspirador cenizas chimenea", "Aspiradores de cenizas") + amz("detector monoxido de carbono", "Detectores de monóxido de carbono") + amz("termometro higrometro digital", "Termómetros de interior")
 P.append(("consumo-estufa-pellets", "¿Cuánto gasta una estufa de pellets al mes? Sacos y coste frente a la luz | GastoLuz",
 "Calcula cuántos sacos de pellet gasta tu estufa al día y al mes, cuánto cuesta (saco de 15 kg a 5,92 € de media según AVEBIOM), la luz que consume y si sale más barata que un radiador, la bomba de calor o el butano.",
-"""<p class="lead">Pon la potencia a la que suele funcionar tu estufa y las horas que la enciendes. Te decimos cuántos kilos y sacos de pellet gasta, cuánto te cuesta al día, al mes y en todo el invierno, la luz que consume la propia estufa y qué pagarías por el mismo calor con radiadores, con aire acondicionado (bomba de calor) o con butano.</p>
+"""<p class="lead">Pon la potencia a la que suele funcionar tu estufa y las horas que la enciendes. Te mostramos cuántos kilos y sacos de pellet gasta, cuánto te cuesta al día, al mes y en todo el invierno, la luz que consume la propia estufa y qué pagarías por el mismo calor con radiadores, con aire acondicionado (bomba de calor) o con butano.</p>
 <div class="card"><div class="row"><div><label for="kw">Potencia de calor a la que funciona (kW)</label><input id="kw" inputmode="decimal" value="5"></div>
 <div><label for="h">Horas al día encendida</label><input id="h" inputmode="decimal" value="5"></div>
 <div><label for="d">Días de calefacción en el invierno</label><input id="d" inputmode="numeric" value="150"></div>
@@ -929,7 +929,7 @@ for _k, _t in enumerate(P):
         _l = list(_t)
         _l[1] = "¿Cuánto gasta un radiador eléctrico al mes? Coste de la calefacción eléctrica | GastoLuz"
         _l[2] = "¿Cuánto gasta un radiador eléctrico, de aceite, un calefactor o un emisor térmico? Calcula el coste por hora, al mes y en el invierno con el precio de la luz de hoy, y compáralo con la bomba de calor, el butano y los pellets."
-        _l[3] = _l[3] + """<h2>¿Qué calefacción es más barata?</h2><p>Lo que de verdad importa es cuánto te cuesta cada <b>kWh de calor</b> que llega a la habitación. Todos los radiadores, calefactores, emisores y estufas eléctricas dan 1 kWh de calor por cada kWh de luz, así que gastan lo mismo para el mismo calor: lo que cambia es lo rápido que calientan y si tienen buen termostato.</p>
+        _l[3] = _l[3] + """<h2>¿Qué calefacción es más barata?</h2><p>Lo que más importa es cuánto te cuesta cada <b>kWh de calor</b> que llega a la habitación. Todos los radiadores, calefactores, emisores y estufas eléctricas dan 1 kWh de calor por cada kWh de luz, así que gastan lo mismo para el mismo calor: lo que cambia es lo rápido que calientan y si tienen buen termostato.</p>
 <table><tr><th>Sistema</th><th>Coste por kWh de calor</th></tr>
 <tr><td>Bomba de calor o aire acondicionado (SCOP 3,5, luz a 0,15 €)</td><td>unos 0,04 €</td></tr>
 <tr><td>Estufa de pellets (saco de 15 kg a 5,92 €, rendimiento 90 %)</td><td>unos 0,09 €</td></tr>
@@ -945,7 +945,7 @@ S['tools'].insert(3, ("bono-social-luz", "Calculadora del bono social de la luz"
 S['aff']["bono-social-luz"] = amz("enchufe medidor consumo", "Enchufes que miden el consumo") + amz("regleta con interruptor", "Regletas con interruptor para evitar el stand-by")
 P.append(("bono-social-luz", "Bono social de la luz 2026: calculadora del descuento y requisitos | GastoLuz",
 "Calcula cuánto te descuenta el bono social eléctrico en tu factura (42,5 % o 57,5 % hasta el 31 de diciembre de 2026), los kWh con descuento según tu hogar y si tu renta podría entrar en el límite.",
-"""<p class="lead">Pon los datos de una factura tuya y el tipo de hogar. Te decimos cuántos kWh tienen descuento en ese periodo, cuánto te rebaja el bono social con impuestos incluidos y cuánto ahorrarías en un año. Abajo puedes comprobar de forma orientativa si tu renta entra en el límite.</p>
+"""<p class="lead">Pon los datos de una factura tuya y el tipo de hogar. Calculamos cuántos kWh tienen descuento en ese periodo, cuánto te rebaja el bono social con impuestos incluidos y cuánto ahorrarías en un año. Abajo puedes comprobar de forma orientativa si tu renta entra en el límite.</p>
 <div class="card"><div class="row"><div><label for="ho">Tu hogar</label><select id="ho"><option value="1587">1 o 2 personas</option><option value="2222">3 personas, 2 con un menor o pensionistas con pensión mínima</option><option value="2698">4 personas o 3 con dos menores</option><option value="4761">5 o más, 4 con tres menores o familia numerosa</option></select></div>
 <div><label for="ti">Tipo de consumidor</label><select id="ti"><option value="v">Vulnerable</option><option value="s">Vulnerable severo o en riesgo de exclusión</option></select></div>
 <div><label for="di">Días de la factura</label><input id="di" inputmode="numeric" value="30"></div>
@@ -1083,7 +1083,7 @@ for _k, _t in enumerate(P):
         _l = list(_t)
         _l[1] = "Consumo eléctrico de electrodomésticos: calcular el gasto de luz de cada aparato y de tu casa | GastoLuz"
         _l[2] = "Calcula el consumo eléctrico y el gasto de luz de cada electrodoméstico y de toda tu casa: kWh y euros al día, al mes y al año del frigorífico, horno, lavadora, termo, secadora o radiador."
-        _l[3] = _l[3].replace('<p>Para los que más gastan tenemos', '<h2>Calcula el gasto de luz de toda tu casa</h2><p>Escribe la potencia y las horas al día de cada aparato (pon 0 horas en los que no tengas). Sumamos el consumo eléctrico de todos y te decimos cuánto pagas al mes en energía y qué aparatos se llevan la mayor parte.</p><div class="card">' + _casa + '<div class="row"><div><label for="pc">Precio kWh (€)</label><input id="pc" inputmode="decimal" value="0,15"></div></div><button onclick="casa()">Calcular el gasto de la casa</button><div class="res" id="r2" aria-live="polite"></div></div><p class="note">El frigorífico ya va con su consumo real (unos 50 W de media encendido todo el día). Para comparar con tu factura, suma también el término de potencia y los impuestos en la <a href="calcular-factura-luz.html">calculadora de la factura de la luz</a>.</p><p>Para los que más gastan tenemos', 1)
+        _l[3] = _l[3].replace('<p>Para los que más gastan tenemos', '<h2>Calcula el gasto de luz de toda tu casa</h2><p>Escribe la potencia y las horas al día de cada aparato (pon 0 horas en los que no tengas). Sumamos el consumo eléctrico de todos y sabrás cuánto pagas al mes en energía y qué aparatos se llevan la mayor parte.</p><div class="card">' + _casa + '<div class="row"><div><label for="pc">Precio kWh (€)</label><input id="pc" inputmode="decimal" value="0,15"></div></div><button onclick="casa()">Calcular el gasto de la casa</button><div class="res" id="r2" aria-live="polite"></div></div><p class="note">El frigorífico ya va con su consumo real (unos 50 W de media encendido todo el día). Para comparar con tu factura, suma también el término de potencia y los impuestos en la <a href="calcular-factura-luz.html">calculadora de la factura de la luz</a>.</p><p>Para los que más gastan tenemos', 1)
         _l[4] = list(_l[4]) + [("¿Cuánto consumo eléctrico tiene una casa al mes?", "Un piso con frigorífico, luces, televisor, lavadora, lavavajillas, cocina eléctrica y termo gasta unos 250-350 kWh al mes, de 40 a 55 € solo en energía con el kWh a 0,15 €. Si se calienta con radiadores eléctricos, en invierno puede duplicarse.")]
         _l[6] = _l[6] + """
 function casa(){const W=[...document.querySelectorAll('.cw')],Hh=[...document.querySelectorAll('.ch')],p=v('pc');const it=[];let t=0;
@@ -1099,7 +1099,7 @@ S['tools'].insert(6, ("consumo-lavavajillas", "¿Cuánto gasta un lavavajillas?"
 S['aff']["consumo-lavavajillas"] = amz("lavavajillas 60 cm clase B", "Lavavajillas eficientes") + amz("pastillas lavavajillas todo en 1", "Pastillas para lavavajillas") + amz("enchufe inteligente programable", "Enchufes programables")
 P.append(("consumo-lavavajillas", "¿Cuánto gasta un lavavajillas? Coste por lavado, programa eco y fregar a mano | GastoLuz",
 "Calcula cuánto cuesta poner el lavavajillas en luz y agua según el programa (eco, auto, intensivo o rápido) y la hora, al mes y al año, y si sale más barato que fregar a mano.",
-"""<p class="lead">Elige el programa, cuántas veces lo pones a la semana y a qué hora. Te decimos lo que cuesta cada lavado en luz y agua, a qué hora sale más barato hoy con la tarifa regulada y cuánto te costaría fregar lo mismo a mano.</p>
+"""<p class="lead">Elige el programa, cuántas veces lo pones a la semana y a qué hora. Verás lo que cuesta cada lavado en luz y agua, a qué hora sale más barato hoy con la tarifa regulada y cuánto te costaría fregar lo mismo a mano.</p>
 <div class="card"><div class="row"><div><label for="pg">Programa (lavavajillas de 12-14 servicios)</label><select id="pg"><option value="0.75|9.5|3.5" selected>Eco 45-50 °C</option><option value="1.0|11|2.5">Automático 45-65 °C</option><option value="1.5|14|2.5">Intensivo 65-70 °C</option><option value="0.9|10|1">Rápido 1 hora a 45 °C</option><option value="0.7|9|0.5">Express 30 minutos</option><option value="0.65|8|1.5">Media carga</option></select></div>
 <div><label for="kw">Consumo por lavado (kWh)</label><input id="kw" inputmode="decimal" value="0,75"></div>
 <div><label for="ag">Agua por lavado (litros)</label><input id="ag" inputmode="decimal" value="9,5"></div>
@@ -1169,7 +1169,7 @@ S['tools'].insert(7, ("bateria-placas-solares", "¿Compensa una batería para pl
 S['aff']["bateria-placas-solares"] = amz("bateria litio 48v 5kwh lifepo4", "Baterías LiFePO4 de 5 kWh") + amz("enchufe medidor consumo", "Enchufes medidores de consumo") + CNMC
 P.append(("bateria-placas-solares", "¿Compensa poner batería a las placas solares? Calculadora de ahorro y amortización | GastoLuz",
 "Calcula si te compensa una batería para tu instalación de placas solares: kWh que guardas cada día, ahorro real al año descontando la compensación de excedentes que pierdes, años de amortización y vida útil.",
-"""<p class="lead">Una batería guarda los excedentes del mediodía para usarlos por la noche. Pon cuánto te sobra, cuánto gastas sin sol y lo que cuesta la batería instalada: te decimos cuánto ahorrarías de verdad y en cuántos años se paga.</p>
+"""<p class="lead">Una batería guarda los excedentes del mediodía para usarlos por la noche. Pon cuánto te sobra, cuánto gastas sin sol y lo que cuesta la batería instalada: te mostramos cuánto ahorrarías y en cuántos años se paga.</p>
 <div class="card"><div class="row"><div><label for="ex">Excedentes que viertes a la red (kWh al día)</label><input id="ex" inputmode="decimal" value="6"></div>
 <div><label for="cn">Consumo cuando no hay sol (kWh al día)</label><input id="cn" inputmode="decimal" value="5"></div>
 <div><label for="cap">Capacidad útil de la batería (kWh)</label><input id="cap" inputmode="decimal" value="5"></div>
@@ -1232,7 +1232,7 @@ S['tools'].insert(3, ("consumo-calefaccion-gas", "¿Cuánto gasta la calefacció
 S['aff']["consumo-calefaccion-gas"] = amz("termostato inteligente wifi calefaccion", "Termostatos programables") + amz("valvula termostatica radiador", "Válvulas termostáticas") + amz("burlete puerta", "Burletes para puertas y ventanas") + CNMC
 P.append(("consumo-calefaccion-gas", "¿Cuánto gasta la calefacción de gas al mes? Calculadora con la tarifa TUR | GastoLuz",
 "Calcula cuánto gasta la calefacción de gas natural al mes y al año en tu casa según los metros, la zona, el aislamiento, el termostato y tu caldera, con la tarifa regulada TUR vigente, y cuánto ahorras bajando un grado.",
-"""<p class="lead">Pon los metros de tu casa, la zona, el aislamiento y a qué temperatura tienes el termostato. Te decimos cuántos kWh de gas gasta tu calefacción, cuánto pagas cada mes del invierno y al año con la tarifa regulada de gas (TUR) y cuánto te ahorras bajando un grado.</p>
+"""<p class="lead">Pon los metros de tu casa, la zona, el aislamiento y a qué temperatura tienes el termostato. Calculamos cuántos kWh de gas gasta tu calefacción, cuánto pagas cada mes del invierno y al año con la tarifa regulada de gas (TUR) y cuánto te ahorras bajando un grado.</p>
 <div class="card"><div class="row"><div><label for="m2">Superficie calefactada (m²)</label><input id="m2" inputmode="numeric" value="90"></div>
 <div><label for="zo">Zona climática</label><select id="zo"><option value="0.6">Cálida: Málaga, Cádiz, Sevilla, Valencia, Alicante, Murcia</option><option value="1" selected>Media: Barcelona, Bilbao, A Coruña, Granada, Badajoz</option><option value="1.4">Fría: Madrid, Zaragoza, Valladolid, Pamplona</option><option value="1.8">Muy fría: Burgos, León, Soria, Ávila</option></select></div>
 <div><label for="ai">Aislamiento de la vivienda</label><select id="ai"><option value="40">Bueno (construida desde 2007 o reformada)</option><option value="80" selected>Medio (años 80 a 2006)</option><option value="120">Malo (anterior a 1980, sin reformar)</option></select></div>
@@ -1318,7 +1318,7 @@ S['tools'].insert(2, ("calefaccion-mas-barata", "¿Cuál es la calefacción más
 S['aff']["calefaccion-mas-barata"] = amz("termostato inteligente wifi calefaccion", "Termostatos programables") + amz("burlete puerta", "Burletes para puertas y ventanas") + amz("termometro higrometro digital", "Termómetros de habitación") + amz("detector monoxido de carbono", "Detectores de monóxido de carbono")
 P.append(("calefaccion-mas-barata", "¿Cuál es la calefacción más barata? Comparador de coste al mes 2026 | GastoLuz",
 "¿Qué calefacción gasta menos? Compara al momento lo que cuesta calentar tu casa o una habitación con bomba de calor, aerotermia, gas, pellets, butano o radiador eléctrico, con el precio de la luz de hoy.",
-"""<p class="lead">Pon los metros que quieres calentar y cuántas horas enciendes la calefacción. Te decimos <b>cuál es la calefacción más barata</b> para ti y cuánto cuesta cada sistema al día, al mes y en todo el invierno: bomba de calor (aire acondicionado), aerotermia, caldera de gas, estufa de pellets, estufa de butano y radiador eléctrico, con el precio de la luz de hoy.</p>
+"""<p class="lead">Pon los metros que quieres calentar y cuántas horas enciendes la calefacción. Sabrás <b>cuál es la calefacción más barata</b> para ti y cuánto cuesta cada sistema al día, al mes y en todo el invierno: bomba de calor (aire acondicionado), aerotermia, caldera de gas, estufa de pellets, estufa de butano y radiador eléctrico, con el precio de la luz de hoy.</p>
 <div class="card"><div class="row"><div><label for="m2">Metros cuadrados a calentar</label><input id="m2" inputmode="numeric" value="25"></div>
 <div><label for="h">Horas al día encendida</label><input id="h" inputmode="decimal" value="5"></div>
 <div><label for="zo">Zona climática</label><select id="zo"><option value="0.8">Cálida: Málaga, Sevilla, Valencia, Murcia</option><option value="1" selected>Media: Barcelona, Bilbao, A Coruña, Granada</option><option value="1.2">Fría: Madrid, Zaragoza, Valladolid</option><option value="1.4">Muy fría: Burgos, León, Soria</option></select></div>
@@ -1417,7 +1417,7 @@ S['tools'].insert(6, ("consumo-toallero-electrico", "Consumo del toallero eléct
 S['aff']["consumo-toallero-electrico"] = amz("toallero electrico bajo consumo programable", "Toalleros eléctricos programables") + amz("enchufe programable temporizador", "Enchufes programables") + amz("calefactor baño pared", "Calefactores de baño de pared")
 P.append(("consumo-toallero-electrico", "¿Cuánto gasta un toallero eléctrico? Consumo al mes con la luz de hoy | GastoLuz",
 "Calcula cuánto gasta tu toallero o radiador toallero eléctrico al día y al mes según su potencia, las horas encendido y la hora de uso, con el precio PVPC de hoy. Potencia para tu baño y comparación con un calefactor.",
-"""<p class="lead">Pon la potencia de tu toallero, cuántas horas lo tienes encendido y a qué hora. Te decimos lo que gasta con el precio real de la luz de esas horas, a qué hora sale más barato y qué potencia necesita tu baño.</p>
+"""<p class="lead">Pon la potencia de tu toallero, cuántas horas lo tienes encendido y a qué hora. Verás lo que gasta con el precio real de la luz de esas horas, a qué hora sale más barato y qué potencia necesita tu baño.</p>
 <div class="card"><div class="row"><div><label for="us">Cómo lo usas</label><select id="us" onchange="pre()"><option value="2|55|7">Antes de la ducha y para secar toallas (2 h)</option><option value="4|50|7">Mañana y noche (4 h)</option><option value="8|45|7">Encendido buena parte del día (8 h)</option><option value="24|35|0">Encendido todo el día con termostato (24 h)</option></select></div>
 <div><label for="w">Potencia del toallero (W)</label><input id="w" inputmode="decimal" value="500"></div>
 <div><label for="f">Uso medio de la potencia por el termostato (%)</label><input id="f" inputmode="decimal" value="55"></div>
@@ -1692,7 +1692,7 @@ _lza("consumo-freidora-aire", "<h2>Cuándo compensa cada uno</h2>", """<h2>Consu
 <tr><td>20 min</td><td>5,6 cts.</td><td>6,0 cts.</td><td>7,2 cts.</td><td>8,0 cts.</td><td>Patatas frescas, alitas</td></tr>
 <tr><td>30 min</td><td>8,4 cts.</td><td>9,0 cts.</td><td>10,8 cts.</td><td>12,0 cts.</td><td>Muslos de pollo, bizcocho</td></tr>
 <tr><td>40 min</td><td>11,2 cts.</td><td>12,0 cts.</td><td>14,4 cts.</td><td>16,0 cts.</td><td>Pollo entero pequeño</td></tr></table></div>
-<p>Una freidora más potente no siempre gasta más: calienta antes y suele acabar unos minutos antes. Lo que de verdad dispara el consumo es hacer dos o tres tandas. Para la cena de Navidad, con un asado para seis u ocho personas, sale mejor el horno: calcula <a href="consumo-horno-electrico.html">cuánto gasta el horno con cordero o pavo</a> y elige la hora con el <a href="precio-luz-hoy.html">precio de la luz de hoy</a>.</p>
+<p>Una freidora más potente no siempre gasta más: calienta antes y suele acabar unos minutos antes. Lo que más dispara el consumo es hacer dos o tres tandas. Para la cena de Navidad, con un asado para seis u ocho personas, sale mejor el horno: calcula <a href="consumo-horno-electrico.html">cuánto gasta el horno con cordero o pavo</a> y elige la hora con el <a href="precio-luz-hoy.html">precio de la luz de hoy</a>.</p>
 <h2>Cuándo compensa cada uno</h2>""")
 _lzf("consumo-freidora-aire", [("¿Cuánto gasta una freidora de aire en 20 minutos?", "Una de 1.500 W, unos 0,4 kWh: 6 céntimos con la luz a 0,15 €/kWh. Una de 2.000 W, unos 8 céntimos. Usarla así todos los días cuesta menos de 2,50 € al mes.")])
 _seo({'bono-social-luz': ('Bono social de la luz 2026 y 2027: calcula tu descuento', 'Qué descuento tienes hasta el 31/12/2026 (42,5 % o 57,5 %), cuánto baja en 2027 si no hay prórroga y si tu renta cumple el límite del bono social.'),
@@ -1733,7 +1733,7 @@ _lza("consumo-luces-navidad", "<h2>Cómo se calcula</h2>", """<h2>¿Cuánto cues
 <tr><td>Casa decorada: árbol, 2 cortinas, reno LED y proyector</td><td>96 W</td><td>17,8 kWh</td><td><b>4,44 €</b></td></tr>
 <tr><td>Lo mismo, encendido 12 horas al día</td><td>96 W</td><td>42,6 kWh</td><td><b>10,66 €</b></td></tr>
 <tr><td>Muñeco hinchable con ventilador</td><td>60 W</td><td>11,1 kWh</td><td><b>2,78 €</b></td></tr></table></div>
-<p>La conclusión: con LED, la decoración de un piso cuesta menos de lo que se paga por un café, y lo que de verdad la encarece son las horas (dejarla toda la noche multiplica el gasto por más de dos) y lo que lleva motor. En la factura de enero se notan mucho más el horno de las comidas de Navidad y la calefacción: compara con la <a href="consumo-horno-electrico.html">calculadora del horno</a> y la <a href="calefaccion-mas-barata.html">calefacción más barata</a>.</p>
+<p>La conclusión: con LED, la decoración de un piso cuesta menos de lo que se paga por un café, y lo que la encarece son las horas (dejarla toda la noche multiplica el gasto por más de dos) y lo que lleva motor. En la factura de enero se notan mucho más el horno de las comidas de Navidad y la calefacción: compara con la <a href="consumo-horno-electrico.html">calculadora del horno</a> y la <a href="calefaccion-mas-barata.html">calefacción más barata</a>.</p>
 <h2>Cómo se calcula</h2>""")
 _lzf("consumo-luces-navidad", [("¿Cuánto cuesta tener las luces de Navidad encendidas todo diciembre?", "Un árbol con dos guirnaldas LED (10 W) encendido 5 horas al día del 1 de diciembre al 6 de enero gasta 1,9 kWh: unos 46 céntimos con la luz a 0,25 €/kWh. Una casa bien decorada con LED (unos 100 W), alrededor de 4,50 €. Con bombillitas incandescentes, varias veces más.")])
 _lza("ahorro-led", "<h2>Cómo se calcula el ahorro</h2>", """<h2>Lúmenes y etiqueta energética: cómo elegir la bombilla</h2>
@@ -1758,7 +1758,7 @@ for _c in S['cats']:
 S['src']["guia-bajar-factura-luz-invierno"] = [_IDAE, _REE, _CNMC]
 P.append(("guia-bajar-factura-luz-invierno", "Cómo bajar la factura de la luz en invierno: 10 cambios con cifras",
 "Guía práctica para pagar menos luz en invierno: horarios del PVPC, calefacción, potencia contratada, bono social y aparatos, con ejemplos en euros y una calculadora.",
-"""<p class="lead">En invierno la factura de la luz sube por dos motivos: encendemos más aparatos que calientan y los usamos justo en las horas más caras, al caer la tarde. Esta guía ordena los cambios por lo que ahorran de verdad en una casa normal, con cifras y sin trucos milagro.</p>
+"""<p class="lead">En invierno la factura de la luz sube por dos motivos: encendemos más aparatos que calientan y los usamos justo en las horas más caras, al caer la tarde. Esta guía ordena los cambios por lo que ahorran en una casa normal, con cifras y sin trucos milagro.</p>
 <h2>Calcula lo que te cuesta un aparato de calor</h2>
 <div class="card"><div class="grid">
 <div><label for="w">Potencia del aparato (vatios)</label><input id="w" inputmode="numeric" value="1500"></div>

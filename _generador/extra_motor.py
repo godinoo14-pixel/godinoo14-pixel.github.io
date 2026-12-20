@@ -43,8 +43,8 @@ show('r','Diferencia de diámetro:<b class="big" style="color:'+(ok?'#2f9e44':'#
 document.querySelectorAll('.card input').forEach(x=>x.addEventListener('input',()=>calc()));"""))
 
 P.append(("renting-vs-compra", "Renting o comprar coche: ¿qué sale más barato? Calculadora 2026 | CocheCuentas",
-"Renting o compra: compara el coste total de cada opción en los mismos años, con valor de reventa, seguro, mantenimiento, impuestos y, si financias, los intereses. Te decimos cuál sale más barato y por cuánto.",
-"""<p class="lead">Compara cuánto te cuesta de verdad cada opción durante el mismo número de años, incluyendo lo que recuperas al vender el coche y los intereses si lo financias.</p>
+"Renting o compra: compara el coste total de cada opción en los mismos años, con valor de reventa, seguro, mantenimiento, impuestos y, si financias, los intereses. Verás cuál sale más barato y por cuánto.",
+"""<p class="lead">Compara cuánto te cuesta cada opción durante el mismo número de años, incluyendo lo que recuperas al vender el coche y los intereses si lo financias.</p>
 <div class="card"><b>Compra</b><div class="row"><div><label for="pc">Precio del coche (€)</label><input id="pc" inputmode="decimal" value="25000"></div>
 <div><label for="vr">Valor de reventa al final (%)</label><input id="vr" inputmode="decimal" value="50"></div>
 <div><label for="sg">Seguro (€/año)</label><input id="sg" inputmode="decimal" value="500"></div><div><label for="mt">Mantenimiento + neumáticos (€/año)</label><input id="mt" inputmode="decimal" value="500"></div>
@@ -303,7 +303,7 @@ S['tools'].insert(5, ("impuesto-matriculacion", "Impuesto de matriculación", "C
 S['aff']["impuesto-matriculacion"] = SEG + amz("portamatriculas coche", "Portamatrículas")
 P.append(("impuesto-matriculacion", "Impuesto de matriculación 2026: calculadora por CO2 y comunidad | CocheCuentas",
 "Calcula el impuesto de matriculación de tu coche nuevo o importado: tramos de CO2 WLTP, tipos de cada comunidad, Canarias, familia numerosa y coches usados de importación.",
-"""<p class="lead">Mete el precio, las emisiones de CO2 y tu comunidad, y te decimos qué tramo te toca y cuánto pagarás en el modelo 576.</p>
+"""<p class="lead">Mete el precio, las emisiones de CO2 y tu comunidad, y te mostramos qué tramo te toca y cuánto pagarás en el modelo 576.</p>
 <div class="card"><label for="t">¿Qué vas a matricular?</label><select id="t" onchange="modo();calc()"><option value="n">Coche nuevo comprado en España</option><option value="u">Coche usado importado (valor de tablas de Hacienda)</option></select>
 <div class="row"><div id="bn"><label for="pr">Precio sin IVA (€)</label><input id="pr" inputmode="decimal" value="28000"></div>
 <div id="bu1" style="display:none"><label for="vt">Valor de tablas del modelo nuevo (€)</label><input id="vt" inputmode="decimal" value="35000"></div>
@@ -345,7 +345,7 @@ S['tools'].insert(6, ("multa-exceso-velocidad", "Multa por exceso de velocidad",
 S['aff']["multa-exceso-velocidad"] = amz("navegador gps coche avisador radares", "Navegadores GPS con aviso de límites") + amz("camara coche dashcam", "Cámaras para coche (dashcam)")
 P.append(("multa-exceso-velocidad", "Multa por exceso de velocidad: calculadora con margen del radar 2026 | CocheCuentas",
 "Calcula la multa y los puntos por exceso de velocidad según la tabla de la DGT: descuenta el margen de error del radar fijo o móvil y te dice si es grave, muy grave o delito.",
-"""<p class="lead">Pon el límite de la vía y la velocidad que marcó el radar. Descontamos el margen de error legal y te decimos la multa, los puntos y lo que pagarías con pronto pago.</p>
+"""<p class="lead">Pon el límite de la vía y la velocidad que marcó el radar. Descontamos el margen de error legal y calculamos la multa, los puntos y lo que pagarías con pronto pago.</p>
 <div class="card"><div class="row"><div><label for="l">Límite de la vía (km/h)</label><select id="l"><option>20</option><option>30</option><option>40</option><option selected>50</option><option>60</option><option>70</option><option>80</option><option>90</option><option>100</option><option>110</option><option>120</option></select></div>
 <div><label for="vm">Velocidad captada por el radar (km/h)</label><input id="vm" inputmode="numeric" value="78"></div></div>
 <label for="rt">Tipo de radar</label><select id="rt"><option value="5">Fijo o de tramo (margen 5 km/h o 5 %)</option><option value="7" selected>Móvil: coche, trípode, helicóptero o dron (7 km/h o 7 %)</option><option value="0">Sin margen (velocidad ya corregida en la multa)</option></select>
@@ -427,7 +427,7 @@ S['tools'].insert(3, ("que-coche-me-puedo-permitir", "¿Qué coche me puedo perm
 S['aff']["que-coche-me-puedo-permitir"] = SEG + ext("https://www.bde.es/wbe/es/para-ciudadanos/", "Guía del Banco de España sobre préstamos")
 P.append(("que-coche-me-puedo-permitir", "¿Qué coche me puedo permitir según mi sueldo? Calculadora | CocheCuentas",
 "Calcula el precio máximo de coche que puedes pagar con tu sueldo: cuota máxima, entrada, financiación y gastos reales de seguro, gasolina, mantenimiento e impuesto.",
-"""<p class="lead">Pon tus ingresos netos, lo que tienes ahorrado para la entrada y cuánto vas a usar el coche. Te decimos la cuota que puedes asumir y el <b>precio máximo</b> de coche que encaja en tu bolsillo, contando lo que cuesta mantenerlo.</p>
+"""<p class="lead">Pon tus ingresos netos, lo que tienes ahorrado para la entrada y cuánto vas a usar el coche. Verás la cuota que puedes asumir y el <b>precio máximo</b> de coche que encaja en tu bolsillo, contando lo que cuesta mantenerlo.</p>
 <div class="card"><div class="row"><div><label for="in">Ingresos netos al mes del hogar (€)</label><input id="in" inputmode="decimal" value="2000"></div>
 <div><label for="pc">Máximo para el coche, todo incluido (% de ingresos)</label><input id="pc" inputmode="decimal" value="20"></div>
 <div><label for="en">Entrada o ahorro disponible (€)</label><input id="en" inputmode="decimal" value="3000"></div>
@@ -471,7 +471,7 @@ S['tools'].insert(4, ("consumo-real-coche", "Consumo real de tu coche", "Calcula
 S['aff']["consumo-real-coche"] = amz("lector obd2 bluetooth", "Lectores OBD2 para ver el consumo") + amz("medidor presion neumaticos", "Medidores de presión de neumáticos")
 P.append(("consumo-real-coche", "Calcular consumo real de un coche (l/100 km) con tus repostajes | CocheCuentas",
 "Calcula el consumo real de tu coche en litros cada 100 km con el método del depósito lleno: uno o varios repostajes, coste por km, km por litro y CO2. Compáralo con el WLTP.",
-"""<p class="lead">El ordenador de a bordo suele marcar menos de lo que gastas de verdad. Llena el depósito, apunta los kilómetros y en los siguientes repostajes anota los litros que entran hasta llenar: así sale tu consumo real.</p>
+"""<p class="lead">El ordenador de a bordo suele marcar menos de lo que gastas. Llena el depósito, apunta los kilómetros y en los siguientes repostajes anota los litros que entran hasta llenar: así sale tu consumo real.</p>
 <div class="card"><table id="tb"><tr><th>Km del cuentakilómetros</th><th>Litros hasta llenar</th></tr></table>
 <p class="note">Primera fila: el llenado de partida (no hace falta poner litros). Cada fila siguiente: kilómetros al volver a llenar y litros que han entrado. Llena siempre hasta que salte el surtidor.</p>
 <button type="button" onclick="fila('','')" style="background:#fff;color:inherit;border:1px solid #cfd3df;margin-top:8px">+ Añadir repostaje</button>
@@ -515,7 +515,7 @@ S['tools'].insert(7, ("distancia-frenado", "Distancia de frenado", "Cuántos met
 S['aff']["distancia-frenado"] = amz("cadenas nieve textiles coche", "Cadenas de nieve textiles") + amz("neumaticos invierno", "Neumáticos de invierno y all season") + amz("medidor profundidad dibujo neumatico", "Medidor de dibujo del neumático")
 P.append(("distancia-frenado", "Distancia de frenado: calculadora con lluvia, nieve y hielo | CocheCuentas",
 "Calcula cuántos metros necesitas para detener el coche según la velocidad, el tiempo de reacción y el firme (seco, mojado, nieve o hielo), y a qué velocidad chocarías si el obstáculo está más cerca.",
-"""<p class="lead">Elige la velocidad y el estado de la carretera. Te decimos los metros que recorres mientras reaccionas, los que necesitas para frenar y, si pones a qué distancia aparece un obstáculo, si te daría tiempo a parar.</p>
+"""<p class="lead">Elige la velocidad y el estado de la carretera. Verás los metros que recorres mientras reaccionas, los que necesitas para frenar y, si pones a qué distancia aparece un obstáculo, si te daría tiempo a parar.</p>
 <div class="card"><div class="row"><div><label for="ve">Velocidad (km/h)</label><input id="ve" inputmode="numeric" value="120"></div>
 <div><label for="fi">Estado de la carretera</label><select id="fi"><option value="0.8">Asfalto seco</option><option value="0.5">Asfalto mojado</option><option value="0.35">Mojado con neumáticos gastados</option><option value="0.2">Nieve compacta</option><option value="0.1">Hielo</option></select></div>
 <div><label for="tr">Tiempo de reacción (segundos)</label><select id="tr"><option value="1">1 s: conductor atento</option><option value="1.5">1,5 s: cansado o de noche</option><option value="2.5">2,5 s: mirando el móvil o con alcohol</option></select></div>
@@ -621,7 +621,7 @@ S['tools'].insert(2, ("cuando-pasar-itv", "¿Cuándo me toca pasar la ITV?", "Fe
 S['aff']["cuando-pasar-itv"] = amz("kit emergencia coche triangulos v16", "Luz V16 y kit de emergencia") + amz("lampara h7 coche", "Lámparas para faros") + amz("escobillas limpiaparabrisas", "Escobillas limpiaparabrisas")
 P.append(("cuando-pasar-itv", "Cuándo pasar la ITV: calcula la fecha de tu próxima ITV | CocheCuentas",
 "Cuándo toca pasar la ITV de tu coche, moto o ciclomotor según la fecha de matriculación: próxima inspección, desde qué día puedes adelantarla y calendario de las siguientes.",
-"""<p class="lead">Elige el tipo de vehículo y la fecha de primera matriculación (viene en el permiso de circulación). Te decimos cuándo te toca la ITV, desde qué día puedes pasarla sin perder días y las fechas de las siguientes.</p>
+"""<p class="lead">Elige el tipo de vehículo y la fecha de primera matriculación (viene en el permiso de circulación). Te mostramos cuándo te toca la ITV, desde qué día puedes pasarla sin perder días y las fechas de las siguientes.</p>
 <div class="card"><div class="row"><div><label for="t">Tipo de vehículo</label><select id="t"><option value="c">Turismo (coche particular)</option><option value="m">Moto o cuatriciclo (quad)</option><option value="k">Ciclomotor</option></select></div>
 <div><label for="a">Fecha de primera matriculación</label><input id="a" type="date" value="2018-03-15"></div>
 <div><label for="u">Caducidad de tu ITV actual (opcional)</label><input id="u" type="date"></div>
@@ -670,7 +670,7 @@ S['tools'].insert(3, ("transferencia-coche", "¿Cuánto cuesta transferir un coc
 S['aff']["transferencia-coche"] = SEG + ext(INFORME_URL, "Informe del historial antes de comprar") + amz("portadocumentos coche", "Portadocumentos para el coche")
 P.append(("transferencia-coche", "Cuánto cuesta transferir un coche: calculadora de ITP y tasa DGT | CocheCuentas",
 "Calcula cuánto cuesta el cambio de nombre de un coche de segunda mano: ITP sobre el valor fiscal de Hacienda o el precio de compra, tasa de la DGT de 55,70 € y gestoría. Con ejemplo y tabla por antigüedad.",
-"""<p class="lead">Si compras un coche usado a un particular, el cambio de titularidad tiene dos gastos fijos: el <b>impuesto de transmisiones (ITP)</b> que pagas a tu comunidad y la <b>tasa de la DGT</b>. Mete el precio y la antigüedad del coche y te decimos cuánto pagarás en total.</p>
+"""<p class="lead">Si compras un coche usado a un particular, el cambio de titularidad tiene dos gastos fijos: el <b>impuesto de transmisiones (ITP)</b> que pagas a tu comunidad y la <b>tasa de la DGT</b>. Mete el precio y la antigüedad del coche y calculamos cuánto pagarás en total.</p>
 <div class="card"><div class="row"><div><label for="ve">¿A quién se lo compras?</label><select id="ve"><option value="p">A un particular</option><option value="e">A un concesionario o compraventa (con factura)</option></select></div>
 <div><label for="tv">Tipo de vehículo</label><select id="tv"><option value="55.70">Coche, furgoneta o moto (tasa 55,70 €)</option><option value="27.85">Ciclomotor (tasa 27,85 €)</option></select></div>
 <div><label for="pc">Precio de compra (€)</label><input id="pc" inputmode="decimal" value="8000"></div>
@@ -721,7 +721,7 @@ S['tools'].insert(7, ("radar-de-tramo", "Calculadora de radar de tramo", "Tu vel
 S['aff']["radar-de-tramo"] = amz("navegador gps coche avisador radares", "Navegadores GPS con aviso de radares") + amz("soporte movil coche", "Soportes de móvil para el coche")
 P.append(("radar-de-tramo", "Radar de tramo: calculadora de velocidad media y multa | CocheCuentas",
 "Calcula tu velocidad media en un radar de tramo con los km y el tiempo entre arcos, con el margen del radar descontado: multa, puntos y tiempo mínimo sin sanción.",
-"""<p class="lead">Un radar de tramo no mide la velocidad en un punto: mide cuánto tardas entre dos arcos y calcula tu <b>velocidad media</b>. Pon la longitud del tramo y el tiempo que tardaste y te decimos si te multarían, cuánto y en cuántos minutos tienes que recorrerlo para ir tranquilo.</p>
+"""<p class="lead">Un radar de tramo no mide la velocidad en un punto: mide cuánto tardas entre dos arcos y calcula tu <b>velocidad media</b>. Pon la longitud del tramo y el tiempo que tardaste y sabrás si te multarían, cuánto y en cuántos minutos tienes que recorrerlo para ir tranquilo.</p>
 <div class="card"><div class="row"><div><label for="km">Longitud del tramo (km)</label><input id="km" inputmode="decimal" value="10"></div>
 <div><label for="l">Límite del tramo (km/h)</label><select id="l"><option>50</option><option>60</option><option>70</option><option>80</option><option>90</option><option>100</option><option>110</option><option selected>120</option></select></div>
 <div><label for="mi">Tiempo: minutos</label><input id="mi" inputmode="numeric" value="4"></div>
@@ -1009,7 +1009,7 @@ S['tools'].insert(6, ("calculadora-anticongelante", "Calculadora de anticongelan
 S['aff']["calculadora-anticongelante"] = amz("anticongelante concentrado", "Anticongelante concentrado") + amz("densimetro anticongelante refractometro", "Refractómetros y densímetros de anticongelante") + amz("embudo llenado radiador coche", "Embudos para llenar el radiador")
 P.append(("calculadora-anticongelante", "Calculadora de anticongelante: proporción con agua y litros para tu coche | CocheCuentas",
 "Calcula cuánto anticongelante y cuánta agua echar al radiador para proteger tu coche hasta -15, -25 o -35 °C, y cuántos litros vaciar si ya tiene mezcla. Tabla de proporciones y punto de congelación.",
-"""<p class="lead">Pon la capacidad del circuito de refrigeración, la concentración que tiene ahora y la temperatura más baja que quieres soportar. Te decimos qué mezcla necesitas, cuántos litros vaciar y cuánto anticongelante comprar.</p>
+"""<p class="lead">Pon la capacidad del circuito de refrigeración, la concentración que tiene ahora y la temperatura más baja que quieres soportar. Verás qué mezcla necesitas, cuántos litros vaciar y cuánto anticongelante comprar.</p>
 <div class="card"><div class="row"><div><label for="cap">Capacidad del circuito (litros)</label><input id="cap" inputmode="decimal" value="6"></div>
 <div><label for="tm">Temperatura mínima a proteger</label><select id="tm"><option value="-10">-10 °C (costa, clima suave)</option><option value="-15">-15 °C</option><option value="-20">-20 °C</option><option value="-25" selected>-25 °C (interior y montaña)</option><option value="-30">-30 °C</option><option value="-35">-35 °C (alta montaña)</option></select></div>
 <div><label for="c0">Concentración actual del circuito (%)</label><input id="c0" inputmode="decimal" value="20"></div>
@@ -1057,7 +1057,7 @@ for _k, _t in enumerate(P):
         _l[1] = "Calculadora de financiación de coche: cuota mensual, TAE e intereses | CocheCuentas"
         _l[2] = "Calcula la cuota mensual al financiar un coche, la TAE real con comisión de apertura y cuánto pagas de intereses. Tabla de cuotas por cada 10.000 € a 3, 4, 5 y 7 años y financiación con cuota final."
         _l[3] = _l[3].replace('<p class="lead">Calcula la cuota y lo que pagarás en total al financiar tu coche.</p>',
-            '<p class="lead">Pon el precio, la entrada, el interés (TIN) y el plazo que te ofrecen. Te decimos la cuota mensual, la TAE real con la comisión de apertura y cuánto pagas en intereses, también si es una financiación con cuota final.</p>', 1)
+            '<p class="lead">Pon el precio, la entrada, el interés (TIN) y el plazo que te ofrecen. Te mostramos la cuota mensual, la TAE real con la comisión de apertura y cuánto pagas en intereses, también si es una financiación con cuota final.</p>', 1)
         _l[3] = _l[3] + """<p><b>Ejemplo:</b> un coche de 20.000 € con 4.000 € de entrada, financiado a 60 meses al 8,5 % TIN con un 3 % de comisión de apertura. Financias 16.000 € y pagas <b>328,26 € al mes</b>; en intereses se van 3.696 € y la comisión suma 480 € más. La TAE resultante sube al <b>10,3 %</b>, casi dos puntos más que el 8,5 % anunciado.</p>
 <h2>Cuota por cada 10.000 € financiados</h2><p>Para hacerte una idea rápida, multiplica por el número de decenas de miles que vas a financiar. Cuota mensual y, entre paréntesis, intereses totales (sin comisiones):</p>
 <table><tr><th>TIN</th><th>36 meses</th><th>48 meses</th><th>60 meses</th><th>84 meses</th></tr>
@@ -1077,7 +1077,7 @@ S['tools'].insert(4, ("tiempo-viaje-coche", "Tiempo de viaje en coche con parada
 S['aff']["tiempo-viaje-coche"] = amz("soporte movil coche rejilla", "Soportes de móvil para el coche") + amz("cargador usb c coche", "Cargadores de coche USB-C") + amz("kit emergencia coche invierno", "Kit de invierno para el coche")
 P.append(("tiempo-viaje-coche", "Calculadora de tiempo de viaje en coche con paradas: hora de llegada | CocheCuentas",
 "Calcula cuánto se tarda en coche con las paradas para descansar cada 2 horas o 200 km que recomienda la DGT, la parada para comer, la hora de llegada y la gasolina del viaje. Ideal para los viajes de Navidad.",
-"""<p class="lead">Pon los kilómetros, la hora de salida y por dónde vas. Te decimos a qué hora llegas contando las paradas para descansar cada 2 horas o 200 km, dónde te toca parar y cuánto gastas en combustible.</p>
+"""<p class="lead">Pon los kilómetros, la hora de salida y por dónde vas. Calculamos a qué hora llegas contando las paradas para descansar cada 2 horas o 200 km, dónde te toca parar y cuánto gastas en combustible.</p>
 <div class="card"><div class="row"><div><label for="km">Distancia (km)</label><input id="km" inputmode="numeric" value="500"></div>
 <div><label for="hs">Hora de salida</label><input id="hs" type="time" value="08:00"></div>
 <div><label for="vi">Tipo de recorrido</label><select id="vi"><option value="100" selected>Casi todo autovía o autopista</option><option value="85">Mezcla de autovía y carretera</option><option value="70">Carretera convencional</option><option value="">Escribo yo la velocidad media</option></select></div>
@@ -1139,7 +1139,7 @@ for _k, _t in enumerate(P):
         _l = list(_t)
         _l[1] = "Cuánto cuesta un km en coche: calculadora de coste por kilómetro | CocheCuentas"
         _l[2] = "Calcula cuánto te cuesta cada kilómetro en coche con gasolina, diésel o GLP al precio medio de hoy: en combustible y en total con seguro, mantenimiento y depreciación. Con tabla por consumo y el kilometraje de empresa a 0,26 €/km."
-        _l[3] = """<p class="lead">Pon el consumo de tu coche y los kilómetros que haces. Con el precio medio del combustible de hoy te decimos lo que cuesta cada kilómetro en combustible y, si quieres, en total sumando el resto de gastos del coche.</p>
+        _l[3] = """<p class="lead">Pon el consumo de tu coche y los kilómetros que haces. Con el precio medio del combustible de hoy sabrás lo que cuesta cada kilómetro en combustible y, si quieres, en total sumando el resto de gastos del coche.</p>
 <div class="card"><div class="row"><div><label for="c">Consumo (L/100 km)</label><input id="c" inputmode="decimal" value="6,5"></div>
 <div><label for="cb">Combustible</label><select id="cb" onchange="pz()"><option value="g95">Gasolina 95</option><option value="gA">Diésel (gasóleo A)</option><option value="glp">GLP (autogás)</option></select></div>
 <div><label for="p">Precio del litro (€)</label><input id="p" inputmode="decimal" value="1,55"></div>
@@ -1180,8 +1180,8 @@ calc();"""
 S['tools'].insert(8, ("cuando-cambiar-neumaticos", "¿Cuándo cambiar los neumáticos?", "Lee la fecha DOT, la edad de tus ruedas y los km que les quedan hasta el mínimo legal de 1,6 mm.", "Neumáticos"))
 S['aff']["cuando-cambiar-neumaticos"] = amz("medidor profundidad dibujo neumatico", "Medidores de dibujo del neumático") + amz("neumaticos all season", "Neumáticos all season (todo tiempo)") + amz("compresor aire coche portatil", "Compresores portátiles") + amz("cadenas nieve textiles coche", "Cadenas de nieve textiles")
 P.append(("cuando-cambiar-neumaticos", "¿Cuándo cambiar los neumáticos? Fecha DOT, edad y km que les quedan | CocheCuentas",
-"Escribe las 4 cifras del código DOT y la profundidad del dibujo: te decimos la fecha de fabricación del neumático, su edad y cuántos km y meses le quedan hasta el mínimo legal de 1,6 mm y hasta los 3 mm recomendados en invierno.",
-"""<p class="lead">Mira el flanco de la rueda: las 4 cifras dentro de un óvalo al final del código DOT son la semana y el año de fabricación. Escríbelas junto a la profundidad del dibujo y te decimos cuántos años tiene el neumático y cuántos kilómetros le quedan.</p>
+"Escribe las 4 cifras del código DOT y la profundidad del dibujo: verás la fecha de fabricación del neumático, su edad y cuántos km y meses le quedan hasta el mínimo legal de 1,6 mm y hasta los 3 mm recomendados en invierno.",
+"""<p class="lead">Mira el flanco de la rueda: las 4 cifras dentro de un óvalo al final del código DOT son la semana y el año de fabricación. Escríbelas junto a la profundidad del dibujo y te mostramos cuántos años tiene el neumático y cuántos kilómetros le quedan.</p>
 <div class="card"><div class="row"><div><label for="dot">Fecha DOT (4 cifras)</label><input id="dot" inputmode="numeric" maxlength="4" value="2321" style="font-size:1.3rem;letter-spacing:3px;text-align:center"></div>
 <div><label for="pa">Profundidad actual del dibujo (mm)</label><input id="pa" inputmode="decimal" value="4,5"></div>
 <div><label for="pn0">Profundidad cuando eran nuevos (mm)</label><input id="pn0" inputmode="decimal" value="8"></div>
@@ -1237,7 +1237,7 @@ for _k, _t in enumerate(P):
         _l = list(_t)
         _l[1] = "¿Coche eléctrico o de gasolina? Calculadora de ahorro al año y cuándo compensa | CocheCuentas"
         _l[2] = "¿Compensa un coche eléctrico? Calcula cuánto ahorras al año frente a uno de gasolina o diésel con el precio medio de hoy, cargando en casa o en la calle, con mantenimiento e impuesto, y en cuántos años recuperas la diferencia de precio."
-        _l[3] = """<p class="lead">Compara lo que gastas al año con un coche de gasolina o diésel frente a uno eléctrico: energía (cargando en casa y en la calle), mantenimiento e impuesto de circulación. Te decimos cuánto ahorras y en cuántos años recuperas lo que cuesta de más el eléctrico.</p>
+        _l[3] = """<p class="lead">Compara lo que gastas al año con un coche de gasolina o diésel frente a uno eléctrico: energía (cargando en casa y en la calle), mantenimiento e impuesto de circulación. Calculamos cuánto ahorras y en cuántos años recuperas lo que cuesta de más el eléctrico.</p>
 <div class="card"><div class="row"><div><label for="k">Kilómetros al año</label><input id="k" inputmode="numeric" value="15000"></div>
 <div><label for="cb">Tu coche de combustión</label><select id="cb" onchange="pz()"><option value="g95">Gasolina 95</option><option value="gA">Diésel (gasóleo A)</option></select></div>
 <div><label for="cc">Consumo combustión (L/100 km)</label><input id="cc" inputmode="decimal" value="6,5"></div>
@@ -1280,7 +1280,7 @@ S['tools'].insert(9, ("recuperar-puntos-carnet", "¿Cuándo recupero los puntos 
 S['aff']["recuperar-puntos-carnet"] = ext("https://sede.dgt.gob.es/es/permisos-de-conducir/permiso-por-puntos/consulta-de-puntos/", "Consulta tus puntos en la sede de la DGT") + SEG + amz("kit emergencia coche triangulos v16", "Luz V16 homologada")
 P.append(("recuperar-puntos-carnet", "¿Cuándo recupero los puntos del carnet? Calculadora de puntos DGT | CocheCuentas",
 "Calcula en qué fecha recuperas los 12 puntos del carnet (2 años sin sanciones o 3 si fue muy grave), cuántos te devuelve el curso de recuperación parcial y qué pasa si los pierdes todos. Con la tabla de puntos por infracción.",
-"""<p class="lead">Dinos cuántos puntos te quedan y la fecha en que fue firme tu última sanción con pérdida de puntos. Te decimos el día en que recuperas tu saldo completo, cuántos puntos te devuelve el curso y, si los has perdido todos, cuándo podrás volver a conducir.</p>
+"""<p class="lead">Dinos cuántos puntos te quedan y la fecha en que fue firme tu última sanción con pérdida de puntos. Verás el día en que recuperas tu saldo completo, cuántos puntos te devuelve el curso y, si los has perdido todos, cuándo podrás volver a conducir.</p>
 <div class="card"><div class="row"><div><label for="pa">Puntos que te quedan</label><input id="pa" inputmode="numeric" value="7"></div>
 <div><label for="si">Tu saldo inicial</label><select id="si"><option value="12">12 puntos (más de 3 años de carnet)</option><option value="8">8 puntos (carnet de menos de 3 años o recuperado tras perderlo)</option></select></div>
 <div><label for="fs">Fecha en que fue firme la última sanción con puntos</label><input id="fs" type="date"></div>
@@ -1358,7 +1358,7 @@ S['tools'].insert(8, ("plazo-pronto-pago-multa", "Plazo para pagar una multa con
 S['aff']["plazo-pronto-pago-multa"] = amz("detector radar legal gps avisador", "Avisadores GPS de radares (legales)") + amz("baliza v16 conectada dgt", "Balizas V16 conectadas")
 P.append(("plazo-pronto-pago-multa", "Plazo para pagar una multa con descuento del 50 %: calculadora de fecha | CocheCuentas",
 "¿Hasta cuándo puedes pagar una multa de tráfico con el 50 % de descuento? Calcula la fecha límite de los 20 días naturales desde la notificación (en mano, por correo, en la DEV o en el BOE) y cuánto pagas.",
-"""<p class="lead">Elige cómo te llegó la multa, la fecha y el importe. Te decimos el último día para pagarla a mitad de precio (o para presentar alegaciones), cuántos días te quedan y cuánto pagas.</p>
+"""<p class="lead">Elige cómo te llegó la multa, la fecha y el importe. Verás el último día para pagarla a mitad de precio (o para presentar alegaciones), cuántos días te quedan y cuánto pagas.</p>
 <div class="card"><div class="row"><div><label for="vi">Cómo te llegó la multa</label><select id="vi"><option value="m">En mano (te la entregó el agente)</option><option value="c">Por correo certificado en casa</option><option value="d">En la Dirección Electrónica Vial (DEV) o en tu buzón electrónico</option><option value="b">Publicada en el Tablón Edictal (BOE)</option></select></div>
 <div><label for="fe" id="fel">Fecha de la notificación</label><input id="fe" type="date"></div>
 <div id="dvb" style="display:none"><label for="ab">¿La abriste en la DEV?</label><select id="ab"><option value="s">Sí, la fecha de arriba es el día que la abrí</option><option value="n">No, la fecha de arriba es el día en que se puso a mi disposición</option></select></div>
@@ -1418,7 +1418,7 @@ S['tools'].insert(5, ("kilometraje-dietas", "¿A cuánto se paga el kilometraje?
 S['aff']["kilometraje-dietas"] = amz("organizador documentos coche", "Organizadores para tiques y papeles del coche") + amz("soporte movil coche", "Soportes de móvil para el coche")
 P.append(("kilometraje-dietas", "¿A cuánto se paga el kilometraje en 2026? Calculadora de km y dietas exentas | CocheCuentas",
 "A cuánto se paga el kilometraje en 2026: hasta 0,26 €/km exentos de IRPF más peajes y aparcamiento. Calcula lo que te debe pagar la empresa por usar tu coche, las dietas exentas y qué parte tributa.",
-"""<p class="lead">Si usas tu coche para un desplazamiento de trabajo, la empresa puede pagarte <b>hasta 0,26 € por kilómetro</b> sin que tribute en el IRPF, más los peajes y el aparcamiento que justifiques. Pon los kilómetros, lo que te paga tu empresa y, si hay, las dietas: te decimos cuánto cobras, qué parte está exenta, qué parte tributa y si te cubre lo que te cuesta el coche.</p>
+"""<p class="lead">Si usas tu coche para un desplazamiento de trabajo, la empresa puede pagarte <b>hasta 0,26 € por kilómetro</b> sin que tribute en el IRPF, más los peajes y el aparcamiento que justifiques. Pon los kilómetros, lo que te paga tu empresa y, si hay, las dietas: te mostramos cuánto cobras, qué parte está exenta, qué parte tributa y si te cubre lo que te cuesta el coche.</p>
 <div class="card"><div class="row"><div><label for="km">Kilómetros del desplazamiento (ida y vuelta)</label><input id="km" inputmode="decimal" value="180"></div>
 <div><label for="pk">Lo que te paga la empresa por km (€)</label><input id="pk" inputmode="decimal" value="0,26"></div>
 <div><label for="pe">Peajes justificados (€)</label><input id="pe" inputmode="decimal" value="0"></div>
@@ -1476,7 +1476,7 @@ S['tools'].insert(6, ("desgravar-coche-autonomo", "¿Cuánto desgrava un autóno
 S['aff']["desgravar-coche-autonomo"] = SEG + amz("libro registro gastos autonomos", "Libros de registro y agendas para autónomos") + amz("soporte movil coche", "Soportes de móvil para el coche")
 P.append(("desgravar-coche-autonomo", "¿Cuánto desgrava un autónomo por el coche? Calculadora de IVA e IRPF 2026 | CocheCuentas",
 "Calcula cuánto IVA recuperas como autónomo al comprar un coche y en gasolina, taller o parking, cuánto puedes amortizar en el IRPF y el ahorro real según el uso: mixto, exclusivo, comercial, taxi o VTC.",
-"""<p class="lead">Pon el precio del coche sin IVA, el uso que le das y tus gastos del año. Te decimos cuánto IVA puedes deducir, cuánto puedes meter como gasto en el IRPF (amortización y gastos) y lo que te ahorras de verdad con tu tipo de IRPF.</p>
+"""<p class="lead">Pon el precio del coche sin IVA, el uso que le das y tus gastos del año. Calculamos cuánto IVA puedes deducir, cuánto puedes meter como gasto en el IRPF (amortización y gastos) y lo que te ahorras con tu tipo de IRPF.</p>
 <div class="card"><label for="us">¿Cómo usas el coche?</label><select id="us"><option value="m" selected>Para el trabajo y también para uso personal (lo más habitual)</option><option value="e">Solo para la actividad, y puedo probarlo (afectación exclusiva)</option><option value="x">Taxi, VTC, autoescuela, agente comercial, vigilancia o vehículo mixto para mercancías</option></select>
 <div class="row"><div><label for="pc">Precio del coche sin IVA (€)</label><input id="pc" inputmode="decimal" value="20000"></div>
 <div><label for="nu">Estado</label><select id="nu"><option value="16">Nuevo: amortización hasta el 16 % al año</option><option value="32">Usado: hasta el 32 % al año</option></select></div>
@@ -1537,7 +1537,7 @@ S['tools'].insert(5, ("coche-o-tren", "¿Coche, tren, autobús o avión?", "Qué
 S['aff']["coche-o-tren"] = amz("soporte movil coche", "Soportes de móvil para el coche") + amz("nevera portatil coche 12v", "Neveras de 12 V para viajes") + amz("organizador maletero coche", "Organizadores de maletero")
 P.append(("coche-o-tren", "¿Coche, tren, autobús o avión? Qué sale más barato para tu viaje | CocheCuentas",
 "Calcula si te sale más barato ir en coche, en tren, en autobús o en avión: coste total y por persona con el precio del combustible de hoy, peajes, parking y el precio de tus billetes. Ideal para los viajes de Navidad.",
-"""<p class="lead">Pon la distancia, cuántos vais y lo que cuestan los billetes que has encontrado: te decimos qué opción sale más barata en total y por persona, y a partir de cuántos viajeros compensa el coche.</p>
+"""<p class="lead">Pon la distancia, cuántos vais y lo que cuestan los billetes que has encontrado: sabrás qué opción sale más barata en total y por persona, y a partir de cuántos viajeros compensa el coche.</p>
 <div class="card"><div class="row"><div><label for="km">Distancia por carretera, solo ida (km)</label><input id="km" inputmode="decimal" value="530"></div>
 <div><label for="iv">Trayecto</label><select id="iv"><option value="2">Ida y vuelta</option><option value="1">Solo ida</option></select></div>
 <div><label for="pe">Personas que viajan</label><input id="pe" inputmode="numeric" value="3"></div>
@@ -1598,7 +1598,7 @@ for _k, _t in enumerate(P):
 <li><b>Llena el depósito</b> cuando encuentres un buen precio, en vez de echar poco en cualquier sitio.</li>
 <li><b>Tarjetas y apps de descuento</b>: algunas marcas descuentan céntimos por litro; súmalo al precio de la lista para comparar.</li></ul>
 <h2>Por qué cambian los precios</h2><p>El precio de la gasolina y el diésel depende de la cotización internacional del petróleo y de los combustibles refinados, del cambio euro-dólar, de los impuestos (el impuesto especial de hidrocarburos y el 21 % de IVA son casi la mitad del precio) y del margen de cada gasolinera, que es lo que hace que estaciones a pocos kilómetros tengan precios distintos. Las gasolineras están obligadas a comunicar sus precios al Ministerio para la Transición Ecológica, que es de donde salen los datos de esta página.</p>
-<p>¿Vas a hacer un viaje? Calcula <a href="coste-viaje-coche.html">cuánto gastarás en combustible</a> o compara si te sale más barato ir en <a href="coche-o-tren.html">coche, tren o autobús</a>. Y para saber cuánto gasta de verdad tu coche, apunta tus repostajes en la <a href="consumo-real-coche.html">calculadora del consumo real</a>.</p>"""
+<p>¿Vas a hacer un viaje? Calcula <a href="coste-viaje-coche.html">cuánto gastarás en combustible</a> o compara si te sale más barato ir en <a href="coche-o-tren.html">coche, tren o autobús</a>. Y para saber cuánto gasta tu coche, apunta tus repostajes en la <a href="consumo-real-coche.html">calculadora del consumo real</a>.</p>"""
         _l[4] = list(_l[4]) + [("¿Cuánto me ahorro al año repostando en la gasolinera más barata?", "Con 15 céntimos menos por litro y dos depósitos de 50 litros al mes, unos 180 € al año. Con un coche que gasta poco o si haces pocos km, menos; si conduces mucho, bastante más.")]
         P[_k] = tuple(_l)
 
@@ -1607,7 +1607,7 @@ S['tools'].insert(3, ("llenar-deposito", "¿Cuánto cuesta llenar el depósito h
 S['aff']["llenar-deposito"] = amz("bidon gasolina homologado 10 litros", "Bidones homologados") + amz("soporte movil coche", "Soportes de móvil para el coche") + amz("compresor aire coche portatil", "Compresores para neumáticos")
 P.append(("llenar-deposito", "¿Cuánto cuesta llenar el depósito hoy? Gasolina y diésel por provincia | CocheCuentas",
 "Calcula cuánto cuesta llenar el depósito de gasolina o diésel hoy con los precios oficiales del Ministerio: media de España, de tu provincia y en la gasolinera más barata y más cara, y cuántos km haces con él.",
-"""<p class="lead">Elige el combustible, el tamaño del depósito y tu provincia. Con los precios oficiales de hoy de todas las gasolineras te decimos cuánto cuesta llenarlo, cuánto te ahorras en la más barata de tu provincia y cuántos kilómetros vas a hacer con él.</p>
+"""<p class="lead">Elige el combustible, el tamaño del depósito y tu provincia. Con los precios oficiales de hoy de todas las gasolineras verás cuánto cuesta llenarlo, cuánto te ahorras en la más barata de tu provincia y cuántos kilómetros vas a hacer con él.</p>
 <div class="card"><div class="row"><div><label for="cb">Combustible</label><select id="cb"><option value="g95" selected>Gasolina 95</option><option value="gA">Diésel (gasóleo A)</option><option value="g98">Gasolina 98</option><option value="glp">GLP (autogás)</option></select></div>
 <div><label for="tp">Tipo de coche</label><select id="tp"><option value="40">Urbano pequeño (unos 40 l)</option><option value="50" selected>Compacto (unos 50 l)</option><option value="55">Berlina o SUV compacto (unos 55 l)</option><option value="65">SUV grande o monovolumen (unos 65 l)</option><option value="80">Todoterreno o furgoneta (unos 80 l)</option></select></div>
 <div><label for="li">Capacidad del depósito (litros)</label><input id="li" inputmode="decimal" value="50"></div>
@@ -1662,8 +1662,8 @@ S['home_intro'] = S['home_intro'].replace('<a href="gasolineras-baratas.html">Ga
 S['home_intro'] = S['home_intro'].replace('<a href="tiempo-viaje-coche.html">Tiempo de viaje</a>', '', 1)
 
 # --- Mejora (30/11/2026, 6:23), por Search Console (portada en posición 12 con casi todos los clics): H1 y entradilla de la portada con «calculadoras de coche» y lo que más se usa (matrícula, gasolina, gastos) ---
-S['home_intro'] = S['home_intro'].replace('Herramientas gratuitas y rápidas para saber cuánto te cuesta de verdad tu coche, qué etiqueta medioambiental le corresponde y si te compensa cambiarte al eléctrico.',
-    'Calculadoras de coche gratis y al momento: consulta una matrícula, mira el precio de la gasolina de hoy y lo que cuesta llenar el depósito, calcula la gasolina de un viaje, la cuota de la financiación, los impuestos y cuánto te cuesta de verdad tu coche cada mes.', 1)
+S['home_intro'] = S['home_intro'].replace('Herramientas gratuitas y rápidas para saber cuánto te cuesta tu coche, qué etiqueta medioambiental le corresponde y si te compensa cambiarte al eléctrico.',
+    'Calculadoras de coche gratis y al momento: consulta una matrícula, mira el precio de la gasolina de hoy y lo que cuesta llenar el depósito, calcula la gasolina de un viaje, la cuota de la financiación, los impuestos y cuánto te cuesta tu coche cada mes.', 1)
 S["home_h1"] = "Calculadoras de coche: matrícula, gasolina y gastos"
 
 # --- Mejora (01/12/2026, 6:23): etiqueta DGT (la página más corta de la web y una de las búsquedas con más volumen): título con «consultar», cómo conseguir la pegatina (5 € según la DGT), dónde se pega, si es obligatoria y qué hacer sin etiqueta; corregida la FAQ de dónde se compra (sin «estancos», que la DGT no menciona). Sin tocar la lógica de carga de dgt/ ---
@@ -1712,7 +1712,7 @@ S['tools'].insert(3, ("matriculaciones", "Matriculaciones por marca, modelo y pr
 S['aff']["matriculaciones"] = ext(INFORME_URL, "Informe de un coche por matrícula") + SEG
 P.append(("matriculaciones", "Matriculaciones de coches por marca, modelo, provincia y municipio 2025 y 2026 (DGT) | CocheCuentas",
 "Cuántos coches se han matriculado por marca y modelo en tu comunidad, provincia o municipio, mes a mes y por años: datos oficiales de la DGT de 2025 y 2026, comparación con el año anterior y el mes en curso actualizado a diario.",
-"""<p class="lead">Elige el año y el mes (o el año entero), la zona y, si quieres, la marca y el modelo: te decimos <b>cuántos vehículos se han matriculado</b>, cómo ha cambiado frente al año anterior o al mes anterior, cuáles son las marcas y modelos más vendidos y en qué provincias o municipios. Por ejemplo, <a href="?prov=MA&amp;marca=LAND%20ROVER&amp;modelo=RANGE%20ROVER%20SPORT" id="ej">cuántos Land Rover Range Rover Sport se han matriculado en Málaga</a>.</p>
+"""<p class="lead">Elige el año y el mes (o el año entero), la zona y, si quieres, la marca y el modelo: te mostramos <b>cuántos vehículos se han matriculado</b>, cómo ha cambiado frente al año anterior o al mes anterior, cuáles son las marcas y modelos más vendidos y en qué provincias o municipios. Por ejemplo, <a href="?prov=MA&amp;marca=LAND%20ROVER&amp;modelo=RANGE%20ROVER%20SPORT" id="ej">cuántos Land Rover Range Rover Sport se han matriculado en Málaga</a>.</p>
 <div class="card"><div class="row"><div><label for="an">Año</label><select id="an"><option value="">Cargando…</option></select></div><div><label for="mes">Mes</label><select id="mes"><option value="">Cargando…</option></select></div>
 <div><label for="tp">Tipo de vehículo</label><select id="tp"><option value="tt" selected>Turismos y todoterrenos</option><option value="1">Solo turismos</option><option value="2">Solo todoterrenos</option><option value="3">Motos</option><option value="4">Ciclomotores y cuadriciclos ligeros</option><option value="5">Furgonetas y camionetas</option><option value="6">Camiones y tractocamiones</option><option value="7">Autobuses</option><option value="8">Tractores y maquinaria</option><option value="9">Remolques y semirremolques</option><option value="all">Todos los vehículos</option></select></div>
 <div><label for="ca">Comunidad autónoma</label><select id="ca"><option value="">Toda España</option></select></div>
@@ -1901,7 +1901,7 @@ el.innerHTML='<h3 style="margin:12px 0 4px">Los 15 modelos más vendidos</h3>'+t
 <tr><td>1 cubata</td><td>0,17 mg/l · 0 en 2 h 15 min</td><td>0,28 mg/l · 0 en 3 h 45 min</td></tr>
 <tr><td>2 copas de vino</td><td>0,29 mg/l · 0 en 3 h 50 min</td><td>0,47 mg/l · 0 en 6 h 20 min</td></tr>
 <tr><td>Cena de Navidad: 2 vinos, 1 cava y 1 cubata</td><td>0,54 mg/l · 0 en 7 h 15 min</td><td>0,89 mg/l · 0 en casi 12 h</td></tr></table></div>
-<p>Fíjate en la última fila: después de una comida o cena larga de empresa o de familia, a la mañana siguiente todavía puedes dar positivo si has dormido pocas horas. Y para un conductor novel (límite de 0,15 mg/l en aire), dos cañas ya le ponen en el límite. Con tu peso y lo que has bebido de verdad, usa la calculadora de arriba.</p>
+<p>Fíjate en la última fila: después de una comida o cena larga de empresa o de familia, a la mañana siguiente todavía puedes dar positivo si has dormido pocas horas. Y para un conductor novel (límite de 0,15 mg/l en aire), dos cañas ya le ponen en el límite. Con tu peso y lo que has bebido, usa la calculadora de arriba.</p>
 <h2>Controles de alcohol en Navidad</h2>
 <p>En diciembre la DGT y las policías locales suelen hacer campañas especiales de control de alcohol y drogas, con controles a cualquier hora y en cualquier vía, también por la mañana. Si vas a beber en una comida o cena, decide antes cómo vuelves: alguien que no beba, taxi, VTC o transporte público. Si el viaje es largo, compara el precio de ir en coche o en tren con la calculadora de <a href="coche-o-tren.html">coche, tren, autobús o avión</a>, y si vas en coche, calcula el <a href="coste-viaje-coche.html">coste del viaje</a> y la <a href="tiempo-viaje-coche.html">hora de llegada con paradas</a>.</p>
 """ + _old, 1)
@@ -1915,7 +1915,7 @@ S['home_extra'] = S['home_extra'] + """<h2>¿Qué necesitas resolver hoy?</h2>
 <p><b>Te vas de viaje en Navidad.</b> Busca las <a href="gasolineras-baratas.html">gasolineras más baratas</a> en el mapa, mira cuánto cuesta <a href="llenar-deposito.html">llenar el depósito hoy</a>, calcula la <a href="coste-viaje-coche.html">gasolina y los peajes del viaje</a> entre los que vais y compara con el tren en <a href="coche-o-tren.html">coche o tren</a>. Si hay comida o cena por medio, la <a href="calculadora-alcoholemia.html">calculadora de alcoholemia</a> te explica cuánto tarda en bajar el alcohol.</p>
 <p><b>Usas tu coche para trabajar.</b> Comprueba <a href="kilometraje-dietas.html">a cuánto se paga el kilometraje</a> y las dietas exentas, y si eres autónomo, <a href="desgravar-coche-autonomo.html">cuánto desgrava el coche</a>.</p>"""
 S['home_faq'] = [
-    ("¿Cómo puedo consultar un coche por su matrícula gratis?", "Escribe la matrícula en el buscador de la portada o en el historial por matrícula: te decimos el año de matriculación, la antigüedad, la etiqueta medioambiental oficial de la DGT y cuándo le toca la próxima ITV. No mostramos datos de los propietarios."),
+    ("¿Cómo puedo consultar un coche por su matrícula gratis?", "Escribe la matrícula en el buscador de la portada o en el historial por matrícula: calculamos el año de matriculación, la antigüedad, la etiqueta medioambiental oficial de la DGT y cuándo le toca la próxima ITV. No mostramos datos de los propietarios."),
     ("¿De dónde salen los precios de la gasolina?", "Del geoportal de carburantes del Ministerio para la Transición Ecológica, que publica los precios de todas las gasolineras de España. Los descargamos cada día, así que el comparador y las medias de la portada son los del día."),
     ("¿Cuáles son los coches más vendidos este año?", "Lo tienes en matriculaciones y coches más vendidos, con el ranking de modelos, marcas y eléctricos calculado cada día con los microdatos de la DGT."),
     ("¿Las calculadoras son gratis?", "Sí, todas son gratuitas, sin registro y funcionan en el navegador. Los datos que escribes en las calculadoras y en los contratos no se envían a ningún servidor."),
@@ -1985,7 +1985,7 @@ def _kms(l):
 <tr><td>50 km</td><td>13,00 €</td><td>4,50 €</td></tr><tr><td>100 km</td><td>26,00 €</td><td>9,00 €</td></tr>
 <tr><td>200 km</td><td>52,00 €</td><td>18,00 €</td></tr><tr><td>500 km</td><td>130,00 €</td><td>45,00 €</td></tr>
 <tr><td>1.000 km al mes</td><td>260,00 €</td><td>90,00 €</td></tr></table>
-<p>La diferencia entre las dos columnas no es ganancia: tiene que cubrir también el seguro, el desgaste de neumáticos y frenos, el mantenimiento y la pérdida de valor del coche. Mira lo que te cuesta de verdad cada kilómetro con el <a href="coste-anual-coche.html">coste anual real de un coche</a>.</p>
+<p>La diferencia entre las dos columnas no es ganancia: tiene que cubrir también el seguro, el desgaste de neumáticos y frenos, el mantenimiento y la pérdida de valor del coche. Mira lo que te cuesta cada kilómetro con el <a href="coste-anual-coche.html">coste anual real de un coche</a>.</p>
 <h2>Cómo justificar los kilómetros</h2><ul>
 <li>Apunta en una hoja de gastos la <b>fecha, el origen y el destino, el motivo</b> del desplazamiento y los km de cada viaje.</li>
 <li>Guarda los tiques de <b>peajes y aparcamiento</b>: se pagan aparte y también están exentos si se justifican.</li>
@@ -2037,7 +2037,7 @@ _cs = {x for c in S['cats'] for x in c[3]}
 assert _tl == _cs, ("herramientas sin categoría o sobrantes", _tl ^ _cs)
 import re as _re
 _chips = _re.search(r'<nav class="share" aria-label="Lo más buscado estos días">.*?</nav>', S['home_intro']).group(0).replace('<a href="#contratos">Contratos</a>', '')
-S['home_hero'] = ('<p class="lead">Consulta cualquier coche por su matrícula, mira el precio de la gasolina de hoy y calcula impuestos, multas, financiación y lo que te cuesta de verdad tu coche. Gratis, al momento y hecho por un profesional del sector.</p>'
+S['home_hero'] = ('<p class="lead">Consulta cualquier coche por su matrícula, mira el precio de la gasolina de hoy y calcula impuestos, multas, financiación y lo que te cuesta tu coche. Gratis, al momento y hecho por un profesional del sector.</p>'
     '<form class="plate" onsubmit="var v=this.m.value.toUpperCase().replace(/[^A-Z0-9]/g,\'\');if(v)location.href=\'historial-coche-matricula.html?m=\'+v;return false">'
     '<label for="hm">Consulta cualquier coche por su matrícula</label><div class="pl"><span class="eu">E</span><input id="hm" name="m" placeholder="1234 KLM" autocapitalize="characters" autocomplete="off" enterkeyhint="search" aria-label="Matrícula"></div>'
     '<button>Consultar matrícula</button><p class="note">Etiqueta DGT oficial, año de matriculación, antigüedad y próxima ITV.</p></form>' + _chips)
@@ -2059,7 +2059,7 @@ S['side_cta'] = '<div class="sbox cta"><b>¿Vas a comprar un coche usado?</b><p>
 S['home_eyebrow'] = "Datos oficiales de la DGT y del Ministerio, actualizados cada día"
 S['home_h1_html'] = "Calculadoras de coche: <em>matrícula, gasolina y gastos</em>"
 _chips_links = _re.findall(r'<a href="[^"]+">[^<]+</a>', _chips)
-S['home_hero'] = ('<p class="lead">Consulta cualquier coche por su matrícula, encuentra la gasolina más barata de hoy y calcula impuestos, multas, financiación y lo que te cuesta de verdad tu coche. Gratis y sin registro.</p>'
+S['home_hero'] = ('<p class="lead">Consulta cualquier coche por su matrícula, encuentra la gasolina más barata de hoy y calcula impuestos, multas, financiación y lo que te cuesta tu coche. Gratis y sin registro.</p>'
     '<form class="plate" onsubmit="var v=this.m.value.toUpperCase().replace(/[^A-Z0-9]/g,\'\');if(v)location.href=\'historial-coche-matricula.html?m=\'+v;return false">'
     '<label for="hm">Consulta cualquier coche por su matrícula</label><div class="prow"><div class="pl"><span class="eu">E</span><input id="hm" name="m" placeholder="1234 KLM" autocapitalize="characters" autocomplete="off" enterkeyhint="search" aria-label="Matrícula"></div>'
     '<button>Consultar</button></div><p class="note">Año de matriculación, etiqueta DGT oficial, antigüedad y próxima ITV, al momento.</p></form>'
@@ -2185,7 +2185,7 @@ def _alc2(l):
     assert b in l[3]
     l[3] = l[3].replace(b, b + ' Pasada esa semana los controles siguen: en Nochevieja, Año Nuevo y Reyes puede haberlos a cualquier hora, también por la mañana.</p>\n'
         '<h2>Nochevieja y Año Nuevo: lo que conviene saber</h2>\n<p>La cena de Nochevieja empieza tarde y la fiesta suele alargarse, así que el problema no es la vuelta a casa de madrugada (que muchos ya hacen en taxi) sino <b>el coche del día 1 por la mañana o a mediodía</b>. Con la eliminación media de 0,15 g/l por hora, quien termina de beber a las 4:00 con 1,0 g/l en sangre no vuelve a cero hasta pasadas las 10:30, y una persona que elimina más despacio, bastante después. Para un conductor novel o profesional, el límite es de 0,3 g/l en sangre (0,15 mg/l en aire), así que el margen es todavía menor.</p>\n'
-        '<p>Tres decisiones que evitan el problema: dejar el coche en casa si la cena es fuera, decidir antes quién conduce y no bebe nada, y no coger el coche el día 1 hasta haber dormido de verdad y haber pasado las horas que te da la calculadora con un margen amplio. Para la vuelta de las fiestas, mira el <a href="coste-viaje-coche.html">coste del viaje</a>, la <a href="tiempo-viaje-coche.html">hora de llegada con paradas</a> y si te sale mejor el <a href="coche-o-tren.html">tren o el autobús</a>.', 1)
+        '<p>Tres decisiones que evitan el problema: dejar el coche en casa si la cena es fuera, decidir antes quién conduce y no bebe nada, y no coger el coche el día 1 hasta haber dormido y haber pasado las horas que te da la calculadora con un margen amplio. Para la vuelta de las fiestas, mira el <a href="coste-viaje-coche.html">coste del viaje</a>, la <a href="tiempo-viaje-coche.html">hora de llegada con paradas</a> y si te sale mejor el <a href="coche-o-tren.html">tren o el autobús</a>.', 1)
     l[4] = [(q, "La DGT hizo una campaña especial del 14 al 20 de diciembre de 2026, con más de 30.000 pruebas de alcohol y drogas al día. Fuera de esa semana también hay controles, a cualquier hora y en cualquier vía, también en Nochevieja, Año Nuevo y Reyes.") if q.startswith("¿Cuándo hay controles de alcohol en Navidad") else (q, a2) for q, a2 in l[4]]
     l[4] = list(l[4]) + [("¿A qué hora puedo conducir el 1 de enero si he bebido en Nochevieja?", "Depende de cuánto hayas bebido y de cuándo paraste, no de las horas que hayas dormido. El cuerpo elimina de media 0,15 g/l por hora: con 1,0 g/l en sangre a las 4:00, no estarías a cero hasta pasadas las 10:30, y hay personas que tardan bastante más. Calcula tu caso arriba y deja un margen amplio.")]
 _mt("calculadora-alcoholemia", _alc2)
@@ -2228,12 +2228,12 @@ P.append(("guia-viaje-coche-navidad", "Viaje en coche en Navidad: qué revisar, 
 
 
 # --- Guía 2 (20/12/2026): comprar coche de segunda mano ---
-S['tools'].append(("guia-comprar-coche-segunda-mano", "Guía: comprar coche de segunda mano", "Lo que cuesta de verdad además del precio, qué revisar antes de pagar y cómo no equivocarte con el papeleo.", "Guía"))
+S['tools'].append(("guia-comprar-coche-segunda-mano", "Guía: comprar coche de segunda mano", "Lo que cuesta además del precio, qué revisar antes de pagar y cómo no equivocarte con el papeleo.", "Guía"))
 for _c in S['cats']:
     if _c[0] == "comprar":
         _c[3].append("guia-comprar-coche-segunda-mano")
 S['src']["guia-comprar-coche-segunda-mano"] = [_DGT, _INF, _AEAT, _BDE]
-P.append(("guia-comprar-coche-segunda-mano", "Comprar coche de segunda mano: lo que cuesta de verdad y qué revisar",
+P.append(("guia-comprar-coche-segunda-mano", "Comprar coche de segunda mano: lo que cuesta y qué revisar",
 "Guía para comprar un coche usado sin sorpresas: transferencia e ITP, informe de la DGT, ITV, contrato, financiación y gastos del primer año, con un ejemplo en euros.",
 """<p class="lead">El precio del anuncio es solo una parte de lo que cuesta un coche de segunda mano. A la cuenta hay que sumar el impuesto y la tasa del cambio de nombre, el seguro, el mantenimiento que suele tocar al comprarlo y, si lo financias, los intereses. Esta guía ordena todo lo que conviene revisar y pagar, en el orden en que te lo vas a encontrar.</p>
 <h2>1. Antes de ir a verlo: el informe de la DGT</h2>
@@ -2256,7 +2256,7 @@ P.append(("guia-comprar-coche-segunda-mano", "Comprar coche de segunda mano: lo 
 [("¿Cuánto cuesta cambiar de nombre un coche de segunda mano?", "Comprando a un particular: el ITP de tu comunidad (un porcentaje del precio o del valor de Hacienda) más la tasa de la DGT de 55,70 €, y la gestoría si la usas. Comprando a un profesional con factura, normalmente solo la tasa."),
  ("¿Qué debo revisar antes de comprar un coche usado?", "El informe de la DGT (cargas, propietarios y kilómetros en las ITV), la ITV en vigor, las facturas de mantenimiento, el estado de neumáticos y frenos, y una prueba en carretera."),
  ("¿Quién paga las multas después de vender el coche?", "Desde la fecha y hora de entrega que figura en el contrato, el comprador. Por eso conviene ponerlas por escrito y notificar la venta a la DGT cuanto antes.")],
-"Comprar un coche de segunda mano: lo que cuesta de verdad y qué revisar"))
+"Comprar un coche de segunda mano: lo que cuesta y qué revisar"))
 
 
 # --- Guía 3 (20/12/2026): qué hacer con una multa de tráfico ---

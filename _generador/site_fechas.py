@@ -27,7 +27,7 @@ FEST = """<label class="chk"><input type="checkbox" id="nac" checked><span>Exclu
 P = []
 P.append(("dias-entre-fechas", "Días entre dos fechas: calculadora de días, semanas y meses | CalculadoraDías",
 "Calcula cuántos días hay entre dos fechas: días naturales, semanas, meses y años exactos, y cuántos son laborables y fines de semana. Con opción de incluir el último día y fiable en años bisiestos.",
-"""<p class="lead">Elige dos fechas y te decimos cuántos días naturales hay entre ellas, cuánto es en años, meses y días, y cuántos caen entre semana y en fin de semana.</p>
+"""<p class="lead">Elige dos fechas y verás cuántos días naturales hay entre ellas, cuánto es en años, meses y días, y cuántos caen entre semana y en fin de semana.</p>
 <div class="card"><div class="row"><div><label for="a">Fecha inicial</label><input id="a" type="date" data-today></div>
 <div><label for="b">Fecha final</label><input id="b" type="date" value="2026-12-31"></div></div>
 <label class="chk"><input type="checkbox" id="inc"><span>Incluir el día final en la cuenta</span></label>
@@ -89,7 +89,7 @@ show('r','Fecha resultante:<b class="big">'+fmt(d)+'</b>');}"""))
 
 P.append(("calcular-edad", "Calcular edad exacta: años, meses, días y días vividos | CalculadoraDías",
 "Calcula tu edad exacta en años, meses y días, cuántos días, semanas y horas has vivido, qué día de la semana es tu próximo cumpleaños y cuándo cumples 10.000 días.",
-"""<p class="lead">Pon una fecha de nacimiento y te decimos la edad exacta, cuántos días has vivido y cuánto falta para el próximo cumpleaños. Cambia la segunda fecha para saber qué edad tendrás (o tenías) un día concreto.</p>
+"""<p class="lead">Pon una fecha de nacimiento y te mostramos la edad exacta, cuántos días has vivido y cuánto falta para el próximo cumpleaños. Cambia la segunda fecha para saber qué edad tendrás (o tenías) un día concreto.</p>
 <div class="card"><div class="row"><div><label for="a">Fecha de nacimiento</label><input id="a" type="date" value="1990-06-15"></div>
 <div><label for="b">Calcular la edad a fecha de</label><input id="b" type="date" data-today></div></div>
 <div class="res" id="r" aria-live="polite"></div></div>
