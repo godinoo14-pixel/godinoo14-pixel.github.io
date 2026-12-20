@@ -1868,3 +1868,16 @@ P.append(("guia-entender-factura-luz", "Cómo leer la factura de la luz línea a
  ("¿Cuánto es el impuesto eléctrico?", "El 5,11269632 % de la suma de potencia, energía y bono social, con un mínimo de 1 € por cada 1.000 kWh consumidos en viviendas."),
  ("¿Qué significa lectura estimada?", "Que la distribuidora no ha leído tu contador y ha calculado el consumo. Se regulariza en la siguiente lectura real.")],
 "Cómo leer la factura de la luz línea a línea"))
+
+
+# --- Enlaces a las guías desde sus calculadoras (20/12/2026) ---
+_GL = {'guia-bajar-factura-luz-invierno': ['calefaccion-mas-barata', 'coste-calefaccion-electrica', 'estufa-butano-vs-electrica', 'consumo-manta-electrica', 'consumo-toallero-electrico', 'coste-ducha-termo'], 'guia-pvpc-o-mercado-libre': ['pvpc-o-tarifa-fija', 'precio-luz-hoy', 'bono-social-luz', 'potencia-contratada'], 'guia-entender-factura-luz': ['calcular-factura-luz', 'potencia-contratada', 'consumo-electrodomesticos', 'precio-luz-hoy']}
+_GT = {t[0]: (lambda x: x[:1].upper() + x[1:])(t[1].replace("Guía: ", "")) for t in S['tools'] if t[0].startswith("guia-")}
+_by = {}
+for _g, _ps in _GL.items():
+    for _s in _ps:
+        _by.setdefault(_s, []).append(_g)
+for _i, _p in enumerate(P):
+    if _p[0] in _by and 'class="relguia"' not in _p[3]:
+        _l = " · ".join(f'<a href="{_g}.html">{_GT[_g]}</a>' for _g in _by[_p[0]] if _g in _GT)
+        _p = list(_p); _p[3] = _p[3] + f'<p class="relguia" style="margin-top:22px"><b>Guía relacionada:</b> {_l}</p>'; P[_i] = tuple(_p)

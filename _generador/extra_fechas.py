@@ -1803,3 +1803,16 @@ P.append(("guia-finiquito-indemnizacion", "Finiquito e indemnización: qué te c
  ("¿Si me voy voluntariamente cobro indemnización?", "No, pero sí el finiquito: días trabajados, vacaciones no disfrutadas y la parte proporcional de las pagas extra."),
  ("¿Cuánto tiempo tengo para reclamar un despido?", "20 días hábiles desde el día siguiente al despido. Es un plazo de caducidad: si se pasa, ya no se puede reclamar.")],
 "Finiquito e indemnización: qué te corresponde al dejar un trabajo"))
+
+
+# --- Enlaces a las guías desde sus calculadoras (20/12/2026) ---
+_GL = {'guia-contar-plazos': ['dias-habiles', 'sumar-dias', 'plazos-procesales', 'plazo-devolucion-garantia', 'dias-entre-fechas'], 'guia-vacaciones-puentes-2027': ['calendario-laboral-2027', 'puentes-2027', 'calculadora-vacaciones', 'horas-trabajo-2027', 'calendario-turnos'], 'guia-finiquito-indemnizacion': ['calcular-finiquito', 'indemnizacion-despido', 'calcular-paro', 'calcular-antiguedad-laboral']}
+_GT = {t[0]: (lambda x: x[:1].upper() + x[1:])(t[1].replace("Guía: ", "")) for t in S['tools'] if t[0].startswith("guia-")}
+_by = {}
+for _g, _ps in _GL.items():
+    for _s in _ps:
+        _by.setdefault(_s, []).append(_g)
+for _i, _p in enumerate(P):
+    if _p[0] in _by and 'class="relguia"' not in _p[3]:
+        _l = " · ".join(f'<a href="{_g}.html">{_GT[_g]}</a>' for _g in _by[_p[0]] if _g in _GT)
+        _p = list(_p); _p[3] = _p[3] + f'<p class="relguia" style="margin-top:22px"><b>Guía relacionada:</b> {_l}</p>'; P[_i] = tuple(_p)

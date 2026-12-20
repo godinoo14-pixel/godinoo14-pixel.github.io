@@ -2295,3 +2295,16 @@ for _i, _p in enumerate(P):
     if _p[0].startswith("guia-") and "class=\"byline\"" not in _p[3]:
         _p = list(_p); _p[3] = _p[3] + _BYLINE; P[_i] = tuple(_p)
 S['about_data'] = S['about_data'] + "<h2>Quién revisa los contenidos</h2><p>Las guías y los textos sobre compra, venta, tasación y financiación de coches los revisa Pedro Godino, asesor comercial y tasador de vehículos en Málaga, que trabaja a diario con compradores de coches nuevos y de ocasión. Las cifras oficiales (DGT, Hacienda, Ministerio) se enlazan siempre a su fuente.</p>"
+
+
+# --- Enlaces a las guías desde sus calculadoras (20/12/2026) ---
+_GL = {'guia-viaje-coche-navidad': ['coste-viaje-coche', 'tiempo-viaje-coche', 'calculadora-alcoholemia', 'gasolineras-baratas', 'llenar-deposito', 'coche-o-tren'], 'guia-comprar-coche-segunda-mano': ['transferencia-coche', 'historial-coche-matricula', 'contrato-compraventa-coche', 'contrato-senal-coche', 'cuota-financiacion-coche', 'depreciacion-coche', 'que-coche-me-puedo-permitir'], 'guia-multa-trafico': ['multa-exceso-velocidad', 'radar-de-tramo', 'plazo-pronto-pago-multa', 'recuperar-puntos-carnet', 'calculadora-alcoholemia']}
+_GT = {t[0]: (lambda x: x[:1].upper() + x[1:])(t[1].replace("Guía: ", "")) for t in S['tools'] if t[0].startswith("guia-")}
+_by = {}
+for _g, _ps in _GL.items():
+    for _s in _ps:
+        _by.setdefault(_s, []).append(_g)
+for _i, _p in enumerate(P):
+    if _p[0] in _by and 'class="relguia"' not in _p[3]:
+        _l = " · ".join(f'<a href="{_g}.html">{_GT[_g]}</a>' for _g in _by[_p[0]] if _g in _GT)
+        _p = list(_p); _p[3] = _p[3] + f'<p class="relguia" style="margin-top:22px"><b>Guía relacionada:</b> {_l}</p>'; P[_i] = tuple(_p)
