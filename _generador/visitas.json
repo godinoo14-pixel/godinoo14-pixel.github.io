@@ -319,7 +319,7 @@
    },
    "gastoluz.es": {
     "vistas": 5,
-    "unicos": 0
+    "unicos": null
    }
   },
   "2026-12-07": {
@@ -489,19 +489,33 @@
     "vistas": 3,
     "unicos": 0
    }
+  },
+  "2026-12-19": {
+   "cochecuentas.es": {
+    "vistas": 5,
+    "unicos": 1
+   },
+   "calculadoradias.es": {
+    "vistas": 4,
+    "unicos": 0
+   },
+   "gastoluz.es": {
+    "vistas": 1,
+    "unicos": 0
+   }
   }
  },
  "total": {
-  "cochecuentas.es": 243,
-  "calculadoradias.es": 168,
-  "gastoluz.es": 116
+  "cochecuentas.es": 247,
+  "calculadoradias.es": 170,
+  "gastoluz.es": 118
  },
  "paginas_desde_siempre": {
   "cochecuentas.es": {
-   "index": 87,
-   "matriculaciones": 47,
+   "index": 89,
+   "matriculaciones": 48,
    "historial-coche-matricula": 19,
-   "calculadora-alcoholemia": 14,
+   "calculadora-alcoholemia": 16,
    "gasolineras-baratas": 10,
    "ultima-matricula": 9,
    "transferencia-coche": 7,
@@ -536,7 +550,7 @@
   },
   "calculadoradias.es": {
    "index": 44,
-   "premio-loteria-navidad": 13,
+   "premio-loteria-navidad": 15,
    "dias-entre-fechas": 12,
    "paga-extra-navidad": 12,
    "dias-habiles": 11,
@@ -568,7 +582,7 @@
    "plazos-procesales": 4
   },
   "gastoluz.es": {
-   "index": 50,
+   "index": 51,
    "calcular-factura-gas": 13,
    "bono-social-luz": 12,
    "precio-luz-hoy": 10,
@@ -595,13 +609,13 @@
    "consumo-induccion-vitroceramica": 7,
    "pvpc-o-tarifa-fija": 7,
    "consumo-consola-ordenador": 7,
+   "consumo-toallero-electrico": 7,
    "coste-aire-acondicionado": 6,
    "calculadora-kwh": 6,
    "estufa-butano-vs-electrica": 6,
    "consumo-secadora": 6,
-   "consumo-toallero-electrico": 6,
    "sobre-nosotros": 5
   }
  },
- "actualizado": "2026-12-19 11:01"
+ "actualizado": "2026-12-20 11:08"
 }
