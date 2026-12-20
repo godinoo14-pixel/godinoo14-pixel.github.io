@@ -1797,3 +1797,42 @@ P.append(("guia-bajar-factura-luz-invierno", "Cómo bajar la factura de la luz e
 """const g=id=>parseFloat((document.getElementById(id).value||'0').replace(',','.'))||0,eu=x=>x.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
 function c(){const kwh=g('w')/1000*g('h')*g('d'),cost=kwh*g('pr');document.getElementById('r').innerHTML='<b>'+eu(cost)+' al mes</b> ('+kwh.toLocaleString('es-ES',{maximumFractionDigits:0})+' kWh). Bajando 1 ºC ahorras unos '+eu(cost*0.07)+' al mes; con 2 ºC, '+eu(cost*0.14)+'. Una hora menos al día: '+eu(g('w')/1000*g('d')*g('pr'))+' menos.';}
 ['w','h','d','pr'].forEach(i=>document.getElementById(i).addEventListener('input',c));c();"""))
+
+
+# --- Guía 2 (20/12/2026): PVPC o mercado libre ---
+S['tools'].append(("guia-pvpc-o-mercado-libre", "Guía: PVPC o mercado libre", "Qué tarifa te conviene según cómo consumes, con ejemplos y los errores que encarecen el recibo.", "Guía"))
+for _c in S['cats']:
+    if _c[0] == "precio":
+        _c[3].append("guia-pvpc-o-mercado-libre")
+S['src']["guia-pvpc-o-mercado-libre"] = [_CNMC, _REE, ("BOE: Real Decreto 446/2023, que cambia la fórmula del PVPC", "https://www.boe.es/")]
+P.append(("guia-pvpc-o-mercado-libre", "PVPC o mercado libre: cuál te conviene y cómo decidir",
+"Guía para elegir entre la tarifa regulada PVPC y una tarifa del mercado libre según tu consumo y tus horarios, con ejemplos, el bono social y las trampas más comunes.",
+"""<p class="lead">En España hay dos formas de pagar la luz en casa: la tarifa regulada (PVPC), cuyo precio cambia cada hora, y las tarifas del mercado libre, con el precio que fija cada compañía. Ninguna es siempre más barata. Esta guía te ayuda a decidir con tu propia factura en la mano.</p>
+<h2>Qué es cada una, en dos líneas</h2>
+<ul><li><b>PVPC (tarifa regulada):</b> solo para potencias de hasta 10 kW y solo con las comercializadoras de referencia. El precio de la energía cambia cada hora y lo publica Red Eléctrica el día anterior. Desde 2024 una parte se calcula con precios a plazo, lo que suaviza los picos: en 2026 es el 55 % según el Real Decreto 446/2023.</li>
+<li><b>Mercado libre:</b> lo ofrece cualquier comercializadora. Suele ser un precio fijo por kWh (uno solo o uno por tramo horario) durante un tiempo, y a veces lleva servicios añadidos o permanencia.</li></ul>
+<h2>Cuándo suele salir mejor el PVPC</h2>
+<ul><li>Si puedes mover consumo a las horas baratas: lavadora, lavavajillas, termo o coche eléctrico de madrugada, a mediodía o el fin de semana.</li>
+<li>Si tienes derecho al <a href="bono-social-luz.html">bono social</a>: solo se aplica con la tarifa regulada.</li>
+<li>Si prefieres no depender de una oferta que puede cambiar al terminar la promoción.</li></ul>
+<h2>Cuándo suele salir mejor una tarifa fija</h2>
+<ul><li>Si gastas mucho en las horas caras, de 18 a 22 h, y no puedes cambiar tus horarios.</li>
+<li>Si quieres pagar lo mismo cada mes y que un pico de precios no te pille.</li>
+<li>Si encuentras una oferta sin permanencia con un precio por kWh claramente por debajo de la media del PVPC de los últimos meses.</li></ul>
+<h2>Cómo decidir con tu factura en 5 minutos</h2>
+<ol><li>Busca en tu factura los kWh consumidos en <b>punta, llano y valle</b> del último mes (o mejor, de varios).</li>
+<li>Apunta el precio por kWh (o los tres precios) de la oferta fija que te interesa y si tiene cuota o servicios añadidos.</li>
+<li>Mete los datos en la calculadora <a href="pvpc-o-tarifa-fija.html">¿PVPC o tarifa fija?</a>: compara el término de energía con el PVPC real de Red Eléctrica.</li>
+<li>Repite con un mes de invierno y uno de verano: un solo mes puede engañar.</li></ol>
+<h2>Ejemplo</h2>
+<p>Un piso consume 250 kWh al mes: 30 % en punta, 30 % en llano y 40 % en valle. Si con PVPC el kWh le sale de media a 0,15 € en punta, 0,12 € en llano y 0,08 € en valle, la energía cuesta 11,25 + 9 + 8 = <b>28,25 € al mes</b> (antes de potencia e impuestos). Una oferta fija a 0,13 €/kWh costaría <b>32,50 €</b>: el PVPC gana por 4,25 € al mes. Si el mismo hogar consumiera el 60 % en punta, la balanza podría darse la vuelta. Por eso hay que hacer la cuenta con tus porcentajes.</p>
+<h2>Trampas que encarecen el recibo</h2>
+<ul><li><b>Precio de bienvenida:</b> una rebaja los primeros meses que luego sube. Mira el precio que tendrás después.</li>
+<li><b>Servicios añadidos:</b> mantenimiento, seguros o asistencia que se cobran aparte y a veces no pediste.</li>
+<li><b>Comparar solo la energía:</b> el término de potencia también cambia entre compañías y se paga cada día. Revisa cuánta necesitas en <a href="potencia-contratada.html">qué potencia contratar</a>.</li>
+<li><b>Permanencia:</b> lee si hay penalización por irte antes.</li></ul>
+<p>Cambiar de compañía o de tarifa es gratis y no corta la luz: lo gestiona la nueva comercializadora. Para comparar todas las ofertas, el comparador oficial de la CNMC es la referencia. Y para ver cuánto pagarías en total, usa la <a href="calcular-factura-luz.html">calculadora de la factura</a>.</p>""",
+[("¿Qué es mejor, PVPC o mercado libre?", "Depende de cuánto consumes y a qué horas. El PVPC suele salir mejor si puedes usar los aparatos en horas valle o tienes bono social; una tarifa fija, si consumes mucho por la tarde y quieres pagar siempre lo mismo."),
+ ("¿Puedo tener bono social en el mercado libre?", "No. El bono social solo se aplica con la tarifa regulada PVPC de una comercializadora de referencia."),
+ ("¿Cuesta algo cambiar de tarifa o compañía?", "No, el cambio es gratuito y no hay corte de suministro. Solo revisa si tu contrato actual tiene permanencia.")],
+"PVPC o mercado libre: cuál te conviene y cómo decidir"))

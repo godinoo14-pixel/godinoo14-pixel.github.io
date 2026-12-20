@@ -1733,3 +1733,37 @@ P.append(("guia-contar-plazos", "Cómo contar plazos: días hábiles, naturales 
  ("¿Cuándo empieza a contar un plazo?", "Al día siguiente de la notificación, la compra o el hecho que lo inicia. El propio día no cuenta."),
  ("¿Qué pasa si el último día del plazo es festivo?", "Si es un plazo administrativo y el último día es inhábil, se alarga hasta el primer día hábil siguiente.")],
 "Cómo contar plazos sin equivocarte: días hábiles, naturales y meses"))
+
+
+# --- Guía 2 (20/12/2026): puentes y vacaciones 2027 ---
+S['tools'].append(("guia-vacaciones-puentes-2027", "Guía: vacaciones 2027 con los puentes", "Cómo sacar más días libres en 2027 pidiendo pocos días de vacaciones, con los festivos nacionales.", "Guía"))
+for _c in S['cats']:
+    if _c[0] == "calendario":
+        _c[3].append("guia-vacaciones-puentes-2027")
+S['src']["guia-vacaciones-puentes-2027"] = [_FEST, _ET]
+P.append(("guia-vacaciones-puentes-2027", "Vacaciones 2027: cómo sacar más días libres con los puentes",
+"Guía para planificar tus vacaciones de 2027 con los festivos nacionales: los puentes que más rinden, cuántos días pedir y cuántos libres consigues.",
+"""<p class="lead">Con los festivos de 2027 bien aprovechados, unos pocos días de vacaciones se convierten en escapadas largas. Esta guía repasa los festivos nacionales del año, los puentes que más rinden y cómo repartir tus 30 días naturales de vacaciones.</p>
+<h2>Los festivos nacionales de 2027 y en qué día caen</h2>
+<ul><li>1 de enero, Año Nuevo: <b>viernes</b>.</li><li>6 de enero, Epifanía: <b>miércoles</b>.</li><li>26 de marzo, Viernes Santo: <b>viernes</b> (el Jueves Santo, 25 de marzo, es festivo en casi todas las comunidades).</li><li>1 de mayo, Fiesta del Trabajo: <b>sábado</b>.</li><li>12 de octubre, Fiesta Nacional: <b>martes</b>.</li><li>1 de noviembre, Todos los Santos: <b>lunes</b>.</li><li>6 de diciembre, Constitución: <b>lunes</b>.</li><li>8 de diciembre, Inmaculada: <b>miércoles</b>.</li><li>25 de diciembre, Navidad: <b>sábado</b>.</li></ul>
+<p>Los de tu comunidad y los locales cambian el resultado: míralos en el <a href="calendario-laboral-2027.html">calendario laboral 2027</a>.</p>
+<h2>Los puentes que más rinden en 2027</h2>
+<div style="overflow-x:auto"><table><tr><th>Puente</th><th>Días que pides</th><th>Días libres seguidos</th></tr>
+<tr><td>Constitución e Inmaculada: del sábado 4 al miércoles 8 de diciembre</td><td>1 (martes 7)</td><td><b>5</b></td></tr>
+<tr><td>Fiesta Nacional: del sábado 9 al martes 12 de octubre</td><td>1 (lunes 11)</td><td><b>4</b></td></tr>
+<tr><td>Semana Santa: del sábado 20 al domingo 28 de marzo</td><td>3 (22, 23 y 24)</td><td><b>9</b></td></tr>
+<tr><td>Reyes: del sábado 2 al miércoles 6 de enero</td><td>2 (lunes 4 y martes 5)</td><td><b>5</b></td></tr>
+<tr><td>Año Nuevo: del viernes 1 al domingo 3 de enero</td><td>0</td><td>3</td></tr>
+<tr><td>Todos los Santos: del sábado 30 de octubre al lunes 1 de noviembre</td><td>0</td><td>3</td></tr></table></div>
+<p>La Semana Santa cuenta con el Jueves Santo festivo (lo es en casi todas las comunidades). El 1 de mayo y el 25 de diciembre caen en sábado, así que ese año no dan día libre entre semana, salvo que tu comunidad traslade alguno al lunes.</p>
+<h2>Cómo repartir tus vacaciones</h2>
+<p>El Estatuto de los Trabajadores garantiza al menos <b>30 días naturales</b> de vacaciones al año (muchos convenios los expresan como 22 días laborables). Con los puentes de la tabla, pidiendo 7 días laborables consigues 23 días libres repartidos en cuatro escapadas, y te queda la mayoría de las vacaciones para el verano. Calcula cuántos días te quedan en la <a href="calculadora-vacaciones.html">calculadora de vacaciones</a>.</p>
+<h2>Consejos para que te los concedan</h2>
+<ol><li><b>Pídelos pronto.</b> Los puentes de diciembre y Semana Santa son los más pedidos: quien los solicita primero suele tenerlos.</li>
+<li><b>Mira tu convenio.</b> Puede fijar periodos de vacaciones, días de libre disposición o turnos que cambian la cuenta.</li>
+<li><b>Ojo si trabajas por turnos:</b> tus días libres no coinciden con el calendario general. Organízalos en el <a href="calendario-turnos.html">calendario de turnos</a>.</li></ol>
+<p>Si quieres saber cuántas horas trabajarás en 2027 según tu jornada, míralo en <a href="horas-trabajo-2027.html">horas de trabajo 2027</a>, y para contar los días que faltan hasta tus vacaciones, la <a href="cuantos-dias-faltan.html">cuenta atrás</a>.</p>""",
+[("¿Cuál es el mejor puente de 2027?", "El de diciembre: pidiendo solo el martes 7 tienes libres del sábado 4 al miércoles 8, cinco días seguidos. En Semana Santa, con tres días de vacaciones consigues nueve libres."),
+ ("¿Cuántos días de vacaciones me corresponden?", "Al menos 30 días naturales al año, según el artículo 38 del Estatuto de los Trabajadores. Tu convenio puede mejorarlo."),
+ ("¿El 1 de mayo de 2027 es festivo?", "Sí, pero cae en sábado, así que no da un día libre entre semana salvo que tu comunidad lo traslade.")],
+"Vacaciones 2027: cómo sacar más días libres con los puentes"))
