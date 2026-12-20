@@ -16,7 +16,8 @@ def ext(u, label):
 INDEXNOW_KEY = "8e05f4ba4cd46c3058928bdd08a6dd0e"   # clave IndexNow (Bing, DuckDuckGo, Yandex): se publica como <clave>.txt en la raíz
 NETWORK = [("CocheCuentas", "https://cochecuentas.es/"), ("CalculadoraDías", "https://calculadoradias.es/"), ("GastoLuz", "https://gastoluz.es/")]
 OWNER = "Juan Pedro Godino Moreno"
-MAIL = 'el correo indicado en el <a href="/aviso-legal.html">aviso legal general del sitio</a>'
+CONTACT = 'pedro.godino.negocio@gmail.com'  # correo de contacto público (Pedro lo autorizó el 20/12/2026)
+MAIL = f'el correo <a href="mailto:{CONTACT}">{CONTACT}</a>'
 
 ICONS = {
     "placa": '<rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 12h3M12 12h6"/>',
@@ -210,7 +211,7 @@ def v2_footer(site, net):
     pop = "".join(f'<a href="{x}.html">{tl[x][1]}</a>' for x in site.get('popular', [])[:6] if x in tl)
     return (f'<footer><div class="w"><div class="fwrap"><div><a class="flogo" href="/"><span class="lm">{icon(site.get("logo_icon", "coche"), 20)}</span><span class="lt">{site["logo"]}</span></a><p>{site.get("foot_about", "")}</p></div>'
             f'<div class="fcol"><b>Categorías</b>{cats}</div><div class="fcol"><b>Las más usadas</b>{pop}</div>'
-            f'<div class="fcol"><b>{site["name"]}</b><a href="sobre-nosotros.html">Sobre nosotros</a><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a><b style="margin-top:20px">Otras webs</b>{net.replace(" · ", "")}</div></div>'
+            f'<div class="fcol"><b>{site["name"]}</b><a href="sobre-nosotros.html">Sobre nosotros</a><a href="sobre-nosotros.html#contacto">Contacto</a><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a><b style="margin-top:20px">Otras webs</b>{net.replace(" · ", "")}</div></div>'
             f'<div class="fbot"><span>© {TODAY[:4]} {site["name"]}. Resultados orientativos; no sustituyen el asesoramiento de un profesional.</span><span>{site.get("foot_data", "")}</span></div></div></footer>')
 
 def v2_side(site, slug):
@@ -345,7 +346,7 @@ if(typeof calc==='function'){{try{{const r=document.getElementById('r');if(r&&r.
 
 def legal(site):
     n = site['name']
-    al = f"""<p>En cumplimiento de la Ley 34/2002 de Servicios de la Sociedad de la Información (LSSI-CE) se informa de que el titular de este sitio web es <b>{OWNER}</b>.</p>
+    al = f"""<p>En cumplimiento de la Ley 34/2002 de Servicios de la Sociedad de la Información (LSSI-CE) se informa de que el titular de este sitio web es <b>{OWNER}</b>. Correo de contacto: <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>
 <h2>Objeto</h2><p>{n} ofrece calculadoras y herramientas gratuitas de carácter informativo. Los resultados son estimaciones orientativas y no constituyen asesoramiento profesional. El titular no se responsabiliza de decisiones tomadas en base a ellos.</p>
 <h2>Propiedad intelectual</h2><p>Los textos, diseño y código de este sitio pertenecen a su titular salvo indicación en contrario. Queda prohibida su reproducción sin autorización.</p>
 <h2>Enlaces de afiliado</h2><p>Este sitio puede contener enlaces de afiliado: si compras a través de ellos podemos recibir una comisión sin coste adicional para ti.</p>"""
@@ -445,7 +446,7 @@ const rows=[];for(const [s,n] of P){{rows.push([n,s,(await g('p-'+s,150))||0]);r
         "<h2>De dónde salen los datos</h2>" + site.get('about_data', "<p>De fuentes oficiales y públicas, que enlazamos en el apartado «Fuentes y método» de cada calculadora.</p>") + \
         "<h2>Cómo hacemos las calculadoras</h2><p>Partimos de fórmulas conocidas y de fuentes oficiales cuando las hay, explicamos el cálculo en cada página con un ejemplo resuelto y revisamos las herramientas con regularidad: cuando cambia una tarifa, un impuesto o un calendario oficial, actualizamos la página y su fecha en el mapa del sitio. Los resultados son orientativos: para decisiones importantes, confírmalos con un profesional.</p>" + \
         "<h2>Publicidad</h2><p>La web es gratuita y se financia con publicidad de Google, que solo usa cookies si las aceptas. Los anuncios no influyen en los cálculos ni en los textos.</p>" + \
-        "<h2>¿Has visto un error?</h2><p>Si algún resultado no te cuadra o echas en falta una calculadora, cuéntanoslo: mejoramos las webs cada semana.</p>"
+        "<h2 id=\"contacto\">Contacto</h2><p>Si algún resultado no te cuadra, echas en falta una calculadora o quieres hacernos cualquier consulta, escríbenos a <a href=\"mailto:" + CONTACT + "\">" + CONTACT + "</a>. Respondemos en unos días y mejoramos las webs cada semana.</p>"
     open(f"{d}/sobre-nosotros.html", "w").write(page(site, "sobre-nosotros", "Sobre nosotros | " + site['name'], "Quién está detrás de " + site['name'] + " y cómo hacemos nuestras calculadoras.", about, h1="Sobre " + site['name']))
     urls = [site['base']] + [site['base'] + p[0] + ".html" for p in pages] + [site['base'] + "sobre-nosotros.html"]
     # lastmod real: solo cambia cuando cambia el contenido de la página (sin contar la fecha del día), para que Google confíe en el sitemap
