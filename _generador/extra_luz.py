@@ -1748,3 +1748,52 @@ _lza("ahorro-led", "<h2>Cómo se calcula el ahorro</h2>", """<h2>Lúmenes y etiq
 <h2>Cómo se calcula el ahorro</h2>""")
 _lzf("ahorro-led", [("¿Por qué mi bombilla LED tiene una F en la etiqueta energética?", "Porque desde 2021 la escala va de la A a la G y es muy exigente: la A pide 210 lúmenes por vatio y una LED corriente da unos 90-110, que es una E o una F. Aun así, una LED de clase F gasta alrededor de un 85 % menos que una incandescente que dé la misma luz."),
  ("¿Cuántos lúmenes necesito para un salón?", "Como referencia, entre 100 y 200 lúmenes por metro cuadrado para una luz general cómoda: unos 2.000-3.000 lm en un salón de 15-20 m², repartidos entre la lámpara de techo y las de apoyo. Una bombilla de 806 lm equivale a la antigua de 60 W.")])
+
+
+# --- Guía (20/12/2026, tras el rechazo de AdSense por «contenido de poco valor»): primera guía larga y original de GastoLuz ---
+S['tools'].append(("guia-bajar-factura-luz-invierno", "Guía: bajar la factura de la luz en invierno", "Los 10 cambios que más ahorran en invierno, con cifras y una calculadora del gasto de la calefacción.", "Guía"))
+for _c in S['cats']:
+    if _c[0] == "precio":
+        _c[3].append("guia-bajar-factura-luz-invierno")
+S['src']["guia-bajar-factura-luz-invierno"] = [_IDAE, _REE, _CNMC]
+P.append(("guia-bajar-factura-luz-invierno", "Cómo bajar la factura de la luz en invierno: 10 cambios con cifras",
+"Guía práctica para pagar menos luz en invierno: horarios del PVPC, calefacción, potencia contratada, bono social y aparatos, con ejemplos en euros y una calculadora.",
+"""<p class="lead">En invierno la factura de la luz sube por dos motivos: encendemos más aparatos que calientan y los usamos justo en las horas más caras, al caer la tarde. Esta guía ordena los cambios por lo que ahorran de verdad en una casa normal, con cifras y sin trucos milagro.</p>
+<h2>Calcula lo que te cuesta un aparato de calor</h2>
+<div class="card"><div class="grid">
+<div><label for="w">Potencia del aparato (vatios)</label><input id="w" inputmode="numeric" value="1500"></div>
+<div><label for="h">Horas encendido al día</label><input id="h" inputmode="decimal" value="5"></div>
+<div><label for="d">Días al mes</label><input id="d" inputmode="numeric" value="30"></div>
+<div><label for="pr">Precio de la luz con impuestos (€/kWh)</label><input id="pr" inputmode="decimal" value="0,20"></div>
+</div><div class="res" id="r" aria-live="polite"></div></div>
+<p>El precio de cada hora de hoy lo tienes en el <a href="precio-luz-hoy.html">precio de la luz hoy</a>. Si no sabes la potencia, mira la etiqueta del aparato: un radiador de aceite o un calefactor suelen tener entre 1.000 y 2.500 W; un panel de bajo consumo, entre 500 y 1.000 W.</p>
+<h2>1. Usa los aparatos que más gastan en horas valle</h2>
+<p>Con la tarifa regulada (PVPC), el precio cambia cada hora y los peajes tienen tres tramos: <b>punta</b> de 10 a 14 h y de 18 a 22 h, <b>llano</b> de 8 a 10 h, de 14 a 18 h y de 22 a 24 h, y <b>valle</b> de 0 a 8 h y todo el fin de semana y los festivos nacionales. La lavadora, el lavavajillas, la secadora y el termo programados de madrugada o el sábado y el domingo suelen costar bastante menos que a las 20:00. Si tienes tarifa de precio fijo del mercado libre, este punto no te ahorra nada: el precio es el mismo a todas horas.</p>
+<h2>2. Baja un grado el termostato</h2>
+<p>El IDAE calcula que cada grado de más en la calefacción aumenta el consumo en torno a un <b>7 %</b>. Pasar de 22 a 20 ºC recorta alrededor de un 14 % del gasto de calefacción sin cambiar nada más. Para el día, entre 19 y 21 ºC es suficiente; de noche, basta con 15-17 ºC o apagarla y abrigarse en la cama.</p>
+<h2>3. Calienta la habitación en la que estás, no toda la casa</h2>
+<p>Un radiador eléctrico de 1.500 W encendido 5 horas al día gasta 225 kWh al mes: unos <b>45 €</b> a 0,20 €/kWh. Si con la puerta cerrada te basta con 3 horas, se queda en 27 €: 18 € menos al mes. Cerrar puertas, bajar persianas al anochecer y poner burletes en las ventanas que dejan pasar aire hacen que el mismo calor dure más.</p>
+<h2>4. Revisa qué calefacción te sale más barata</h2>
+<p>No todas cuestan lo mismo por cada kWh de calor: una bomba de calor (aire acondicionado con modo calor o aerotermia) da 3 o 4 kWh de calor por cada kWh de luz, mientras que un radiador o un calefactor dan solo 1. Por eso, si ya tienes un split, usarlo en modo calor suele ser bastante más barato que un radiador. Lo comparamos con cifras en <a href="calefaccion-mas-barata.html">¿cuál es la calefacción más barata?</a> y frente al butano en <a href="estufa-butano-vs-electrica.html">butano, radiador o bomba de calor</a>.</p>
+<h2>5. Ajusta la potencia contratada</h2>
+<p>La potencia se paga todos los días, gastes o no. Con los precios habituales del término de potencia (unos 0,10 €/kW·día en punta y 0,04 €/kW·día en valle), cada kW contratado cuesta alrededor de <b>50 € al año</b> antes de impuestos. Si nunca te salta el automático, quizá te sobre potencia; si te salta al juntar horno y calefacción, mejor reparte el uso que subirla. Te ayuda la <a href="potencia-contratada.html">calculadora de potencia</a>.</p>
+<h2>6. Compara PVPC y precio fijo con tu factura</h2>
+<p>Ninguna de las dos es siempre más barata: depende de cuánto consumes y de a qué horas. Con los kWh de punta, llano y valle de tu factura lo puedes comprobar en <a href="pvpc-o-tarifa-fija.html">¿PVPC o tarifa fija?</a>. Antes de cambiar, mira si la oferta tiene permanencia o servicios añadidos que encarecen el recibo. Las ofertas de todas las compañías se pueden comparar en el comparador oficial de la CNMC.</p>
+<h2>7. Comprueba si tienes derecho al bono social</h2>
+<p>Los hogares con pocos ingresos, las familias numerosas y los pensionistas con la pensión mínima pueden pedir el bono social, que descuenta un porcentaje de la factura en la tarifa regulada. Mira los requisitos y cuánto te descontarían en la <a href="bono-social-luz.html">calculadora del bono social</a>.</p>
+<h2>8. Cuidado con los aparatos que calientan agua</h2>
+<p>Después de la calefacción, el agua caliente es lo que más pesa en invierno: una ducha larga con termo eléctrico puede costar más que un día de nevera. Bajar el termo a unos 55-60 ºC, ducharse unos minutos menos y usar una alcachofa de bajo caudal se nota en el recibo. Lo calculas en <a href="coste-ducha-termo.html">coste de una ducha con termo</a>.</p>
+<h2>9. Mantas y toalleros: bien usados, ahorran</h2>
+<p>Una manta eléctrica gasta muy poco (unos 60-100 W) comparada con calentar el dormitorio entero, así que puede sustituir a la calefacción por la noche. El toallero, en cambio, gasta mucho si se deja encendido todo el día: mejor con temporizador. Lo tienes en <a href="consumo-manta-electrica.html">consumo de la manta eléctrica</a> y <a href="consumo-toallero-electrico.html">consumo del toallero</a>.</p>
+<h2>10. Luces y pequeños consumos</h2>
+<p>En invierno pasamos más horas con la luz encendida. Cambiar las bombillas que más usas a LED gasta hasta un 80 % menos que una halógena, y las luces de Navidad LED apenas suman unos céntimos en toda la temporada. Lo calculas en <a href="ahorro-led.html">ahorro al cambiar a LED</a> y <a href="consumo-luces-navidad.html">consumo de las luces de Navidad</a>.</p>
+<h2>Ejemplo: una casa de 70 m² en enero</h2>
+<p>Una familia calienta el salón con un radiador de 2.000 W cinco horas al día y paga la luz a 0,20 €/kWh: son 300 kWh y <b>60 € al mes</b> solo de calefacción. Bajando el termostato de 22 a 20 ºC (−14 %) y encendiéndolo una hora menos al día, el radiador gasta unos 206 kWh: unos <b>41 €</b>, casi 20 € menos al mes sin pasar frío.</p>""",
+[("¿Qué es lo que más gasta en invierno?", "En la mayoría de las casas con calefacción eléctrica, la calefacción: un radiador de 1.500-2.000 W varias horas al día puede suponer más de la mitad del recibo. Detrás van el agua caliente con termo eléctrico, la cocina y la secadora."),
+ ("¿A qué hora es más barata la luz en invierno?", "Con PVPC, de madrugada (de 0 a 8 h, tramo valle) y, muchos días, a mediodía, cuando hay mucha producción solar. Las más caras suelen ser las de la tarde-noche, entre las 18 y las 22 h. Los fines de semana y festivos nacionales todo el día es tramo valle."),
+ ("¿A qué temperatura debo poner la calefacción?", "Entre 19 y 21 ºC de día y 15-17 ºC de noche. Según el IDAE, cada grado de más supone alrededor de un 7 % más de consumo."),
+ ("¿Bajar la potencia contratada ahorra dinero?", "Sí, porque la potencia se paga cada día aunque no gastes: cada kW cuesta unos 50 € al año con los precios habituales. Solo conviene si no te salta el automático con tu uso normal.")],
+"Cómo bajar la factura de la luz en invierno",
+"""const g=id=>parseFloat((document.getElementById(id).value||'0').replace(',','.'))||0,eu=x=>x.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+function c(){const kwh=g('w')/1000*g('h')*g('d'),cost=kwh*g('pr');document.getElementById('r').innerHTML='<b>'+eu(cost)+' al mes</b> ('+kwh.toLocaleString('es-ES',{maximumFractionDigits:0})+' kWh). Bajando 1 ºC ahorras unos '+eu(cost*0.07)+' al mes; con 2 ºC, '+eu(cost*0.14)+'. Una hora menos al día: '+eu(g('w')/1000*g('d')*g('pr'))+' menos.';}
+['w','h','d','pr'].forEach(i=>document.getElementById(i).addEventListener('input',c));c();"""))
