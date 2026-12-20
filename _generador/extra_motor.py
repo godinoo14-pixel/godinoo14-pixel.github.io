@@ -2192,3 +2192,36 @@ _mt("calculadora-alcoholemia", _alc2)
 S['home_extra'] = S['home_extra'].replace('<p><b>Usas tu coche para trabajar.</b>', '<p><b>Conduces en pleno invierno.</b> Mira si tus ruedas están para cambiar con <a href="cuando-cambiar-neumaticos.html">¿cuándo cambiar los neumáticos?</a> y la <a href="equivalencia-neumaticos.html">equivalencia de medidas</a>, comprueba la mezcla del radiador con la <a href="calculadora-anticongelante.html">calculadora de anticongelante</a> y cuántos metros necesitas para parar sobre mojado en la <a href="distancia-frenado.html">distancia de frenado</a>. Si tu coche es eléctrico, calcula cuánta <a href="autonomia-coche-electrico-invierno.html">autonomía pierde con el frío</a>, y si la ITV te caduca en estas fechas, mira <a href="cuando-pasar-itv.html">cuándo pasarla</a>.</p>\n<p><b>Usas tu coche para trabajar.</b>', 1)
 assert 'autonomia-coche-electrico-invierno.html">autonomía pierde' in S['home_extra']
 S['about_data'] = "<p>Los datos en directo salen de fuentes públicas oficiales: el fichero de distintivos ambientales y los microdatos de matriculaciones de la <a href=\"https://www.dgt.es/\" rel=\"noopener\" target=\"_blank\">DGT</a>, que descargamos cada día, y los precios de las gasolineras que publica el Ministerio para la Transición Ecológica. Las fórmulas de impuestos, multas y plazos siguen la normativa publicada en el <a href=\"https://www.boe.es/\" rel=\"noopener\" target=\"_blank\">BOE</a>, que enlazamos en cada página. No mostramos datos de los titulares de los vehículos.</p>"
+
+
+# --- Guía (20/12/2026, para AdSense: contenido original más allá de las calculadoras) ---
+S['tools'].append(("guia-viaje-coche-navidad", "Guía: viaje en coche en Navidad", "Qué revisar antes de salir, cuánto cuesta el viaje y qué multas evitar estas fiestas.", "Guía"))
+for _c in S['cats']:
+    if _c[0] == "gasolina":
+        _c[3].append("guia-viaje-coche-navidad")
+S['src']["guia-viaje-coche-navidad"] = [_DGT, _LTRAF, _GEO]
+P.append(("guia-viaje-coche-navidad", "Viaje en coche en Navidad: qué revisar, cuánto cuesta y multas",
+"Guía para viajar en coche estas fiestas: revisión antes de salir, coste del viaje con el precio de la gasolina de hoy, paradas, alcohol y las multas más comunes.",
+"""<p class="lead">En Navidad millones de personas cogen el coche para ver a la familia, muchas veces de noche, con frío y después de comidas largas. Esta guía reúne lo que conviene revisar antes de salir, cuánto cuesta realmente el viaje y las sanciones que más se ponen estos días.</p>
+<h2>Antes de salir: 6 cosas que revisar en 15 minutos</h2>
+<ol><li><b>Neumáticos.</b> El dibujo debe tener al menos 1,6 mm (el mínimo legal), aunque en invierno conviene bastante más. Revisa la presión en frío con la carga del viaje: suele venir en una pegatina en el marco de la puerta del conductor.</li>
+<li><b>Luces y escobillas.</b> Anochece antes de las 18:30: comprueba cortas, largas, antiniebla e intermitentes, y cambia las escobillas si dejan rayas.</li>
+<li><b>Líquidos.</b> Aceite, refrigerante con anticongelante y el líquido del limpiaparabrisas apto para heladas. La proporción de anticongelante la calculas en la <a href="calculadora-anticongelante.html">calculadora de anticongelante</a>.</li>
+<li><b>Baliza V16 conectada.</b> Desde el 1 de enero de 2026 es la forma de señalizar una avería o un accidente en vía interurbana, en lugar de los triángulos. Llévala a mano, no en el fondo del maletero.</li>
+<li><b>Documentación e ITV.</b> Permiso de circulación, seguro en vigor e ITV al día. Si dudas de la fecha, mírala en <a href="cuando-pasar-itv.html">cuándo pasar la ITV</a>.</li>
+<li><b>Si vas a la montaña,</b> cadenas o neumáticos de invierno, y consulta el estado de las carreteras en la DGT antes de salir.</li></ol>
+<h2>¿Cuánto cuesta el viaje?</h2>
+<p>El gasto principal es el combustible: kilómetros × consumo real ÷ 100 × precio del litro. Un viaje de 500 km con un coche que gasta 6,5 l/100 km consume 32,5 litros: a 1,45 €/l son unos <b>47 € por trayecto</b>, 94 € ida y vuelta, sin contar peajes. Con cuatro personas, menos de 24 € por cabeza. Lo calculas con tus datos en el <a href="coste-viaje-coche.html">coste del viaje en coche</a>, compáralo con el tren o el autobús en <a href="coche-o-tren.html">¿coche o tren?</a> y busca dónde repostar en <a href="gasolineras-baratas.html">gasolineras baratas cerca de ti</a>: entre la gasolinera más cara y la más barata de una misma ciudad puede haber 15-20 céntimos por litro, unos 8-10 € en cada depósito.</p>
+<h2>Paradas y tiempo real de viaje</h2>
+<p>La DGT recomienda parar a descansar cada 2 horas o 200 km. En un viaje de 6 horas son al menos dos paradas de 20 minutos, así que la hora de llegada real se retrasa casi una hora respecto a lo que dice el navegador. Calcúlalo con paradas incluidas en el <a href="tiempo-viaje-coche.html">tiempo de viaje en coche</a>. Si conducen dos personas, turnaos en cada parada.</p>
+<h2>Alcohol: los límites y lo que tarda en bajar</h2>
+<p>El límite general es de 0,25 mg/l en aire espirado (0,5 g/l en sangre) y de 0,15 mg/l para conductores noveles y profesionales. Superarlo supone 500 € y 4 puntos, y por encima de 0,50 mg/l, 1.000 € y 6 puntos; a partir de 0,60 mg/l ya es delito. El cuerpo elimina el alcohol despacio, y ni el café ni una ducha lo aceleran: después de una comida larga con vino puedes seguir por encima del límite a la mañana siguiente. Haz una estimación en la <a href="calculadora-alcoholemia.html">calculadora de alcoholemia</a>, y si has bebido, no conduzcas.</p>
+<h2>Las multas más comunes en estas fechas</h2>
+<ul><li><b>Velocidad:</b> los controles se multiplican en las operaciones especiales de Navidad. Qué te puede caer según la velocidad lo ves en la <a href="multa-exceso-velocidad.html">calculadora de multas</a>, y cómo funcionan los radares de tramo en <a href="radar-de-tramo.html">radar de tramo</a>.</li>
+<li><b>Móvil al volante y cinturón:</b> sanciones con pérdida de puntos; los niños, siempre en su sistema de retención adecuado a su talla.</li>
+<li><b>Carga mal colocada:</b> los regalos y maletas no pueden tapar la visión ni ir sueltos en el habitáculo.</li></ul>
+<p>Si te ponen una multa, pagarla en los primeros 20 días naturales tiene un 50 % de descuento: la fecha exacta la calculas en el <a href="plazo-pronto-pago-multa.html">plazo de pronto pago</a>. Y si has perdido puntos, mira cómo recuperarlos en <a href="recuperar-puntos-carnet.html">recuperar puntos del carnet</a>.</p>""",
+[("¿Es obligatoria la baliza V16 en 2026?", "Sí. Desde el 1 de enero de 2026 la baliza V16 conectada es el dispositivo para señalizar un vehículo detenido en vía interurbana en lugar de los triángulos."),
+ ("¿Cada cuánto hay que parar en un viaje largo?", "La DGT recomienda descansar cada 2 horas o 200 km, unos 20 minutos, y no conducir más de 8 horas al día."),
+ ("¿Cuánto cuesta un viaje de 500 km en coche?", "Con un consumo de 6,5 l/100 km y la gasolina a 1,45 €/l, unos 47 € de combustible por trayecto, sin peajes. Con tus datos lo calculas en la calculadora de coste del viaje.")],
+"Viaje en coche en Navidad: qué revisar, cuánto cuesta y qué multas evitar"))

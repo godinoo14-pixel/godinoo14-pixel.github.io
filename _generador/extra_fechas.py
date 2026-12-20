@@ -1700,3 +1700,36 @@ _add("dias-habiles", "<h2>Días hábiles de cada mes de 2027</h2>", """<h2>Días
 _set("dias-habiles", 4, lambda f: list(f) + [("¿El 24 y el 31 de diciembre son días hábiles?", "En 2026 caen en jueves y, para los plazos de la Administración, son hábiles salvo que tu comunidad o tu municipio los declaren festivos. En los juzgados no: del 24 de diciembre al 6 de enero son días inhábiles para los plazos procesales."),
     ("¿Cuántos días hábiles quedan en 2026?", "Desde el lunes 21 de diciembre quedan 8 días hábiles en toda España: del 21 al 24 y del 28 al 31 de diciembre. El viernes 25, Navidad, es festivo nacional. Si en tu comunidad hay algún festivo más esos días, réstalo.")])
 S['about_data'] = "<p>Los festivos nacionales y de cada comunidad salen de la resolución de fiestas laborales que publica cada año el <a href='https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254' rel='noopener' target='_blank'>BOE</a>; los cálculos laborales siguen el Estatuto de los Trabajadores y la normativa de la Seguridad Social, y los plazos administrativos, la Ley 39/2015. En cada calculadora enlazamos la norma que usa.</p>"
+
+
+# --- Guía (20/12/2026, para AdSense: contenido original más allá de las calculadoras) ---
+S['tools'].append(("guia-contar-plazos", "Guía: cómo contar plazos sin equivocarte", "Días hábiles y naturales, plazos en meses, devoluciones, garantías y trámites con ejemplos.", "Guía"))
+for _c in S['cats']:
+    if _c[0] == "fechas":
+        _c[3].append("guia-contar-plazos")
+S['src']["guia-contar-plazos"] = [("Ley 39/2015 del Procedimiento Administrativo Común (art. 30), BOE", "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565"), ("Ley General para la Defensa de los Consumidores y Usuarios (RDL 1/2007), BOE", "https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555"), _FEST]
+P.append(("guia-contar-plazos", "Cómo contar plazos: días hábiles, naturales y meses (con ejemplos)",
+"Guía práctica para contar plazos sin equivocarte: cuándo empiezan, qué días no cuentan, plazos en meses, devoluciones, garantías y trámites, con ejemplos.",
+"""<p class="lead">Un plazo mal contado puede costar una devolución rechazada, un recurso fuera de tiempo o una prestación perdida. Casi todos los errores vienen de tres dudas: desde qué día se empieza a contar, si los días son hábiles o naturales y qué pasa cuando el último día cae en fin de semana. Aquí están las reglas, con ejemplos.</p>
+<h2>Regla 1: se empieza a contar al día siguiente</h2>
+<p>El día en que te notifican algo, compras un producto o sucede el hecho no cuenta. Si te notifican un lunes, el primer día del plazo es el martes. Es la regla de la Ley 39/2015 para los trámites con la Administración y la que se aplica en la mayoría de plazos civiles y de consumo.</p>
+<h2>Regla 2: hábiles o naturales cambia mucho</h2>
+<p>Si la norma dice <b>días</b> sin más, en los trámites administrativos se entienden <b>hábiles</b>: no cuentan los sábados, los domingos ni los festivos. Si dice <b>días naturales</b>, cuentan todos. La diferencia es grande: 10 días hábiles son dos semanas de calendario, y más si hay festivos por medio. Para los festivos se tienen en cuenta los nacionales, los de tu comunidad y los locales: los de 2027 los tienes en el <a href="calendario-laboral-2027.html">calendario laboral 2027</a>.</p>
+<h2>Regla 3: los plazos en meses van de fecha a fecha</h2>
+<p>Un plazo de un mes notificado el 15 de marzo termina el 15 de abril. Si en el mes final no existe ese día (por ejemplo, un mes desde el 31 de enero), termina el último día de ese mes. Y si el último día es inhábil, el plazo se alarga al primer día hábil siguiente.</p>
+<h2>Ejemplos de la vida diaria</h2>
+<ul><li><b>Devolver una compra por internet:</b> tienes 14 días naturales desde que recibes el producto para desistir sin dar explicaciones. Si lo recibes el 20 de diciembre, el plazo acaba el 3 de enero. Muchas tiendas amplían el plazo en Navidad: mira sus condiciones.</li>
+<li><b>Garantía de un producto nuevo:</b> 3 años desde la entrega para los comprados desde 2022 (2 años para los anteriores). Calcula hasta cuándo te cubre en el <a href="plazo-devolucion-garantia.html">plazo de devolución y garantía</a>.</li>
+<li><b>Pedir el paro:</b> el SEPE da 15 días hábiles desde que te quedas en situación de desempleo; si te pasas, pierdes los días de retraso. Cuánto cobrarás lo ves en <a href="calcular-paro.html">calcular el paro</a>.</li>
+<li><b>Recurrir una multa o una resolución:</b> el plazo y su tipo vienen siempre en la propia notificación. Cuéntalo con la calculadora de <a href="dias-habiles.html">días hábiles</a> o la de <a href="plazos-procesales.html">plazos procesales</a> si es un procedimiento judicial.</li></ul>
+<h2>Errores típicos que hacen perder un plazo</h2>
+<ol><li><b>Contar el día de la notificación.</b> Te deja un día menos del que tienes.</li>
+<li><b>Olvidar los festivos autonómicos o locales.</b> Un festivo de tu ciudad puede alargar el plazo un día.</li>
+<li><b>Confundir naturales y hábiles.</b> Lee bien la notificación o la norma.</li>
+<li><b>Dejarlo para el último día.</b> Con registro electrónico se puede presentar hasta las 23:59, pero una caída de la sede o un certificado caducado te puede dejar fuera.</li></ol>
+<h2>Herramientas para no equivocarte</h2>
+<p>Para sumar días a una fecha, usa <a href="sumar-dias.html">sumar días</a>; para contar cuántos hay entre dos fechas, <a href="dias-entre-fechas.html">días entre fechas</a> (te da naturales y hábiles); y para un plazo en días hábiles con los festivos de tu comunidad, <a href="dias-habiles.html">días hábiles</a>.</p>""",
+[("¿Los sábados son días hábiles?", "En los trámites con la Administración, no: desde la Ley 39/2015 los sábados, los domingos y los festivos son inhábiles."),
+ ("¿Cuándo empieza a contar un plazo?", "Al día siguiente de la notificación, la compra o el hecho que lo inicia. El propio día no cuenta."),
+ ("¿Qué pasa si el último día del plazo es festivo?", "Si es un plazo administrativo y el último día es inhábil, se alarga hasta el primer día hábil siguiente.")],
+"Cómo contar plazos sin equivocarte: días hábiles, naturales y meses"))
