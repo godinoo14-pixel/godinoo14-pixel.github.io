@@ -1836,3 +1836,35 @@ P.append(("guia-pvpc-o-mercado-libre", "PVPC o mercado libre: cuál te conviene 
  ("¿Puedo tener bono social en el mercado libre?", "No. El bono social solo se aplica con la tarifa regulada PVPC de una comercializadora de referencia."),
  ("¿Cuesta algo cambiar de tarifa o compañía?", "No, el cambio es gratuito y no hay corte de suministro. Solo revisa si tu contrato actual tiene permanencia.")],
 "PVPC o mercado libre: cuál te conviene y cómo decidir"))
+
+
+# --- Guía 3 (20/12/2026): leer la factura de la luz ---
+S['tools'].append(("guia-entender-factura-luz", "Guía: cómo leer tu factura de la luz", "Qué es cada línea del recibo, de dónde sale cada euro y qué revisar para no pagar de más.", "Guía"))
+for _c in S['cats']:
+    if _c[0] == "precio":
+        _c[3].append("guia-entender-factura-luz")
+S['src']["guia-entender-factura-luz"] = [_CNMC, _REE, _IDAE]
+P.append(("guia-entender-factura-luz", "Cómo leer la factura de la luz línea a línea (con ejemplo)",
+"Guía para entender tu factura de la luz: potencia, energía, bono social, impuesto eléctrico, contador e IVA, con un ejemplo en euros y qué revisar para no pagar de más.",
+"""<p class="lead">La factura de la luz parece complicada, pero casi todas tienen las mismas seis líneas. Si sabes qué es cada una, puedes comprobar en dos minutos si te están cobrando bien y dónde puedes ahorrar.</p>
+<h2>Las seis líneas de tu factura</h2>
+<ol><li><b>Término de potencia.</b> Lo que pagas por tener contratados unos kW, gastes o no: kW × días × precio (uno para punta y otro para valle). Es la parte fija.</li>
+<li><b>Término de energía.</b> Los kWh que has consumido por su precio. Con PVPC el precio cambia cada hora; con tarifa fija, es el que pone tu contrato.</li>
+<li><b>Financiación del bono social.</b> Unos céntimos al día que pagan todos los consumidores para financiar los descuentos de los hogares vulnerables.</li>
+<li><b>Impuesto eléctrico.</b> El 5,11269632 % de la suma de potencia, energía y bono social, con un mínimo de 1 € por cada 1.000 kWh en viviendas.</li>
+<li><b>Alquiler del contador.</b> Si es de la distribuidora, unos 0,81 € al mes (0,02663 € al día) para un contador digital monofásico.</li>
+<li><b>IVA.</b> El 21 % en la península y Baleares sobre todo lo anterior; en Canarias se aplica el IGIC y en Ceuta y Melilla el IPSI.</li></ol>
+<h2>Ejemplo con números</h2>
+<p>Una vivienda con 3,45 kW contratados, 30 días y 270 kWh consumidos a 0,15 €/kWh: potencia 14,49 € (3,45 × 30 × 0,14), energía 40,50 €, bono social 0,74 € e impuesto eléctrico 2,85 €. Con el contador y el 21 % de IVA, la factura queda en unos <b>72 €</b>. Haz la cuenta con tus datos en la <a href="calcular-factura-luz.html">calculadora de la factura</a>.</p>
+<h2>Qué revisar cada vez</h2>
+<ul><li><b>Lectura real o estimada.</b> Si pone «estimada», el consumo no es el real: compara con la lectura de tu contador.</li>
+<li><b>Días facturados.</b> Una factura de 33 días no es comparable con una de 28: divide entre los días para ver el gasto diario.</li>
+<li><b>Servicios añadidos.</b> Mantenimiento, seguros o asistencias que a veces no recuerdas haber contratado. Se pueden dar de baja.</li>
+<li><b>Potencia contratada.</b> Si nunca te salta el automático, quizá te sobra: cada kW cuesta unos 50 € al año. Compruébalo en <a href="potencia-contratada.html">qué potencia contratar</a>.</li>
+<li><b>Tipo de tarifa.</b> Si es PVPC o mercado libre, y si te compensa cambiar: <a href="guia-pvpc-o-mercado-libre.html">PVPC o mercado libre</a>.</li></ul>
+<h2>Dónde se va tu dinero</h2>
+<p>En la mayoría de los hogares, más de la mitad de la factura es energía y el resto, potencia e impuestos. Para bajar la parte de energía hay que mover consumo a horas baratas y gastar menos en calefacción y agua caliente (lo explicamos en <a href="guia-bajar-factura-luz-invierno.html">cómo bajar la factura en invierno</a>). Para saber qué aparato pesa más, usa el <a href="consumo-electrodomesticos.html">consumo de electrodomésticos</a>, y para el precio de cada hora, el <a href="precio-luz-hoy.html">precio de la luz hoy</a>.</p>""",
+[("¿Por qué pago potencia si no gasto?", "Porque el término de potencia paga la capacidad que tienes reservada en la red, la uses o no. Es la parte fija de la factura."),
+ ("¿Cuánto es el impuesto eléctrico?", "El 5,11269632 % de la suma de potencia, energía y bono social, con un mínimo de 1 € por cada 1.000 kWh consumidos en viviendas."),
+ ("¿Qué significa lectura estimada?", "Que la distribuidora no ha leído tu contador y ha calculado el consumo. Se regulariza en la siguiente lectura real.")],
+"Cómo leer la factura de la luz línea a línea"))

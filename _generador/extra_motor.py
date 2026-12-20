@@ -2257,3 +2257,33 @@ P.append(("guia-comprar-coche-segunda-mano", "Comprar coche de segunda mano: lo 
  ("¿Qué debo revisar antes de comprar un coche usado?", "El informe de la DGT (cargas, propietarios y kilómetros en las ITV), la ITV en vigor, las facturas de mantenimiento, el estado de neumáticos y frenos, y una prueba en carretera."),
  ("¿Quién paga las multas después de vender el coche?", "Desde la fecha y hora de entrega que figura en el contrato, el comprador. Por eso conviene ponerlas por escrito y notificar la venta a la DGT cuanto antes.")],
 "Comprar un coche de segunda mano: lo que cuesta de verdad y qué revisar"))
+
+
+# --- Guía 3 (20/12/2026): qué hacer con una multa de tráfico ---
+S['tools'].append(("guia-multa-trafico", "Guía: qué hacer con una multa de tráfico", "Pagar con descuento, recurrir o identificar al conductor: plazos, puntos y errores que salen caros.", "Guía"))
+for _c in S['cats']:
+    if _c[0] == "multas":
+        _c[3].append("guia-multa-trafico")
+S['src']["guia-multa-trafico"] = [_DGT, _LTRAF]
+P.append(("guia-multa-trafico", "Qué hacer con una multa de tráfico: pagar, recurrir y plazos",
+"Guía para saber qué hacer al recibir una multa de tráfico: pagar con el 50 % de descuento, recurrir, identificar al conductor, puntos y plazos, con ejemplos.",
+"""<p class="lead">Al recibir una multa de tráfico tienes tres caminos: pagarla con descuento, recurrirla o, si no conducías tú, identificar a quien lo hacía. Elegir bien y a tiempo puede ahorrarte la mitad del importe o los puntos del carnet.</p>
+<h2>1. Comprueba que la multa es tuya y está bien</h2>
+<p>Revisa la matrícula, la fecha, la hora y el lugar, la infracción y si conlleva pérdida de puntos. Las multas de la DGT se pueden consultar en su sede electrónica y en el tablón edictal (TESTRA), que es donde se publican las que no se han podido notificar en mano.</p>
+<h2>2. Pagar con un 50 % de descuento</h2>
+<p>Si pagas en los <b>20 días naturales</b> siguientes a la notificación, el importe se reduce a la mitad: una multa de 200 € se queda en 100 €. A cambio, renuncias a presentar alegaciones y el procedimiento termina. Si la infracción quita puntos, los pierdes igualmente. Calcula la fecha límite en el <a href="plazo-pronto-pago-multa.html">plazo de pronto pago</a>.</p>
+<h2>3. Recurrir</h2>
+<p>Tienes el mismo plazo de 20 días naturales para presentar alegaciones. Merece la pena si hay un error claro (matrícula, lugar, señalización que no existía) o si puedes probar que no cometiste la infracción. Si recurres y pierdes, pagarás el importe completo, sin descuento. En una multa de radar, comprueba también el margen de error: cuánto te pueden multar según la velocidad lo ves en la <a href="multa-exceso-velocidad.html">calculadora de multas</a>, y cómo se calcula en un tramo, en <a href="radar-de-tramo.html">radar de tramo</a>.</p>
+<h2>4. Si no conducías tú</h2>
+<p>El titular del vehículo debe identificar al conductor en el plazo de la notificación. No hacerlo sin causa justificada es una infracción muy grave con una multa mucho mayor que la original. Si vendiste el coche y el contrato tiene fecha y hora de entrega anterior a la multa, aporta el <a href="contrato-compraventa-coche.html">contrato de compraventa</a>.</p>
+<h2>Los puntos del carnet</h2>
+<p>Las infracciones graves y muy graves pueden quitar de 2 a 6 puntos. Si te quedas sin ninguno, pierdes la vigencia del permiso. Los puntos se recuperan pasando un tiempo sin infracciones o con un curso de sensibilización: cómo y cuándo, en <a href="recuperar-puntos-carnet.html">recuperar puntos del carnet</a>.</p>
+<h2>Errores que salen caros</h2>
+<ul><li><b>Dejar pasar los 20 días</b> sin pagar ni recurrir: pierdes el descuento.</li>
+<li><b>Recurrir sin pruebas</b> solo para ganar tiempo: si pierdes, pagas el doble que con el descuento.</li>
+<li><b>No identificar al conductor</b> cuando te lo piden.</li>
+<li><b>Ignorar el TESTRA:</b> si cambiaste de domicilio y no lo actualizaste en la DGT, la multa se da por notificada allí.</li></ul>""",
+[("¿Cuánto descuento tiene pagar una multa pronto?", "Un 50 % si se paga en los 20 días naturales siguientes a la notificación. A cambio, se renuncia a presentar alegaciones."),
+ ("¿Si pago con descuento pierdo los puntos?", "Sí. El pronto pago reduce el importe, pero no evita la pérdida de puntos si la infracción la lleva aparejada."),
+ ("¿Qué pasa si no identifico al conductor?", "Es una infracción muy grave para el titular, con una multa mucho mayor que la original.")],
+"Qué hacer con una multa de tráfico: pagar, recurrir y plazos"))

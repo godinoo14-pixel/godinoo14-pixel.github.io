@@ -1767,3 +1767,39 @@ P.append(("guia-vacaciones-puentes-2027", "Vacaciones 2027: cómo sacar más dí
  ("¿Cuántos días de vacaciones me corresponden?", "Al menos 30 días naturales al año, según el artículo 38 del Estatuto de los Trabajadores. Tu convenio puede mejorarlo."),
  ("¿El 1 de mayo de 2027 es festivo?", "Sí, pero cae en sábado, así que no da un día libre entre semana salvo que tu comunidad lo traslade.")],
 "Vacaciones 2027: cómo sacar más días libres con los puentes"))
+
+
+# --- Guía 3 (20/12/2026): finiquito e indemnización ---
+S['tools'].append(("guia-finiquito-indemnizacion", "Guía: finiquito e indemnización", "Qué te corresponde al dejar un trabajo según cómo termina el contrato, con ejemplos y plazos.", "Guía"))
+for _c in S['cats']:
+    if _c[0] == "trabajo":
+        _c[3].append("guia-finiquito-indemnizacion")
+S['src']["guia-finiquito-indemnizacion"] = [_ET, _SS]
+P.append(("guia-finiquito-indemnizacion", "Finiquito e indemnización: qué te corresponde al dejar un trabajo",
+"Guía para saber qué cobras al terminar un contrato: finiquito, indemnización por despido o fin de contrato, con ejemplos en euros y los plazos para reclamar.",
+"""<p class="lead">Cuando termina una relación laboral se mezclan dos cosas distintas: el <b>finiquito</b>, que se cobra siempre, y la <b>indemnización</b>, que solo se cobra en algunos casos. Saber qué es cada una evita firmar algo que no te cuadra.</p>
+<h2>El finiquito: lo que se cobra siempre</h2>
+<p>Es la liquidación de lo que la empresa te debe a fecha de salida, da igual que te despidan, termine tu contrato o te vayas tú. Incluye:</p>
+<ul><li>El <b>salario de los días trabajados</b> del último mes.</li>
+<li>Las <b>vacaciones generadas y no disfrutadas</b>: se pagan, porque no se pueden perder al terminar el contrato.</li>
+<li>La <b>parte proporcional de las pagas extra</b>, si no las tienes prorrateadas en la nómina.</li></ul>
+<p>Calcula el tuyo en la <a href="calcular-finiquito.html">calculadora del finiquito</a>.</p>
+<h2>La indemnización: depende de cómo termina</h2>
+<div style="overflow-x:auto"><table><tr><th>Causa</th><th>Indemnización</th></tr>
+<tr><td>Despido improcedente</td><td>33 días de salario por año trabajado, con un máximo de 24 mensualidades (para la antigüedad desde el 12 de febrero de 2012)</td></tr>
+<tr><td>Despido objetivo (causas económicas, técnicas, organizativas o de producción)</td><td>20 días por año, con un máximo de 12 mensualidades</td></tr>
+<tr><td>Fin de un contrato temporal</td><td>12 días por año trabajado</td></tr>
+<tr><td>Baja voluntaria</td><td>No hay indemnización</td></tr>
+<tr><td>Despido disciplinario declarado procedente</td><td>No hay indemnización</td></tr></table></div>
+<p>Calcula la tuya en la <a href="indemnizacion-despido.html">calculadora de indemnización por despido</a>, que tiene en cuenta los años y los días exactos.</p>
+<h2>Ejemplo</h2>
+<p>Una persona con un salario de 1.800 € brutos al mes (60 € al día) y 4 años en la empresa: si el despido es objetivo, le corresponden 4 × 20 × 60 = <b>4.800 €</b>; si se declara improcedente, 4 × 33 × 60 = <b>7.920 €</b>. A eso se suma el finiquito.</p>
+<h2>Antes de firmar</h2>
+<ol><li><b>Firma con «no conforme»</b> si no estás de acuerdo con las cantidades: cobras lo que te dan y puedes reclamar el resto.</li>
+<li><b>Revisa la antigüedad</b> que figura: cuenta desde el primer contrato si encadenaste varios sin interrupción relevante. La calculas en <a href="calcular-antiguedad-laboral.html">antigüedad laboral</a>.</li>
+<li><b>No dejes pasar el plazo:</b> para impugnar un despido hay 20 días hábiles desde el día siguiente. Cuéntalos en <a href="dias-habiles.html">días hábiles</a> y, si tienes dudas, consulta a un abogado laboralista o a tu sindicato.</li>
+<li><b>Pide el paro</b> en los 15 días hábiles siguientes a la salida si te corresponde: cuánto cobrarás lo ves en <a href="calcular-paro.html">calcular el paro</a>.</li></ol>""",
+[("¿Qué diferencia hay entre finiquito e indemnización?", "El finiquito es lo que te deben a fecha de salida (días trabajados, vacaciones no disfrutadas y parte de las pagas extra) y se cobra siempre. La indemnización compensa la pérdida del empleo y solo se cobra en algunos casos, como el despido o el fin de un contrato temporal."),
+ ("¿Si me voy voluntariamente cobro indemnización?", "No, pero sí el finiquito: días trabajados, vacaciones no disfrutadas y la parte proporcional de las pagas extra."),
+ ("¿Cuánto tiempo tengo para reclamar un despido?", "20 días hábiles desde el día siguiente al despido. Es un plazo de caducidad: si se pasa, ya no se puede reclamar.")],
+"Finiquito e indemnización: qué te corresponde al dejar un trabajo"))
