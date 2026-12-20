@@ -2225,3 +2225,35 @@ P.append(("guia-viaje-coche-navidad", "Viaje en coche en Navidad: qué revisar, 
  ("¿Cada cuánto hay que parar en un viaje largo?", "La DGT recomienda descansar cada 2 horas o 200 km, unos 20 minutos, y no conducir más de 8 horas al día."),
  ("¿Cuánto cuesta un viaje de 500 km en coche?", "Con un consumo de 6,5 l/100 km y la gasolina a 1,45 €/l, unos 47 € de combustible por trayecto, sin peajes. Con tus datos lo calculas en la calculadora de coste del viaje.")],
 "Viaje en coche en Navidad: qué revisar, cuánto cuesta y qué multas evitar"))
+
+
+# --- Guía 2 (20/12/2026): comprar coche de segunda mano ---
+S['tools'].append(("guia-comprar-coche-segunda-mano", "Guía: comprar coche de segunda mano", "Lo que cuesta de verdad además del precio, qué revisar antes de pagar y cómo no equivocarte con el papeleo.", "Guía"))
+for _c in S['cats']:
+    if _c[0] == "comprar":
+        _c[3].append("guia-comprar-coche-segunda-mano")
+S['src']["guia-comprar-coche-segunda-mano"] = [_DGT, _INF, _AEAT, _BDE]
+P.append(("guia-comprar-coche-segunda-mano", "Comprar coche de segunda mano: lo que cuesta de verdad y qué revisar",
+"Guía para comprar un coche usado sin sorpresas: transferencia e ITP, informe de la DGT, ITV, contrato, financiación y gastos del primer año, con un ejemplo en euros.",
+"""<p class="lead">El precio del anuncio es solo una parte de lo que cuesta un coche de segunda mano. A la cuenta hay que sumar el impuesto y la tasa del cambio de nombre, el seguro, el mantenimiento que suele tocar al comprarlo y, si lo financias, los intereses. Esta guía ordena todo lo que conviene revisar y pagar, en el orden en que te lo vas a encontrar.</p>
+<h2>1. Antes de ir a verlo: el informe de la DGT</h2>
+<p>Con la matrícula puedes pedir a la DGT el informe del vehículo: número de propietarios, fechas de cada cambio, kilómetros anotados en las ITV, si tiene embargos o cargas y si consta como robado. Un coche con un embargo puede impedirte ponerlo a tu nombre. Te explicamos cómo leerlo en el <a href="historial-coche-matricula.html">historial del coche por matrícula</a>, y la <a href="etiqueta-dgt.html">etiqueta ambiental</a> la consultas al momento: importa si vives en una ciudad con zona de bajas emisiones.</p>
+<h2>2. Cuando lo ves: qué mirar</h2>
+<ul><li><b>Kilómetros coherentes</b> con los de las ITV del informe y con el desgaste del volante, los pedales y los asientos.</li>
+<li><b>ITV en vigor</b> y la fecha de la próxima: si vence pronto, cuéntalo en el precio (<a href="cuando-pasar-itv.html">cuándo pasar la ITV</a>).</li>
+<li><b>Neumáticos, frenos y correa de distribución:</b> pide facturas del mantenimiento. Cambiar la distribución o cuatro ruedas puede costar varios cientos de euros.</li>
+<li><b>Prueba en carretera</b> en frío y en caliente, y si puedes, una revisión en un taller de confianza antes de cerrar el trato.</li></ul>
+<h2>3. Lo que pagas además del precio</h2>
+<p>Si compras a un <b>particular</b>, pagas el impuesto de transmisiones (ITP) a tu comunidad autónoma: un porcentaje que depende de la comunidad, calculado sobre el precio o sobre el valor que fija Hacienda para ese modelo y antigüedad si es mayor. Además, la tasa de cambio de titularidad de la DGT, 55,70 € para coches y motos, y la gestoría si la usas. Si compras a un <b>concesionario o compraventa con factura</b>, normalmente no pagas ITP porque la operación ya lleva su impuesto. Calcula tu caso en la <a href="transferencia-coche.html">calculadora de transferencia</a>.</p>
+<h2>Ejemplo con números</h2>
+<p>Compras a un particular un coche de 9.000 € en una comunidad con un ITP del 4 %, y el valor de Hacienda es menor que el precio. ITP: 360 €. Tasa DGT: 55,70 €. Sin gestoría, el cambio de nombre cuesta <b>415,70 €</b>. Si además le tocan ruedas nuevas (unos 300-400 €) y el seguro del primer año, el coste real del primer mes puede pasar de los 10.000 €. Pon todos los gastos del año en el <a href="coste-anual-coche.html">coste anual del coche</a>, incluido el <a href="impuesto-circulacion.html">impuesto de circulación</a>.</p>
+<h2>4. El papeleo: contrato y pago</h2>
+<ul><li><b>Señal:</b> si vas a reservarlo, deja por escrito el importe y qué pasa si alguno se echa atrás. Tienes un modelo en el <a href="contrato-senal-coche.html">contrato de señal</a>.</li>
+<li><b>Contrato de compraventa:</b> con los datos de los dos, el coche, el precio, los kilómetros y la fecha y hora de entrega (desde ese momento las multas son del comprador). Rellénalo en el <a href="contrato-compraventa-coche.html">contrato de compraventa</a>.</li>
+<li><b>Pago:</b> mejor por transferencia o cheque bancario que en efectivo, y siempre contra la entrega de la documentación.</li></ul>
+<h2>5. Si lo financias</h2>
+<p>Fíjate en la <b>TAE</b>, no solo en el TIN, y en las comisiones de apertura: un préstamo de 8.000 € a 5 años puede costar más de 1.500 € en intereses. Calcula la cuota y el coste total en la <a href="cuota-financiacion-coche.html">calculadora de financiación</a>, y antes de decidir el presupuesto, mira <a href="que-coche-me-puedo-permitir.html">qué coche te puedes permitir</a> con tus ingresos. Para saber cuánto valdrá dentro de unos años, la <a href="depreciacion-coche.html">calculadora de depreciación</a>.</p>""",
+[("¿Cuánto cuesta cambiar de nombre un coche de segunda mano?", "Comprando a un particular: el ITP de tu comunidad (un porcentaje del precio o del valor de Hacienda) más la tasa de la DGT de 55,70 €, y la gestoría si la usas. Comprando a un profesional con factura, normalmente solo la tasa."),
+ ("¿Qué debo revisar antes de comprar un coche usado?", "El informe de la DGT (cargas, propietarios y kilómetros en las ITV), la ITV en vigor, las facturas de mantenimiento, el estado de neumáticos y frenos, y una prueba en carretera."),
+ ("¿Quién paga las multas después de vender el coche?", "Desde la fecha y hora de entrega que figura en el contrato, el comprador. Por eso conviene ponerlas por escrito y notificar la venta a la DGT cuanto antes.")],
+"Comprar un coche de segunda mano: lo que cuesta de verdad y qué revisar"))
