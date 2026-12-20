@@ -2308,3 +2308,11 @@ for _i, _p in enumerate(P):
     if _p[0] in _by and 'class="relguia"' not in _p[3]:
         _l = " · ".join(f'<a href="{_g}.html">{_GT[_g]}</a>' for _g in _by[_p[0]] if _g in _GT)
         _p = list(_p); _p[3] = _p[3] + f'<p class="relguia" style="margin-top:22px"><b>Guía relacionada:</b> {_l}</p>'; P[_i] = tuple(_p)
+
+
+# --- Firma de revisión también en las calculadoras de compra, venta, tasación y financiación (20/12/2026) ---
+_REV = {"cuota-financiacion-coche", "que-coche-me-puedo-permitir", "depreciacion-coche", "renting-vs-compra",
+        "transferencia-coche", "historial-coche-matricula", "contrato-compraventa-coche", "contrato-senal-coche"}
+for _i, _p in enumerate(P):
+    if _p[0] in _REV and 'class="byline"' not in _p[3]:
+        _p = list(_p); _p[3] = _p[3] + _BYLINE; P[_i] = tuple(_p)
