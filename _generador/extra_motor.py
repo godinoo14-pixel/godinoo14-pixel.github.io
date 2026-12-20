@@ -2287,3 +2287,11 @@ P.append(("guia-multa-trafico", "Qué hacer con una multa de tráfico: pagar, re
  ("¿Si pago con descuento pierdo los puntos?", "Sí. El pronto pago reduce el importe, pero no evita la pérdida de puntos si la infracción la lleva aparejada."),
  ("¿Qué pasa si no identifico al conductor?", "Es una infracción muy grave para el titular, con una multa mucho mayor que la original.")],
 "Qué hacer con una multa de tráfico: pagar, recurrir y plazos"))
+
+
+# --- Autoría (20/12/2026, Pedro lo autorizó): firma de revisión en las guías y en «Sobre CocheCuentas» ---
+_BYLINE = '<p class="byline" style="margin-top:28px;padding-top:14px;border-top:1px solid #e5e7eb;color:#4a5165;font-size:.95rem">Revisado por <b>Pedro Godino</b>, asesor comercial y tasador de vehículos en Málaga, con experiencia en venta de coches nuevos y de ocasión, tasación y financiación en concesionario.</p>'
+for _i, _p in enumerate(P):
+    if _p[0].startswith("guia-") and "class=\"byline\"" not in _p[3]:
+        _p = list(_p); _p[3] = _p[3] + _BYLINE; P[_i] = tuple(_p)
+S['about_data'] = S['about_data'] + "<h2>Quién revisa los contenidos</h2><p>Las guías y los textos sobre compra, venta, tasación y financiación de coches los revisa Pedro Godino, asesor comercial y tasador de vehículos en Málaga, que trabaja a diario con compradores de coches nuevos y de ocasión. Las cifras oficiales (DGT, Hacienda, Ministerio) se enlazan siempre a su fuente.</p>"
