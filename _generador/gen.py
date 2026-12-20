@@ -253,7 +253,12 @@ def page(site, slug, title, desc, body, faqs=(), h1=None, extra_js=""):
             _it.append({"@type": "ListItem", "position": 2, "name": _c[1], "item": base + "#" + _c[0]})
         _it.append({"@type": "ListItem", "position": len(_it) + 1, "name": (h1 or title.split(' | ')[0]), "item": url})
         ld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": _it})
-    if is_tool:
+    if slug.startswith("guia-"):
+        _au = {"@type": "Person", "name": "Pedro Godino", "url": base + "sobre-nosotros.html"} if "Revisado por" in body else {"@type": "Organization", "name": site['name'], "url": base}
+        ld.append({"@context": "https://schema.org", "@type": "Article", "headline": (h1 or title.split(' | ')[0])[:110], "description": desc, "url": url, "mainEntityOfPage": url, "inLanguage": "es-ES",
+                   "datePublished": "2026-12-20", "dateModified": TODAY, "author": _au,
+                   "publisher": {"@type": "Organization", "name": site['name'], "url": base, "logo": {"@type": "ImageObject", "url": base + "favicon.svg"}}})
+    elif is_tool:
         ld.append({"@context": "https://schema.org", "@type": "WebApplication", "name": (h1 or title.split(' | ')[0]), "url": url,
                    "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "es-ES",
                    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}})
