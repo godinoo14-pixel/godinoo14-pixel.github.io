@@ -1,5 +1,5 @@
 from gen import build
-S = dict(dir="cochecuentas", name="CocheCuentas", logo="Coche<span>Cuentas</span>", acc="#d9480f",
+S = dict(dir="cochecuentas", name="CocheCuentas", logo="Coche<span>Cuentas</span>", acc="#c2410c",
          base="https://cochecuentas.es/", domain="cochecuentas.es",
          tools=[("etiqueta-dgt", "Etiqueta DGT por matrícula", "Escribe la matrícula y te mostramos su etiqueta oficial: 0, ECO, C, B o sin etiqueta.", "Etiqueta DGT"),
                 ("coste-por-km", "Coste por kilómetro", "Cuánto te cuesta cada km y cada mes en combustible.", "Coste/km"),
@@ -11,7 +11,7 @@ S = dict(dir="cochecuentas", name="CocheCuentas", logo="Coche<span>Cuentas</span
          home_title="Calculadoras de coche gratis: matrícula, etiqueta DGT y gasolineras | CocheCuentas",
          home_desc="Consulta cualquier coche por su matrícula (etiqueta DGT, año e ITV), encuentra la gasolinera más barata y calcula coste por km, impuesto de matriculación y financiación. Gratis.",
          home_h1="Calculadoras para tu coche",
-         home_intro='<form class="card" style="border:2px solid #d9480f" onsubmit="var v=this.m.value.toUpperCase().replace(/[^A-Z0-9]/g,\'\');if(v)location.href=\'historial-coche-matricula.html?m=\'+v;return false"><b style="font-size:1.15rem">Consulta cualquier coche por su matrícula</b><p class="note" style="margin:4px 0 0">Etiqueta DGT oficial, año de matriculación, antigüedad y próxima ITV. Gratis y al momento.</p><input name="m" placeholder="1234 KLM" autocapitalize="characters" autocomplete="off" enterkeyhint="search" style="font-size:1.4rem;letter-spacing:3px;text-transform:uppercase;text-align:center;margin-top:12px"><button>Consultar matrícula</button></form><p class="lead">Herramientas gratuitas y rápidas para saber cuánto te cuesta tu coche, qué etiqueta medioambiental le corresponde y si te compensa cambiarte al eléctrico. Hechas por un profesional del sector del automóvil.</p>',
+         home_intro='<form class="card" style="border:2px solid #c2410c" onsubmit="var v=this.m.value.toUpperCase().replace(/[^A-Z0-9]/g,\'\');if(v)location.href=\'historial-coche-matricula.html?m=\'+v;return false"><b style="font-size:1.15rem">Consulta cualquier coche por su matrícula</b><p class="note" style="margin:4px 0 0">Etiqueta DGT oficial, año de matriculación, antigüedad y próxima ITV. Gratis y al momento.</p><input name="m" placeholder="1234 KLM" autocapitalize="characters" autocomplete="off" enterkeyhint="search" style="font-size:1.4rem;letter-spacing:3px;text-transform:uppercase;text-align:center;margin-top:12px"><button>Consultar matrícula</button></form><p class="lead">Herramientas gratuitas y rápidas para saber cuánto te cuesta tu coche, qué etiqueta medioambiental le corresponde y si te compensa cambiarte al eléctrico. Hechas por un profesional del sector del automóvil.</p>',
          home_extra='<h2>¿Por qué calcular el coste real de tu coche?</h2><p>La mayoría de conductores solo piensa en la letra o en el combustible, pero un coche también cuesta seguro, impuesto de circulación, ITV, neumáticos, revisiones y, sobre todo, la pérdida de valor. Sumarlo todo te ayuda a decidir si comprar, mantener o cambiar de coche con números en la mano.</p>')
 
 P = []
@@ -112,7 +112,7 @@ None,
 function calc(){const x=[];for(let i=1;i<=9;i++)x.push(Math.max(0,v('a'+i))*(i==8?12:1));const t=x.reduce((p,q)=>p+q,0),k=v('k');
 if(t<=0){show('r','Escribe al menos un gasto.');return;}
 let h='Coste real al año:<b class="big">'+eur(t)+'</b>Al mes: <b>'+eur(t/12)+'</b>'+(k>0?' · Por km: <b>'+nf(t/k,3)+' €</b>':'')+' · Sin pérdida de valor: '+eur((t-x[8])/12)+' al mes';
-h+='<table style="margin-top:10px;font-size:.9rem">'+x.map((y,i)=>[y,i]).filter(p=>p[0]>0).sort((p,q)=>q[0]-p[0]).map(p=>'<tr><td>'+L[p[1]]+'</td><td style="text-align:right">'+eur(p[0])+'</td><td style="width:40%"><div style="background:#d9480f;height:10px;border-radius:5px;width:'+(p[0]/t*100).toFixed(1)+'%"></div></td><td style="text-align:right">'+nf(p[0]/t*100,0)+' %</td></tr>').join('')+'</table>';
+h+='<table style="margin-top:10px;font-size:.9rem">'+x.map((y,i)=>[y,i]).filter(p=>p[0]>0).sort((p,q)=>q[0]-p[0]).map(p=>'<tr><td>'+L[p[1]]+'</td><td style="text-align:right">'+eur(p[0])+'</td><td style="width:40%"><div style="background:#c2410c;height:10px;border-radius:5px;width:'+(p[0]/t*100).toFixed(1)+'%"></div></td><td style="text-align:right">'+nf(p[0]/t*100,0)+' %</td></tr>').join('')+'</table>';
 show('r',h);}
 document.querySelectorAll('.card input').forEach(e=>e.addEventListener('input',()=>calc()));
 calc();"""))

@@ -1,5 +1,5 @@
 from gen import build
-S = dict(dir="calculadoradias", name="CalculadoraDías", logo="Calculadora<span>Días</span>", acc="#5f3dc4",
+S = dict(dir="calculadoradias", name="CalculadoraDías", logo="Calculadora<span>Días</span>", acc="#b42318",
          base="https://calculadoradias.es/", domain="calculadoradias.es",
          tools=[("dias-entre-fechas", "Días entre dos fechas", "Días naturales, semanas y meses entre dos fechas.", "Entre fechas"),
                 ("dias-habiles", "Calculadora de días hábiles", "Días laborables entre fechas, sin fines de semana ni festivos.", "Días hábiles"),
