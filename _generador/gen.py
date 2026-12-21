@@ -63,12 +63,12 @@ p,li{max-width:72ch}
 /* Cabecera */
 .hd{position:sticky;top:0;z-index:20;background:#fff;border-top:3px solid ACC;border-bottom:1px solid var(--line)}
 header .w.hdw{display:flex;align-items:center;gap:6px;height:62px;padding:0 24px;flex-wrap:nowrap}
-.hd .logo{display:flex;align-items:baseline;margin-right:auto;font-family:var(--serif);font-weight:700;font-size:1.42rem;letter-spacing:-.02em;white-space:nowrap;color:var(--ink);text-decoration:none}
-.hd .logo span span,footer .flogo span span{color:var(--accd)}
-.hd .lm,footer .lm{display:none}
-.cnav{display:flex;gap:0}.cnav a{padding:8px 11px;font-size:.9rem;font-weight:500;color:var(--ink2);text-decoration:none;white-space:nowrap;border-radius:0}.cnav a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:ACC;text-decoration-thickness:2px;text-underline-offset:8px}
+.hd .logo{display:flex;align-items:center;gap:10px;margin-right:auto;font-family:Inter,system-ui,sans-serif;font-weight:800;font-size:1.3rem;letter-spacing:-.035em;white-space:nowrap;color:var(--ink);text-decoration:none}
+.hd .logo .lt,footer .flogo .lt{color:var(--ink)}.hd .logo .lt span,footer .flogo .lt span{color:var(--accd)}
+.hd .lm,footer .lm{display:inline-flex;flex:0 0 auto;line-height:0}.hd .lm svg,footer .lm svg{display:block}
+.cnav{display:flex;gap:0}.cnav a{padding:8px 7px;font-size:.88rem;font-weight:500;color:var(--ink2);text-decoration:none;white-space:nowrap;border-radius:0}.cnav a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:ACC;text-decoration-thickness:2px;text-underline-offset:8px}
 .mbtn{width:auto;margin:0 0 0 10px;padding:8px 14px;font-size:.9rem;font-weight:500;border-radius:4px;display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ink);border:1px solid var(--line2);white-space:nowrap;min-height:0}.mbtn:hover{background:var(--paper);border-color:var(--ink)}
-@media(max-width:1180px){.cnav{display:none}}
+@media(max-width:1260px){.cnav{display:none}}
 .menu{border-top:1px solid var(--line);background:#fff;max-height:calc(100vh - 65px);overflow:auto;padding:22px 0 32px;box-shadow:0 18px 30px rgba(28,27,25,.10)}
 .menu input{font-size:1.05rem;padding:13px 14px;border-radius:4px;background:#fff;border:1px solid var(--ink)}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 36px;margin-top:8px}
@@ -149,10 +149,15 @@ td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;vertical-align:top
 .faq details p{margin:0;padding:0 0 18px;color:var(--ink2)}
 .share{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:36px 0 8px;padding-top:16px;border-top:1px solid var(--line);font-size:.86rem;color:var(--mut)}.share a{background:none;border:0;padding:0;color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-color:var(--line2)}.share a:hover{text-decoration-color:var(--ink)}
 .srcbox,.affbox{background:var(--paper);border:0;border-top:1px solid var(--line2);border-radius:0;padding:18px 20px}.srcbox b,.affbox b{font-family:var(--serif);font-size:1.1rem}.srcbox ul{margin:8px 0 0;padding-left:18px}.srcbox li{font-size:.9rem;margin:3px 0}
+.afl{display:inline-block;padding:8px 14px;margin:4px 8px 4px 0;border:1px solid var(--line2);border-radius:4px;background:#fff;color:var(--ink)!important;text-decoration:none;font-weight:600;font-size:.88rem}.afl:hover{border-color:var(--ink)}
+.side{align-self:stretch}.toc{position:sticky;top:90px}.toc li a{border-bottom:0;padding:5px 0 5px 12px;box-shadow:inset 1px 0 0 var(--line2);font-size:.86rem;color:var(--mut)}.toc li a.on{color:var(--ink);font-weight:600;box-shadow:inset 3px 0 0 ACC}.toc li a:hover{text-decoration:none;color:var(--ink)}
+.mn h2{scroll-margin-top:84px}.byline{color:var(--mut)!important}
+@media(max-width:1000px){.toc{display:none}}
+@media print{.hd,.side,footer,#ck,.share,.faq,.srcbox,.affbox,.hchips,.phead .meta,button,.btn{display:none!important}.lay{display:block}.phead{background:none;border:0;padding:0}.card{border:0;padding:0}body{font-size:11pt}a{color:inherit;text-decoration:none}}
 /* Pie */
 footer{background:var(--paper);color:var(--ink2);border-top:1px solid var(--line2);padding:52px 0 28px;margin-top:96px}
 .fwrap{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:40px}
-footer .flogo{display:inline-block;color:var(--ink);font-family:var(--serif);font-weight:700;font-size:1.35rem;text-decoration:none;margin:0 0 10px;letter-spacing:-.02em}
+footer .flogo{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-family:Inter,system-ui,sans-serif;font-weight:800;font-size:1.25rem;text-decoration:none;margin:0 0 12px;letter-spacing:-.035em}
 footer p{font-size:.88rem;line-height:1.65;margin:0 0 10px;color:var(--ink2)}footer b{display:block;color:var(--ink);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;margin:4px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line2)}
 footer a{color:var(--ink2);text-decoration:none;margin:0}footer a:hover{color:var(--ink);text-decoration:underline}.fcol a{display:block;padding:4px 0;font-size:.9rem}
 .fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line2);margin-top:40px;padding-top:18px;font-size:.82rem;color:var(--mut)}
@@ -165,12 +170,17 @@ footer a{color:var(--ink2);text-decoration:none;margin:0}footer a:hover{color:va
 @media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr);gap:34px}.hero{padding:34px 0 40px}.cats,.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.tgrid{grid-template-columns:1fr 1fr}.tgrid div:nth-child(3){border-left:0;padding-left:0}.tgrid div{border-top:1px solid var(--line)}.tgrid div:nth-child(-n+2){border-top:0}}
 @media(max-width:560px){body{font-size:16px}table{display:block;overflow-x:auto;width:100%}td,th{padding:8px 8px 8px 0}.w,header .w.hdw{padding-left:18px;padding-right:18px}
 .hero h1{font-size:2.15rem}h1{font-size:1.85rem}h2{font-size:1.4rem}.shead h2{font-size:1.6rem}.cats,.feat,.fwrap{grid-template-columns:minmax(0,1fr)}.prow{flex-direction:column}.prow button{padding:14px}.card{padding:18px}.plate{padding:16px}
-.mbtn span{display:none}.mbtn{padding:8px 10px}.shead{margin-top:48px}h2.sec{margin-top:48px}.tgrid{grid-template-columns:minmax(0,1fr)}.tgrid div{border-left:0;padding:11px 0;border-top:1px solid var(--line)}.tgrid div:nth-child(2){border-top:1px solid var(--line)}.tgrid div:first-child{border-top:0}.res b.big{font-size:2rem}.hd .logo{font-size:1.28rem}}"""
+.mbtn span{display:none}.mbtn{padding:8px 10px}.shead{margin-top:48px}h2.sec{margin-top:48px}.tgrid{grid-template-columns:minmax(0,1fr)}.tgrid div{border-left:0;padding:11px 0;border-top:1px solid var(--line)}.tgrid div:nth-child(2){border-top:1px solid var(--line)}.tgrid div:first-child{border-top:0}.res b.big{font-size:2rem}.hd .logo{font-size:1.18rem;gap:8px}.hd .lm svg{width:30px;height:30px}}"""
 
-V2JS = """(function(){var b=document.getElementById('mbtn'),m=document.getElementById('menu'),q=document.getElementById('q'),n=document.getElementById('qn');if(!b)return;
+V2JS = r"""(function(){var sd=document.querySelector('.side'),mn=document.querySelector('.mn');if(!sd||!mn)return;var hs=[].slice.call(mn.querySelectorAll(':scope>h2'));if(hs.length<4)return;
+var ul='';hs.forEach(function(h,i){if(!h.id)h.id='s'+(i+1)+'-'+h.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);ul+='<li><a href="#'+h.id+'">'+h.textContent+'</a></li>';});
+var d=document.createElement('div');d.className='sbox toc';d.innerHTML='<b class="sh">En esta página</b><ul>'+ul+'</ul>';sd.appendChild(d);
+var ls=d.querySelectorAll('a');function up(){var k=-1;hs.forEach(function(h,i){if(h.getBoundingClientRect().top<140)k=i;});ls.forEach(function(a,i){a.classList.toggle('on',i===k);});}
+window.addEventListener('scroll',up,{passive:true});up();})();
+(function(){var b=document.getElementById('mbtn'),m=document.getElementById('menu'),q=document.getElementById('q'),n=document.getElementById('qn');if(!b)return;
 function op(o){m.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');if(o)setTimeout(function(){q.focus();},30);}
 b.onclick=function(){op(m.hidden);};document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)op(false);});
-var N=function(s){return s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();};
+var N=function(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();};
 q.oninput=function(){var t=N(q.value.trim()),any=0;m.querySelectorAll('.mcat').forEach(function(c){var k=0;c.querySelectorAll('a').forEach(function(a){var ok=!t||N(a.textContent+' '+(a.getAttribute('data-k')||'')).indexOf(t)>-1;a.hidden=!ok;if(ok)k++;});c.hidden=!k;any+=k;});n.hidden=!!any;};
 q.onkeydown=function(e){if(e.key==='Enter'){var a=m.querySelector('.mcat a:not([hidden])');if(a)location.href=a.href;}};})();
 """
@@ -229,6 +239,12 @@ def ga_js(site):
     return ("window.loadGA=function(){if(window._ga)return;window._ga=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=" + gid + "';document.head.appendChild(s);"
             "window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());" + ("gtag('config','" + gid + "');" if gid.startswith("G-") else "") + "};\n")
 
+# Logotipos (21/12/2026): CocheCuentas = cuentakilómetros, CalculadoraDías = hoja de calendario, GastoLuz = rayo. SVG 32×32.
+LOGOS = {'cochecuentas.es': '<rect width="32" height="32" rx="8" fill="#1c1b19"/><path d="M8.58 24.92A10.5 10.5 0 1 1 26.40 16.04" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M9.60 17.50L7.80 17.50M11.47 12.97L10.20 11.70M16.00 11.10L16.00 9.30M20.53 12.97L21.80 11.70M22.40 17.50L24.20 17.50" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/><path d="M26.47 18.23A10.5 10.5 0 0 1 23.42 24.92" fill="none" stroke="#f97316" stroke-width="2.4" stroke-linecap="round"/><path d="M16 17.5L22.69 11.48" stroke="#f97316" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="17.5" r="2.6" fill="#f97316"/><circle cx="16" cy="17.5" r="1" fill="#1c1b19"/>', 'calculadoradias.es': '<rect x="1" y="2" width="30" height="29" rx="6" fill="#fff" stroke="#1c1b19" stroke-width="2"/><path d="M1 8a6 6 0 0 1 6-6h18a6 6 0 0 1 6 6v3H1z" fill="#b42318"/><path d="M9 0.5v5M23 0.5v5" stroke="#1c1b19" stroke-width="2.4" stroke-linecap="round"/><text x="16" y="27" text-anchor="middle" font-family="Source Serif,Georgia,serif" font-weight="700" font-size="15" fill="#1c1b19">31</text>', 'gastoluz.es': '<rect width="32" height="32" rx="8" fill="#1c1b19"/><path d="M18.2 4.5 8.6 18h6.2l-1.4 9.5 9.9-14h-6.4z" fill="#3fd0d4"/>'}
+def logo_svg(site, size=34):
+    m = LOGOS.get(site.get('domain', ''))
+    return f'<svg width="{size}" height="{size}" viewBox="0 0 32 32" aria-hidden="true">{m}</svg>' if m else icon(site.get('logo_icon', 'coche'), 20)
+
 def catmap(site):
     return {sl: c for c in site.get('cats', []) for sl in c[3]}
 
@@ -237,7 +253,7 @@ def v2_header(site):
     e = html.escape
     cn = "".join(f'<a href="/#{c[0]}">{c[4]}</a>' for c in site['cats'])
     mg = "".join(f'<div class="mcat"><b>{icon(c[2], 16)}{c[1]}</b>' + "".join(f'<a href="{sl}.html" data-k="{e(tl[sl][2])}">{tl[sl][1]}</a>' for sl in c[3] if sl in tl) + '</div>' for c in site['cats'])
-    return (f'<header class="hd"><div class="w hdw"><a class="logo" href="/" aria-label="{site["name"]}, inicio"><span class="lm">{icon(site.get("logo_icon", "coche"), 20)}</span><span class="lt">{site["logo"]}</span></a><nav class="cnav" aria-label="Categorías">{cn}</nav>'
+    return (f'<header class="hd"><div class="w hdw"><a class="logo" href="/" aria-label="{site["name"]}, inicio"><span class="lm">{logo_svg(site)}</span><span class="lt">{site["logo"]}</span></a><nav class="cnav" aria-label="Categorías">{cn}</nav>'
             f'<button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Buscar calculadoras">{icon("lupa", 18)}<span>Buscar calculadora</span></button></div>'
             f'<div class="menu" id="menu" hidden><div class="w"><input id="q" type="search" placeholder="¿Qué quieres calcular? Ej.: ITV, gasolina, multa…" autocomplete="off" aria-label="Buscar una calculadora">'
             f'<p id="qn" class="note" hidden>No encontramos ninguna calculadora con ese nombre. Prueba con otra palabra.</p><div class="mgrid">{mg}</div></div></div></header>')
@@ -246,7 +262,7 @@ def v2_footer(site, net):
     tl = {t[0]: t for t in site['tools']}
     cats = "".join(f'<a href="/#{c[0]}">{c[1]}</a>' for c in site['cats'])
     pop = "".join(f'<a href="{x}.html">{tl[x][1]}</a>' for x in site.get('popular', [])[:6] if x in tl)
-    return (f'<footer><div class="w"><div class="fwrap"><div><a class="flogo" href="/"><span class="lm">{icon(site.get("logo_icon", "coche"), 20)}</span><span class="lt">{site["logo"]}</span></a><p>{site.get("foot_about", "")}</p></div>'
+    return (f'<footer><div class="w"><div class="fwrap"><div><a class="flogo" href="/"><span class="lm">{logo_svg(site)}</span><span class="lt">{site["logo"]}</span></a><p>{site.get("foot_about", "")}</p></div>'
             f'<div class="fcol"><b>Categorías</b>{cats}</div><div class="fcol"><b>Las más usadas</b>{pop}</div>'
             f'<div class="fcol"><b>{site["name"]}</b><a href="sobre-nosotros.html">Sobre nosotros</a><a href="sobre-nosotros.html#contacto">Contacto</a><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a><b style="margin-top:20px">Otras webs</b>{net.replace(" · ", "")}</div></div>'
             f'<div class="fbot"><span>© {TODAY[:4]} {site["name"]}. Resultados orientativos; no sustituyen el asesoramiento de un profesional.</span><span>{site.get("foot_data", "")}</span></div></div></footer>')
@@ -484,51 +500,4 @@ const rows=[];for(const [s,n] of P){{rows.push([n,s,(await g('p-'+s,150))||0]);r
 </script></body></html>"""
     open(f"{d}/estadisticas.html", "w").write(stats)
     letter = site['name'][0]
-    open(f"{d}/favicon.svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="{site["acc"]}"/><text x="32" y="44" font-family="Arial,sans-serif" font-size="36" font-weight="700" fill="#fff" text-anchor="middle">{letter}</text></svg>')
-    about = site.get('about', f"<p>{site['name']} es un proyecto independiente de calculadoras gratuitas en español. Cada herramienta funciona en tu navegador, sin registro y sin guardar tus datos.</p>") + \
-        f"<h2>Quién hay detrás</h2><p>{site['name']} es una web independiente creada y mantenida por {OWNER}, titular del sitio (lo encontrarás también en el <a href=\"aviso-legal.html\">aviso legal</a>). Forma parte de una pequeña red de webs de calculadoras gratuitas en español, junto a " + " y ".join(f'<a href="{u}">{n}</a>' for n, u in NETWORK if n != site['name']) + ". No tiene relación con ninguna Administración pública: cuando usamos datos oficiales, lo decimos y enlazamos la fuente.</p>" + \
-        "<h2>De dónde salen los datos</h2>" + site.get('about_data', "<p>De fuentes oficiales y públicas, que enlazamos en el apartado «Fuentes y método» de cada calculadora.</p>") + \
-        "<h2>Cómo hacemos las calculadoras</h2><p>Partimos de fórmulas conocidas y de fuentes oficiales cuando las hay, explicamos el cálculo en cada página con un ejemplo resuelto y revisamos las herramientas con regularidad: cuando cambia una tarifa, un impuesto o un calendario oficial, actualizamos la página y su fecha en el mapa del sitio. Los resultados son orientativos: para decisiones importantes, confírmalos con un profesional.</p>" + \
-        "<h2>Publicidad</h2><p>La web es gratuita y se financia con publicidad de Google, que solo usa cookies si las aceptas. Los anuncios no influyen en los cálculos ni en los textos.</p>" + \
-        "<h2 id=\"contacto\">Contacto</h2><p>Si algún resultado no te cuadra, echas en falta una calculadora o quieres hacernos cualquier consulta, escríbenos a <a href=\"mailto:" + CONTACT + "\">" + CONTACT + "</a>. Respondemos en unos días y mejoramos las webs cada semana.</p>"
-    open(f"{d}/sobre-nosotros.html", "w").write(page(site, "sobre-nosotros", "Sobre nosotros | " + site['name'], "Quién está detrás de " + site['name'] + " y cómo hacemos nuestras calculadoras.", about, h1="Sobre " + site['name']))
-    urls = [site['base']] + [site['base'] + p[0] + ".html" for p in pages] + [site['base'] + "sobre-nosotros.html"]
-    # lastmod real: solo cambia cuando cambia el contenido de la página (sin contar la fecha del día), para que Google confíe en el sitemap
-    import hashlib
-    lmf = f"lastmod_{site['domain']}.json"
-    try:
-        lm = json.load(open(lmf))
-    except Exception:
-        lm = {}
-    _dd = datetime.date.fromisoformat(TODAY)
-    def _norm(t):
-        return t.replace(TODAY, "").replace(f"{MESES[_dd.month - 1]} de {_dd.year}", "")
-    for u in urls:
-        fn = f"{d}/index.html" if u == site['base'] else f"{d}/{u[len(site['base']):]}"
-        h = hashlib.sha1(_norm(open(fn).read()).encode()).hexdigest()
-        if lm.get(u, {}).get("h") != h:
-            lm[u] = {"h": h, "d": TODAY}
-    json.dump(lm, open(lmf, "w"), indent=0, ensure_ascii=False)
-    # dateModified del JSON-LD = misma fecha que el lastmod del sitemap (antes era la fecha de cada generación)
-    for u in urls:
-        fn = f"{d}/index.html" if u == site['base'] else f"{d}/{u[len(site['base']):]}"
-        _t = open(fn).read()
-        if lm[u]['d'] != TODAY and f'"dateModified": "{TODAY}"' in _t:
-            open(fn, "w").write(_t.replace(f'"dateModified": "{TODAY}"', f'"dateModified": "{lm[u]["d"]}"'))
-    open(f"{d}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"<url><loc>{u}</loc><lastmod>{lm[u]['d']}</lastmod></url>\n" for u in urls) + "</urlset>\n")
-    og_images(site, [("index", site['home_h1'])] + [(p[0], p[5] if len(p) > 5 and p[5] else p[1].split(' | ')[0]) for p in pages] + [("sobre-nosotros", "Sobre " + site['name'])] + [(x[0], x[1].split(' | ')[0]) for x in legal(site)] + [("404", "Página no encontrada")])
-    open(f"{d}/CNAME", "w").write(site["domain"] + "\n")
-    open(f"{d}/.nojekyll", "w").write("")
-    open(f"{d}/{INDEXNOW_KEY}.txt", "w").write(INDEXNOW_KEY)
-    bots = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot", "Applebot-Extended", "DuckDuckBot", "YandexBot"]
-    open(f"{d}/robots.txt", "w").write("".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"User-agent: *\nAllow: /\nDisallow: /estadisticas.html\n\nSitemap: {site['base']}sitemap.xml\n")
-    # llms.txt: resumen de la web para buscadores con IA (ChatGPT, Claude, Perplexity, Gemini)
-    tl = {p[0]: (p[1].split(' | ')[0], p[2]) for p in pages}
-    llms = f"# {site['name']}\n\n> {site['home_desc']}\n\nCalculadoras gratuitas en español para España, sin registro. Cada página explica la fórmula, incluye un ejemplo y cita la fuente oficial cuando la hay. Web: {site['base']}\n\n## Herramientas\n\n"
-    llms += "".join(f"- [{tl[t[0]][0]}]({site['base']}{t[0]}.html): {tl[t[0]][1]}\n" for t in site['tools'] if t[0] in tl)
-    llms += f"\n## Sobre el sitio\n\n- [Sobre nosotros]({site['base']}sobre-nosotros.html)\n- [Aviso legal]({site['base']}aviso-legal.html)\n\n## Otras webs de la misma red\n\n" + "".join(f"- [{n}]({u})\n" for n, u in NETWORK if n != site['name'])
-    open(f"{d}/llms.txt", "w").write(llms)
-    # Anuncios automáticos de AdSense: con ADSENSE_CLIENT relleno se carga el script en <head> y Google coloca los anuncios solo.
-    if ADSENSE_CLIENT:
-        open(f"{d}/ads.txt", "w").write("google.com, " + ADSENSE_CLIENT.replace("ca-", "") + ", DIRECT, f08c47fec0942fa0\n")
+    open(f"{d}/favicon.svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">{LOGOS[site["domain"]]}</svg>' if site.get("domain") in LOGOS else f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="{site["acc"]}"/><text x="32" y="44" font-family="Arial,sans-serif" font-size="36" font-weight="700" fill="#fff" text-anchor="middle">{letter}</text></svg>')
