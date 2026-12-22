@@ -1881,3 +1881,72 @@ for _i, _p in enumerate(P):
     if _p[0] in _by and 'class="relguia"' not in _p[3]:
         _l = " · ".join(f'<a href="{_g}.html">{_GT[_g]}</a>' for _g in _by[_p[0]] if _g in _GT)
         _p = list(_p); _p[3] = _p[3] + f'<p class="relguia" style="margin-top:22px"><b>Guía relacionada:</b> {_l}</p>'; P[_i] = tuple(_p)
+
+
+# --- Mejoras (22/12/2026, 6:23; foco de Pedro: visitas y AdSense) ---
+# Bono social: el Consejo de Ministros del 21/12/2026 aprobó un real decreto-ley que mantiene el 42,5 % y el 57,5 % hasta el 31/01/2027
+# (noticiastrabajo.es y eleconomista.es, 21/12/2026; número de RDL y BOE pendientes de confirmar). La calculadora pasa a 35/50 % desde el 1/2/2027.
+def _rep_all(slug, old, new):
+    for k, t in enumerate(P):
+        if t[0] == slug:
+            l = [x.replace(old, new) if isinstance(x, str) else x for x in t]
+            assert l != list(t), (slug, old); P[k] = tuple(l); return
+    raise KeyError(slug)
+_rep_all("bono-social-luz", "function pc(){const d=new Date(),f=d.getFullYear()>2026;", "function pc(){const d=new Date(),f=d>=new Date(2027,1,1);")
+_rep_all("bono-social-luz", """<p>Los descuentos reforzados del 42,5 % y el 57,5 % terminan el <b>31 de diciembre de 2026</b>. A 15 de diciembre de 2026 no nos consta ninguna prórroga publicada en el BOE. Si no la hay, desde el <b>1 de enero de 2027</b> se aplican""",
+"""<p><b>Actualización del 22 de diciembre de 2026:</b> el Consejo de Ministros aprobó el lunes 21 de diciembre un real decreto-ley que <b>prorroga hasta el 31 de enero de 2027</b> los descuentos reforzados del 42,5 % (consumidor vulnerable) y el 57,5 % (vulnerable severo), junto con la prohibición de cortar la luz, el gas y el agua a los hogares vulnerables. Entra en vigor cuando se publique en el <a href="https://www.boe.es/" rel="noopener" target="_blank">BOE</a>. Así que en enero <b>no cambia nada</b>: tu factura sigue con el mismo descuento.</p>
+<p>Si no hay otra prórroga, desde el <b>1 de febrero de 2027</b> se aplicarían""")
+_rep_all("bono-social-luz", "<th>Descuento en 2026</th><th>Desde 2027, sin prórroga</th>", "<th>Hasta el 31/01/2027</th><th>Desde febrero, sin otra prórroga</th>")
+_rep_all("bono-social-luz", "La calculadora cambia sola a los porcentajes de 2027 a partir del 1 de enero; si el Gobierno aprueba una prórroga, la actualizaremos.", "La calculadora usa el 42,5 % y el 57,5 % hasta el 31 de enero de 2027 y cambia sola a los porcentajes ordinarios el 1 de febrero; si se aprueba otra prórroga, la actualizaremos.")
+_lz("bono-social-luz", 4, lambda f, _o="Si no se aprueba una prórroga, el 35 % para los consumidores vulnerables y el 50 % para los vulnerables severos, los porcentajes del Real Decreto 897/2017. Los actuales, 42,5 % y 57,5 %, terminan el 31 de diciembre de 2026. A 15 de diciembre no nos consta ninguna prórroga publicada.", _n="En enero de 2027, lo mismo que ahora: el Gobierno aprobó el 21 de diciembre de 2026 prorrogar el 42,5 % para los consumidores vulnerables y el 57,5 % para los vulnerables severos hasta el 31 de enero de 2027. Si no hay otra prórroga, desde el 1 de febrero bajan al 35 % y al 50 % del Real Decreto 897/2017.": [(q, _n if a == _o else a) for q, a in f])
+_seo({'bono-social-luz': ('Bono social de la luz 2027: prorrogado el 42,5 % en enero', 'El descuento del 42,5 % y el 57,5 % sigue hasta el 31 de enero de 2027 (prórroga aprobada el 21/12). Calcula cuánto te descuentan y si tu renta cumple el límite.')})
+_lzf("bono-social-luz", [("¿Se ha prorrogado el bono social de la luz para 2027?", "Sí, de momento hasta el 31 de enero de 2027: el Consejo de Ministros lo aprobó el 21 de diciembre de 2026 con un real decreto-ley que mantiene los descuentos del 42,5 % y el 57,5 %. Entra en vigor al publicarse en el BOE.")], True)
+
+# Consumo de electrodomésticos (9 vistas, en el menú de más usadas): frigorífico coherente con su FAQ, consumo en espera y ejemplo de una casa de tres personas mes a mes
+_rep_all("consumo-electrodomesticos", "<td>Frigorífico combi A++ (encendido siempre)</td><td>25-35</td><td>3,75-5,25 €</td>", "<td>Frigorífico combi (encendido siempre)</td><td>15-30</td><td>2,25-4,50 €</td>")
+_lza("consumo-electrodomesticos", "<h2>Calcula el gasto de luz de toda tu casa</h2>", """<h2>Lo que gastan los aparatos apagados (modo espera)</h2>
+<p>Muchos aparatos siguen consumiendo con el piloto encendido. Los nuevos gastan menos de 1 W en espera por las normas europeas de ecodiseño, pero hay excepciones que suman: el <b>decodificador</b> de la tele (8-15 W, casi lo mismo encendido que apagado), la <b>consola en modo de inicio rápido</b> (10-15 W), la barra de sonido, el ordenador en suspensión y los equipos de más de diez años.</p>
+<div style="overflow-x:auto"><table><tr><th>Consumo en espera continuo</th><th>kWh al mes</th><th>kWh al año</th><th>€ al año (0,15 €/kWh)</th></tr>
+<tr><td>5 W (casa con aparatos nuevos)</td><td>3,7</td><td>44</td><td>6,57 €</td></tr>
+<tr><td>15 W (decodificador y consola en reposo)</td><td>11</td><td>131</td><td>19,71 €</td></tr>
+<tr><td>27 W (lo habitual con varios equipos)</td><td>20</td><td>237</td><td>35,48 €</td></tr>
+<tr><td>50 W (aparatos antiguos, PC en suspensión)</td><td>37</td><td>438</td><td>65,70 €</td></tr></table></div>
+<p><b>Cómo medirlo:</b> mira tu contador (o la app de tu distribuidora) a las 4 de la madrugada, con todo apagado salvo el frigorífico. Si el consumo de esa hora pasa de 0,1 kWh, hay aparatos que se pueden desenchufar. Una regleta con interruptor para la tele, el decodificador y la consola corta de golpe la mayor parte. El router y el frigorífico, mejor dejarlos siempre encendidos.</p>
+<h2>Ejemplo: cuánto gasta al mes una casa de tres personas</h2>
+<p>Un piso con frigorífico combi, cocina eléctrica, lavadora y lavavajillas, sin calefacción ni termo eléctricos. Precio de la energía: 0,15 €/kWh con impuestos.</p>
+<div style="overflow-x:auto"><table><tr><th>Aparato y uso</th><th>kWh al mes</th><th>€ al mes</th></tr>
+<tr><td>Vitrocerámica o inducción</td><td>35</td><td>5,25 €</td></tr>
+<tr><td>Frigorífico combi</td><td>22</td><td>3,30 €</td></tr>
+<tr><td>Aparatos en espera (27 W continuos)</td><td>20</td><td>3,00 €</td></tr>
+<tr><td>Lavadora, 5 lavados a 40 °C por semana</td><td>18</td><td>2,70 €</td></tr>
+<tr><td>Lavavajillas, 5 programas eco por semana</td><td>18</td><td>2,70 €</td></tr>
+<tr><td>Horno, 3 horas por semana</td><td>15</td><td>2,25 €</td></tr>
+<tr><td>Televisor, 4 horas al día</td><td>12</td><td>1,80 €</td></tr>
+<tr><td>Iluminación LED</td><td>10</td><td>1,50 €</td></tr>
+<tr><td>Ordenador o portátil</td><td>10</td><td>1,50 €</td></tr>
+<tr><td>Router wifi</td><td>7</td><td>1,05 €</td></tr>
+<tr><td>Microondas</td><td>5</td><td>0,75 €</td></tr>
+<tr><td><b>Total</b></td><td><b>172</b></td><td><b>25,80 €</b></td></tr></table></div>
+<p>Con un <b>termo eléctrico</b> para el agua caliente se suman unos 150 kWh: el total pasa a 322 kWh y 48,30 € al mes de energía. Con radiadores eléctricos en invierno puede doblarse otra vez; calcula los tuyos en <a href="coste-calefaccion-electrica.html">cuánto gasta la calefacción eléctrica</a>. A la energía hay que sumar el término de potencia y el alquiler del contador: la factura completa sale en <a href="calcular-factura-luz.html">calcular la factura de la luz</a>.</p>
+<p>Lo que más se nota al recortar: los aparatos que calientan (horno, secadora, termo) y lo que está encendido las 24 horas (frigorífico y equipos en espera). Cambiar las últimas halógenas por LED ahorra poco en euros pero se recupera en meses: lo ves en el <a href="ahorro-led.html">ahorro con bombillas LED</a>.</p>
+<h2>Calcula el gasto de luz de toda tu casa</h2>""")
+_lzf("consumo-electrodomesticos", [("¿Cuánto gastan los aparatos en modo espera?", "Los nuevos, menos de 1 W cada uno. Pero un decodificador, una consola en inicio rápido y varios equipos antiguos pueden sumar 25-30 W continuos: unos 20 kWh al mes y más de 35 € al año a 0,15 €/kWh."),
+ ("¿Cuántos kWh gasta al mes una casa de 3 personas?", "Sin calefacción ni termo eléctricos, unos 170 kWh al mes con cocina eléctrica, lavadora y lavavajillas (unos 26 € de energía a 0,15 €/kWh). Con termo eléctrico, unos 320 kWh. Tu factura dice los kWh exactos de cada periodo.")])
+_lz("consumo-electrodomesticos", 1, "Consumo de electrodomésticos: cuánta luz gasta cada uno al mes | GastoLuz")
+_lz("consumo-electrodomesticos", 2, "Calcula en kWh y euros lo que gasta cada electrodoméstico y toda tu casa. Tabla de vatios, consumo en espera y ejemplo de una casa de 3 personas mes a mes.")
+
+# LED (9 vistas): ¿cuánto gasta una bombilla encendida toda la noche?
+_lza("ahorro-led", "<h2>Cómo se calcula el ahorro</h2>", """<h2>¿Cuánto gasta una bombilla encendida toda la noche?</h2>
+<p>Dejar una luz encendida 8 horas cada noche, con la luz a 0,15 €/kWh con impuestos:</p>
+<div style="overflow-x:auto"><table><tr><th>Bombilla</th><th>kWh por noche</th><th>Por noche</th><th>Al mes</th><th>Al año</th></tr>
+<tr><td>Incandescente de 60 W</td><td>0,48</td><td>7,2 cént.</td><td>2,16 €</td><td>26,28 €</td></tr>
+<tr><td>Halógena de 42 W</td><td>0,34</td><td>5 cént.</td><td>1,51 €</td><td>18,40 €</td></tr>
+<tr><td>LED de 8 W (equivale a 60 W)</td><td>0,064</td><td>1 cént.</td><td>0,29 €</td><td>3,50 €</td></tr>
+<tr><td>Luz quitamiedos LED de 1 W</td><td>0,008</td><td>0,1 cént.</td><td>0,04 €</td><td>0,44 €</td></tr></table></div>
+<p>Con LED, dejar una lámpara encendida de noche (en el pasillo, en el cuarto de un niño o mientras estás de viaje) cuesta unos 3,50 € al año. Con una incandescente antigua, siete veces más. Para la decoración de estas fechas, mira <a href="consumo-luces-navidad.html">cuánto gastan las luces de Navidad</a>, y para el resto de la casa, el <a href="consumo-electrodomesticos.html">consumo de cada electrodoméstico</a>.</p>
+<h2>Cómo se calcula el ahorro</h2>""")
+_lzf("ahorro-led", [("¿Cuánto gasta una bombilla LED encendida toda la noche?", "Una LED de 8 W encendida 8 horas gasta 0,064 kWh: alrededor de 1 céntimo por noche, 29 céntimos al mes y 3,50 € al año con la luz a 0,15 €/kWh.")])
+_rep_all("bono-social-luz", "Porcentajes vigentes hasta el 31/12/2026. Si no se prorrogan, desde 2027 serían el 35 % y el 50 %.", "Porcentajes prorrogados hasta el 31/01/2027. Si no hay otra prórroga, desde febrero serían el 35 % y el 50 %.")
+_rep_all("bono-social-luz", "Hasta el <b>31 de diciembre de 2026</b> es del <b>42,5 %</b>", "Hasta el <b>31 de enero de 2027</b> (prórroga aprobada el 21/12/2026) es del <b>42,5 %</b>")
+_lz("bono-social-luz", 4, lambda f: [(q.replace("en 2026?", "ahora?"), a.replace("Hasta el 31 de diciembre de 2026, un 42,5 %", "Hasta el 31 de enero de 2027 (prórroga aprobada el 21 de diciembre de 2026), un 42,5 %")) if q == "¿Cuánto descuenta el bono social de la luz en 2026?" else (q, a) for q, a in f])
+_rep_all("bono-social-luz", "<h2>Cuánto descuenta el bono social en 2026</h2>", "<h2>Cuánto descuenta el bono social ahora</h2>")

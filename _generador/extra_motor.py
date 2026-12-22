@@ -2316,3 +2316,30 @@ _REV = {"cuota-financiacion-coche", "que-coche-me-puedo-permitir", "depreciacion
 for _i, _p in enumerate(P):
     if _p[0] in _REV and 'class="byline"' not in _p[3]:
         _p = list(_p); _p[3] = _p[3] + _BYLINE; P[_i] = tuple(_p)
+
+
+# --- Mejoras (22/12/2026, 6:23; foco de Pedro: visitas y AdSense) ---
+# Financiación (147 impresiones en posición 29 a 28 días; tema con anunciantes que pagan más): concesionario con descuento frente a préstamo del banco, con un ejemplo calculado
+# (cuotas con la fórmula francesa; TAE con la comisión; amortización anticipada con el máximo del 1 % del art. 30 de la Ley 16/2011).
+def _fin2(l):
+    old = "<h2>Cómo calculamos la TAE</h2>"
+    assert old in l[3]
+    l[3] = l[3].replace(old, """<h2>¿Financiar en el concesionario o pedir un préstamo al banco?</h2>
+<p>El concesionario suele ofrecer un <b>descuento si financias con su financiera</b>, a cambio de un interés más alto y una comisión de apertura. El banco da un préstamo más barato, pero pagas el precio sin descuento. Para saber qué sale mejor hay que comparar el <b>dinero total que pagas</b>, no la cuota ni el TIN. Ejemplo con un coche de 20.000 €, 4.000 € de entrada y 60 meses:</p>
+<div style="overflow-x:auto"><table><tr><th></th><th>Concesionario</th><th>Préstamo del banco</th></tr>
+<tr><td>Precio del coche</td><td>18.500 € (1.500 € de descuento por financiar)</td><td>20.000 €</td></tr>
+<tr><td>Importe financiado</td><td>14.500 € + 435 € de comisión (3 %) = 14.935 €</td><td>16.000 €, sin comisión</td></tr>
+<tr><td>TIN</td><td>9,99 %</td><td>7,5 %</td></tr>
+<tr><td>TAE</td><td>11,88 %</td><td>7,76 %</td></tr>
+<tr><td>Cuota mensual</td><td>317,25 €</td><td>320,61 €</td></tr>
+<tr><td>Intereses y comisión</td><td>4.535 €</td><td>3.236 €</td></tr>
+<tr><td><b>Total pagado (con la entrada)</b></td><td><b>23.035 €</b></td><td><b>23.236 €</b></td></tr></table></div>
+<p>Con una TAE mucho más alta, el concesionario sale <b>unos 200 € más barato</b> gracias al descuento. Con un descuento de 500 € en vez de 1.500 €, sería al revés. Por eso conviene pedir siempre las dos ofertas por escrito y meterlas en la calculadora de arriba.</p>
+<p><b>La jugada del préstamo corto:</b> si tienes el dinero, puedes aceptar la financiación para conseguir el descuento y devolverla pronto. Por ley, la comisión por amortizar antes no puede pasar del <b>1 % de lo que devuelves</b> si queda más de un año de préstamo (0,5 % si queda menos). En el ejemplo, devolver todo tras la primera cuota cuesta 317 € de cuota, unos 14.742 € de capital pendiente y 147 € de comisión: el coche saldría por unos <b>19.207 €</b>, casi 800 € menos que pagándolo al contado. Antes de firmar, lee si el descuento exige mantener la financiación un tiempo mínimo o contratar un seguro: si es así, súmalo a la cuenta.</p>
+<h2>Cómo calculamos la TAE</h2>""", 1)
+    l[4] = list(l[4]) + [
+        ("¿Es mejor financiar el coche con el concesionario o con el banco?", "Depende del descuento que te hagan por financiar. Compara el total pagado: en un coche de 20.000 € a 60 meses, un descuento de 1.500 € con un TIN del 9,99 % y un 3 % de comisión sale unos 200 € más barato que un préstamo bancario al 7,5 % sin descuento. Con menos descuento, gana el banco."),
+        ("¿Puedo financiar en el concesionario y devolverlo al mes siguiente?", "Sí. La Ley 16/2011 de crédito al consumo permite amortizar en cualquier momento con una comisión máxima del 1 % de lo que devuelves (0,5 % si queda menos de un año). Comprueba antes si el descuento te obliga a mantener la financiación un tiempo mínimo.")]
+_mt("cuota-financiacion-coche", _fin2)
+_seo({'cuota-financiacion-coche': ('Calculadora de financiación de coche: cuota, TAE y total', 'Calcula la cuota de tu coche financiado, la TAE con la comisión y el total que pagas. ¿Concesionario con descuento o préstamo del banco? Ejemplo con cifras.'),
+      'calculadora-alcoholemia': ('Calculadora de alcoholemia: ¿cuándo puedo conducir?', 'Calcula tu tasa de alcohol según lo que has bebido y tu peso, y a qué hora vuelves a estar a cero. Límites de la DGT (0,25 mg/l), multas y puntos.')})

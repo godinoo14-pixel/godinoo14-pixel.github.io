@@ -4,6 +4,7 @@ La tarea "Revisar AdSense y Search Console" pide la indexación (Inspección de 
 La tarea de gestión diaria añade aquí las páginas nuevas o muy mejoradas (al principio de la lista de su web).
 
 ## cochecuentas.es
+- https://cochecuentas.es/cuota-financiacion-coche.html · muy mejorada 2026-12-22
 - https://cochecuentas.es/calculadora-alcoholemia.html · muy mejorada 2026-12-18 · pedida 2026-12-10 · título nuevo, recrawl pedido 2026-12-14
 - https://cochecuentas.es/ · muy mejorada 2026-12-18 · indexada 2026-12-10
 - https://cochecuentas.es/historial-coche-matricula.html · muy mejorada 2026-12-15 · pedida 2026-12-10
@@ -21,6 +22,8 @@ La tarea de gestión diaria añade aquí las páginas nuevas o muy mejoradas (al
 - https://cochecuentas.es/coche-o-tren.html · pedida 2026-12-10
 
 ## calculadoradias.es
+- https://calculadoradias.es/calcular-antiguedad-laboral.html · muy mejorada 2026-12-22
+- https://calculadoradias.es/cuantos-dias-faltan.html · muy mejorada 2026-12-22
 - https://calculadoradias.es/dias-habiles.html · muy mejorada 2026-12-18 · indexada 2026-12-09
 - https://calculadoradias.es/cuantos-dias-faltan.html · muy mejorada 2026-12-15 · indexada 2026-12-09 · título nuevo, recrawl pedido 2026-12-14
 - https://calculadoradias.es/premio-loteria-navidad.html · muy mejorada 2026-12-15 · indexada 2026-12-09 · título nuevo, recrawl pedido 2026-12-14
@@ -39,6 +42,8 @@ La tarea de gestión diaria añade aquí las páginas nuevas o muy mejoradas (al
 - https://calculadoradias.es/calcular-edad.html · pedida 2026-12-14
 
 ## gastoluz.es
+- https://gastoluz.es/bono-social-luz.html · muy mejorada 2026-12-22 (prórroga del descuento hasta el 31/01/2027)
+- https://gastoluz.es/consumo-electrodomesticos.html · muy mejorada 2026-12-22
 - https://gastoluz.es/consumo-luces-navidad.html · muy mejorada 2026-12-18
 - https://gastoluz.es/ahorro-led.html · muy mejorada 2026-12-18
 - https://gastoluz.es/sobre-nosotros.html · muy mejorada 2026-12-18

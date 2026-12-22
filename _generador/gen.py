@@ -501,3 +501,50 @@ const rows=[];for(const [s,n] of P){{rows.push([n,s,(await g('p-'+s,150))||0]);r
     open(f"{d}/estadisticas.html", "w").write(stats)
     letter = site['name'][0]
     open(f"{d}/favicon.svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">{LOGOS[site["domain"]]}</svg>' if site.get("domain") in LOGOS else f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="{site["acc"]}"/><text x="32" y="44" font-family="Arial,sans-serif" font-size="36" font-weight="700" fill="#fff" text-anchor="middle">{letter}</text></svg>')
+    about = site.get('about', f"<p>{site['name']} es un proyecto independiente de calculadoras gratuitas en español. Cada herramienta funciona en tu navegador, sin registro y sin guardar tus datos.</p>") + \
+        f"<h2>Quién hay detrás</h2><p>{site['name']} es una web independiente creada y mantenida por {OWNER}, titular del sitio (lo encontrarás también en el <a href=\"aviso-legal.html\">aviso legal</a>). Forma parte de una pequeña red de webs de calculadoras gratuitas en español, junto a " + " y ".join(f'<a href="{u}">{n}</a>' for n, u in NETWORK if n != site['name']) + ". No tiene relación con ninguna Administración pública: cuando usamos datos oficiales, lo decimos y enlazamos la fuente.</p>" + \
+        "<h2>De dónde salen los datos</h2>" + site.get('about_data', "<p>De fuentes oficiales y públicas, que enlazamos en el apartado «Fuentes y método» de cada calculadora.</p>") + \
+        "<h2>Cómo hacemos las calculadoras</h2><p>Partimos de fórmulas conocidas y de fuentes oficiales cuando las hay, explicamos el cálculo en cada página con un ejemplo resuelto y revisamos las herramientas con regularidad: cuando cambia una tarifa, un impuesto o un calendario oficial, actualizamos la página y su fecha en el mapa del sitio. Los resultados son orientativos: para decisiones importantes, confírmalos con un profesional.</p>" + \
+        "<h2>Publicidad</h2><p>La web es gratuita y se financia con publicidad de Google, que solo usa cookies si las aceptas. Los anuncios no influyen en los cálculos ni en los textos.</p>" + \
+        "<h2 id=\"contacto\">Contacto</h2><p>Si algún resultado no te cuadra, echas en falta una calculadora o quieres hacernos cualquier consulta, escríbenos a <a href=\"mailto:" + CONTACT + "\">" + CONTACT + "</a>. Respondemos en unos días y mejoramos las webs cada semana.</p>"
+    open(f"{d}/sobre-nosotros.html", "w").write(page(site, "sobre-nosotros", "Sobre nosotros | " + site['name'], "Quién está detrás de " + site['name'] + " y cómo hacemos nuestras calculadoras.", about, h1="Sobre " + site['name']))
+    urls = [site['base']] + [site['base'] + p[0] + ".html" for p in pages] + [site['base'] + "sobre-nosotros.html"]
+    # lastmod real: solo cambia cuando cambia el contenido de la página (sin contar la fecha del día), para que Google confíe en el sitemap
+    import hashlib
+    lmf = f"lastmod_{site['domain']}.json"
+    try:
+        lm = json.load(open(lmf))
+    except Exception:
+        lm = {}
+    _dd = datetime.date.fromisoformat(TODAY)
+    def _norm(t):
+        return t.replace(TODAY, "").replace(f"{MESES[_dd.month - 1]} de {_dd.year}", "")
+    for u in urls:
+        fn = f"{d}/index.html" if u == site['base'] else f"{d}/{u[len(site['base']):]}"
+        h = hashlib.sha1(_norm(open(fn).read()).encode()).hexdigest()
+        if lm.get(u, {}).get("h") != h:
+            lm[u] = {"h": h, "d": TODAY}
+    json.dump(lm, open(lmf, "w"), indent=0, ensure_ascii=False)
+    # dateModified del JSON-LD = misma fecha que el lastmod del sitemap (antes era la fecha de cada generación)
+    for u in urls:
+        fn = f"{d}/index.html" if u == site['base'] else f"{d}/{u[len(site['base']):]}"
+        _t = open(fn).read()
+        if lm[u]['d'] != TODAY and f'"dateModified": "{TODAY}"' in _t:
+            open(fn, "w").write(_t.replace(f'"dateModified": "{TODAY}"', f'"dateModified": "{lm[u]["d"]}"'))
+    open(f"{d}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"<url><loc>{u}</loc><lastmod>{lm[u]['d']}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+    og_images(site, [("index", site['home_h1'])] + [(p[0], p[5] if len(p) > 5 and p[5] else p[1].split(' | ')[0]) for p in pages] + [("sobre-nosotros", "Sobre " + site['name'])] + [(x[0], x[1].split(' | ')[0]) for x in legal(site)] + [("404", "Página no encontrada")])
+    open(f"{d}/CNAME", "w").write(site["domain"] + "\n")
+    open(f"{d}/.nojekyll", "w").write("")
+    open(f"{d}/{INDEXNOW_KEY}.txt", "w").write(INDEXNOW_KEY)
+    bots = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot", "Applebot-Extended", "DuckDuckBot", "YandexBot"]
+    open(f"{d}/robots.txt", "w").write("".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"User-agent: *\nAllow: /\nDisallow: /estadisticas.html\n\nSitemap: {site['base']}sitemap.xml\n")
+    # llms.txt: resumen de la web para buscadores con IA (ChatGPT, Claude, Perplexity, Gemini)
+    tl = {p[0]: (p[1].split(' | ')[0], p[2]) for p in pages}
+    llms = f"# {site['name']}\n\n> {site['home_desc']}\n\nCalculadoras gratuitas en español para España, sin registro. Cada página explica la fórmula, incluye un ejemplo y cita la fuente oficial cuando la hay. Web: {site['base']}\n\n## Herramientas\n\n"
+    llms += "".join(f"- [{tl[t[0]][0]}]({site['base']}{t[0]}.html): {tl[t[0]][1]}\n" for t in site['tools'] if t[0] in tl)
+    llms += f"\n## Sobre el sitio\n\n- [Sobre nosotros]({site['base']}sobre-nosotros.html)\n- [Aviso legal]({site['base']}aviso-legal.html)\n\n## Otras webs de la misma red\n\n" + "".join(f"- [{n}]({u})\n" for n, u in NETWORK if n != site['name'])
+    open(f"{d}/llms.txt", "w").write(llms)
+    # Anuncios automáticos de AdSense: con ADSENSE_CLIENT relleno se carga el script en <head> y Google coloca los anuncios solo.
+    if ADSENSE_CLIENT:
+        open(f"{d}/ads.txt", "w").write("google.com, " + ADSENSE_CLIENT.replace("ca-", "") + ", DIRECT, f08c47fec0942fa0\n")

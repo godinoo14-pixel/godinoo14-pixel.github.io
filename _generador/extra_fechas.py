@@ -1829,3 +1829,61 @@ elif datetime.date(2027, 1, 7) <= _hoy <= datetime.date(2027, 3, 25):
     _seo({'cuantos-dias-faltan': ('¿Cuántos días faltan para Semana Santa 2027? Cuenta atrás', 'Cuenta atrás en directo para Semana Santa 2027 (Jueves Santo 25 de marzo), las vacaciones y cualquier fecha que elijas: días, horas y minutos.')})
 if datetime.date(2026, 12, 23) <= _hoy <= datetime.date(2027, 1, 7):
     _seo({'premio-loteria-navidad': ('Lotería del Niño 2027: cuánto cobras tras Hacienda', 'Calcula lo que te queda limpio de tu premio del Niño (6 de enero) o de Navidad: Hacienda retiene el 20 % de lo que pase de 40.000 € por décimo.')})
+
+
+# --- Mejoras (22/12/2026, 6:23; foco de Pedro: visitas y AdSense) ---
+# Antigüedad laboral (197 impresiones en posición 7,5 a 28 días): trienios según el año de alta, la antigüedad en la indemnización con euros, dónde ver tu fecha de antigüedad y más FAQ.
+def _ant_tabla():
+    ws = [2026, 2024, 2022, 2021, 2019, 2017, 2015, 2012, 2010, 2007, 2002, 1997]
+    r = ""
+    for y in ws:
+        n = 2027 - y
+        r += f"<tr><td>1 de enero de {y}</td><td>{n} {'año' if n == 1 else 'años'}</td><td>{n // 3}</td><td>{n // 5}</td><td>{n // 6}</td><td>1 de enero de {y + 3 * (n // 3 + 1)}</td></tr>"
+    return r
+def _ant_ind():
+    sd = 1800 * 14 / 365
+    f = lambda x: f"{x:,.0f}".replace(",", ".")
+    r = ""
+    for n in (1, 2, 5, 10, 15, 20, 25):
+        im, ob = min(33 * n, 720), min(20 * n, 360)
+        tt = f"{12 * n} días · {f(12 * n * sd)} €" if n <= 5 else "—"
+        r += f"<tr><td>{n} {'año' if n == 1 else 'años'}</td><td>{im} días · {f(im * sd)} €</td><td>{ob} días · {f(ob * sd)} €</td><td>{tt}</td></tr>"
+    return r
+_add("calcular-antiguedad-laboral", "<h2>Qué periodos cuentan y cuáles no</h2>", """<h2>Trienios cumplidos según el año en que entraste</h2>
+<p>Antigüedad a <b>1 de enero de 2027</b> si tu fecha de alta es el 1 de enero de cada año. Si entraste otro día, el trienio se cumple ese mismo día y mes: pon tu fecha exacta en la calculadora.</p>
+<div style="overflow-x:auto"><table><tr><th>Fecha de alta</th><th>Antigüedad</th><th>Trienios</th><th>Quinquenios</th><th>Sexenios</th><th>Próximo trienio</th></tr>""" + _ant_tabla() + """</table></div>
+<h2>La antigüedad en la indemnización por despido</h2>
+<p>Donde más pesa la antigüedad es en el despido: la indemnización se calcula en días de salario por cada año trabajado, y los meses sueltos se cuentan a prorrata (artículos 49, 53 y 56 del Estatuto de los Trabajadores). Ejemplo con un sueldo de <b>1.800 € brutos al mes en 14 pagas</b>, que son unos 69 € de salario diario:</p>
+<div style="overflow-x:auto"><table><tr><th>Antigüedad</th><th>Improcedente (33 días por año, máx. 720)</th><th>Objetivo (20 días por año, máx. 360)</th><th>Fin de contrato temporal (12 días por año)</th></tr>""" + _ant_ind() + """</table></div>
+<p class="note">Si tu contrato empezó antes del 12 de febrero de 2012, el tiempo anterior a esa fecha se indemniza a 45 días por año en el despido improcedente, con otros topes. Para tu caso exacto, usa la <a href="indemnizacion-despido.html">calculadora de indemnización por despido</a>.</p>
+<h2>Dónde ver tu fecha de antigüedad</h2>
+<p>En la <b>cabecera de la nómina</b> suele figurar tu fecha de antigüedad, que es la que usa la empresa para los trienios. Si no coincide con la de tu primer contrato, compárala con tu <b>informe de vida laboral</b>, que puedes descargar gratis en la <a href="https://sede.seg-social.gob.es/" rel="noopener" target="_blank">sede electrónica de la Seguridad Social</a> con certificado, Cl@ve o un SMS al móvil: ahí aparece cada alta y baja en cada empresa, con sus fechas. Si encadenaste contratos temporales en la misma empresa y la nómina pone la fecha del último, reclámalo por escrito: puede cambiar tus trienios y tu indemnización. Para contar los días exactos entre dos fechas de alta y baja, usa <a href="dias-entre-fechas.html">días entre dos fechas</a>.</p>
+<h2>Qué periodos cuentan y cuáles no</h2>""")
+_set("calcular-antiguedad-laboral", 4, lambda f: list(f) + [
+    ("¿Dónde puedo ver mi antigüedad en la empresa?", "En la cabecera de tu nómina suele aparecer la fecha de antigüedad. Para comprobarla, descarga gratis el informe de vida laboral en la sede electrónica de la Seguridad Social: indica cada alta y baja con sus fechas."),
+    ("¿Cuántos trienios tengo si entré en 2017?", "Si entraste el 1 de enero de 2017, a 1 de enero de 2027 llevas 10 años y tienes 3 trienios (cumplidos en 2020, 2023 y 2026); el cuarto llega el 1 de enero de 2029. Con otra fecha de alta, ponla en la calculadora."),
+    ("¿Se pierde la antigüedad al pasar de temporal a indefinido?", "No en la misma empresa si no hay una ruptura real entre contratos: la antigüedad se cuenta desde el primer contrato. Si entre contratos hubo huecos largos, puede discutirse; revisa tu vida laboral y tu convenio.")])
+_set("calcular-antiguedad-laboral", 2, "Calcula tu antigüedad laboral en años, meses y días desde la fecha de alta, cuántos trienios o quinquenios llevas y cuándo llega el siguiente. Tabla por año de alta y lo que vale en el despido.")
+
+# Cuenta atrás (527 impresiones en posición 10,1): tabla día a día que se rehace con la fecha de generación (antes, fija del 15 al 24 de diciembre)
+def _cd_tabla():
+    hoy = datetime.date.today()
+    ev = [("Nochebuena", datetime.date(2026, 12, 24)), ("Navidad", datetime.date(2026, 12, 25)), ("Nochevieja", datetime.date(2026, 12, 31)),
+          ("Año Nuevo", datetime.date(2027, 1, 1)), ("Reyes", datetime.date(2027, 1, 6)), ("Jueves Santo", datetime.date(2027, 3, 25)), ("Domingo de Pascua", datetime.date(2027, 3, 28))]
+    ev = [e for e in ev if e[1] > hoy][:4]
+    dsem = ["Lun.", "Mar.", "Mié.", "Jue.", "Vie.", "Sáb.", "Dom."]
+    mes = {12: "dic.", 1: "ene.", 2: "feb.", 3: "mar."}
+    h = "<tr><th>Si hoy es…</th>" + "".join(f"<th>{n} ({d.day} {mes[d.month]})</th>" for n, d in ev) + "</tr>"
+    for i in range(10):
+        d = hoy + datetime.timedelta(days=i)
+        h += f"<tr><td>{dsem[d.weekday()]} {d.day} {mes.get(d.month, '')}</td>" + "".join(f"<td>{(e - d).days if e > d else ('hoy' if e == d else '—')}</td>" for _, e in ev) + "</tr>"
+    return h
+def _cd_fix(b):
+    import re
+    i = b.index("<h2>Días que quedan para Nochebuena, Navidad y Reyes, día a día</h2>")
+    j = b.index("</table></div>", i)
+    return b[:i] + "<h2>Días que quedan para las próximas fiestas, día a día</h2>\n<div style=\"overflow-x:auto\"><table>" + _cd_tabla() + b[j:]
+_set("cuantos-dias-faltan", 3, _cd_fix)
+_set("cuantos-dias-faltan", 4, lambda f: list(f) + [
+    ("¿Cuántos días faltan para 2027?", "El 1 de enero de 2027 cae en viernes. La cuenta atrás de arriba te dice los días, horas y minutos que quedan para las 00:00 de Nochevieja; el 22 de diciembre quedan 10 días."),
+    ("¿Cuándo es Semana Santa en 2027?", "Muy pronto: el Jueves Santo es el 25 de marzo, el Viernes Santo el 26 y el Domingo de Pascua el 28 de marzo de 2027. Elige la fecha en la calculadora para ver cuánto falta.")])
