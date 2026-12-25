@@ -1422,7 +1422,7 @@ _set("puentes-2027", 4, lambda f: list(f) + [
 
 import re as _re_f
 S['home_intro'] = _re_f.sub(r'<nav class="share" aria-label="Lo más buscado estos días">.*?</nav>',
-    '<nav class="share" aria-label="Lo más buscado estos días"><span>Lo más buscado estos días:</span><a href="premio-loteria-navidad.html">Lotería de Navidad y del Niño</a><a href="cuantos-dias-faltan.html">Días para Navidad</a><a href="que-dia-de-la-semana.html">¿Qué día cae?</a><a href="fases-luna.html">Luna llena de Nochebuena</a><a href="paga-extra-navidad.html">Paga extra de Navidad</a><a href="puentes-2027.html">Puentes 2027</a></nav>',
+    '<nav class="share" aria-label="Lo más buscado estos días"><span>Lo más buscado estos días:</span><a href="premio-loteria-navidad.html">Lotería del Niño</a><a href="cuantos-dias-faltan.html">Días para Nochevieja y Reyes</a><a href="calendario-laboral-2027.html">Calendario laboral 2027</a><a href="puentes-2027.html">Puentes 2027</a><a href="dias-entre-fechas.html">Días entre fechas</a><a href="semana-del-ano.html">Semana del año</a></nav>',
     S['home_intro'], count=1, flags=_re_f.S)
 
 # --- Mejoras (10/12/2026, ejecución extra pedida por Pedro): las dos páginas de herramienta más cortas.
@@ -1887,3 +1887,34 @@ _set("cuantos-dias-faltan", 3, _cd_fix)
 _set("cuantos-dias-faltan", 4, lambda f: list(f) + [
     ("¿Cuántos días faltan para 2027?", "El 1 de enero de 2027 cae en viernes. La cuenta atrás de arriba te dice los días, horas y minutos que quedan para las 00:00 de Nochevieja; el 22 de diciembre quedan 10 días."),
     ("¿Cuándo es Semana Santa en 2027?", "Muy pronto: el Jueves Santo es el 25 de marzo, el Viernes Santo el 26 y el Domingo de Pascua el 28 de marzo de 2027. Elige la fecha en la calculadora para ver cuánto falta.")])
+
+
+# --- Mejoras (25/12/2026, 6:23; foco de Pedro: visitas y AdSense) ---
+# Calendario laboral 2027 (13 vistas; búsqueda fuerte en enero): tabla estática con los festivos de cada comunidad, sacada de FEST27 (BOE-A-2026-21254),
+# para que se lea sin JavaScript y responda «festivos 2027 + comunidad».
+_DS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+_MS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+def _f27(d):
+    x = datetime.date.fromisoformat(d); return f"{_DS[x.weekday()]} {x.day} de {_MS[x.month - 1]}"
+def _cal_ccaa():
+    nat = sum(1 for d, n, c in FEST27 if c == _ALL)
+    r = ""
+    for cod, nom in CCAA:
+        prop = [(d, n) for d, n, c in FEST27 if c != _ALL and cod in c.split()]
+        tot = nat + len(prop) + (1 if cod == "CN" else 0)
+        lst = "; ".join(f"{_f27(d)} ({n})" for d, n in prop)
+        if cod == "CN":
+            lst += "; y la fiesta de cada isla"
+        r += f"<tr><td>{nom}</td><td>{lst}</td><td>{tot}</td></tr>"
+    return nat, r
+_n27, _t27 = _cal_ccaa()
+_add("calendario-laboral-2027", "<h2>Festivos locales</h2>", f"""<h2>Festivos de 2027 de cada comunidad autónoma</h2>
+<p>A los {_n27} festivos comunes se suman los que fija cada comunidad (incluido el Jueves Santo, que no es fiesta en Cataluña ni en la Comunitat Valenciana, donde se descansa el Lunes de Pascua). Esta es la lista completa de la resolución publicada en el <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254" rel="noopener" target="_blank">BOE</a>, sin contar las dos fiestas locales de cada municipio:</p>
+<div style="overflow-x:auto"><table><tr><th>Comunidad</th><th>Festivos propios en 2027</th><th>Total sin locales</th></tr>{_t27}</table></div>
+<p>Los primeros festivos del año son iguales para todos: Año Nuevo (viernes 1 de enero) y Reyes (miércoles 6). Después llegan el 1 de marzo en Andalucía y Baleares, San José (viernes 19 de marzo) en cinco comunidades y la Semana Santa, del jueves 25 al lunes 29 de marzo según la comunidad. Para aprovecharlos, mira los <a href="puentes-2027.html">puentes de 2027</a> y la <a href="guia-vacaciones-puentes-2027.html">guía para sacar más días de vacaciones</a>; para contar plazos con los festivos descontados, usa los <a href="dias-habiles.html">días hábiles entre dos fechas</a>.</p>
+<h2>Festivos locales</h2>""")
+_set("calendario-laboral-2027", 4, lambda f: list(f) + [("¿Cuántos festivos hay en 2027?", f"En toda España hay {_n27} festivos comunes. Con los de cada comunidad, la mayoría suma 12 días festivos, a los que se añaden 2 fiestas locales: 14 en total. La tabla de esta página recoge los de cada comunidad según el BOE.")])
+
+# Lotería: del 23/12 al 7/01 el H1 pone primero el Niño (el título ya cambia solo).
+if datetime.date(2026, 12, 23) <= _hoy <= datetime.date(2027, 1, 7):
+    _set("premio-loteria-navidad", 5, "Calculadora del premio de la Lotería del Niño y de Navidad")

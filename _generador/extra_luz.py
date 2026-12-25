@@ -1522,7 +1522,7 @@ _lz("consumo-electrodomesticos", 4, lambda f: list(f) + [
 
 import re as _re_l
 S['home_intro'] = _re_l.sub(r'<nav class="share" aria-label="Lo más buscado estos días">.*?</nav>',
-    '<nav class="share" aria-label="Lo más buscado estos días"><span>Lo más buscado estos días:</span><a href="precio-luz-hoy.html">Precio de la luz hoy</a><a href="consumo-luces-navidad.html">Luces de Navidad</a><a href="calefaccion-mas-barata.html">Calefacción más barata</a><a href="consumo-electrodomesticos.html">Consumo de electrodomésticos</a><a href="calcular-factura-luz.html">Calcular la factura</a><a href="bono-social-luz.html">Bono social en 2027</a><a href="calcular-factura-gas.html">Factura del gas</a></nav>',
+    '<nav class="share" aria-label="Lo más buscado estos días"><span>Lo más buscado estos días:</span><a href="precio-luz-hoy.html">Precio de la luz hoy</a><a href="calefaccion-mas-barata.html">Calefacción más barata</a><a href="coste-calefaccion-electrica.html">Radiador eléctrico</a><a href="consumo-electrodomesticos.html">Consumo de electrodomésticos</a><a href="calcular-factura-luz.html">Calcular la factura</a><a href="bono-social-luz.html">Bono social en 2027</a><a href="calcular-factura-gas.html">Factura del gas</a></nav>',
     S['home_intro'], count=1, flags=_re_l.S)
 
 # --- Mejoras (10/12/2026, ejecución extra pedida por Pedro): las dos páginas de herramienta más cortas.
@@ -1950,3 +1950,76 @@ _rep_all("bono-social-luz", "Porcentajes vigentes hasta el 31/12/2026. Si no se 
 _rep_all("bono-social-luz", "Hasta el <b>31 de diciembre de 2026</b> es del <b>42,5 %</b>", "Hasta el <b>31 de enero de 2027</b> (prórroga aprobada el 21/12/2026) es del <b>42,5 %</b>")
 _lz("bono-social-luz", 4, lambda f: [(q.replace("en 2026?", "ahora?"), a.replace("Hasta el 31 de diciembre de 2026, un 42,5 %", "Hasta el 31 de enero de 2027 (prórroga aprobada el 21 de diciembre de 2026), un 42,5 %")) if q == "¿Cuánto descuenta el bono social de la luz en 2026?" else (q, a) for q, a in f])
 _rep_all("bono-social-luz", "<h2>Cuánto descuenta el bono social en 2026</h2>", "<h2>Cuánto descuenta el bono social ahora</h2>")
+
+
+# --- Mejoras (25/12/2026, 6:23; foco de Pedro: visitas y AdSense) ---
+# Horno (12 vistas, temporada de asados): cuánto costó el asado el día de Navidad según la hora (PVPC real de REE del 25/12/2026) y horno, freidora o microondas.
+# Radiador eléctrico (11 vistas): vatios por metros de la habitación con el coste al mes, radiador toda la noche y H2 duplicado renombrado.
+# Factura de la luz (12 vistas): por qué sube la factura de enero, con la misma fórmula de la calculadora.
+def _kw(w, mi, du, pre=True):
+    return (w / 1000 * 10 / 60 if pre else 0) + w / 1000 * mi / 60 * du
+def _e(x, d=2):
+    return f"{x:,.{d}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+# PVPC del 25/12/2026 (REE, sin impuestos), horas usadas; con impuesto eléctrico e IVA = × 1,0511 × 1,21
+_H25 = {14: 0.0950, 15: 0.1001, 16: 0.1406, 20: 0.2106, 21: 0.2133, 22: 0.2113}
+def _c25(h0, mins, k):
+    s, r, t = 0, mins, 0
+    while r > 0:
+        f = min(60, r); s += _H25[h0 + t] * f; r -= f; t += 1
+    return s / mins * 1.0511 * 1.21 * k
+_kc = _kw(2500, 150, .5); _kp = _kw(2500, 60, .55)
+_lza("consumo-horno-electrico", "<h2>Cómo gastar menos con el horno</h2>", f"""<h2>Lo que costó el asado el día de Navidad según la hora</h2>
+<p>Con la tarifa regulada (PVPC) el precio cambia cada hora, y en invierno la tarde-noche es lo más caro. Con los precios reales de Red Eléctrica del <b>25 de diciembre de 2026</b> (impuestos incluidos), el mismo horno de 2.500 W costó esto:</p>
+<div style="overflow-x:auto"><table><tr><th>Receta</th><th>Consumo</th><th>Empezando a las 14:00</th><th>Empezando a las 20:00</th></tr>
+<tr><td>Cordero asado, 2 h 30 min a 180 °C (más 10 min de precalentado)</td><td>{_e(_kc)} kWh</td><td>{_e(_c25(14, 160, _kc))} €</td><td>{_e(_c25(20, 160, _kc))} €</td></tr>
+<tr><td>Pollo asado, 1 h a 200 °C (más 10 min de precalentado)</td><td>{_e(_kp)} kWh</td><td>{_e(_c25(14, 70, _kp))} €</td><td>{_e(_c25(20, 70, _kp))} €</td></tr></table></div>
+<p>Hacer el asado a mediodía costó <b>casi la mitad</b> que meterlo para la cena. En euros no es una fortuna, pero es la misma lógica que en la lavadora, la secadora o los radiadores: lo que se pueda mover a las horas centrales del día sale más barato. Nochevieja (jueves 31) es día laborable, así que de 18:00 a 22:00 se paga además el peaje de punta; si el horno coincide con esa franja, mira antes el <a href="precio-luz-hoy.html">precio de la luz de hoy por horas</a> y prepara lo que puedas antes.</p>
+<h2>Horno, freidora de aire o microondas: qué gasta menos</h2>
+<p>Para raciones pequeñas, calentar un horno de 60 litros es un desperdicio. Estimación para una ración de dos personas, con la luz a 0,15 €/kWh:</p>
+<div style="overflow-x:auto"><table><tr><th>Plato</th><th>Horno de 2.500 W</th><th>Freidora de aire de 1.500 W</th><th>Microondas de 800 W</th></tr>
+<tr><td>Patatas o verduras asadas</td><td>25 min a 200 °C: {_e(_kw(2500, 25, .55))} kWh ({_e(_kw(2500, 25, .55) * .15)} €)</td><td>20 min: {_e(1.5 * 20 / 60 * .7)} kWh ({_e(1.5 * 20 / 60 * .7 * .15)} €)</td><td>No se doran</td></tr>
+<tr><td>Recalentar las sobras de la cena</td><td>15 min a 180 °C: {_e(_kw(2500, 15, .5))} kWh ({_e(_kw(2500, 15, .5) * .15)} €)</td><td>8 min: {_e(1.5 * 8 / 60 * .7)} kWh ({_e(1.5 * 8 / 60 * .7 * .15)} €)</td><td>4 min: {_e(.8 * 4 / 60 * 1.5)} kWh ({_e(.8 * 4 / 60 * 1.5 * .15, 3)} €)</td></tr></table></div>
+<p>Supuestos: el horno precalienta 10 minutos y luego mantiene la temperatura con las resistencias encendidas la mitad del tiempo; la freidora, el 70 %; el microondas consume 1,2 kW de la red para dar 800 W. Para un asado de varios kilos el horno no tiene sustituto, pero para recalentar, el microondas gasta unas diez veces menos. Lo comparas con tus propios tiempos en la calculadora de la <a href="consumo-freidora-aire.html">freidora de aire</a> y, para la placa, en <a href="consumo-induccion-vitroceramica.html">inducción o vitrocerámica</a>.</p>
+<h2>Cómo gastar menos con el horno</h2>""")
+_lzf("consumo-horno-electrico", [("¿A qué hora es más barato usar el horno?", "Con la tarifa regulada PVPC, normalmente entre las 10:00 y las 17:00, cuando entra la energía solar. El 25 de diciembre de 2026, un cordero de 2 h 30 min costó 0,49 € empezando a las 14:00 y 0,95 € empezando a las 20:00. Con tarifa fija, la hora no cambia el precio salvo que tengas discriminación horaria."),
+ ("¿Gasta menos la freidora de aire que el horno?", "Para raciones pequeñas, sí: unas patatas para dos gastan unos 0,35 kWh en la freidora y casi 1 kWh en el horno, porque el horno tiene que calentar un espacio mucho mayor. Para un asado grande no hay comparación posible: no cabe en la freidora.")])
+
+def _cal_tabla():
+    r = ""
+    for m2, w in ((8, 800), (10, 1000), (12, 1200), (15, 1500), (20, 2000), (25, 2500)):
+        kd = w / 1000 * 5 * .6
+        r += f"<tr><td>{m2} m²</td><td>{_e(w, 0)} W</td><td>{_e(kd * .15)} €</td><td>{_e(kd * .15 * 30)} €</td></tr>"
+    return r
+_rep_all("coste-calefaccion-electrica", "<h2>¿Qué calefacción es más barata?</h2>", "<h2>Radiador eléctrico, bomba de calor, pellets o butano: el kWh de calor</h2>")
+_lza("coste-calefaccion-electrica", "<h2>¿Qué calefacción eléctrica es más barata?</h2>", f"""<h2>¿Cuántos vatios de radiador necesito para mi habitación?</h2>
+<p>Como referencia, en un piso con aislamiento normal y techos de unos 2,5 metros se calculan unos <b>100 W por metro cuadrado</b>. En una casa bien aislada basta con 70-80 W/m²; en una planta baja, una buhardilla o una casa antigua sin aislamiento, mejor 120-130 W/m². Esto es lo que gasta cada habitación encendiendo el radiador 5 horas al día, con el termostato trabajando al 60 % y la luz a 0,15 €/kWh:</p>
+<div style="overflow-x:auto"><table><tr><th>Habitación</th><th>Radiador</th><th>Al día</th><th>Al mes</th></tr>{_cal_tabla()}</table></div>
+<p>Comprar un radiador más potente del que necesitas no gasta más por sí solo: el termostato lo apaga antes. Lo que dispara la factura son las horas y la temperatura que pides. Un radiador pequeño en una habitación grande, en cambio, va siempre al 100 % y no llega a calentar.</p>
+<h2>¿Cuánto cuesta dejar un radiador encendido toda la noche?</h2>
+<p>Un radiador de 1.000 W en un dormitorio, 8 horas con el termostato a 18-19 °C (trabajando un 50 % del tiempo), gasta 4 kWh: <b>{_e(4 * .15)} € por noche</b> y unos {_e(4 * .15 * 30, 0)} € al mes. Con el PVPC, la madrugada (de 00:00 a 8:00) va en el tramo valle de peajes, pero en invierno el precio de la energía de esas horas no siempre es bajo: compruébalo en el <a href="precio-luz-hoy.html">precio de la luz de hoy</a>. Para dormir abrigado gastando mucho menos, una <a href="consumo-manta-electrica.html">manta eléctrica</a> de 60-100 W cuesta céntimos por noche.</p>
+<h2>¿Qué calefacción eléctrica es más barata?</h2>""")
+_lzf("coste-calefaccion-electrica", [("¿Cuántos vatios necesito para calentar una habitación de 12 m²?", "Unos 1.200 W en un piso con aislamiento normal (100 W por metro cuadrado). Si la casa está bien aislada bastan unos 900 W; en una planta baja o una casa antigua, mejor 1.500 W."),
+ ("¿Cuánto gasta un radiador de 2.000 W al mes?", "Encendido 5 horas al día con el termostato trabajando al 60 %, gasta 6 kWh al día: 0,90 € diarios y unos 27 € al mes con la luz a 0,15 €/kWh. Sin termostato (al 100 %), unos 45 € al mes.")])
+
+def _fac(kwh, dias):
+    pot = 3.45 * dias * 0.14; en = kwh * .15; bs = 0.74 / 30 * dias
+    ie = max((pot + en + bs) * 0.0511269632, kwh / 1000); co = 0.02663 * dias
+    return (pot + en + bs + ie + co) * 1.21
+_lza("calcular-factura-luz", "<h2>¿No sabes cuántos kWh gastas al mes?</h2>", f"""<h2>¿Por qué sube tanto la factura de la luz en enero?</h2>
+<p>La factura que llega en enero recoge el consumo de diciembre, y la de febrero, el de enero: los meses con más horas de luz encendida, más horno, más lavadoras con secadora y, en muchas casas, algún radiador o calefactor. Además, diciembre y enero tienen 31 días, y el término de potencia se paga por día. Con la misma fórmula de la calculadora (3,45 kW, energía a 0,15 €/kWh e impuestos):</p>
+<div style="overflow-x:auto"><table><tr><th>Mes</th><th>Consumo</th><th>Factura</th></tr>
+<tr><td>Un mes normal de 30 días</td><td>270 kWh</td><td>{_e(_fac(270, 30))} €</td></tr>
+<tr><td>Diciembre con horno, luces y más lavadoras (31 días)</td><td>330 kWh</td><td>{_e(_fac(330, 31))} €</td></tr>
+<tr><td>Enero con un radiador de 1.500 W 3 horas al día (31 días)</td><td>{270 + round(1.5 * 3 * .6 * 31)} kWh</td><td>{_e(_fac(270 + round(1.5 * 3 * .6 * 31), 31))} €</td></tr></table></div>
+<p>Un solo radiador usado a diario puede subir la factura más de un 20 %. Antes de echar la culpa a la compañía, compara los kWh de la factura con los del mismo mes del año anterior (vienen en el gráfico de consumo). Si la subida es por calefacción, mira <a href="coste-calefaccion-electrica.html">cuánto gasta tu radiador eléctrico</a> y qué alternativa sale más barata en <a href="calefaccion-mas-barata.html">¿cuál es la calefacción más barata?</a>; si quieres saber qué más pesa, suma tus aparatos en el <a href="consumo-electrodomesticos.html">consumo de electrodomésticos</a>. Y en la <a href="guia-bajar-factura-luz-invierno.html">guía para bajar la factura en invierno</a> tienes diez cambios con cifras.</p>
+<h2>¿No sabes cuántos kWh gastas al mes?</h2>""")
+_lzf("calcular-factura-luz", [("¿Por qué me ha llegado más cara la factura de la luz en invierno?", "Casi siempre por más consumo: calefacción eléctrica, más horas de luz, horno y secadora. Además, los meses de 31 días suman más término de potencia. Compara los kWh con el mismo mes del año anterior: con 3,45 kW, pasar de 270 kWh a 350 kWh en un mes de 31 días sube la factura de unos 72 € a unos 88 €.")])
+
+# FAQ repetidas en una misma página (p. ej. LED): se queda la última versión de cada pregunta.
+for _i, _p in enumerate(P):
+    if len(_p) > 4 and _p[4]:
+        _seen = {}
+        for _q, _a in _p[4]:
+            _seen.pop(_q, None); _seen[_q] = _a
+        if len(_seen) != len(_p[4]):
+            _p = list(_p); _p[4] = list(_seen.items()); P[_i] = tuple(_p)

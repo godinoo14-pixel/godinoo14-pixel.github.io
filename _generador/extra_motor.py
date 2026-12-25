@@ -1921,7 +1921,7 @@ S['home_faq'] = [
     ("¿Las calculadoras son gratis?", "Sí, todas son gratuitas, sin registro y funcionan en el navegador. Los datos que escribes en las calculadoras y en los contratos no se envían a ningún servidor."),
 ]
 S['home_intro'] = _re_m.sub(r'<nav class="share" aria-label="Lo más buscado estos días">.*?</nav>',
-    '<nav class="share" aria-label="Lo más buscado estos días"><span>Lo más buscado estos días:</span><a href="matriculaciones.html">Coches más vendidos 2026</a><a href="historial-coche-matricula.html">Consultar matrícula</a><a href="gasolineras-baratas.html">Gasolineras baratas</a><a href="coste-viaje-coche.html">Viaje en coche en Navidad</a><a href="calculadora-alcoholemia.html">Alcoholemia en Navidad</a><a href="ultima-matricula.html">Última matrícula</a><a href="#contratos">Contratos</a></nav>',
+    '<nav class="share" aria-label="Lo más buscado estos días"><span>Lo más buscado estos días:</span><a href="calculadora-alcoholemia.html">Alcoholemia en Nochevieja</a><a href="matriculaciones.html">Coches más vendidos 2026</a><a href="historial-coche-matricula.html">Consultar matrícula</a><a href="gasolineras-baratas.html">Gasolineras baratas</a><a href="coste-viaje-coche.html">Viaje de vuelta de Navidad</a><a href="transferencia-coche.html">Transferir un coche</a><a href="#contratos">Contratos</a></nav>',
     S['home_intro'], count=1, flags=_re_m.S)
 
 # --- Mejoras (10/12/2026, ejecución extra pedida por Pedro): las páginas de herramienta más cortas (coste del viaje en coche y renting o compra) ampliadas
@@ -2343,3 +2343,26 @@ def _fin2(l):
 _mt("cuota-financiacion-coche", _fin2)
 _seo({'cuota-financiacion-coche': ('Calculadora de financiación de coche: cuota, TAE y total', 'Calcula la cuota de tu coche financiado, la TAE con la comisión y el total que pagas. ¿Concesionario con descuento o préstamo del banco? Ejemplo con cifras.'),
       'calculadora-alcoholemia': ('Calculadora de alcoholemia: ¿cuándo puedo conducir?', 'Calcula tu tasa de alcohol según lo que has bebido y tu peso, y a qué hora vuelves a estar a cero. Límites de la DGT (0,25 mg/l), multas y puntos.')})
+
+
+# --- Mejoras (25/12/2026, 6:23; foco de Pedro: visitas y AdSense) ---
+# Transferencia (7 vistas; muchas compraventas de usados en diciembre y enero): comprar a final de año, impuesto de circulación y tabla de Hacienda que se aplica.
+# Llenar el depósito (10 vistas; viajes de vuelta de Navidad): kilómetros que da un depósito según el consumo.
+_ins("transferencia-coche", "<h2>Pasos para hacer la transferencia</h2>", """<h2>Comprar un coche usado en diciembre o en enero: lo que hay que saber</h2>
+<ul><li><b>Impuesto de circulación:</b> lo paga entero quien figure como titular en la DGT el <b>1 de enero</b>. Si el cambio de nombre no está hecho antes de esa fecha, el recibo del año le llegará al vendedor. La ley no reparte el impuesto entre comprador y vendedor; si queréis repartirlo, ponedlo por escrito en el <a href="contrato-compraventa-coche.html">contrato de compraventa</a>. Calcula cuánto es en el <a href="impuesto-circulacion.html">impuesto de circulación de tu ayuntamiento</a>.</li>
+<li><b>Tablas de Hacienda:</b> el ITP se calcula con la Orden de precios medios vigente en la <b>fecha de la compra</b> (la del contrato), no en la de la gestión. Hacienda publica una orden nueva para cada año, con los precios de los modelos y la tabla de antigüedad.</li>
+<li><b>La antigüedad cuenta por años cumplidos:</b> si el coche cumple un año más desde su primera matriculación pocos días después de la compra, su valor fiscal baja de tramo. En un coche de 5 años con un modelo nuevo de 20.000 €, pasar del 47 % al 39 % baja el valor fiscal de 9.400 € a 7.800 € (64 € menos de ITP al 4 %), aunque solo importa si el precio que pagas es menor que ese valor.</li>
+<li><b>Plazo:</b> el ITP se paga en un mes desde la firma del contrato, y el vendedor debe comunicar la venta a la DGT. Antes de firmar, mira el <a href="historial-coche-matricula.html">historial del coche por su matrícula</a> y la <a href="guia-comprar-coche-segunda-mano.html">guía para comprar un coche de segunda mano</a>.</li></ul>
+""", [("Si compro un coche en diciembre, ¿quién paga el impuesto de circulación del año siguiente?", "Quien sea titular en la DGT el 1 de enero. Si la transferencia no está tramitada para entonces, el ayuntamiento cobrará el año entero al vendedor, salvo que hayáis pactado otra cosa en el contrato y os lo compenséis entre vosotros."),
+ ("¿Qué tabla de Hacienda se aplica si compro en enero?", "La Orden de precios medios de venta vigente en la fecha del contrato. Si firmas en enero, se aplica la del nuevo año, con los precios de los modelos actualizados y el coche un año más antiguo si ya ha cumplido años desde su primera matriculación.")])
+
+def _km_dep():
+    r = ""
+    for cap in (40, 50, 60, 70):
+        r += f"<tr><td>{cap} litros</td>" + "".join(f"<td>{int(cap / c * 100 / 10 + .5) * 10:,} km</td>".replace(",", ".") for c in (5, 6.5, 8)) + "</tr>"
+    return r
+_ins("llenar-deposito", "<h2>Cómo pagar menos cada vez que llenas</h2>", f"""<h2>¿Cuántos kilómetros hago con un depósito lleno?</h2>
+<p>Depende del tamaño del depósito y del consumo real de tu coche (en viaje por autovía a 120 km/h suele ser 1 o 2 litros más que el homologado). Autonomía aproximada con el depósito lleno hasta vaciarlo (deja siempre un margen de reserva):</p>
+<div style="overflow-x:auto"><table><tr><th>Depósito</th><th>A 5 l/100 km</th><th>A 6,5 l/100 km</th><th>A 8 l/100 km</th></tr>{_km_dep()}</table></div>
+<p>Para el viaje de vuelta de las fiestas: Madrid-Valencia (unos 360 km) o Madrid-Sevilla (unos 530 km) se hacen con un solo depósito en casi cualquier compacto, así que no hace falta parar a repostar en la autovía, donde el litro suele ser más caro. Llena antes de salir en la gasolinera más barata de tu zona, que encuentras en el <a href="gasolineras-baratas.html">mapa de gasolineras baratas</a>, y calcula lo que cuesta el trayecto completo, con peajes y por persona, en el <a href="coste-viaje-coche.html">coste del viaje en coche</a>. Si no sabes cuánto gasta tu coche de verdad, calcúlalo con dos repostajes en el <a href="consumo-real-coche.html">consumo real</a>.</p>
+""", [("¿Cuántos kilómetros hago con un depósito de 50 litros?", "Unos 1.000 km si tu coche gasta 5 l/100 km, unos 770 km a 6,5 l/100 km y unos 630 km a 8 l/100 km. En autovía a 120 km/h, cuenta con algo menos que en el consumo homologado.")])
