@@ -413,7 +413,7 @@
    },
    "calculadoradias.es": {
     "vistas": 7,
-    "unicos": null
+    "unicos": 0
    },
    "gastoluz.es": {
     "vistas": 3,
@@ -427,11 +427,11 @@
    },
    "calculadoradias.es": {
     "vistas": 18,
-    "unicos": 0
+    "unicos": null
    },
    "gastoluz.es": {
     "vistas": 7,
-    "unicos": null
+    "unicos": 0
    }
   },
   "2026-12-15": {
@@ -445,7 +445,7 @@
    },
    "gastoluz.es": {
     "vistas": 2,
-    "unicos": 0
+    "unicos": null
    }
   },
   "2026-12-16": {
@@ -562,7 +562,7 @@
   },
   "2026-12-24": {
    "cochecuentas.es": {
-    "vistas": 8,
+    "vistas": 9,
     "unicos": 0
    },
    "calculadoradias.es": {
@@ -570,22 +570,36 @@
     "unicos": 0
    },
    "gastoluz.es": {
-    "vistas": 1,
+    "vistas": 2,
+    "unicos": 0
+   }
+  },
+  "2026-12-25": {
+   "cochecuentas.es": {
+    "vistas": 5,
+    "unicos": 0
+   },
+   "calculadoradias.es": {
+    "vistas": 26,
+    "unicos": 0
+   },
+   "gastoluz.es": {
+    "vistas": 0,
     "unicos": 0
    }
   }
  },
  "total": {
-  "cochecuentas.es": 295,
-  "calculadoradias.es": 256,
-  "gastoluz.es": 141
+  "cochecuentas.es": 300,
+  "calculadoradias.es": 277,
+  "gastoluz.es": 143
  },
  "paginas_desde_siempre": {
   "cochecuentas.es": {
-   "index": 105,
+   "index": 107,
    "matriculaciones": 50,
    "historial-coche-matricula": 28,
-   "calculadora-alcoholemia": 20,
+   "calculadora-alcoholemia": 22,
    "gasolineras-baratas": 12,
    "ultima-matricula": 11,
    "llenar-deposito": 10,
@@ -597,9 +611,9 @@
    "coste-por-km": 6,
    "depreciacion-coche": 5,
    "equivalencia-neumaticos": 5,
+   "contrato-senal-coche": 5,
    "electrico-vs-gasolina": 4,
    "renting-vs-compra": 4,
-   "contrato-senal-coche": 4,
    "cuando-cambiar-neumaticos": 4,
    "coste-anual-coche": 3,
    "coste-viaje-coche": 3,
@@ -622,43 +636,43 @@
    "guia-comprar-coche-segunda-mano": 2
   },
   "calculadoradias.es": {
-   "index": 54,
-   "premio-loteria-navidad": 20,
-   "dias-entre-fechas": 16,
+   "index": 56,
+   "premio-loteria-navidad": 21,
+   "dias-entre-fechas": 17,
+   "que-dia-de-la-semana": 17,
+   "calcular-edad": 16,
    "cuantos-dias-faltan": 16,
-   "que-dia-de-la-semana": 15,
-   "dias-habiles": 14,
-   "calcular-edad": 13,
+   "dias-habiles": 15,
+   "calendario-laboral-2027": 14,
+   "paga-extra-navidad": 14,
+   "calcular-finiquito": 14,
    "semana-del-ano": 13,
-   "calendario-laboral-2027": 13,
-   "paga-extra-navidad": 13,
-   "calcular-finiquito": 11,
-   "edad-perro-gato": 11,
-   "calculadora-vacaciones": 10,
+   "calculadora-vacaciones": 12,
+   "edad-perro-gato": 12,
+   "fases-luna": 11,
+   "calendario-turnos": 11,
+   "sumar-dias": 10,
+   "calculadora-jubilacion": 10,
    "puentes-2027": 10,
-   "fases-luna": 10,
-   "sumar-dias": 9,
-   "calculadora-jubilacion": 9,
-   "hora-amanecer-anochecer": 9,
-   "calcular-paro": 8,
+   "hora-amanecer-anochecer": 10,
+   "calcular-dias-cotizados": 10,
+   "calculadora-horas": 9,
+   "calculadora-embarazo": 9,
+   "calcular-paro": 9,
+   "calcular-antiguedad-laboral": 9,
    "semana-santa": 8,
-   "calendario-turnos": 8,
-   "calcular-dias-cotizados": 8,
-   "calculadora-horas": 7,
-   "calculadora-embarazo": 7,
-   "calcular-antiguedad-laboral": 7,
+   "indemnizacion-despido": 7,
    "sobre-nosotros": 7,
-   "indemnizacion-despido": 6,
    "cuanto-cobro-de-baja": 6,
+   "plazos-procesales": 6,
    "plazo-devolucion-garantia": 5,
    "permiso-nacimiento": 5,
-   "plazos-procesales": 5,
    "guia-vacaciones-puentes-2027": 3,
    "guia-contar-plazos": 2,
    "guia-finiquito-indemnizacion": 2
   },
   "gastoluz.es": {
-   "index": 55,
+   "index": 56,
    "calcular-factura-gas": 15,
    "bono-social-luz": 13,
    "precio-luz-hoy": 12,
@@ -696,5 +710,5 @@
    "guia-entender-factura-luz": 3
   }
  },
- "actualizado": "2026-12-25 12:30"
+ "actualizado": "2026-12-26 11:58"
 }
