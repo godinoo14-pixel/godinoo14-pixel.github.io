@@ -1520,6 +1520,7 @@ S['home_eyebrow'] = "Festivos oficiales de 2026 y 2027 según el BOE"
 _h = S['home_h1']
 S['home_h1_html'] = (_h.split(':', 1)[0] + ': <em>' + _h.split(':', 1)[1].strip() + '</em>') if ':' in _h else _h
 _lead = _re.search(r'<p class="lead">.*?</p>', S['home_intro'], _re.S).group(0)
+S['home_intro'] = S['home_intro'].replace('aria-label="Lo más buscado estos días">', 'aria-label="Lo más buscado estos días"><a href="calendario-2027-imprimir.html">Calendario 2027 para imprimir</a> ', 1)
 _chips = _re.findall(r'<a href="[^"]+">[^<]+</a>', _re.search(r'<nav class="share" aria-label="Lo más buscado estos días">.*?</nav>', S['home_intro'], _re.S).group(0))
 S['home_hero'] = (_lead +
     '<div class="plate"><label>Cuenta los días entre dos fechas</label><div class="qgrid"><div><label for="qa" class="note">Desde</label><input type="date" id="qa"></div><div><label for="qb" class="note">Hasta</label><input type="date" id="qb"></div></div>'
@@ -1918,3 +1919,57 @@ _set("calendario-laboral-2027", 4, lambda f: list(f) + [("¿Cuántos festivos ha
 # Lotería: del 23/12 al 7/01 el H1 pone primero el Niño (el título ya cambia solo).
 if datetime.date(2026, 12, 23) <= _hoy <= datetime.date(2027, 1, 7):
     _set("premio-loteria-navidad", 5, "Calculadora del premio de la Lotería del Niño y de Navidad")
+
+
+# --- Calendario 2027 para imprimir (28/12/2026): regalo de temporada; festivos de FEST27 (BOE-A-2026-21254) e ISLAS ---
+S['tools'].append(("calendario-2027-imprimir", "Calendario 2027 para imprimir", "Calendario 2027 en A4 con los festivos de tu comunidad y de tu pueblo, gratis en PDF.", "Calendario 2027"))
+for _c in S['cats']:
+    if _c[0] == "calendario":
+        _c[3].insert(0, "calendario-2027-imprimir")
+S['src']["calendario-2027-imprimir"] = [_FEST, ("Estatuto de los Trabajadores, art. 37.2 (fiestas laborales)", "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a37")]
+_opts2 = "".join(f'<option value="{c}"{" selected" if c=="MD" else ""}>{n}</option>' for c, n in CCAA)
+P.append(("calendario-2027-imprimir", "Calendario 2027 para imprimir con festivos (PDF gratis)",
+"Descarga gratis el calendario 2027 en A4 con los festivos de tu comunidad según el BOE y tus fiestas locales: el año en una hoja o un mes por hoja.",
+"""<style>.c27{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin:14px 0}.c27 .m h3{margin:0 0 6px;font-size:1rem;text-transform:capitalize}.c27 table{width:100%;border-collapse:collapse;font-size:.85rem;text-align:center}.c27 th{font-weight:600;color:#6b7185;padding:2px 0}.c27 td{padding:4px 0}.c27 .we{color:#8a90a2}.c27 .fe{background:#fde2e1;color:#b42318;font-weight:700;border-radius:4px}.c27 .lo{background:#fff1c2;font-weight:700;border-radius:4px}.c27l{columns:2 240px;font-size:.92rem;margin:8px 0}.c27l li{break-inside:avoid;margin:2px 0}</style>
+<p class="lead">Elige tu comunidad, añade si quieres las dos fiestas locales de tu pueblo y descarga el <b>calendario de 2027 listo para imprimir</b>: el año entero en una hoja A4 o un mes por hoja, con los festivos marcados. Gratis, sin registro y sin marcas de agua.</p>
+<div class="card">
+<label>Comunidad<select id="cc">""" + _opts2 + """</select></label>
+<label id="isw" style="display:none">Isla (Canarias)<select id="isl">""" + _isl + """</select></label>
+<label>Fiesta local 1 (opcional)<input type="date" id="l1" min="2027-01-01" max="2027-12-31"></label>
+<label>Fiesta local 2 (opcional)<input type="date" id="l2" min="2027-01-01" max="2027-12-31"></label>
+<label>Formato<select id="fm"><option value="a">El año en una hoja</option><option value="m">Un mes por hoja (12 hojas)</option></select></label>
+<button type="button" onclick="imp()">Imprimir o descargar en PDF</button>
+</div>
+<div id="cal"></div>
+<h2>Qué festivos lleva el calendario</h2>
+<p>Los festivos son los de la relación oficial de fiestas laborales de 2027 publicada en el BOE: los nacionales, los que cada comunidad ha elegido y, en Canarias, la fiesta de cada isla. En rojo, los festivos; en amarillo, las fiestas locales que añadas tú. Los sábados y domingos van en gris.</p>
+<p>Las fiestas locales no salen en el BOE: cada ayuntamiento elige dos al año y la comunidad autónoma las publica en su boletín oficial. Búscalas en la web de tu ayuntamiento o en el boletín de tu comunidad y escríbelas arriba antes de imprimir.</p>
+<h2>Cómo guardarlo en PDF o imprimirlo</h2>
+<p>Pulsa el botón y en la ventana de impresión elige tu impresora o «Guardar como PDF». El año en una hoja cabe en un A4 vertical; si eliges un mes por hoja, salen 12 páginas con los días grandes para apuntar cosas. En el móvil funciona igual: el PDF se queda en tus descargas para enviarlo por WhatsApp o imprimirlo luego.</p>
+<p>2027 empieza en viernes y tiene un Jueves Santo temprano (25 de marzo). Si quieres sacar el máximo partido a los festivos, mira los <a href="puentes-2027.html">puentes de 2027</a>, consulta el <a href="calendario-laboral-2027.html">calendario laboral 2027</a> con los días laborables de cada mes o calcula tus <a href="calculadora-vacaciones.html">días de vacaciones</a>.</p>""",
+[("¿Cuántos festivos hay en 2027?", "Como máximo 14 días al año, según el Estatuto de los Trabajadores: 12 que fijan el Estado y cada comunidad (están en el BOE) y 2 fiestas locales que elige cada ayuntamiento."),
+ ("¿Dónde encuentro las fiestas locales de mi pueblo?", "Las publica cada comunidad autónoma en su boletín oficial a propuesta de los ayuntamientos. También suelen estar en la web de tu ayuntamiento. Añádelas en los campos de fiesta local y saldrán marcadas."),
+ ("¿Puedo imprimir el calendario 2027 en A4?", "Sí. Elige «El año en una hoja» para un A4 vertical o «Un mes por hoja» para 12 páginas. En la ventana de impresión puedes guardarlo como PDF.")],
+"Calendario 2027 para imprimir con los festivos de tu comunidad",
+"const F=" + _fj + """;
+const MS=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const $=i=>document.getElementById(i),k=(m,d)=>'2027-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+function fest(){const c=$('cc').value,fs={};F.forEach(x=>{if(x[2].includes(c))fs[x[0]]=[x[1],'fe'];});
+if(c=='CN'&&$('isl').value){const p=$('isl').value.split('|');fs[p[0]]=['Fiesta de '+p[1],'fe'];}
+['l1','l2'].forEach(i=>{const v=$(i).value;if(v&&v.startsWith('2027'))fs[v]=['Fiesta local','lo'];});return fs;}
+function mes(m,fs){let h='<div class="m"><h3>'+MS[m]+' 2027</h3><table><tr><th>L</th><th>M</th><th>X</th><th>J</th><th>V</th><th>S</th><th>D</th></tr><tr>';
+const pr=(new Date(2027,m,1).getDay()+6)%7,n=new Date(2027,m+1,0).getDate();for(let i=0;i<pr;i++)h+='<td></td>';
+for(let d=1;d<=n;d++){const w=(pr+d-1)%7,f=fs[k(m,d)];h+='<td class="'+(f?f[1]:(w>4?'we':''))+'"'+(f?' title="'+f[0]+'"':'')+'>'+d+'</td>';if(w==6&&d<n)h+='</tr><tr>';}
+return h+'</tr></table></div>';}
+function draw(){$('isw').style.display=$('cc').value=='CN'?'':'none';const fs=fest(),nom=$('cc').selectedOptions[0].text;let h='<div class="c27">';for(let m=0;m<12;m++)h+=mes(m,fs);h+='</div>';
+const ks=Object.keys(fs).sort(),fe=ks.filter(x=>fs[x][1]=='fe').length,lo=ks.length-fe;
+h+='<p><b>'+nom+': '+fe+' festivos oficiales'+(lo?' y '+lo+' local'+(lo>1?'es':''):'')+' en 2027.</b></p><ul class="c27l">'+ks.map(x=>{const d=new Date(x+'T12:00');return '<li>'+d.toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'long'})+': '+fs[x][0]+'</li>';}).join('')+'</ul>';$('cal').innerHTML=h;}
+function imp(){draw();const fs=fest(),nom=$('cc').selectedOptions[0].text,a=$('fm').value=='a';let b='';for(let m=0;m<12;m++)b+=mes(m,fs);
+const css='@page{size:A4;margin:10mm}body{font-family:Arial,sans-serif;color:#1d2433;margin:0}h1{font-size:'+(a?'18':'22')+'pt;margin:0 0 6mm}.g{display:grid;grid-template-columns:'+(a?'repeat(3,1fr)':'1fr')+';gap:'+(a?'6mm':'0')+'}.m{break-inside:avoid'+(a?'':';break-after:page')+'}.m h3{text-transform:capitalize;margin:0 0 2mm;font-size:'+(a?'11':'20')+'pt}table{width:100%;border-collapse:collapse;text-align:center;font-size:'+(a?'9':'16')+'pt}th{color:#6b7185}td{padding:'+(a?'1.2mm 0':'7mm 0')+';'+(a?'':'border:1px solid #ddd;vertical-align:top;text-align:left;padding-left:2mm;height:22mm')+'}.we{color:#8a90a2}.fe{background:#fde2e1;color:#b42318;font-weight:700}.lo{background:#fff1c2;font-weight:700}.ft{font-size:8pt;color:#6b7185;margin-top:4mm}';
+const fr=document.createElement('iframe');fr.style.cssText='position:fixed;width:0;height:0;border:0';document.body.appendChild(fr);
+const doc=fr.contentWindow.document;doc.open();doc.write('<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Calendario 2027 '+nom+'</title><style>'+css+'</style></head><body><h1>Calendario 2027 · '+nom+'</h1><div class="g">'+b+'</div><p class="ft">Festivos según el BOE (Resolución de 8 de octubre de 2026). calculadoradias.es</p></body></html>');doc.close();
+setTimeout(()=>{fr.contentWindow.focus();fr.contentWindow.print();setTimeout(()=>fr.remove(),2000);},300);}
+['cc','isl','l1','l2'].forEach(i=>$(i).addEventListener('change',draw));draw();"""))
+for _i, _p in enumerate(P):
+    if _p[0] in ("calendario-laboral-2027", "puentes-2027", "horas-trabajo-2027") and "calendario-2027-imprimir" not in _p[3]:
+        _p = list(_p); _p[3] = _p[3] + '<p><b>¿Lo quieres en papel?</b> Descarga gratis el <a href="calendario-2027-imprimir.html">calendario 2027 para imprimir</a> con los festivos de tu comunidad y de tu pueblo.</p>'; P[_i] = tuple(_p)
