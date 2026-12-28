@@ -73,3 +73,5 @@ La tarea de gestión diaria añade aquí las páginas nuevas o muy mejoradas (al
 ## 20/12/2026 (tarde)
 - Indexación pedida (9/9, OK): cochecuentas guia-viaje-coche-navidad, guia-comprar-coche-segunda-mano, guia-multa-trafico; gastoluz guia-bajar-factura-luz-invierno, guia-pvpc-o-mercado-libre, guia-entender-factura-luz; calculadoradias guia-contar-plazos, guia-vacaciones-puentes-2027, guia-finiquito-indemnizacion.
 - Enlaces «Guía relacionada» añadidos en 43 calculadoras (17 CC, 14 CD, 12 GL).
+
+- calculadoradias calendario-2027-imprimir · pedida 2026-12-28
