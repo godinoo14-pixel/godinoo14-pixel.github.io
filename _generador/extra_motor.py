@@ -1921,7 +1921,7 @@ S['home_faq'] = [
     ("¿Las calculadoras son gratis?", "Sí, todas son gratuitas, sin registro y funcionan en el navegador. Los datos que escribes en las calculadoras y en los contratos no se envían a ningún servidor."),
 ]
 S['home_intro'] = _re_m.sub(r'<nav class="share" aria-label="Lo más buscado estos días">.*?</nav>',
-    '<nav class="share" aria-label="Lo más buscado estos días"><span>Lo más buscado estos días:</span><a href="calculadora-alcoholemia.html">Alcoholemia en Nochevieja</a><a href="matriculaciones.html">Coches más vendidos 2026</a><a href="historial-coche-matricula.html">Consultar matrícula</a><a href="gasolineras-baratas.html">Gasolineras baratas</a><a href="coste-viaje-coche.html">Viaje de vuelta de Navidad</a><a href="transferencia-coche.html">Transferir un coche</a><a href="#contratos">Contratos</a></nav>',
+    '<nav class="share" aria-label="Lo más buscado estos días"><span>Lo más buscado estos días:</span><a href="calculadora-alcoholemia.html">Alcoholemia en Nochevieja</a><a href="matriculaciones.html">Coches más vendidos 2026</a><a href="historial-coche-matricula.html">Consultar matrícula</a><a href="gasolineras-baratas.html">Gasolineras baratas</a><a href="tiempo-viaje-coche.html">Vuelta de Reyes: tiempo de viaje</a><a href="coste-viaje-coche.html">Gasolina del viaje</a><a href="kilometraje-dietas.html">Kilometraje 2027</a><a href="#contratos">Contratos</a></nav>',
     S['home_intro'], count=1, flags=_re_m.S)
 
 # --- Mejoras (10/12/2026, ejecución extra pedida por Pedro): las páginas de herramienta más cortas (coste del viaje en coche y renting o compra) ampliadas
@@ -2366,3 +2366,54 @@ _ins("llenar-deposito", "<h2>Cómo pagar menos cada vez que llenas</h2>", f"""<h
 <div style="overflow-x:auto"><table><tr><th>Depósito</th><th>A 5 l/100 km</th><th>A 6,5 l/100 km</th><th>A 8 l/100 km</th></tr>{_km_dep()}</table></div>
 <p>Para el viaje de vuelta de las fiestas: Madrid-Valencia (unos 360 km) o Madrid-Sevilla (unos 530 km) se hacen con un solo depósito en casi cualquier compacto, así que no hace falta parar a repostar en la autovía, donde el litro suele ser más caro. Llena antes de salir en la gasolinera más barata de tu zona, que encuentras en el <a href="gasolineras-baratas.html">mapa de gasolineras baratas</a>, y calcula lo que cuesta el trayecto completo, con peajes y por persona, en el <a href="coste-viaje-coche.html">coste del viaje en coche</a>. Si no sabes cuánto gasta tu coche de verdad, calcúlalo con dos repostajes en el <a href="consumo-real-coche.html">consumo real</a>.</p>
 """, [("¿Cuántos kilómetros hago con un depósito de 50 litros?", "Unos 1.000 km si tu coche gasta 5 l/100 km, unos 770 km a 6,5 l/100 km y unos 630 km a 8 l/100 km. En autovía a 120 km/h, cuenta con algo menos que en el consumo homologado.")])
+
+
+# --- Mejoras (29/12/2026, 6:23; foco de Pedro: visitas y AdSense) ---
+# Tiempo de viaje (211 impresiones en posición 6,4 y 0 clics a 28 días): título con la pregunta real, tabla de 12 trayectos más
+# calculada con el mismo método de la página y la vuelta de Reyes (miércoles 6/1/2027).
+def _tv_tabla():
+    import math
+    rr = [("Madrid–Zaragoza", 315), ("Madrid–Valladolid", 195), ("Madrid–Salamanca", 215), ("Madrid–Granada", 420), ("Madrid–Alicante", 420),
+          ("Madrid–Murcia", 400), ("Madrid–Badajoz", 400), ("Madrid–Oviedo", 445), ("Madrid–Santander", 390), ("Sevilla–Málaga", 205),
+          ("Barcelona–Zaragoza", 305), ("Valencia–Alicante", 170)]
+    hm = lambda m: f"{int(m // 60)} h {int(round(m % 60)):02d} min"
+    r = ""
+    for n, d in rr:
+        vol = d / 100 * 60; par = max(0, math.ceil((d - 30) / 200) - 1)  # sin parar a menos de 30 km del destino
+        r += f"<tr><td>{n}</td><td>{d}</td><td>{hm(vol)}</td><td>{hm(vol + 20 * par)}</td><td>{par}</td><td>{d * 6.5 / 100 * 1.55:.0f} €</td></tr>"
+    return r
+def _tv(l):
+    o = "<h2>Consejos para un viaje largo en invierno</h2>"; assert o in l[3]
+    l[3] = l[3].replace(o, """<h2>Más trayectos: cuánto se tarda en coche entre ciudades</h2>
+<p>Con el mismo método de la calculadora (100 km/h de media por autovía, una parada de 20 minutos cada 2 horas o 200 km y un coche que gasta 6,5 litros a los 100 con el litro a 1,55 €):</p>
+<div style="overflow-x:auto"><table><tr><th>Trayecto</th><th>Km aprox.</th><th>Al volante</th><th>Con paradas</th><th>Paradas</th><th>Gasolina</th></tr>""" + _tv_tabla() + """</table></div>
+<p>Si tu ruta tiene puertos de montaña, travesías o mucho tráfico a la salida de la ciudad, baja la velocidad media a 85-90 km/h en la calculadora: en un trayecto de 400 km eso suma media hora. Para el gasto exacto con peajes y entre varios, usa el <a href="coste-viaje-coche.html">coste de un viaje en coche</a>, y para el precio de hoy en tu ruta, las <a href="gasolineras-baratas.html">gasolineras más baratas</a>.</p>
+<h2>La vuelta de Reyes en coche: cuándo salir</h2>
+<p>En 2027 el Día de Reyes cae en <b>miércoles 6 de enero</b>, así que la vuelta se reparte entre la tarde del miércoles 6 (quien vuelve al trabajo el jueves) y el fin de semana del 9 y 10 de enero. En los días de retorno, las horas más cargadas suelen ser la tarde del festivo y la del domingo: salir por la mañana temprano o después de cenar ahorra atascos, pero no conduzcas cansado de noche. Antes de salir, mira en la web de la DGT si hay operación especial, el estado de las carreteras y si se esperan nevadas en tu ruta.</p>
+<p>Un truco sencillo: calcula arriba tu hora de llegada saliendo a dos horas distintas y compara. Si con una sales y llegas de día, y con la otra conduces las dos últimas horas de noche y con frío, la primera suele compensar aunque llegues algo más tarde. Y si vuelves de una comida de Reyes, recuerda que el alcohol tarda horas en eliminarse: la <a href="calculadora-alcoholemia.html">calculadora de alcoholemia</a> explica por qué la única tasa segura es cero.</p>
+""" + o, 1)
+    l[4] = list(l[4]) + [
+        ("¿Cuánto se tarda de Madrid a Granada en coche?", "Unos 420 km por la A-4 y la A-44: unas 4 h 12 min al volante a 100 km/h de media y unas 4 h 32 min con una parada de 20 minutos. Con tráfico en la salida de Madrid, cuenta 15-30 minutos más."),
+        ("¿Cuándo es mejor volver de las vacaciones de Reyes en coche?", "En 2027 Reyes cae en miércoles. Las horas con más tráfico de retorno suelen ser la tarde del 6 de enero y la del domingo 10: salir por la mañana temprano evita los atascos. Consulta antes la web de la DGT por si hay operación especial o nieve.")]
+_mt("tiempo-viaje-coche", _tv)
+_seo({'tiempo-viaje-coche': ('¿Cuánto se tarda en coche? Tiempo de viaje con paradas', 'Calcula cuánto se tarda en coche con las paradas cada 2 horas o 200 km que pide la DGT, a qué hora llegas y la gasolina. Tabla de tiempos entre ciudades y vuelta de Reyes.')})
+
+# Kilometraje (274 impresiones a 28 días; en enero se busca «kilometraje 2027»): el importe exento sigue en 0,26 €/km (Orden HFP/792/2023,
+# BOE-A-2023-16461; sin orden nueva a 29/12/2026). Título, H1 y textos pasan a 2027 y se añade qué cambia (y qué no) al empezar el año.
+def _km27(l):
+    b = l[3].replace("<h2>A cuánto se paga el kilometraje en 2026</h2>", "<h2>A cuánto se paga el kilometraje en 2027</h2>", 1)
+    o = "<h2>Dietas exentas de IRPF</h2>"; assert o in b
+    l[3] = b.replace(o, """<h2>¿Cambia el kilometraje en 2027?</h2>
+<p>No, de momento. El límite exento de <b>0,26 € por kilómetro</b> lo fija la <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2023-16461" rel="noopener" target="_blank">Orden HFP/792/2023</a> y no tiene fecha de caducidad: sigue valiendo el 1 de enero de 2027 mientras Hacienda no publique otra orden en el BOE (a 29 de diciembre de 2026 no hay ninguna nueva). Lo que sí puede cambiar en enero es lo que te paga tu empresa: muchos convenios colectivos actualizan cada año su precio por kilómetro, a veces por encima de 0,26 € (la parte que pase de ahí tributa en tu nómina).</p>
+<table><tr><th>Concepto</th><th>2026</th><th>2027</th></tr>
+<tr><td>Kilometraje exento con tu coche</td><td>0,26 €/km</td><td>0,26 €/km (sin cambios publicados)</td></tr>
+<tr><td>Peajes y aparcamiento justificados</td><td>Exentos</td><td>Exentos</td></tr>
+<tr><td>Dieta en España sin dormir fuera</td><td>26,67 €/día</td><td>26,67 €/día</td></tr>
+<tr><td>Dieta en España durmiendo fuera</td><td>53,34 €/día + hotel</td><td>53,34 €/día + hotel</td></tr></table>
+<p>Ejemplo para enero: si haces 40 km al día por trabajo con tu coche durante 20 días, son 800 km y <b>208 € exentos</b> en el mes. Si tu convenio paga 0,30 €/km, cobrarás 240 €, de los que 32 € tributan como salario. Para ver si esos 0,26 € cubren lo que te cuesta de verdad cada kilómetro, calcula el <a href="coste-por-km.html">coste por km de tu coche</a>, y para un viaje concreto, el <a href="coste-viaje-coche.html">coste del viaje en coche</a>.</p>
+""" + o, 1)
+    l[4] = [(q.replace("en 2026", "en 2027"), a) for q, a in l[4]] + [
+        ("¿Ha subido el kilometraje en 2027?", "No. El importe exento de IRPF sigue en 0,26 € por kilómetro, el que fijó la Orden HFP/792/2023 en julio de 2023. Solo cambiaría si Hacienda publica una orden nueva en el BOE. Tu convenio sí puede subir lo que te paga la empresa.")]
+    l[5] = "¿A cuánto se paga el kilometraje en 2027?"
+_mt("kilometraje-dietas", _km27)
+_seo({'kilometraje-dietas': ('¿A cuánto se paga el kilometraje en 2027? 0,26 €/km', 'El kilometraje exento sigue en 0,26 € por km en 2027. Calcula lo que te corresponde por tus viajes de trabajo, las dietas exentas y qué parte tributa.')})

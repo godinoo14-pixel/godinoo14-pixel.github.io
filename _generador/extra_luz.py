@@ -2023,3 +2023,60 @@ for _i, _p in enumerate(P):
             _seen.pop(_q, None); _seen[_q] = _a
         if len(_seen) != len(_p[4]):
             _p = list(_p); _p[4] = list(_seen.items()); P[_i] = tuple(_p)
+
+
+# --- Mejoras (29/12/2026, 6:23; foco de Pedro: visitas y AdSense) ---
+import datetime as _dt
+_DSL = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+_MSL = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+def _nfl(x, n=2):
+    return f"{x:,.{n}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+# 1) Precio de la luz hoy (12 vistas): la tabla «Navidad» pasa a todos los días de 2027 con las 24 horas en valle (2.0TD: fines de semana y
+#    festivos nacionales de fecha fija no sustituibles, Circular 3/2020 de la CNMC). Viernes Santo no entra por no tener fecha fija.
+_V27 = [("Año Nuevo", _dt.date(2027, 1, 1)), ("Reyes", _dt.date(2027, 1, 6)), ("Fiesta del Trabajo", _dt.date(2027, 5, 1)), ("Asunción", _dt.date(2027, 8, 15)),
+        ("Fiesta Nacional", _dt.date(2027, 10, 12)), ("Todos los Santos", _dt.date(2027, 11, 1)), ("Constitución", _dt.date(2027, 12, 6)),
+        ("Inmaculada", _dt.date(2027, 12, 8)), ("Navidad", _dt.date(2027, 12, 25))]
+def _v27():
+    r = ""
+    for n, d in _V27:
+        nota = "Ya era valle por ser fin de semana" if d.weekday() > 4 else "Día laborable que pasa a valle entero"
+        r += f"<tr><td>{n}</td><td>{_DSL[d.weekday()]} {d.day} de {_MSL[d.month - 1]}</td><td>{nota}</td></tr>"
+    return r
+def _plh(b):
+    i = b.index("<h2>El precio de la luz en Navidad: qué días son más baratos</h2>"); j = b.index("<h2>Cómo pagar menos luz en invierno</h2>")
+    nv = ""
+    if _dt.date.today() <= _dt.date(2026, 12, 31):
+        nv = "<p><b>Ojo con Nochevieja</b>: el jueves 31 de diciembre es laborable, con horas punta de 18:00 a 22:00, justo cuando se cocina la cena. El viernes 1 de enero, en cambio, todo el día va en valle: si puedes, deja para ese día la lavadora, el lavavajillas y la plancha.</p>"
+    return b[:i] + f"""<h2>Días de 2027 con todas las horas en valle</h2>
+<p>En la tarifa 2.0TD (la de casi todas las casas, con PVPC o con el mercado libre por tramos) los <b>sábados, domingos y festivos nacionales de fecha fija</b> todas las horas van en el tramo <b>valle</b> de peajes y cargos, el más barato. Es lo que fija la Circular 3/2020 de la CNMC. En 2027 son estos festivos:</p>
+<div style="overflow-x:auto"><table><tr><th>Festivo</th><th>Día</th><th>Qué supone</th></tr>{_v27()}</table></div>
+<p>De los nueve, {sum(1 for _, d in _V27 if d.weekday() > 4)} caen en fin de semana, así que en 2027 hay <b>{sum(1 for _, d in _V27 if d.weekday() < 5)} días laborables extra</b> con la luz en valle todo el día. No entran el Jueves ni el Viernes Santo (25 y 26 de marzo), porque no tienen fecha fija, ni los festivos de tu comunidad o de tu pueblo: esos días los peajes son los de un día laborable normal, aunque no trabajes. El precio de la energía del PVPC, que cambia cada hora, suele bajar también en festivo porque hay menos demanda.</p>
+{nv}<p>Para ver lo que te cuesta cada aparato en una hora valle o punta, usa la calculadora de <a href="consumo-electrodomesticos.html">consumo de electrodomésticos</a> y, para el total del mes, la de la <a href="calcular-factura-luz.html">factura de la luz</a>.</p>
+""" + b[j:]
+_lz("precio-luz-hoy", 3, _plh)
+_lz("precio-luz-hoy", 4, lambda f: list(f) + [
+    ("¿El Viernes Santo es hora valle todo el día?", "No. En la tarifa 2.0TD solo van en valle todo el día los sábados, domingos y festivos nacionales de fecha fija. El Viernes Santo (26 de marzo de 2027) no tiene fecha fija, así que tiene horas punta y llano como cualquier laborable."),
+    ("¿Qué festivos de 2027 tienen la luz en valle todo el día?", "Año Nuevo (viernes 1 de enero), Reyes (miércoles 6), 1 de mayo, 15 de agosto, 12 de octubre, 1 de noviembre, 6 y 8 de diciembre y Navidad. De ellos, el 1 de mayo, el 15 de agosto y el 25 de diciembre caen en fin de semana.")])
+
+# 2) Manta eléctrica (de las más cortas; temporada de frío): coste por hora de cada forma de calentarse, coste según la franja y una noche entera.
+_AP = [("Calientacamas individual", 60, 50), ("Manta eléctrica de sofá", 100, 60), ("Almohadilla eléctrica", 100, 60), ("Calientacamas de matrimonio", 120, 50),
+       ("Brasero de mesa camilla", 900, 70), ("Bomba de calor o split (3 kW de calor)", 900, 80), ("Radiador de aceite", 1500, 80), ("Calefactor o termoventilador", 2000, 80)]
+def _ap_tabla():
+    return "".join(f"<tr><td>{n}</td><td>{w} W</td><td>{_nfl(w * u / 100000, 3)} kWh</td><td>{_nfl(w * u / 100000 * 0.15 * 100, 1)} cént.</td><td>{_nfl(w * u / 100000 * 0.15 * 90)} €</td></tr>" for n, w, u in _AP)
+_fr = [("Valle (0:00 a 8:00 y fines de semana)", 0.10), ("Llano (8:00 a 10:00, 14:00 a 18:00 y 22:00 a 24:00)", 0.15), ("Punta (10:00 a 14:00 y 18:00 a 22:00)", 0.22)]
+def _fr_tabla():
+    return "".join(f"<tr><td>{n}</td><td>{_nfl(p)} €</td><td>{_nfl(0.06 * 3 * p * 30)} €</td><td>{_nfl(0.63 * 3 * p * 30)} €</td></tr>" for n, p in _fr)
+_lza("consumo-manta-electrica", "<h2>Seguridad con la manta eléctrica</h2>", f"""<h2>Lo que cuesta una hora de cada forma de calentarse</h2>
+<p>Consumo real por hora con el termostato en un nivel medio y la luz a 0,15 €/kWh con impuestos. La última columna es lo que cuesta un invierno de 90 días por cada hora diaria de uso:</p>
+<div style="overflow-x:auto"><table><tr><th>Aparato</th><th>Potencia</th><th>Gasta en 1 hora</th><th>Cuesta 1 hora</th><th>Invierno (90 días × 1 h)</th></tr>{_ap_tabla()}</table></div>
+<p class="note">Si lo usas 4 horas al día, multiplica la última columna por 4. La bomba de calor da unos 3 kWh de calor por cada kWh de luz, por eso con 900 W calienta un salón entero; la manta solo te calienta a ti.</p>
+<h2>¿Importa la hora a la que la enciendes?</h2>
+<p>Con la tarifa regulada (PVPC) o una tarifa por tramos, sí, aunque en una manta la diferencia son céntimos. Ejemplo con 3 horas al día durante un mes y precios típicos de un día de invierno con impuestos (el precio real de hoy lo carga la calculadora de arriba):</p>
+<div style="overflow-x:auto"><table><tr><th>Franja de la tarifa 2.0TD</th><th>Precio de ejemplo</th><th>Manta 100 W al 60 %</th><th>Brasero 900 W al 70 %</th></tr>{_fr_tabla()}</table></div>
+<p>Con la manta, usarla en hora punta o en valle cambia menos de un euro al mes; con un brasero o un radiador, la diferencia ya son varios euros. Mira las horas más baratas de hoy en el <a href="precio-luz-hoy.html">precio de la luz por horas</a> y, si dudas qué aparato te conviene para calentar toda la casa, compara en la <a href="calefaccion-mas-barata.html">calefacción más barata</a>.</p>
+<h2>Seguridad con la manta eléctrica</h2>""")
+_lz("consumo-manta-electrica", 4, lambda f: list(f) + [
+    ("¿Cuánto gasta un calientacamas toda la noche?", "Uno individual de 60 W al 50 % gasta unos 0,24 kWh en 8 horas: unos 3-4 céntimos por noche y alrededor de 1 € al mes. Aun así, es más seguro encenderlo antes de acostarte y apagarlo al dormir, o usar uno con apagado automático."),
+    ("¿Gasta más una manta eléctrica o una bomba de calor?", "La manta, unas 12 veces menos: 0,06 kWh por hora frente a unos 0,7 kWh de una bomba de calor que calienta el salón. Pero la manta solo calienta a quien está debajo; la bomba de calor, toda la habitación.")])
+_seo({'consumo-manta-electrica': ('¿Cuánto gasta una manta eléctrica? Coste por hora y mes', 'Una manta eléctrica gasta unos 0,06 kWh por hora: menos de 1 céntimo. Calcula su coste con el precio de la luz de hoy y compárala con brasero, radiador o bomba de calor.')})

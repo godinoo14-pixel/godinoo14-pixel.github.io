@@ -1973,3 +1973,90 @@ setTimeout(()=>{fr.contentWindow.focus();fr.contentWindow.print();setTimeout(()=
 for _i, _p in enumerate(P):
     if _p[0] in ("calendario-laboral-2027", "puentes-2027", "horas-trabajo-2027") and "calendario-2027-imprimir" not in _p[3]:
         _p = list(_p); _p[3] = _p[3] + '<p><b>¿Lo quieres en papel?</b> Descarga gratis el <a href="calendario-2027-imprimir.html">calendario 2027 para imprimir</a> con los festivos de tu comunidad y de tu pueblo.</p>'; P[_i] = tuple(_p)
+
+
+# --- Mejoras (29/12/2026, 6:23; plan tras el rechazo de AdSense del 26/12: páginas cortas primero y las de primera página sin clics) ---
+_D = datetime.date
+def _fd(d, y=False):
+    return f"{_DS[d.weekday()]} {d.day} de {_MS[d.month - 1]}" + (f" de {d.year}" if y else "")
+def _nf(x, n=0):
+    return f"{x:,.{n}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+# 1) Calculadora de horas (de las más cortas): horarios habituales con sus horas, horas al mes y al año según la jornada, y valor de la hora extra.
+def _hh_tabla():
+    hs = [("De 9:00 a 18:00 con 1 h para comer", 9 * 60 - 60), ("De 8:00 a 17:00 con 1 h para comer", 8 * 60), ("De 9:00 a 14:00 y de 16:00 a 19:00 (partida)", 8 * 60),
+          ("De 8:00 a 15:00 (continua)", 7 * 60), ("De 7:00 a 15:00 con 30 min sin pagar", 7 * 60 + 30), ("De 8:00 a 14:30 (verano)", 6 * 60 + 30), ("De 22:00 a 6:00 (noche)", 8 * 60)]
+    hm = lambda m: f"{m // 60} h" + (f" {m % 60} min" if m % 60 else "")
+    return "".join(f"<tr><td>{n}</td><td>{hm(m)}</td><td>{hm(m * 5)}</td><td>{_nf(m * 5 * 52 / 12 / 60, 1)} h</td></tr>" for n, m in hs)
+_DL27 = sum(1 for i in range(365) if (_D(2027, 1, 1) + datetime.timedelta(days=i)).weekday() < 5)
+def _hj_tabla():
+    dias = _DL27 - 22 - 12
+    return "".join(f"<tr><td>{_nf(h, 1).replace(',0', '')} h</td><td>{_nf(h / 5, 1).replace(',0', '')} h</td><td>{_nf(h * 52 / 12, 1)} h</td><td>{_nf(h / 5 * dias)} h</td></tr>" for h in (40, 39, 38.5, 37.5, 35, 30, 25, 20)), dias
+_hjt, _hjd = _hj_tabla()
+_hext = 1800 * 14 / (_hjd * 8)
+_add("calculadora-horas", "<h2>Jornada máxima y horas extra en España</h2>", f"""<h2>Cuántas horas son los horarios más habituales</h2>
+<p>Horas trabajadas de los horarios que más se repiten en España, descontando el descanso que no se paga, con 5 días a la semana:</p>
+<div style="overflow-x:auto"><table><tr><th>Horario</th><th>Al día</th><th>A la semana</th><th>Al mes</th></tr>{_hh_tabla()}</table></div>
+<p>El turno de noche de 22:00 a 6:00 son 8 horas aunque cruce la medianoche: la calculadora suma el día siguiente sola. Si tu horario no está, escríbelo arriba con el segundo tramo si haces jornada partida.</p>
+<h2>Horas al mes y al año según tu jornada semanal</h2>
+<p>Las horas al año salen de los {_DL27} días de lunes a viernes que tiene 2027, menos 22 días laborables de vacaciones (los 30 días naturales del Estatuto) y unos 12 festivos que caen entre semana: unos <b>{_hjd} días de trabajo</b>. Tu convenio puede fijar otra jornada anual.</p>
+<div style="overflow-x:auto"><table><tr><th>Jornada semanal</th><th>Al día (5 días)</th><th>Al mes</th><th>Al año (2027, aprox.)</th></tr>{_hjt}</table></div>
+<p>Para el cálculo exacto con los festivos de tu comunidad, mes a mes, usa las <a href="horas-trabajo-2027.html">horas de trabajo de 2027</a> o el <a href="calendario-laboral-2027.html">calendario laboral 2027</a>.</p>
+<h2>Cuánto vale tu hora (y una hora extra)</h2>
+<p>Para saber lo que cobras por hora, divide tu salario bruto anual entre las horas que trabajas al año. Ejemplo: con <b>1.800 € brutos al mes en 14 pagas</b> (25.200 € al año) y jornada de 40 horas, son unas {_hjd * 8:,} horas al año en 2027 y <b>{_nf(_hext, 2)} € brutos por hora</b>. Una hora extra no puede pagarse por debajo de ese valor; tu convenio dice si se paga más. Si este mes haces 10 horas extra, son al menos {_nf(_hext * 10, 2)} € brutos de más en la nómina, o 10 horas de descanso en los cuatro meses siguientes si se compensan así.</p>
+<h2>Jornada máxima y horas extra en España</h2>""".replace(f"{_hjd * 8:,}", _nf(_hjd * 8)))
+_set("calculadora-horas", 4, lambda f: list(f) + [
+    ("¿Cuántas horas son de 9 a 14 y de 16 a 19?", "8 horas: 5 por la mañana (de 9:00 a 14:00) y 3 por la tarde (de 16:00 a 19:00). A la semana, con 5 días, son 40 horas, unas 173 al mes."),
+    ("¿Cuántas horas al año son 40 horas semanales?", f"En 2027, unas {_nf(_hjd * 8)} horas: {_DL27} días de lunes a viernes menos 22 de vacaciones y unos 12 festivos entre semana dan {_hjd} días de 8 horas. Muchos convenios fijan entre 1.750 y 1.800 horas al año.")])
+_seo({'calculadora-horas': ('Calculadora de horas trabajadas: suma horas y horas extra', 'Suma las horas trabajadas entre entrada y salida, con descansos, jornada partida o de noche: total del día, la semana, el mes y el año, y lo que vale tu hora extra.')})
+
+# 2) Calculadora de embarazo (de las más cortas): tabla de fecha probable de parto según la última regla en 2027, semanas en meses y FAQ.
+def _emb_tabla():
+    r = ""
+    for m in range(12):
+        fur = _D(2027, m + 1, 1)
+        fpp, e12, e20 = fur + datetime.timedelta(days=280), fur + datetime.timedelta(weeks=12), fur + datetime.timedelta(weeks=20)
+        r += f"<tr><td>{fur.day} de {_MS[fur.month - 1]} de 2027</td><td>{e12.day} de {_MS[e12.month - 1]}</td><td>{e20.day} de {_MS[e20.month - 1]}</td><td><b>{_fd(fpp, True)}</b></td></tr>"
+    return r
+_fpp1 = _D(2027, 1, 1) + datetime.timedelta(days=280)
+_add("calculadora-embarazo", "<h2>Calendario orientativo de pruebas</h2>", f"""<h2>Fecha probable de parto según tu última regla</h2>
+<p>Si tu última regla empezó el día 1 de cada mes de 2027 y tus ciclos son de 28 días, estas son las fechas que salen con la regla de Naegele (280 días). Para otro día, suma o resta los días de diferencia, o ponlo en la calculadora:</p>
+<div style="overflow-x:auto"><table><tr><th>Primer día de la última regla</th><th>Semana 12</th><th>Semana 20</th><th>Fecha probable de parto</th></tr>{_emb_tabla()}</table></div>
+<h2>Semanas de embarazo en meses</h2>
+<p>Las semanas no encajan exactas en meses, por eso cada guía da tablas algo distintas. Esta es la equivalencia más usada:</p>
+<table><tr><th>Mes</th><th>Semanas</th><th>Trimestre</th></tr>
+<tr><td>1.º mes</td><td>1 a 4</td><td rowspan="3">Primero</td></tr><tr><td>2.º mes</td><td>5 a 8</td></tr><tr><td>3.º mes</td><td>9 a 13</td></tr>
+<tr><td>4.º mes</td><td>14 a 17</td><td rowspan="3">Segundo</td></tr><tr><td>5.º mes</td><td>18 a 22</td></tr><tr><td>6.º mes</td><td>23 a 27</td></tr>
+<tr><td>7.º mes</td><td>28 a 31</td><td rowspan="3">Tercero</td></tr><tr><td>8.º mes</td><td>32 a 35</td></tr><tr><td>9.º mes</td><td>36 a 40</td></tr></table>
+<p>Para contar los días que faltan hasta la fecha probable de parto, usa la <a href="cuantos-dias-faltan.html">cuenta atrás</a>; para saber qué día de la semana cae, la calculadora de <a href="que-dia-de-la-semana.html">día de la semana</a>.</p>
+<h2>Calendario orientativo de pruebas</h2>""")
+_set("calculadora-embarazo", 4, lambda f: list(f) + [
+    ("Si mi última regla fue el 1 de enero de 2027, ¿cuándo salgo de cuentas?", f"Con ciclos de 28 días, la fecha probable de parto es el {_fd(_fpp1, True)}: 280 días después. La semana 12 sería a finales de marzo y la 20, a mediados de mayo. Tu matrona puede ajustarla con la primera ecografía."),
+    ("¿De cuántos meses estoy si estoy de 16 semanas?", "Estás en el cuarto mes (semanas 14 a 17), ya en el segundo trimestre. A las 20 semanas estarías a mitad de embarazo, en el quinto mes.")])
+
+# 3) Qué día de la semana (614 impresiones en posición 8,2 y 0 clics): la tabla de fines de semana se rehace con la fecha de generación
+#    (antes, fija de diciembre y enero) y se añade otra con las fechas señaladas de 2027.
+_EVQ = {_D(2027, 1, 1): "Año Nuevo", _D(2027, 1, 6): "Reyes", _D(2027, 1, 17): "San Antón", _D(2027, 2, 9): "Martes de Carnaval", _D(2027, 2, 14): "San Valentín",
+        _D(2027, 3, 19): "San José y Día del Padre", _D(2027, 3, 25): "Jueves Santo", _D(2027, 3, 26): "Viernes Santo", _D(2027, 3, 29): "Lunes de Pascua"}
+def _fs_tabla():
+    hoy = _D.today(); s = hoy + datetime.timedelta(days=(5 - hoy.weekday()) % 7 or 7)
+    r = ""
+    for _ in range(8):
+        d = s + datetime.timedelta(days=1)
+        cerca = [f"{n} ({_DS[x.weekday()]} {x.day})" for x, n in _EVQ.items() if s - datetime.timedelta(days=2) <= x <= d + datetime.timedelta(days=1)]
+        r += f"<tr><td>{s.day} de {_MS[s.month - 1]}</td><td>{d.day} de {_MS[d.month - 1]}</td><td>{'; '.join(cerca) if cerca else '—'}</td></tr>"
+        s += datetime.timedelta(days=7)
+    return r
+def _fs_fix(b):
+    i = b.index("<h2>Fines de semana de diciembre de 2026 y enero de 2027</h2>"); j = b.index("</table>", i) + len("</table>")
+    return b[:i] + "<h2>Los próximos fines de semana y qué fiestas tienen cerca</h2>\n<table><tr><th>Sábado</th><th>Domingo</th><th>Fiestas cerca</th></tr>" + _fs_tabla() + "</table>" + b[j:]
+_set("que-dia-de-la-semana", 3, _fs_fix)
+_s27 = [("Día del Padre (San José)", _D(2027, 3, 19)), ("Domingo de Ramos", _D(2027, 3, 21)), ("Día de la Madre (primer domingo de mayo)", _D(2027, 5, 2)),
+        ("San Juan", _D(2027, 6, 24)), ("Santiago Apóstol", _D(2027, 7, 25)), ("Asunción", _D(2027, 8, 15)), ("Halloween", _D(2027, 10, 31)),
+        ("Black Friday", _D(2027, 11, 26)), ("Nochebuena", _D(2027, 12, 24)), ("Nochevieja", _D(2027, 12, 31))]
+_add("que-dia-de-la-semana", "<h2>¿Por qué cada año cambia el día?</h2>", """<h2>Qué día cae cada fecha señalada de 2027</h2>
+<div style="overflow-x:auto"><table><tr><th>Fecha</th><th>Día de la semana</th></tr>""" + "".join(
+    f"<tr><td>{n}: {d.day} de {_MS[d.month - 1]}</td><td>{_DS[d.weekday()]}</td></tr>" for n, d in _s27) + """</table></div>
+<p>En 2027 Nochebuena y Nochevieja caen en viernes, y el 25 de diciembre en sábado. Para ver qué festivos te tocan en tu comunidad, mira el <a href="calendario-laboral-2027.html">calendario laboral 2027</a> o imprime el <a href="calendario-2027-imprimir.html">calendario 2027</a> con ellos marcados.</p>
+<h2>¿Por qué cada año cambia el día?</h2>""")
+_seo({'que-dia-de-la-semana': ('¿Qué día cae? Día de la semana de cualquier fecha (2027)', 'Reyes 2027 cae en miércoles, San Valentín en domingo y Jueves Santo el 25 de marzo. Mira qué día de la semana cae cualquier fecha, tu cumpleaños o el sábado que viene.')})
