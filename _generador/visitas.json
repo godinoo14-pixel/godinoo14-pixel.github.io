@@ -469,7 +469,7 @@
    },
    "calculadoradias.es": {
     "vistas": 3,
-    "unicos": null
+    "unicos": 0
    },
    "gastoluz.es": {
     "vistas": 2,
@@ -483,7 +483,7 @@
    },
    "calculadoradias.es": {
     "vistas": 43,
-    "unicos": 0
+    "unicos": null
    },
    "gastoluz.es": {
     "vistas": 3,
@@ -622,80 +622,94 @@
     "unicos": 0
    },
    "calculadoradias.es": {
-    "vistas": 27,
+    "vistas": 28,
     "unicos": 0
    },
    "gastoluz.es": {
     "vistas": 3,
     "unicos": 0
    }
+  },
+  "2026-12-29": {
+   "cochecuentas.es": {
+    "vistas": 39,
+    "unicos": 1
+   },
+   "calculadoradias.es": {
+    "vistas": 19,
+    "unicos": 0
+   },
+   "gastoluz.es": {
+    "vistas": 6,
+    "unicos": 0
+   }
   }
  },
  "total": {
-  "cochecuentas.es": 347,
-  "calculadoradias.es": 343,
-  "gastoluz.es": 152
+  "cochecuentas.es": 384,
+  "calculadoradias.es": 360,
+  "gastoluz.es": 153
  },
  "paginas_desde_siempre": {
   "cochecuentas.es": {
-   "index": 117,
+   "index": 123,
    "matriculaciones": 56,
-   "historial-coche-matricula": 34,
-   "calculadora-alcoholemia": 25,
+   "historial-coche-matricula": 40,
+   "calculadora-alcoholemia": 27,
+   "gasolineras-baratas": 15,
    "ultima-matricula": 14,
-   "gasolineras-baratas": 13,
+   "cuota-financiacion-coche": 12,
+   "contrato-compraventa-coche": 12,
    "llenar-deposito": 12,
-   "cuota-financiacion-coche": 11,
-   "contrato-compraventa-coche": 11,
+   "equivalencia-neumaticos": 9,
    "transferencia-coche": 9,
    "kilometraje-dietas": 9,
-   "equivalencia-neumaticos": 8,
+   "coste-por-km": 8,
    "que-coche-me-puedo-permitir": 8,
+   "contrato-senal-coche": 8,
+   "calculadora-anticongelante": 8,
    "coche-o-tren": 8,
-   "coste-por-km": 7,
+   "electrico-vs-gasolina": 7,
    "depreciacion-coche": 7,
-   "contrato-senal-coche": 7,
+   "coste-viaje-coche": 7,
    "autonomia-coche-electrico-invierno": 7,
-   "calculadora-anticongelante": 7,
-   "electrico-vs-gasolina": 6,
-   "coste-viaje-coche": 6,
-   "cuando-cambiar-neumaticos": 6,
+   "cuando-cambiar-neumaticos": 7,
+   "renting-vs-compra": 6,
+   "impuesto-matriculacion": 6,
+   "consumo-real-coche": 6,
+   "guia-comprar-coche-segunda-mano": 6,
    "sobre-nosotros": 6,
-   "renting-vs-compra": 5,
-   "impuesto-matriculacion": 5,
+   "coste-anual-coche": 5,
    "multa-exceso-velocidad": 5,
-   "consumo-real-coche": 5,
+   "impuesto-circulacion": 5,
    "distancia-frenado": 5,
+   "cuando-pasar-itv": 5,
    "radar-de-tramo": 5,
-   "guia-comprar-coche-segunda-mano": 5,
-   "coste-anual-coche": 4,
-   "impuesto-circulacion": 4,
-   "cuando-pasar-itv": 4,
+   "tiempo-viaje-coche": 5,
+   "guia-viaje-coche-navidad": 5,
+   "guia-multa-trafico": 5,
    "recuperar-puntos-carnet": 4,
-   "plazo-pronto-pago-multa": 4,
-   "guia-viaje-coche-navidad": 4,
-   "guia-multa-trafico": 4,
-   "tiempo-viaje-coche": 3
+   "plazo-pronto-pago-multa": 4
   },
   "calculadoradias.es": {
-   "index": 66,
-   "premio-loteria-navidad": 26,
-   "dias-entre-fechas": 22,
-   "dias-habiles": 22,
-   "cuantos-dias-faltan": 22,
-   "que-dia-de-la-semana": 21,
-   "calcular-edad": 20,
-   "calcular-finiquito": 18,
-   "calculadora-vacaciones": 17,
-   "edad-perro-gato": 17,
+   "index": 69,
+   "premio-loteria-navidad": 27,
+   "dias-entre-fechas": 24,
+   "dias-habiles": 23,
+   "cuantos-dias-faltan": 23,
+   "calcular-edad": 22,
+   "que-dia-de-la-semana": 22,
+   "calculadora-vacaciones": 19,
+   "calcular-finiquito": 19,
+   "edad-perro-gato": 18,
    "semana-del-ano": 16,
    "calendario-laboral-2027": 16,
    "paga-extra-navidad": 16,
    "sumar-dias": 15,
-   "hora-amanecer-anochecer": 14,
-   "calcular-antiguedad-laboral": 14,
+   "hora-amanecer-anochecer": 15,
+   "calcular-antiguedad-laboral": 15,
+   "calculadora-horas": 14,
    "calcular-dias-cotizados": 14,
-   "calculadora-horas": 13,
    "puentes-2027": 13,
    "fases-luna": 13,
    "calculadora-jubilacion": 12,
@@ -728,6 +742,7 @@
    "consumo-freidora-aire": 11,
    "consumo-luces-navidad": 11,
    "bateria-placas-solares": 11,
+   "consumo-deshumidificador": 10,
    "consumo-frigorifico": 10,
    "consumo-aerotermia": 10,
    "consumo-estufa-pellets": 10,
@@ -740,7 +755,6 @@
    "calculadora-placas-solares": 9,
    "consumo-secadora": 9,
    "consumo-manta-electrica": 9,
-   "consumo-deshumidificador": 9,
    "consumo-induccion-vitroceramica": 9,
    "pvpc-o-tarifa-fija": 9,
    "consumo-consola-ordenador": 9,
@@ -753,5 +767,5 @@
    "guia-entender-factura-luz": 3
   }
  },
- "actualizado": "2026-12-29 13:27"
+ "actualizado": "2026-12-30 12:50"
 }
