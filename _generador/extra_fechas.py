@@ -2060,3 +2060,87 @@ _add("que-dia-de-la-semana", "<h2>¿Por qué cada año cambia el día?</h2>", ""
 <p>En 2027 Nochebuena y Nochevieja caen en viernes, y el 25 de diciembre en sábado. Para ver qué festivos te tocan en tu comunidad, mira el <a href="calendario-laboral-2027.html">calendario laboral 2027</a> o imprime el <a href="calendario-2027-imprimir.html">calendario 2027</a> con ellos marcados.</p>
 <h2>¿Por qué cada año cambia el día?</h2>""")
 _seo({'que-dia-de-la-semana': ('¿Qué día cae? Día de la semana de cualquier fecha (2027)', 'Reyes 2027 cae en miércoles, San Valentín en domingo y Jueves Santo el 25 de marzo. Mira qué día de la semana cae cualquier fecha, tu cumpleaños o el sábado que viene.')})
+
+
+# --- Mejoras (01/01/2027, 6:23; plan AdSense tras el rechazo del 26/12: páginas más cortas primero) ---
+# 1) Indemnización por despido (una de las más cortas): título 2027, tabla de indemnizaciones por años y salario (arts. 53 y 56 ET: 33 días con
+#    tope de 24 mensualidades y 20 días con tope de 12; salario diario = bruto anual / 365), ejemplo con tiempo anterior al 12/02/2012 y qué hacer
+#    al recibir la carta (20 días hábiles, art. 59.3 ET y art. 103 LRJS).
+def _ind_tabla():
+    r = ""
+    for an in (1, 3, 5, 10, 15):
+        r += f"<tr><td>{an} {'año' if an == 1 else 'años'}</td>"
+        for sal in (20000, 30000, 40000):
+            sd = sal / 365
+            imp = min(sd * 33 * an, sal * 2); obj = min(sd * 20 * an, sal)
+            r += f"<td>{_nf(imp)} € / {_nf(obj)} €</td>"
+        r += "</tr>"
+    return r
+def _ind_pre():
+    sd = 30000 / 365
+    m1 = 24   # del 1/3/2010 al 11/2/2012: 1 año, 11 meses y 11 días -> 24 meses (la fracción de mes cuenta como mes)
+    m2 = 180  # del 12/2/2012 al 31/1/2027: 14 años, 11 meses y 20 días -> 180 meses
+    d1 = 45 * m1 / 12; d2 = 33 * m2 / 12
+    return d1, d2, sd, (d1 + d2) * sd
+_d1, _d2, _sdp, _tp = _ind_pre()
+_add("indemnizacion-despido", "<h2>Impuestos, plazos y finiquito</h2>", f"""<h2>¿Cuánto me corresponde? Tabla de indemnizaciones en 2027</h2>
+<p>Indemnización por <b>despido improcedente / despido objetivo</b> según los años trabajados y el salario bruto anual (con pagas extra), para contratos que empezaron después del 12 de febrero de 2012:</p>
+<div style="overflow-x:auto"><table><tr><th>Antigüedad</th><th>20.000 € al año</th><th>30.000 € al año</th><th>40.000 € al año</th></tr>{_ind_tabla()}</table></div>
+<p>Con un salario de 30.000 €, cada año trabajado suma unos <b>2.712 € si el despido es improcedente</b> y unos <b>1.644 € si es objetivo</b>. La diferencia entre uno y otro es la razón por la que tantos despidos objetivos acaban en conciliación: si la empresa no demuestra la causa económica, técnica, organizativa o de producción, el despido se declara improcedente y hay que pagar la diferencia.</p>
+<h2>Si empezaste a trabajar antes del 12 de febrero de 2012</h2>
+<p>La reforma laboral de 2012 bajó la indemnización por despido improcedente de 45 a 33 días por año, pero solo para el tiempo trabajado desde entonces. El tiempo anterior se sigue pagando a 45 días. Ejemplo: alta el 1 de marzo de 2010, despido improcedente el 31 de enero de 2027 y 30.000 € brutos al año (salario diario de {_nf(_sdp, 2)} €):</p>
+<table><tr><th>Tramo</th><th>Meses (redondeando al alza)</th><th>Días de indemnización</th></tr>
+<tr><td>Hasta el 11/02/2012, a 45 días por año</td><td>24</td><td>{_nf(_d1, 2)}</td></tr>
+<tr><td>Desde el 12/02/2012, a 33 días por año</td><td>180</td><td>{_nf(_d2, 2)}</td></tr>
+<tr><td><b>Total</b></td><td>204</td><td><b>{_nf(_d1 + _d2, 2)} días: {_nf(_tp)} €</b></td></tr></table>
+<p>Como los días no pasan de 720, el tope es el de 24 mensualidades. Si solo con el tramo anterior a 2012 ya superaras 720 días, el tope sube hasta ese importe, con un máximo de 42 mensualidades.</p>
+<h2>Qué hacer al recibir la carta de despido</h2>
+<ol><li><b>Firma como «no conforme»</b> (o «recibí, no conforme»): firmar solo acredita que la has recibido, no que estés de acuerdo.</li>
+<li><b>Comprueba la fecha de efectos y la antigüedad</b> que pone la carta; si la antigüedad está mal, la indemnización también. Puedes calcular la tuya con la <a href="calcular-antiguedad-laboral.html">calculadora de antigüedad</a>.</li>
+<li><b>Revisa el finiquito antes de firmarlo</b>: salario de los días trabajados del mes, vacaciones no disfrutadas y parte de las pagas extra. Haz la cuenta en la <a href="calcular-finiquito.html">calculadora del finiquito</a>.</li>
+<li><b>Tienes 20 días hábiles</b> (sin sábados, domingos ni festivos) para presentar la papeleta de conciliación si quieres reclamar. Es un plazo de caducidad: si se pasa, ya no se puede reclamar.</li>
+<li><b>Pide el paro</b> en los 15 días hábiles siguientes al despido; mira cuánto te corresponde en la <a href="calcular-paro.html">calculadora del paro</a>.</li></ol>
+<h2>Impuestos, plazos y finiquito</h2>""")
+_set("indemnizacion-despido", 4, lambda f: list(f) + [
+    ("¿Cuánto es la indemnización por 10 años trabajados?", "Con 30.000 € brutos al año, unos 27.123 € si el despido es improcedente (33 días por año) y unos 16.438 € si es objetivo (20 días por año). Si parte de esos años son anteriores al 12 de febrero de 2012, ese tramo se paga a 45 días por año."),
+    ("¿Cuánto tiempo tengo para reclamar un despido?", "20 días hábiles desde el día siguiente a la fecha de efectos del despido, sin contar sábados, domingos ni festivos. En ese plazo hay que presentar la papeleta de conciliación; si no hay acuerdo, se presenta la demanda en el juzgado de lo social.")])
+_seo({'indemnizacion-despido': ('Calcular indemnización por despido 2027: tabla y calculadora', 'Calcula tu indemnización por despido improcedente (33 días por año) u objetivo (20 días) con tu antigüedad y salario. Tabla por años trabajados y qué hacer con la carta.')})
+
+# 2) Semana Santa 2027 (corta; búsqueda que crece desde enero): cuántos días de vacaciones hacen falta según la comunidad (festivos del BOE-A-2026-21254)
+#    y fechas de Carnaval 2027 (martes 9/2, 47 días antes del 28/3).
+_add("semana-santa", "<h2>Cómo se calcula la fecha de Semana Santa</h2>", """<h2>Semana Santa 2027: cuántos días de vacaciones necesitas</h2>
+<p>Con el Jueves y el Viernes Santo festivos, pedir <b>tres días</b> basta para tener nueve seguidos. Depende de qué festivos tenga tu comunidad:</p>
+<div style="overflow-x:auto"><table><tr><th>Festivos de tu comunidad</th><th>Días que pides</th><th>Días seguidos libres</th></tr>
+<tr><td>Jueves y Viernes Santo (Madrid, Andalucía, Castilla y León, Galicia y la mayoría)</td><td>Lunes 22 a miércoles 24 de marzo (3)</td><td>Del sábado 20 al domingo 28: <b>9 días</b></td></tr>
+<tr><td>Jueves, Viernes y Lunes de Pascua (Illes Balears, Navarra, País Vasco, La Rioja)</td><td>Lunes 22 a miércoles 24 de marzo (3)</td><td>Del sábado 20 al lunes 29: <b>10 días</b></td></tr>
+<tr><td>Viernes Santo y Lunes de Pascua (Cataluña, Comunitat Valenciana)</td><td>Lunes 22 a jueves 25 de marzo (4)</td><td>Del sábado 20 al lunes 29: <b>10 días</b></td></tr>
+<tr><td>Cualquier comunidad, la semana de Pascua</td><td>Martes 30 de marzo a viernes 2 de abril (4 o 3)</td><td>Del jueves 25 o viernes 26 al domingo 4 de abril: <b>10-11 días</b></td></tr></table></div>
+<p>Si tu convenio cuenta las vacaciones en días naturales y no laborables, pedir una semana completa de lunes a domingo consume siete días aunque haya festivos dentro. Cuenta los días laborables exactos de tu petición con la <a href="dias-habiles.html">calculadora de días hábiles</a> y mira los demás puentes del año en <a href="puentes-2027.html">puentes de 2027</a>. Las vacaciones escolares de Semana Santa las fija cada comunidad en su calendario escolar: no siempre coinciden con los festivos laborales.</p>
+<p><b>Otras fechas de 2027 que dependen de la Pascua:</b> el martes de Carnaval es el <b>9 de febrero</b> y el Miércoles de Ceniza, el 10 de febrero; Pentecostés cae el 16 de mayo y el Corpus Christi, el jueves 27 de mayo.</p>
+<h2>Cómo se calcula la fecha de Semana Santa</h2>""")
+_set("semana-santa", 4, lambda f: list(f) + [
+    ("¿Cuántos días de vacaciones necesito para Semana Santa 2027?", "Tres: del lunes 22 al miércoles 24 de marzo. Con el Jueves y el Viernes Santo festivos y los fines de semana, tienes nueve días seguidos, del 20 al 28 de marzo. En Cataluña y la Comunitat Valenciana, donde el Jueves Santo no es festivo, hacen falta cuatro para tener diez días, hasta el Lunes de Pascua."),
+    ("¿Cuándo es Carnaval en 2027?", "El martes de Carnaval es el 9 de febrero de 2027 y el Miércoles de Ceniza, el 10. Se calculan desde el Domingo de Resurrección (28 de marzo): 47 y 46 días antes.")])
+
+# 3) Cuenta atrás: el H1 sigue la temporada, igual que el título (hasta ahora decía Navidad todo el año).
+def _cd_sel(v):
+    def f(body):
+        o = f'<option value="{v}">'; assert o in body
+        return body.replace(' selected>', '>').replace(o, f'<option value="{v}" selected>', 1)
+    return f
+if datetime.date(2027, 1, 1) <= _hoy <= datetime.date(2027, 1, 6):
+    _set("cuantos-dias-faltan", 5, "¿Cuántos días faltan para Reyes? Cuenta atrás en directo")
+    _set("cuantos-dias-faltan", 3, _cd_sel("01-06"))
+elif datetime.date(2027, 1, 7) <= _hoy <= datetime.date(2027, 3, 25):
+    _set("cuantos-dias-faltan", 5, "¿Cuántos días faltan para Semana Santa? Cuenta atrás en directo")
+    _set("cuantos-dias-faltan", 3, _cd_sel("ss"))
+_seo({'calculadora-vacaciones': ('¿Cuántos días de vacaciones me quedan? Calculadora 2027', 'Calcula los días de vacaciones que te corresponden en 2027 según lo trabajado, los que te quedan de 2026 y cuándo caducan. Días naturales o laborables.'),
+      'calcular-finiquito': ('Calcular finiquito 2027: vacaciones, pagas y días', 'Calcula tu finiquito en 2027: salario de los días trabajados, vacaciones no disfrutadas y parte proporcional de las pagas extra. Con ejemplo y qué revisar antes de firmar.')})
+
+# 4) «Lo más buscado» de enero: Niño y Reyes hasta el 6/1, calendario 2027, puentes y Semana Santa.
+import re as _re_f
+_chf = ('<a href="premio-loteria-navidad.html">Lotería del Niño</a><a href="cuantos-dias-faltan.html">Días para Reyes</a>'
+    '<a href="calendario-2027-imprimir.html">Calendario 2027 para imprimir</a><a href="calendario-laboral-2027.html">Calendario laboral 2027</a>'
+    '<a href="puentes-2027.html">Puentes 2027</a><a href="semana-santa.html">Semana Santa 2027</a><a href="dias-entre-fechas.html">Días entre fechas</a>')
+S['home_intro'] = _re_f.sub(r'(<nav class="share" aria-label="Lo más buscado estos días"><span>Lo más buscado estos días:</span>).*?(</nav>)', lambda m: m.group(1) + _chf + m.group(2), S['home_intro'], count=1, flags=_re_f.S)
+S['home_hero'] = _re_f.sub(r'(<nav class="hchips" aria-label="Lo más buscado estos días"><span>Lo más buscado:</span>).*?(</nav>)', lambda m: m.group(1) + _chf + m.group(2), S['home_hero'], count=1, flags=_re_f.S)

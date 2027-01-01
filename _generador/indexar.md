@@ -4,6 +4,9 @@ La tarea "Revisar AdSense y Search Console" pide la indexación (Inspección de 
 La tarea de gestión diaria añade aquí las páginas nuevas o muy mejoradas (al principio de la lista de su web).
 
 ## cochecuentas.es
+- https://cochecuentas.es/multa-exceso-velocidad.html · muy mejorada 2027-01-01
+- https://cochecuentas.es/contrato-compraventa-coche.html · muy mejorada 2027-01-01
+- https://cochecuentas.es/ · muy mejorada 2027-01-01
 - https://cochecuentas.es/tiempo-viaje-coche.html · muy mejorada 2026-12-29
 - https://cochecuentas.es/kilometraje-dietas.html · muy mejorada 2026-12-29
 - https://cochecuentas.es/transferencia-coche.html · muy mejorada 2026-12-25
@@ -26,6 +29,9 @@ La tarea de gestión diaria añade aquí las páginas nuevas o muy mejoradas (al
 - https://cochecuentas.es/coche-o-tren.html · pedida 2026-12-10
 
 ## calculadoradias.es
+- https://calculadoradias.es/indemnizacion-despido.html · muy mejorada 2027-01-01
+- https://calculadoradias.es/semana-santa.html · muy mejorada 2027-01-01
+- https://calculadoradias.es/cuantos-dias-faltan.html · muy mejorada 2027-01-01
 - https://calculadoradias.es/que-dia-de-la-semana.html · muy mejorada 2026-12-29
 - https://calculadoradias.es/calculadora-horas.html · muy mejorada 2026-12-29
 - https://calculadoradias.es/calculadora-embarazo.html · muy mejorada 2026-12-29
@@ -50,6 +56,8 @@ La tarea de gestión diaria añade aquí las páginas nuevas o muy mejoradas (al
 - https://calculadoradias.es/calcular-edad.html · pedida 2026-12-14
 
 ## gastoluz.es
+- https://gastoluz.es/calcular-factura-gas.html · muy mejorada 2027-01-01
+- https://gastoluz.es/consumo-calefaccion-gas.html · muy mejorada 2027-01-01
 - https://gastoluz.es/precio-luz-hoy.html · muy mejorada 2026-12-29
 - https://gastoluz.es/consumo-manta-electrica.html · muy mejorada 2026-12-29
 - https://gastoluz.es/consumo-horno-electrico.html · muy mejorada 2026-12-25

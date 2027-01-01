@@ -827,7 +827,7 @@ P.append(("consumo-aerotermia", "¿Cuánto gasta la aerotermia al mes? Consumo y
 <tr><td>90 m², aislamiento medio</td><td>8.910 kWh</td><td>2.670 kWh</td><td>534 €</td></tr>
 <tr><td>120 m², aislamiento medio</td><td>11.310 kWh</td><td>3.350 kWh</td><td>671 €</td></tr>
 <tr><td>150 m², poco aislamiento</td><td>19.710 kWh</td><td>5.750 kWh</td><td>1.151 €</td></tr></table>
-<h2>Aerotermia o caldera de gas: cuál sale más barata</h2><p>La caldera de gas convierte casi todo el gas en calor (80-95 %), mientras que la aerotermia da 3-4 kWh de calor por cada kWh de luz. Pero el kWh de luz es bastante más caro que el de gas: la tarifa regulada de gas (TUR) desde el 1 de octubre de 2026 cuesta entre 4,7 y 5,3 céntimos por kWh sin impuestos, más un término fijo de 3,83 a 19,32 € al mes según el consumo (Resolución de 30 de septiembre de 2026, BOE-A-2026-20389). Con estos precios, la aerotermia ahorra algo cada año, más cuanto más frío haga y peor aislada esté la casa, pero la diferencia de precio de la instalación tarda muchos años en recuperarse.</p>
+<h2>Aerotermia o caldera de gas: cuál sale más barata</h2><p>La caldera de gas convierte casi todo el gas en calor (80-95 %), mientras que la aerotermia da 3-4 kWh de calor por cada kWh de luz. Pero el kWh de luz es bastante más caro que el de gas: la tarifa regulada de gas (TUR) desde el 1 de enero de 2027 cuesta entre 5,2 y 5,8 céntimos por kWh sin impuestos, más un término fijo de 3,82 a 19,28 € al mes según el consumo (BOE-A-2026-27477). Con estos precios, la aerotermia ahorra algo cada año, más cuanto más frío haga y peor aislada esté la casa, pero la diferencia de precio de la instalación tarda muchos años en recuperarse.</p>
 <p>Donde la aerotermia gana claramente es <b>frente a los radiadores eléctricos o el gasóleo</b>, en casas con suelo radiante o radiadores de baja temperatura y cuando se combina con <a href="calculadora-placas-solares.html">placas solares</a>, que abaratan mucho el kWh de luz. Con radiadores convencionales a alta temperatura el SCOP baja y el ahorro también.</p>
 <h2>Consejos para que la aerotermia gaste menos</h2><ul><li>Mantén una temperatura constante (19-21 °C) en vez de apagar y encender: la bomba de calor rinde mejor trabajando suave muchas horas.</li><li>Baja la temperatura de impulsión del agua lo máximo que permita tu casa: cada grado menos sube el rendimiento.</li><li>Programa el agua caliente en las horas más baratas y más templadas del día, a mediodía. Míralas en el <a href="precio-luz-hoy.html">precio de la luz hoy por horas</a>.</li><li>Revisa tu <a href="potencia-contratada.html">potencia contratada</a>: con aerotermia suele hacer falta algo más, sobre todo si también cocinas con inducción.</li></ul>
 <p>¿Calientas solo una habitación? Compara un radiador, una estufa de butano y el aire acondicionado en <a href="estufa-butano-vs-electrica.html">butano o eléctrica</a> o calcula el <a href="coste-calefaccion-electrica.html">coste de la calefacción eléctrica</a>.</p>""",
@@ -836,7 +836,7 @@ P.append(("consumo-aerotermia", "¿Cuánto gasta la aerotermia al mes? Consumo y
  ("¿Qué sale más barato, la aerotermia o el gas natural?", "Con la tarifa regulada de gas de octubre de 2026 y la luz a unos 0,20 €/kWh, la aerotermia suele gastar algo menos al año que una caldera de gas, sobre todo frente a calderas antiguas, pero el ahorro anual es moderado y la instalación cuesta bastante más. Frente a radiadores eléctricos o gasóleo, la aerotermia ahorra mucho más."),
  ("¿Cuánta potencia necesito contratar con aerotermia?", "Una aerotermia doméstica consume, trabajando, entre 1,5 y 3 kW eléctricos según su tamaño. Súmalo a lo que ya usas a la vez (horno, inducción, lavadora): muchas casas con aerotermia contratan entre 5 y 7 kW.")],
 "¿Cuánto gasta la aerotermia?",
-"""const TUR=[[5000,3.83,0.05252590],[15000,8.17,0.05042762],[50000,19.32,0.04698799]],IEH=0.00234;
+"""const TUR=[[5000,3.82,0.05792174],[15000,8.15,0.05582347],[50000,19.28,0.05238384]],IEH=0.00234;
 function gas(k){const t=TUR.find(x=>k<=x[0])||TUR[2];return (t[1]*12+k*(t[2]+IEH))*1.21;}
 function hm(x){return nf(Math.round(x/10)*10,0)+' kWh';}
 document.getElementById('em').addEventListener('change',()=>{document.getElementById('sc').value=document.getElementById('em').value.replace('.',',');calc();});
@@ -851,7 +851,7 @@ const ah=cg-ca;h+=ah>0?'Frente al gas, la aerotermia te ahorra <b>'+eur(ah)+' al
 show('r',h);}
 document.querySelectorAll('.card input,.card select').forEach(x=>{if(x.id!='em')x.addEventListener(x.tagName=='SELECT'?'change':'input',()=>calc());});
 fetch('pvpc.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{const k=Object.keys(j.dias).sort(),d=new Date(),t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),H=j.dias[t]||j.dias[k[k.length-1]];if(!H||H.length<20)return;
-const m=H.reduce((a,x)=>a+x[1],0)/H.length*1.0511*1.21;document.getElementById('p').value=m.toFixed(3).replace('.',',');document.getElementById('pn').innerHTML='Precio de la luz: media de '+(j.dias[t]?'hoy':'el último día disponible')+' de la tarifa regulada (PVPC, Red Eléctrica) con impuesto eléctrico e IVA. El PVPC cambia cada día: si tienes una tarifa fija, pon el precio de tu factura. Gas: tarifa TUR desde el 1/10/2026 (BOE-A-2026-20389) con impuesto de hidrocarburos e IVA, sin alquiler del contador.';calc();}).catch(()=>{});
+const m=H.reduce((a,x)=>a+x[1],0)/H.length*1.0511*1.21;document.getElementById('p').value=m.toFixed(3).replace('.',',');document.getElementById('pn').innerHTML='Precio de la luz: media de '+(j.dias[t]?'hoy':'el último día disponible')+' de la tarifa regulada (PVPC, Red Eléctrica) con impuesto eléctrico e IVA. El PVPC cambia cada día: si tienes una tarifa fija, pon el precio de tu factura. Gas: tarifa TUR desde el 1/1/2027 (BOE-A-2026-27477) con impuesto de hidrocarburos e IVA, sin alquiler del contador.';calc();}).catch(()=>{});
 calc();"""))
 for _k, _t in enumerate(P):
     if _t[0] in ("coste-calefaccion-electrica", "estufa-butano-vs-electrica", "calculadora-placas-solares"):
@@ -1017,8 +1017,8 @@ for _k, _t in enumerate(P):
 # OJO: la TUR se revisa cada trimestre. Desde el 1/1/2027 hay que poner los precios de la nueva resolución en TURG (y en consumo-aerotermia) en cuanto la publique el BOE.
 S['tools'].insert(2, ("calcular-factura-gas", "Calcula tu factura del gas", "Simulador con la tarifa regulada TUR o el precio de tu compañía: término fijo, consumo, impuesto e IVA.", ""))
 S['aff']["calcular-factura-gas"] = ext("https://comparador.cnmc.gob.es/", "Comparador oficial de tarifas de gas y luz (CNMC)") + amz("termostato inteligente caldera", "Termostatos programables para la caldera") + amz("valvula termostatica radiador", "Válvulas termostáticas para radiadores")
-P.append(("calcular-factura-gas", "Calcular factura del gas: simulador con la tarifa TUR de 2026 | GastoLuz",
-"Calcula tu factura del gas natural con la tarifa regulada TUR vigente (oct.-dic. 2026) o el precio de tu compañía: término fijo, consumo en kWh o m³, impuesto de hidrocarburos, alquiler del contador e IVA.",
+P.append(("calcular-factura-gas", "Calcular factura del gas: simulador con la tarifa TUR de enero de 2027 | GastoLuz",
+"Calcula tu factura del gas natural con la tarifa regulada TUR vigente (enero-marzo de 2027, +10,7 % en la TUR 2) o el precio de tu compañía: término fijo, consumo en kWh o m³, impuesto de hidrocarburos, alquiler del contador e IVA.",
 """<p class="lead">Pon los kWh (o los m³) de tu factura y los días que abarca. Calculamos lo que pagas con la <b>tarifa regulada de gas (TUR)</b> vigente y, si pones el precio de tu compañía, cuánto te ahorrarías o pagarías de más con cada una.</p>
 <div class="card"><div class="row"><div><label for="kw">Consumo de la factura (kWh)</label><input id="kw" inputmode="decimal" value="900"></div>
 <div><label for="di">Días de la factura</label><input id="di" inputmode="numeric" value="60"></div>
@@ -1028,24 +1028,24 @@ P.append(("calcular-factura-gas", "Calcular factura del gas: simulador con la ta
 <div><label for="al">Alquiler del contador (€/mes, en tu factura)</label><input id="al" inputmode="decimal" value="0"></div>
 <div><label for="pf">Tu compañía: término fijo (€/mes, opcional)</label><input id="pf" inputmode="decimal" placeholder="p. ej. 9,50"></div>
 <div><label for="pv">Tu compañía: precio del kWh (€, opcional)</label><input id="pv" inputmode="decimal" placeholder="p. ej. 0,075"></div></div>
-<p class="note">Si escribes los m³, los pasamos a kWh con el factor de conversión de tu factura (suele estar entre 10,5 y 12 kWh/m³). Los precios de la TUR ya están puestos: son los del BOE para el 1 de octubre al 31 de diciembre de 2026.</p>
+<p class="note">Si escribes los m³, los pasamos a kWh con el factor de conversión de tu factura (suele estar entre 10,5 y 12 kWh/m³). Los precios de la TUR ya están puestos: son los del BOE para el 1 de enero al 31 de marzo de 2027.</p>
 <button onclick="calc()">Calcular factura</button><div class="res" id="r" aria-live="polite"></div></div>
-<h2>Precio del gas con la tarifa regulada (TUR)</h2><p>La TUR es el precio del gas que fija el Gobierno cada tres meses y que solo ofrecen las comercializadoras de último recurso. Del <b>1 de octubre al 31 de diciembre de 2026</b> estos son sus precios sin impuestos, según la <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20389" rel="noopener" target="_blank">Resolución de 30 de septiembre de 2026 (BOE-A-2026-20389)</a>:</p>
+<h2>Precio del gas con la tarifa regulada (TUR)</h2><p>La TUR es el precio del gas que fija el Gobierno cada tres meses y que solo ofrecen las comercializadoras de último recurso. Del <b>1 de enero al 31 de marzo de 2027</b> estos son sus precios sin impuestos, según la <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27477" rel="noopener" target="_blank">Resolución de la Dirección General de Política Energética y Minas publicada el 30 de diciembre de 2026 (BOE-A-2026-27477)</a>:</p>
 <table><tr><th>Tarifa</th><th>Consumo al año</th><th>Término fijo</th><th>Término variable</th></tr>
-<tr><td>TUR 1</td><td>Hasta 5.000 kWh</td><td>3,83 € al mes</td><td>0,0525259 €/kWh</td></tr>
-<tr><td>TUR 2</td><td>5.000 a 15.000 kWh</td><td>8,17 € al mes</td><td>0,0504276 €/kWh</td></tr>
-<tr><td>TUR 3</td><td>15.000 a 50.000 kWh</td><td>19,32 € al mes</td><td>0,0469880 €/kWh</td></tr></table>
+<tr><td>TUR 1</td><td>Hasta 5.000 kWh</td><td>3,82 € al mes</td><td>0,0579217 €/kWh</td></tr>
+<tr><td>TUR 2</td><td>5.000 a 15.000 kWh</td><td>8,15 € al mes</td><td>0,0558235 €/kWh</td></tr>
+<tr><td>TUR 3</td><td>15.000 a 50.000 kWh</td><td>19,28 € al mes</td><td>0,0523838 €/kWh</td></tr></table>
 <p>Sobre esos importes se suman el <b>impuesto especial sobre hidrocarburos</b> (0,00234 € por kWh), el <b>alquiler del contador</b> si es de la distribuidora y el <b>IVA del 21 %</b>, que se aplica a todo lo anterior.</p>
 <h2>Cómo se calcula la factura del gas</h2><p><b>Factura = (término fijo × meses + kWh × (precio del kWh + 0,00234) + alquiler del contador) × 1,21.</b> Los meses son los días de la factura ÷ 365 × 12. Si tu factura viene en m³, multiplícalos por el factor de conversión que aparece en ella para tener los kWh.</p>
-<p><b>Ejemplo:</b> una factura de 60 días de invierno con 900 kWh en la TUR 2. Término fijo: 8,17 € × 1,97 meses = 16,12 €. Consumo: 900 × 0,0504276 = 45,38 €. Impuesto de hidrocarburos: 2,11 €. Con el IVA, la factura sale por unos <b>76,96 €</b>, sin contar el alquiler del contador. Esos 900 kWh equivalen a unos 78 m³ con un factor de 11,5.</p>
+<p><b>Ejemplo:</b> una factura de 60 días de invierno con 900 kWh en la TUR 2. Término fijo: 8,15 € × 1,97 meses = 16,08 €. Consumo: 900 × 0,0558235 = 50,24 €. Impuesto de hidrocarburos: 2,11 €. Con el IVA, la factura sale por unos <b>82,79 €</b> (con los precios de octubre a diciembre de 2026 habrían sido 76,96 €), sin contar el alquiler del contador. Esos 900 kWh equivalen a unos 78 m³ con un factor de 11,5.</p>
 <h2>¿Me conviene la TUR o el mercado libre?</h2><p>Para comparar, mira en tu factura el término fijo al mes y el precio del kWh de tu compañía y escríbelos arriba: la calculadora te da las dos facturas con los mismos impuestos. Muchas ofertas del mercado libre tienen el kWh más caro o añaden servicios de mantenimiento que suben el recibo. Para pasarte a la TUR tienes que contratarla con una comercializadora de último recurso; puedes ver todas las ofertas en el <a href="https://comparador.cnmc.gob.es/" rel="noopener" target="_blank">comparador oficial de la CNMC</a>.</p>
 <p>¿Dudas entre calentar con gas o con electricidad? Compara la caldera con la <a href="consumo-aerotermia.html">aerotermia</a>, la <a href="estufa-butano-vs-electrica.html">estufa de butano, el radiador y la bomba de calor</a> o la <a href="consumo-estufa-pellets.html">estufa de pellets</a>. Y para tu recibo de la luz, usa la <a href="calcular-factura-luz.html">calculadora de la factura de la luz</a>.</p>""",
-[("¿Cuánto cuesta el kWh de gas en la tarifa TUR?", "Del 1 de octubre al 31 de diciembre de 2026, 0,0525 €/kWh en la TUR 1, 0,0504 €/kWh en la TUR 2 y 0,0470 €/kWh en la TUR 3, sin impuestos. Hay que sumar el término fijo (3,83, 8,17 o 19,32 € al mes), el impuesto de hidrocarburos (0,00234 €/kWh) y el 21 % de IVA."),
+[("¿Cuánto cuesta el kWh de gas en la tarifa TUR?", "Del 1 de enero al 31 de marzo de 2027, 0,0579 €/kWh en la TUR 1, 0,0558 €/kWh en la TUR 2 y 0,0524 €/kWh en la TUR 3, sin impuestos (entre un 10 % y un 11,5 % más que en el trimestre anterior). Hay que sumar el término fijo (3,82, 8,15 o 19,28 € al mes), el impuesto de hidrocarburos (0,00234 €/kWh) y el 21 % de IVA."),
  ("¿Cómo paso los m³ de gas a kWh?", "Multiplica los m³ por el factor de conversión que viene en tu factura, que depende del poder calorífico del gas y de la altitud de tu zona. Suele estar entre 10,5 y 12 kWh por m³: 80 m³ con un factor de 11,5 son 920 kWh."),
  ("¿Qué tarifa TUR me corresponde?", "Depende de lo que gastas en un año: hasta 5.000 kWh, la TUR 1 (agua caliente y cocina); de 5.000 a 15.000 kWh, la TUR 2 (un piso con calefacción de gas); de 15.000 a 50.000 kWh, la TUR 3. Suma los kWh de tus facturas de los últimos 12 meses."),
  ("¿Cuánto paga de gas al mes un piso con calefacción?", "Un piso de 80-90 m² con calefacción y agua caliente de gas puede gastar de 400 a 700 kWh al mes en invierno: con la TUR 2, entre unos 35 y 55 € al mes con impuestos. En verano, solo con agua caliente, suele quedar por debajo de 20 €.")],
 "Calcula tu factura del gas",
-"""const TURG=[[3.83,0.0525259],[8.17,0.0504276],[19.32,0.0469880]],IEH=0.00234;
+"""const TURG=[[3.82,0.0579217],[8.15,0.0558235],[19.28,0.0523838]],IEH=0.00234;
 document.getElementById('m3').addEventListener('input',()=>{const m=v('m3'),f=v('fc');if(m>0&&f>0)document.getElementById('kw').value=String(Math.round(m*f)).replace('.',',');});
 document.getElementById('fc').addEventListener('input',()=>{const m=v('m3'),f=v('fc');if(m>0&&f>0)document.getElementById('kw').value=String(Math.round(m*f)).replace('.',',');});
 function fac(tf,pk,k,me,al){const fi=tf*me,co=k*pk,ie=k*IEH,a=al*me,b=fi+co+ie+a;return {fi,co,ie,a,b,iva:b*0.21,t:b*1.21};}
@@ -1150,7 +1150,7 @@ for _k, _t in enumerate(P):
 for _k, _t in enumerate(P):
     if _t[0] == "calcular-factura-luz":
         _l = list(_t)
-        _l[1] = "Calcular factura de la luz y gasto de luz al mes: simulador 2026 | GastoLuz"
+        _l[1] = "Calcular factura de la luz y gasto de luz al mes: simulador 2027 | GastoLuz"
         _l[2] = "Calcula tu gasto de luz al mes y la factura de la luz paso a paso: potencia, energía, bono social, impuesto eléctrico, contador e IVA. Si no sabes tus kWh, te ayudamos a estimarlos."
         _l[3] = _l[3].replace('<p class="lead">Copia los datos de tu contrato o de tu última factura y verás el recibo desglosado línea a línea, como lo calcula tu compañía.',
             '<p class="lead">Calcula tu <b>gasto de luz al mes</b> y comprueba tu recibo: copia los datos de tu contrato o de tu última factura y verás la factura desglosada línea a línea, como la calcula tu compañía. Si no sabes cuántos kWh gastas, más abajo te explicamos cómo estimarlos.', 1)
@@ -1244,16 +1244,16 @@ P.append(("consumo-calefaccion-gas", "¿Cuánto gasta la calefacción de gas al 
 <div><label for="ta">Tarifa de gas</label><select id="ta"><option value="t" selected>Tarifa regulada TUR (la elegimos por tu consumo)</option><option value="p">Mi tarifa del mercado libre</option></select></div>
 <div><label for="pk">Tu precio del kWh de gas sin impuestos (€)</label><input id="pk" inputmode="decimal" value="0,065"></div>
 <div><label for="pf">Tu término fijo (€ al mes sin impuestos)</label><input id="pf" inputmode="decimal" value="6"></div></div>
-<p class="note">Los dos últimos campos solo se usan si eliges «mi tarifa». Precios de la TUR: los del BOE para el 1 de octubre al 31 de diciembre de 2026 (Resolución de 30 de septiembre de 2026, BOE-A-2026-20389), con el impuesto de hidrocarburos (0,00234 €/kWh) y el 21 % de IVA. No incluye el alquiler del contador (en torno a 1 € al mes en un piso).</p>
+<p class="note">Los dos últimos campos solo se usan si eliges «mi tarifa». Precios de la TUR: los del BOE para el 1 de enero al 31 de marzo de 2027 (BOE-A-2026-27477), con el impuesto de hidrocarburos (0,00234 €/kWh) y el 21 % de IVA. No incluye el alquiler del contador (en torno a 1 € al mes en un piso).</p>
 <button onclick="calc()">Calcular gasto de calefacción</button><div class="res" id="r" aria-live="polite"></div></div>
 <h2>Cómo calculamos el gasto de la calefacción de gas</h2><p>Primero estimamos el <b>calor que necesita tu casa</b> en todo el invierno: unos 80 kWh por m² y año en una vivienda media de clima templado, la mitad si está bien aislada y bastante más si es antigua, multiplicado por un factor según el frío de tu zona y las horas que la tienes encendida. Cada grado de más en el termostato sube el consumo en torno a un <b>7 %</b>, la cifra que usa el IDAE. Después lo dividimos entre el <b>rendimiento de la caldera</b> (de un 80 % en una antigua a un 95 % en una de condensación) para saber los kWh de gas, y le sumamos el agua caliente: unos 570 kWh de calor por persona y año (28 litros diarios a 60 °C, como en el Código Técnico de la Edificación).</p>
 <p><b>Fórmula:</b> kWh de gas = (m² × kWh por m² de tu zona y aislamiento × horas × (1 + 0,07 × (termostato − 20)) + personas × 570) ÷ rendimiento. Coste = (término fijo × 12 + kWh × (precio del kWh + 0,00234 € de impuesto)) × 1,21 de IVA. El gasto de cada mes se reparte según el frío habitual: casi la cuarta parte de la calefacción del año se va en enero.</p>
-<p><b>Ejemplo:</b> un piso de 90 m² en zona media, con aislamiento medio, el termostato a 20 °C, caldera estándar y agua caliente para 3 personas gasta unos <b>10.130 kWh de gas al año</b> (unos 880 m³). Con la TUR 2 son unos <b>765 € al año</b>: unos 146 € en enero, 125 € en diciembre y unos 20 € en un mes de verano, solo con el agua caliente. Con el termostato a 21 °C pagaría unos 37 € más al año.</p>
+<p><b>Ejemplo:</b> un piso de 90 m² en zona media, con aislamiento medio, el termostato a 20 °C, caldera estándar y agua caliente para 3 personas gasta unos <b>10.130 kWh de gas al año</b> (unos 880 m³). Con la TUR 2 son unos <b>831 € al año</b> con la TUR de enero de 2027: unos 160 € en enero, 137 € en diciembre y unos 21 € en un mes de verano, solo con el agua caliente. Con el termostato a 21 °C pagaría unos 41 € más al año.</p>
 <table><tr><th>Vivienda (zona media, caldera estándar, 3 personas)</th><th>Gas al año</th><th>Coste al año con TUR</th><th>Enero</th></tr>
-<tr><td>60 m², bien aislada</td><td>4.670 kWh</td><td>366 €</td><td>59 €</td></tr>
-<tr><td>90 m², aislamiento medio</td><td>10.130 kWh</td><td>765 €</td><td>146 €</td></tr>
-<tr><td>120 m², aislamiento medio</td><td>12.850 kWh</td><td>939 €</td><td>187 €</td></tr>
-<tr><td>90 m², zona fría (Madrid)</td><td>13.400 kWh</td><td>974 €</td><td>196 €</td></tr></table>
+<tr><td>60 m², bien aislada</td><td>4.670 kWh</td><td>396 €</td><td>64 €</td></tr>
+<tr><td>90 m², aislamiento medio</td><td>10.130 kWh</td><td>831 €</td><td>160 €</td></tr>
+<tr><td>120 m², aislamiento medio</td><td>12.850 kWh</td><td>1.023 €</td><td>205 €</td></tr>
+<tr><td>90 m², zona fría (Madrid)</td><td>13.400 kWh</td><td>1.061 €</td><td>215 €</td></tr></table>
 <p class="note">Estimaciones con el uso habitual de mañana y tarde-noche a 20 °C. Si tienes tus facturas, el dato real son los kWh que pone en ellas: compruébalas con la <a href="calcular-factura-gas.html">calculadora de la factura del gas</a>.</p>
 <h2>Cómo gastar menos en calefacción de gas</h2><ul><li><b>Baja un grado:</b> de 21 a 20 °C ahorras en torno a un 7 % de la calefacción. El IDAE recomienda 19-21 °C de día y 15-17 °C por la noche.</li>
 <li>Pon <b>válvulas termostáticas</b> en los radiadores para no calentar habitaciones vacías y purga los radiadores al empezar el invierno.</li>
@@ -1265,7 +1265,7 @@ P.append(("consumo-calefaccion-gas", "¿Cuánto gasta la calefacción de gas al 
  ("¿Cuánto se ahorra bajando un grado la calefacción?", "En torno a un 7 % del consumo de calefacción por cada grado. En una casa que gasta 700 € al año en calefacción de gas son unos 50 € al año solo por pasar de 21 a 20 °C."),
  ("¿Es mejor dejar la calefacción de gas encendida todo el día?", "No suele compensar en casas con radiadores: es más barato programarla para las horas en que estás en casa y bajarla a 15-17 °C por la noche o cuando sales. Con suelo radiante, que tarda mucho en calentar, conviene mantener una temperatura más constante.")],
 "¿Cuánto gasta la calefacción de gas?",
-"""const TUR=[[5000,3.83,0.05252590,'TUR 1'],[15000,8.17,0.05042762,'TUR 2'],[50000,19.32,0.04698799,'TUR 3']],IEH=0.00234,MS=[['Octubre',4],['Noviembre',13],['Diciembre',20],['Enero',24],['Febrero',19],['Marzo',14],['Abril',6]];
+"""const TUR=[[5000,3.82,0.05792174,'TUR 1'],[15000,8.15,0.05582347,'TUR 2'],[50000,19.28,0.05238384,'TUR 3']],IEH=0.00234,MS=[['Octubre',4],['Noviembre',13],['Diciembre',20],['Enero',24],['Febrero',19],['Marzo',14],['Abril',6]];
 const sv=id=>document.getElementById(id).value;
 function tarifa(g){if(sv('ta')=='p')return [v('pf'),v('pk'),'tu tarifa'];const t=TUR.find(x=>g<=x[0])||TUR[2];return [t[1],t[2],t[3]];}
 function anual(gc,ga){const g=gc+ga,t=tarifa(g);return (t[0]*12+g*(t[1]+IEH))*1.21;}
@@ -1316,7 +1316,7 @@ for _k, _t in enumerate(P):
 #     bombona 19,55 € (BOE-A-2026-23896, revisar el tercer martes de enero de 2027), pellets 5,92 €/saco (AVEBIOM jul-sep 2026), gas TUR 2 (BOE-A-2026-20389, revisar el 1/1/2027) y luz PVPC de hoy ---
 S['tools'].insert(2, ("calefaccion-mas-barata", "¿Cuál es la calefacción más barata?", "Bomba de calor, gas, pellets, butano o radiador: cuánto cuesta cada una al mes para calentar tu casa o una habitación.", "Calefacción más barata"))
 S['aff']["calefaccion-mas-barata"] = amz("termostato inteligente wifi calefaccion", "Termostatos programables") + amz("burlete puerta", "Burletes para puertas y ventanas") + amz("termometro higrometro digital", "Termómetros de habitación") + amz("detector monoxido de carbono", "Detectores de monóxido de carbono")
-P.append(("calefaccion-mas-barata", "¿Cuál es la calefacción más barata? Comparador de coste al mes 2026 | GastoLuz",
+P.append(("calefaccion-mas-barata", "¿Cuál es la calefacción más barata? Comparador de coste al mes 2027 | GastoLuz",
 "¿Qué calefacción gasta menos? Compara al momento lo que cuesta calentar tu casa o una habitación con bomba de calor, aerotermia, gas, pellets, butano o radiador eléctrico, con el precio de la luz de hoy.",
 """<p class="lead">Pon los metros que quieres calentar y cuántas horas enciendes la calefacción. Sabrás <b>cuál es la calefacción más barata</b> para ti y cuánto cuesta cada sistema al día, al mes y en todo el invierno: bomba de calor (aire acondicionado), aerotermia, caldera de gas, estufa de pellets, estufa de butano y radiador eléctrico, con el precio de la luz de hoy.</p>
 <div class="card"><div class="row"><div><label for="m2">Metros cuadrados a calentar</label><input id="m2" inputmode="numeric" value="25"></div>
@@ -1340,7 +1340,7 @@ P.append(("calefaccion-mas-barata", "¿Cuál es la calefacción más barata? Com
 <h2>De dónde salen los precios</h2><ul><li><b>Luz:</b> la media de hoy de la tarifa regulada (PVPC) de Red Eléctrica con impuesto eléctrico e IVA; en el <a href="precio-luz-hoy.html">precio de la luz hoy</a> verás las horas más baratas.</li>
 <li><b>Butano:</b> 19,55 € la bombona de 12,5 kg desde el 17 de noviembre de 2026 (precio máximo publicado en el BOE) y 12,7 kWh por kilo.</li>
 <li><b>Pellets:</b> 5,92 € el saco de 15 kg (media de julio a septiembre de 2026 según AVEBIOM), 4,76 kWh por kilo y estufa del 90 % de rendimiento.</li>
-<li><b>Gas natural:</b> TUR 2 de octubre a diciembre de 2026 (BOE), con el impuesto de hidrocarburos, IVA y una caldera estándar del 88 %.</li></ul>
+<li><b>Gas natural:</b> TUR 2 de enero a marzo de 2027 (BOE-A-2026-27477), con el impuesto de hidrocarburos, IVA y una caldera estándar del 88 %.</li></ul>
 <p><b>Cómo se calcula:</b> calor necesario = metros × 0,1 kW × zona × aislamiento × horas (unos 100 W por m², como en las demás calculadoras de GastoLuz). Coste = kWh de calor × precio del kWh de calor de cada sistema.</p>
 <h2>¿Qué calefacción me conviene?</h2><ul><li><b>Piso de alquiler o sin gas:</b> un split de aire acondicionado con bomba de calor. Si ya lo tienes, es casi seguro tu opción más barata: <a href="coste-aire-acondicionado.html">calcula su gasto en modo calor</a>.</li>
 <li><b>Casa con caldera de gas:</b> sigue con ella, pero revisa la tarifa y el termostato en <a href="consumo-calefaccion-gas.html">cuánto gasta la calefacción de gas</a>.</li>
@@ -1352,7 +1352,7 @@ P.append(("calefaccion-mas-barata", "¿Cuál es la calefacción más barata? Com
  ("¿Es más barato el butano o la luz para calentarse?", "Con la bombona a 19,55 €, el calor del butano sale a unos 0,12 € por kWh. Es más barato que un radiador eléctrico si pagas más de 0,12-0,13 € por kWh de luz, pero bastante más caro que el aire acondicionado con bomba de calor."),
  ("¿Cuánto cuesta calentar una casa de 90 m² al mes?", "En zona media, con aislamiento medio y 5 horas al día, una casa de 90 m² necesita unos 45 kWh de calor al día: unos 58 € al mes con bomba de calor, unos 98 € con gas natural (más el término fijo) y unos 200 € con radiadores eléctricos a 0,15 €/kWh. Pon tus datos en la calculadora para tu caso.")],
 "¿Cuál es la calefacción más barata?",
-"""const SIS=[['Aerotermia con suelo radiante (SCOP 4)','consumo-aerotermia',p=>p/4],['Bomba de calor o aire acondicionado (SCOP 3,5)','coste-aire-acondicionado',p=>p/3.5],['Caldera de gas natural (TUR 2) *','consumo-calefaccion-gas',()=>(0.05042762+0.00234)*1.21/0.88],['Estufa de pellets (saco a 5,92 €)','consumo-estufa-pellets',()=>5.92/15/(4.76*0.9)],['Estufa de butano (bombona a 19,55 €)','estufa-butano-vs-electrica',()=>19.55/12.5/12.7],['Radiador o calefactor eléctrico','coste-calefaccion-electrica',p=>p]];
+"""const SIS=[['Aerotermia con suelo radiante (SCOP 4)','consumo-aerotermia',p=>p/4],['Bomba de calor o aire acondicionado (SCOP 3,5)','coste-aire-acondicionado',p=>p/3.5],['Caldera de gas natural (TUR 2) *','consumo-calefaccion-gas',()=>(0.05582347+0.00234)*1.21/0.88],['Estufa de pellets (saco a 5,92 €)','consumo-estufa-pellets',()=>5.92/15/(4.76*0.9)],['Estufa de butano (bombona a 19,55 €)','estufa-butano-vs-electrica',()=>19.55/12.5/12.7],['Radiador o calefactor eléctrico','coste-calefaccion-electrica',p=>p]];
 const sv=id=>document.getElementById(id).value;
 function calc(){const p=v('p'),dd=v('d'),kw=v('m2')*0.1*(+sv('zo'))*(+sv('ai')),e=kw*v('h');
 if(e<=0||p<=0){show('r','Escribe los metros, las horas al día y el precio de la luz.');return;}
@@ -1670,20 +1670,20 @@ _lza("bono-social-luz", "<h2>Cómo se calcula</h2>", """<h2>¿Qué pasa con el b
 _lzf("bono-social-luz", [("¿Cuánto descuenta el bono social de la luz en 2027?", "Si no se aprueba una prórroga, el 35 % para los consumidores vulnerables y el 50 % para los vulnerables severos, los porcentajes del Real Decreto 897/2017. Los actuales, 42,5 % y 57,5 %, terminan el 31 de diciembre de 2026. A 15 de diciembre no nos consta ninguna prórroga publicada."),
  ("¿Tengo que volver a pedir el bono social en enero?", "No por el cambio de porcentaje: el descuento nuevo se aplica solo. Lo que sí caduca es el propio bono, que dura dos años y hay que renovar si sigues cumpliendo los requisitos.")], True)
 _lza("calcular-factura-gas", "<h2>Cómo se calcula la factura del gas</h2>", """<h2>¿Cuánto se paga de gas al mes? Tabla con la TUR</h2>
-<p>Factura de 30 días con la tarifa regulada de octubre a diciembre de 2026, con el impuesto de hidrocarburos y el IVA del 21 % incluidos y sin el alquiler del contador:</p>
+<p>Factura de 30 días con la tarifa regulada de enero a marzo de 2027, con el impuesto de hidrocarburos y el IVA del 21 % incluidos y sin el alquiler del contador:</p>
 <div style="overflow-x:auto"><table><tr><th>Consumo al mes</th><th>Uso típico</th><th>Tarifa</th><th>Pagas</th></tr>
-<tr><td>100 kWh</td><td>Agua caliente, 1-2 personas</td><td>TUR 1</td><td>11,21 €</td></tr>
-<tr><td>200 kWh</td><td>Agua caliente y cocina, 3-4 personas</td><td>TUR 1</td><td>17,85 €</td></tr>
-<tr><td>500 kWh</td><td>Piso con calefacción, mes suave</td><td>TUR 2</td><td>41,67 €</td></tr>
-<tr><td>700 kWh</td><td>Piso con calefacción, diciembre</td><td>TUR 2</td><td>54,44 €</td></tr>
-<tr><td>1.000 kWh</td><td>Piso grande, mes frío</td><td>TUR 2</td><td>73,60 €</td></tr>
-<tr><td>1.300 kWh</td><td>Casa poco aislada, enero</td><td>TUR 2</td><td>92,75 €</td></tr></table></div>
+<tr><td>100 kWh</td><td>Agua caliente, 1-2 personas</td><td>TUR 1</td><td>11,85 €</td></tr>
+<tr><td>200 kWh</td><td>Agua caliente y cocina, 3-4 personas</td><td>TUR 1</td><td>19,14 €</td></tr>
+<tr><td>500 kWh</td><td>Piso con calefacción, mes suave</td><td>TUR 2</td><td>44,92 €</td></tr>
+<tr><td>700 kWh</td><td>Piso con calefacción, diciembre</td><td>TUR 2</td><td>58,99 €</td></tr>
+<tr><td>1.000 kWh</td><td>Piso grande, mes frío</td><td>TUR 2</td><td>80,10 €</td></tr>
+<tr><td>1.300 kWh</td><td>Casa poco aislada, enero</td><td>TUR 2</td><td>101,22 €</td></tr></table></div>
 <p>Si tu factura es bimestral, duplica la cifra del consumo mensual. Si pagas bastante más con los mismos kWh, mira el precio del kWh y los servicios añadidos de tu contrato.</p>
 <h2>¿Cuándo cambia el precio del gas? Enero de 2027</h2>
-<p>La TUR se revisa cada tres meses: los precios de esta página valen hasta el <b>31 de diciembre de 2026</b> y los nuevos, que se publican en el BOE a finales de mes, se aplican desde el <b>1 de enero de 2027</b>. Si tu factura va a caballo entre diciembre y enero, cada periodo se cobra con su precio. Con una oferta del mercado libre, el precio cambia cuando lo diga tu contrato.</p>
+<p>La TUR se revisa cada tres meses: los precios de esta página son los del <b>1 de enero al 31 de marzo de 2027</b> (BOE-A-2026-27477: la TUR 2 sube un 10,7 % en el kWh y baja 2 céntimos en el término fijo) y los siguientes se aplicarán desde el <b>1 de abril de 2027</b>. Si tu factura va a caballo entre diciembre y enero, cada periodo se cobra con su precio. Con una oferta del mercado libre, el precio cambia cuando lo diga tu contrato.</p>
 <h2>Cómo se calcula la factura del gas</h2>""")
-_lzf("calcular-factura-gas", [("¿Cuándo cambia la tarifa TUR de gas?", "Cada trimestre: el 1 de enero, el 1 de abril, el 1 de julio y el 1 de octubre. La próxima revisión es la del 1 de enero de 2027 y se publica en el BOE a finales de diciembre."),
- ("¿Cuánto se paga por 500 kWh de gas?", "Con la TUR 2 de octubre a diciembre de 2026, unos 41,67 € en una factura de 30 días, con impuestos y sin contar el alquiler del contador.")])
+_lzf("calcular-factura-gas", [("¿Cuándo cambia la tarifa TUR de gas?", "Cada trimestre: el 1 de enero, el 1 de abril, el 1 de julio y el 1 de octubre. La última fue el 1 de enero de 2027 (BOE-A-2026-27477) y la próxima será el 1 de abril de 2027; se publica en el BOE unos días antes."),
+ ("¿Cuánto se paga por 500 kWh de gas?", "Con la TUR 2 de enero a marzo de 2027, unos 44,92 € en una factura de 30 días, con impuestos y sin contar el alquiler del contador.")])
 _lza("consumo-freidora-aire", "<h2>Cuándo compensa cada uno</h2>", """<h2>Consumo de una freidora de aire según los minutos</h2>
 <p>Coste de cada uso con la luz a 0,15 €/kWh, según la potencia que pone en la etiqueta de tu freidora:</p>
 <div style="overflow-x:auto"><table><tr><th>Tiempo</th><th>1.400 W</th><th>1.500 W</th><th>1.800 W</th><th>2.000 W</th><th>Para qué</th></tr>
@@ -1696,7 +1696,7 @@ _lza("consumo-freidora-aire", "<h2>Cuándo compensa cada uno</h2>", """<h2>Consu
 <h2>Cuándo compensa cada uno</h2>""")
 _lzf("consumo-freidora-aire", [("¿Cuánto gasta una freidora de aire en 20 minutos?", "Una de 1.500 W, unos 0,4 kWh: 6 céntimos con la luz a 0,15 €/kWh. Una de 2.000 W, unos 8 céntimos. Usarla así todos los días cuesta menos de 2,50 € al mes.")])
 _seo({'bono-social-luz': ('Bono social de la luz 2026 y 2027: calcula tu descuento', 'Qué descuento tienes hasta el 31/12/2026 (42,5 % o 57,5 %), cuánto baja en 2027 si no hay prórroga y si tu renta cumple el límite del bono social.'),
- 'calcular-factura-gas': ('Calcular factura del gas: simulador con la TUR 2026', 'Pon tus kWh o m³ y calcula cuánto pagas de gas con la TUR 1, la TUR 2 o tu compañía, con impuestos. Tabla por consumo y cuándo cambia el precio en 2027.'),
+ 'calcular-factura-gas': ('Calcular factura del gas con la TUR de enero de 2027', 'La TUR del gas sube un 10,7 % el 1 de enero de 2027. Pon tus kWh o m³ y calcula tu factura con la TUR 1, la TUR 2 o tu compañía, con impuestos. Tabla por consumo.'),
  'consumo-freidora-aire': ('¿Cuánto gasta una freidora de aire? Tabla y calculadora', 'Una freidora de aire de 1.500 W gasta unos 6 céntimos en 20 minutos. Calcula la tuya por receta y compárala con el horno y el microondas.'),
  'precio-luz-hoy': ('Precio de la luz hoy por horas y mañana (PVPC)', 'Precio de la luz hora a hora hoy y mañana con los datos de Red Eléctrica: la hora más barata, la más cara y cuándo poner la lavadora.'),
  'consumo-electrodomesticos': ('Consumo de electrodomésticos: cuánta luz gasta cada uno', 'Calcula el consumo eléctrico de cada aparato y de toda tu casa, en kWh y en euros al mes, con una tabla de vatios de los electrodomésticos más comunes.'),
@@ -1711,7 +1711,7 @@ _REE = ("Red Eléctrica de España: precios del mercado eléctrico y del PVPC", 
 _IDAE = ("IDAE: guías de ahorro y eficiencia energética", "https://www.idae.es/")
 _EPREL = ("EPREL: base de datos europea de etiquetado energético", "https://eprel.ec.europa.eu/")
 _CNMC = ("Comparador de ofertas de luz y gas de la CNMC", "https://comparador.cnmc.gob.es/")
-_TUR = ("BOE: tarifa de último recurso (TUR) de gas, 1/10 a 31/12/2026", "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20389")
+_TUR = ("BOE: tarifa de último recurso (TUR) de gas, 1/1 a 31/3/2027", "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27477")
 _BUT = ("BOE: precio máximo de la bombona de butano (noviembre de 2026)", "https://www.boe.es/boe/dias/2026/11/16/pdfs/BOE-A-2026-23896.pdf")
 S['src_default'] = [_REE, _IDAE, _EPREL]
 S['src'] = {
@@ -2080,3 +2080,31 @@ _lz("consumo-manta-electrica", 4, lambda f: list(f) + [
     ("¿Cuánto gasta un calientacamas toda la noche?", "Uno individual de 60 W al 50 % gasta unos 0,24 kWh en 8 horas: unos 3-4 céntimos por noche y alrededor de 1 € al mes. Aun así, es más seguro encenderlo antes de acostarte y apagarlo al dormir, o usar uno con apagado automático."),
     ("¿Gasta más una manta eléctrica o una bomba de calor?", "La manta, unas 12 veces menos: 0,06 kWh por hora frente a unos 0,7 kWh de una bomba de calor que calienta el salón. Pero la manta solo calienta a quien está debajo; la bomba de calor, toda la habitación.")])
 _seo({'consumo-manta-electrica': ('¿Cuánto gasta una manta eléctrica? Coste por hora y mes', 'Una manta eléctrica gasta unos 0,06 kWh por hora: menos de 1 céntimo. Calcula su coste con el precio de la luz de hoy y compárala con brasero, radiador o bomba de calor.')})
+
+
+# --- Mejoras (01/01/2027, 6:23; foco de Pedro: visitas y AdSense) ---
+# TUR de gas del 1/1 al 31/3/2027 (BOE-A-2026-27477, publicada el 30/12/2026; cifras de la resolución recogidas por elrincondelgas.com y
+# estrelladigital.es): TUR 1 3,82 €/mes y 0,05792174 €/kWh; TUR 2 8,15 y 0,05582347; TUR 3 19,28 y 0,05238384. Cambiados en las constantes
+# de calcular-factura-gas, consumo-calefaccion-gas, consumo-aerotermia y calefaccion-mas-barata, y en sus tablas y ejemplos.
+# Factura del gas (266 impresiones, posición 7,8, 0 clics): cuánto sube la factura en enero, con cifras por tipo de casa.
+def _gfac(f, v, k, dias=30):
+    return (f * dias * 12 / 365 + k * (v + 0.00234)) * 1.21
+_gas_rows = ""
+for _k, _t, _u in [(150, 1, "Agua caliente y cocina"), (600, 2, "Piso con calefacción"), (1100, 2, "Casa grande o poco aislada")]:
+    _o = _gfac(*{1: (3.83, 0.05252590), 2: (8.17, 0.05042762)}[_t], _k); _n = _gfac(*{1: (3.82, 0.05792174), 2: (8.15, 0.05582347)}[_t], _k)
+    _gas_rows += f"<tr><td>{_u}</td><td>{_k} kWh (TUR {_t})</td><td>{_nfl(_o)} €</td><td>{_nfl(_n)} €</td><td>+{_nfl(_n - _o)} €</td></tr>"
+_lza("calcular-factura-gas", "<h2>Cómo se calcula la factura del gas</h2>", """<h2>¿Cuánto sube la factura del gas en enero de 2027?</h2>
+<p>Desde el <b>1 de enero de 2027</b> el kWh de la tarifa regulada sube un <b>10,3 % en la TUR 1, un 10,7 % en la TUR 2 y un 11,5 % en la TUR 3</b>, mientras que el término fijo baja uno, dos o cuatro céntimos al mes. Así cambia una factura de 30 días con impuestos:</p>
+<div style="overflow-x:auto"><table><tr><th>Hogar</th><th>Consumo al mes</th><th>Oct.-dic. 2026</th><th>Ene.-mar. 2027</th><th>Diferencia</th></tr>""" + _gas_rows + """</table></div>
+<p>En un piso con calefacción de gas, la subida ronda los <b>4-7 € al mes en invierno</b>, unos 60-70 € al año si los precios se mantuvieran. Aun así, la TUR sigue siendo de las opciones más baratas: antes de cambiarte a una oferta del mercado libre, escribe su término fijo y su precio del kWh en la calculadora de arriba y compara con los mismos kWh. Si además tienes radiadores eléctricos o bomba de calor, mira qué sistema sale más barato en el <a href="calefaccion-mas-barata.html">comparador de calefacción</a>, y para la caldera de toda la casa, <a href="consumo-calefaccion-gas.html">cuánto gasta la calefacción de gas al mes</a>.</p>
+<p><b>Trucos que sí bajan la factura en enero:</b> bajar un grado el termostato ahorra en torno a un 7 % de gas (IDAE); revisar la caldera y purgar los radiadores evita que trabaje de más, y si tu consumo anual pasa de 5.000 kWh, comprueba que estás en la TUR 2 y no en la TUR 1, que tiene el kWh más caro.</p>
+""")
+_lzf("calcular-factura-gas", [("¿Cuánto sube el gas en enero de 2027?", "La tarifa regulada (TUR) sube el precio del kWh un 10,3 % (TUR 1), un 10,7 % (TUR 2) y un 11,5 % (TUR 3) desde el 1 de enero de 2027, según la resolución publicada en el BOE el 30 de diciembre de 2026. Un piso con calefacción que gasta 600 kWh al mes paga unos 4 € más al mes con impuestos.")], True)
+_seo({'consumo-calefaccion-gas': ('¿Cuánto gasta la calefacción de gas al mes? TUR enero 2027', 'Calcula cuánto gasta tu calefacción de gas al mes y al año con la tarifa TUR de enero de 2027 (sube un 10,7 %), según tu casa, tu zona y el termostato.')})
+
+# «Lo más buscado» de enero: gas (cambio de la TUR) y calefacción arriba.
+_chips_new = ('<a href="precio-luz-hoy.html">Precio de la luz hoy</a><a href="calcular-factura-gas.html">Gas: la TUR sube en enero</a>'
+    '<a href="calefaccion-mas-barata.html">Calefacción más barata</a><a href="coste-calefaccion-electrica.html">Radiador eléctrico</a>'
+    '<a href="consumo-electrodomesticos.html">Consumo de electrodomésticos</a><a href="calcular-factura-luz.html">Calcular la factura</a><a href="bono-social-luz.html">Bono social en 2027</a>')
+S['home_intro'] = _re.sub(r'(<nav class="share" aria-label="Lo más buscado estos días"><span>Lo más buscado estos días:</span>).*?(</nav>)', lambda m: m.group(1) + _chips_new + m.group(2), S['home_intro'], count=1, flags=_re.S)
+S['home_hero'] = _re.sub(r'(<nav class="hchips" aria-label="Lo más buscado estos días"><span>Lo más buscado:</span>).*?(</nav>)', lambda m: m.group(1) + _chips_new + m.group(2), S['home_hero'], count=1, flags=_re.S)

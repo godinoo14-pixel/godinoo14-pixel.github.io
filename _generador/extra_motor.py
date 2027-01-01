@@ -2417,3 +2417,63 @@ def _km27(l):
     l[5] = "¿A cuánto se paga el kilometraje en 2027?"
 _mt("kilometraje-dietas", _km27)
 _seo({'kilometraje-dietas': ('¿A cuánto se paga el kilometraje en 2027? 0,26 €/km', 'El kilometraje exento sigue en 0,26 € por km en 2027. Calcula lo que te corresponde por tus viajes de trabajo, las dietas exentas y qué parte tributa.')})
+
+
+# --- Mejoras (01/01/2027, 6:23; foco de Pedro: visitas y AdSense; CocheCuentas es la más atrasada en indexación) ---
+# 1) Multa por exceso de velocidad: título 2027 y tabla original «¿a partir de qué velocidad multa el radar?», calculada con el mismo margen
+#    de la página (Orden ICT/155/2020: 5/7 km/h hasta 100 km/h y 5 %/7 % por encima, velocidad corregida redondeada a la baja) y la tabla del anexo IV.
+import math as _math
+def _rc(v, mov):
+    m = 7 if mov else 5
+    return v - m if v <= 100 else _math.floor(v * (1 - m / 100))
+def _rfirst(lim, mov, over):
+    v = lim
+    while _rc(v, mov) <= lim + over:
+        v += 1
+    return v
+def _radar_tabla():
+    r = ""
+    for lim in (30, 50, 90, 100, 120):
+        ov = (20, 30, 50) if lim <= 50 else (30, 50, 70)
+        r += (f"<tr><td>{lim} km/h</td><td>{_rfirst(lim, 0, 0)} km/h</td><td>{_rfirst(lim, 1, 0)} km/h</td>"
+              f"<td>{_rfirst(lim, 0, ov[0])} km/h</td><td>{_rfirst(lim, 0, ov[1])} km/h</td><td>{_rfirst(lim, 0, ov[2])} km/h</td></tr>")
+    return r
+def _multa27(l):
+    o = "<h2>Pronto pago y recursos</h2>"; assert o in l[3]
+    l[3] = l[3].replace(o, """<h2>¿A partir de qué velocidad multa un radar?</h2>
+<p>Velocidad <b>marcada por el radar</b> a partir de la cual llega la multa, una vez descontado el margen legal. Las tres últimas columnas son para un radar fijo o de tramo: desde qué velocidad pasas a perder 2 puntos, 6 puntos o a la multa muy grave de 600 €.</p>
+<div style="overflow-x:auto"><table><tr><th>Límite</th><th>Multa con radar fijo</th><th>Multa con radar móvil</th><th>300 € y 2 puntos</th><th>500 € y 6 puntos</th><th>600 € y 6 puntos</th></tr>""" + _radar_tabla() + """</table></div>
+<p>Por ejemplo, en una autovía a 120 un radar fijo no multa hasta que marca <b>128 km/h</b> (128 × 0,95 = 121,6, que se queda en 121). Un radar móvil, con un 7 % de margen, a partir de 131 km/h. Ojo: el margen es para el error del aparato, no una tolerancia. La multa se pone con la velocidad corregida, y en los tramos de obras o con límite variable cuenta el límite señalizado en ese momento.</p>
+<p>Los radares de tramo miden tu velocidad media entre dos puntos y aplican el mismo margen que los fijos: puedes calcularla con la <a href="radar-de-tramo.html">calculadora de radar de tramo</a>. Si ya te ha llegado la multa, paga con el 50 % de descuento dentro del plazo (mira la fecha límite en el <a href="plazo-pronto-pago-multa.html">plazo para pagar una multa</a>) y revisa cuándo recuperas los puntos con <a href="recuperar-puntos-carnet.html">¿cuándo recupero los puntos del carnet?</a>. La <a href="guia-multa-trafico.html">guía de qué hacer con una multa de tráfico</a> explica cómo recurrir paso a paso.</p>
+""" + o, 1)
+    l[4] = list(l[4]) + [
+        ("¿A partir de qué velocidad multa un radar en autovía a 120?", "Un radar fijo o de tramo multa a partir de 128 km/h marcados (se descuenta un 5 %: 121 km/h corregidos) y un radar móvil a partir de 131 km/h (7 %). Con la velocidad corregida, hasta 150 km/h son 100 € sin puntos."),
+        ("¿A partir de qué velocidad multan en una calle de 50?", "Con un radar fijo, a partir de 56 km/h marcados (5 km/h de margen) y con uno móvil, desde 58 km/h (7 km/h). A partir de 76 km/h marcados con radar fijo, la multa sube a 300 € y 2 puntos.")]
+_mt("multa-exceso-velocidad", _multa27)
+_seo({'multa-exceso-velocidad': ('Multa por exceso de velocidad 2027: calculadora y margen', 'Calcula tu multa por velocidad en 2027 con el margen del radar fijo, de tramo o móvil: euros, puntos y pronto pago. Tabla de a partir de qué velocidad multa cada radar.')})
+
+# 2) Contrato de compraventa (12 vistas; enero es mes de muchas compraventas de usados): cláusulas útiles, vicios ocultos (arts. 1484-1490 del
+#    Código Civil: 6 meses desde la entrega) y quién paga el impuesto de circulación del año (titular a 1 de enero).
+_ins("contrato-compraventa-coche", "<h2>Después de firmar</h2>", """<h2>Cláusulas que conviene añadir al contrato</h2>
+<p>El modelo de arriba recoge lo imprescindible. Estas cláusulas evitan los problemas más habituales entre particulares; puedes escribirlas en el apartado de observaciones:</p>
+<ul><li><b>Kilómetros declarados:</b> «El vendedor declara que el vehículo tiene X km y que el cuentakilómetros no ha sido manipulado». Si luego se demuestra que los km eran falsos, tienes una base clara para reclamar. Comprueba antes si son normales para su edad en el <a href="historial-coche-matricula.html">historial por matrícula</a>.</li>
+<li><b>Libre de cargas:</b> que el coche no tiene embargos, reserva de dominio de una financiera ni multas pendientes. Pide al vendedor el informe de la DGT o sácalo tú con la matrícula en su sede electrónica antes de pagar.</li>
+<li><b>Impuesto de circulación:</b> lo paga entero quien sea titular el 1 de enero. Si compras en enero y el recibo del año llegará al vendedor, pactad por escrito si le devuelves la parte proporcional. Calcula cuánto es en el <a href="impuesto-circulacion.html">impuesto de circulación</a>.</li>
+<li><b>Fecha y hora de entrega:</b> desde ese momento, las multas y accidentes son responsabilidad del comprador. Es la prueba del vendedor si el cambio de nombre tarda.</li>
+<li><b>Forma de pago:</b> mejor por transferencia, con el número de cuenta en el contrato. Si hay una <a href="contrato-senal-coche.html">señal previa</a>, descuéntala del precio y di que queda incluida.</li></ul>
+<h2>¿Y si aparece una avería después de comprarlo?</h2>
+<p>Entre particulares no hay garantía comercial como en un concesionario, pero el vendedor responde de los <b>vicios ocultos</b>: defectos graves que ya existían al vender, que no se podían ver con una revisión normal y que hacen el coche impropio para su uso o que, de haberlos conocido, habrías pagado menos (artículos 1484 a 1490 del Código Civil). El plazo para reclamar es de <b>seis meses desde la entrega</b>. Un ruido que se oía en la prueba o el desgaste normal de un coche con años no cuentan como vicio oculto. Si compras a un profesional de la compraventa, tienes además una garantía de al menos un año en vehículos de segunda mano.</p>
+""", [("¿El vendedor particular tiene que dar garantía?", "No tiene que dar una garantía comercial, pero sí responde de los vicios ocultos durante seis meses desde la entrega (artículo 1490 del Código Civil): defectos graves anteriores a la venta que no se podían detectar al revisarlo."),
+      ("Si compro un coche en enero, ¿quién paga el impuesto de circulación?", "El ayuntamiento lo cobra entero a quien figuraba como titular en la DGT el 1 de enero, normalmente el vendedor. Si queréis repartirlo, ponedlo en el contrato y compensadlo entre vosotros.")])
+
+# 3) Portada: la guía por situaciones pasa a enero (vuelta de Reyes, impuesto de circulación, coches más vendidos de 2026) y «Lo más buscado» de enero.
+_old_v = S['home_extra'][S['home_extra'].index('<p><b>Te vas de viaje en Navidad.</b>'):]
+_old_v = _old_v[:_old_v.index('</p>') + 4]
+S['home_extra'] = S['home_extra'].replace(_old_v, """<p><b>Vuelves de Reyes en coche.</b> Calcula <a href="tiempo-viaje-coche.html">cuánto se tarda</a> con las paradas que recomienda la DGT, busca las <a href="gasolineras-baratas.html">gasolineras más baratas</a> de tu ruta y reparte la <a href="coste-viaje-coche.html">gasolina y los peajes del viaje</a> entre los que vais. Si hay comida de Reyes por medio, la <a href="calculadora-alcoholemia.html">calculadora de alcoholemia</a> te dice cuándo podrías volver a conducir.</p>
+<p><b>Empieza 2027.</b> El <a href="impuesto-circulacion.html">impuesto de circulación</a> del año lo paga quien era titular el 1 de enero; si tu coche cumple años, mira <a href="cuando-pasar-itv.html">cuándo le toca la ITV</a>; el <a href="kilometraje-dietas.html">kilometraje exento</a> sigue en 0,26 €/km, y en <a href="matriculaciones.html">coches más vendidos</a> tienes el ranking de 2026 con los datos de la DGT. Si te ha llegado una multa de radar, mira <a href="multa-exceso-velocidad.html">a partir de qué velocidad multa cada radar</a>.</p>""", 1)
+assert 'Empieza 2027.' in S['home_extra']
+_chm = ('<a href="historial-coche-matricula.html">Consultar matrícula</a><a href="matriculaciones.html">Coches más vendidos 2026</a>'
+    '<a href="tiempo-viaje-coche.html">Vuelta de Reyes: tiempo de viaje</a><a href="gasolineras-baratas.html">Gasolineras baratas</a>'
+    '<a href="calculadora-alcoholemia.html">Alcoholemia: cuándo conducir</a><a href="multa-exceso-velocidad.html">Multas de radar</a><a href="kilometraje-dietas.html">Kilometraje 2027</a>')
+S['home_hero'] = _re.sub(r'(<nav class="hchips" aria-label="Lo más buscado estos días"><span>Lo más buscado:</span>).*?(</nav>)', lambda m: m.group(1) + _chm + m.group(2), S['home_hero'], count=1, flags=_re.S)
+assert 'Multas de radar' in S['home_hero']
