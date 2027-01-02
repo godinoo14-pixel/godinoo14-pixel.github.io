@@ -660,33 +660,47 @@
   },
   "2026-12-31": {
    "cochecuentas.es": {
-    "vistas": 6,
+    "vistas": 8,
     "unicos": 0
    },
    "calculadoradias.es": {
-    "vistas": 22,
+    "vistas": 23,
     "unicos": 0
    },
    "gastoluz.es": {
     "vistas": 6,
     "unicos": 0
    }
+  },
+  "2027-01-01": {
+   "cochecuentas.es": {
+    "vistas": 6,
+    "unicos": 0
+   },
+   "calculadoradias.es": {
+    "vistas": 18,
+    "unicos": 0
+   },
+   "gastoluz.es": {
+    "vistas": 5,
+    "unicos": 0
+   }
   }
  },
  "total": {
-  "cochecuentas.es": 398,
-  "calculadoradias.es": 399,
-  "gastoluz.es": 163
+  "cochecuentas.es": 409,
+  "calculadoradias.es": 419,
+  "gastoluz.es": 165
  },
  "paginas_desde_siempre": {
   "cochecuentas.es": {
-   "index": 127,
-   "matriculaciones": 63,
-   "historial-coche-matricula": 41,
+   "index": 128,
+   "matriculaciones": 65,
+   "historial-coche-matricula": 45,
    "calculadora-alcoholemia": 29,
-   "gasolineras-baratas": 15,
+   "gasolineras-baratas": 16,
    "ultima-matricula": 14,
-   "etiqueta-dgt": 12,
+   "etiqueta-dgt": 13,
    "cuota-financiacion-coche": 12,
    "contrato-compraventa-coche": 12,
    "llenar-deposito": 12,
@@ -701,17 +715,17 @@
    "electrico-vs-gasolina": 7,
    "depreciacion-coche": 7,
    "coste-viaje-coche": 7,
+   "impuesto-matriculacion": 7,
    "autonomia-coche-electrico-invierno": 7,
    "cuando-cambiar-neumaticos": 7,
    "renting-vs-compra": 6,
-   "impuesto-matriculacion": 6,
+   "impuesto-circulacion": 6,
    "consumo-real-coche": 6,
    "desgravar-coche-autonomo": 6,
    "guia-comprar-coche-segunda-mano": 6,
    "sobre-nosotros": 6,
    "coste-anual-coche": 5,
    "multa-exceso-velocidad": 5,
-   "impuesto-circulacion": 5,
    "distancia-frenado": 5,
    "cuando-pasar-itv": 5,
    "radar-de-tramo": 5,
@@ -722,25 +736,25 @@
    "plazo-pronto-pago-multa": 4
   },
   "calculadoradias.es": {
-   "index": 74,
-   "premio-loteria-navidad": 31,
-   "dias-entre-fechas": 27,
-   "dias-habiles": 26,
-   "que-dia-de-la-semana": 26,
-   "calcular-edad": 25,
-   "cuantos-dias-faltan": 25,
+   "index": 75,
+   "premio-loteria-navidad": 32,
+   "dias-entre-fechas": 29,
+   "dias-habiles": 27,
+   "que-dia-de-la-semana": 27,
+   "calcular-edad": 26,
+   "cuantos-dias-faltan": 26,
+   "semana-santa": 23,
    "calculadora-vacaciones": 22,
    "calcular-finiquito": 22,
-   "edad-perro-gato": 21,
+   "edad-perro-gato": 22,
+   "hora-amanecer-anochecer": 20,
    "semana-del-ano": 19,
-   "hora-amanecer-anochecer": 19,
+   "calendario-laboral-2027": 19,
    "sumar-dias": 18,
-   "calendario-laboral-2027": 18,
+   "calculadora-horas": 18,
    "paga-extra-navidad": 18,
+   "calcular-antiguedad-laboral": 18,
    "horas-trabajo-2027": 18,
-   "calculadora-horas": 17,
-   "calcular-antiguedad-laboral": 17,
-   "semana-santa": 17,
    "calcular-dias-cotizados": 16,
    "puentes-2027": 15,
    "fases-luna": 15,
@@ -754,13 +768,13 @@
    "indemnizacion-despido": 9,
    "plazo-devolucion-garantia": 8,
    "permiso-nacimiento": 8,
+   "guia-vacaciones-puentes-2027": 8,
+   "calendario-2027-imprimir": 8,
    "guia-contar-plazos": 7,
-   "guia-vacaciones-puentes-2027": 7,
-   "calendario-2027-imprimir": 7,
    "guia-finiquito-indemnizacion": 5
   },
   "gastoluz.es": {
-   "index": 64,
+   "index": 66,
    "bono-social-luz": 15,
    "calcular-factura-gas": 15,
    "consumo-electrodomesticos": 12,
@@ -779,6 +793,7 @@
    "coste-aire-acondicionado": 10,
    "potencia-contratada": 10,
    "consumo-secadora": 10,
+   "consumo-manta-electrica": 10,
    "consumo-deshumidificador": 10,
    "consumo-frigorifico": 10,
    "consumo-aerotermia": 10,
@@ -786,7 +801,6 @@
    "consumo-lavavajillas": 10,
    "calculadora-kwh": 9,
    "calculadora-placas-solares": 9,
-   "consumo-manta-electrica": 9,
    "consumo-induccion-vitroceramica": 9,
    "pvpc-o-tarifa-fija": 9,
    "consumo-consola-ordenador": 9,
@@ -799,5 +813,5 @@
    "guia-pvpc-o-mercado-libre": 3
   }
  },
- "actualizado": "2027-01-01 13:44"
+ "actualizado": "2027-01-02 12:25"
 }
